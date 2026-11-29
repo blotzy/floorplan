@@ -672,11 +672,18 @@ def build() -> Sheet:
     tb = r0 + 36 + 15                                                         # 12" landing, 36" range, 15"
     sh.rect(kw - 24, KITCHEN_ROW + 36, kw, S_IN, eq)                          # landing, tall cabinet: the base
     sh.rect(kw - 24, r0, kw, r0 + 36, eq); sh.text("RANGE", kw - 12, r0 + 18, 3.5, rot=90)   # cabinets and counter
-    for y0, y1 in ((KITCHEN_ROW + 36, ta), (tb, S_IN)):                     # run the whole wall; the tall
-        sh.msp.add_lwpolyline([(kw - 15, y0), (kw, y0), (kw, y1), (kw - 15, y1)], close=True,   # cabinets sit
-                              dxfattribs={"layer": eq, "linetype": "DASHED"})   # on the counter, 15" deep (the
-        sh.text("TALL CAB. ON COUNTER", kw - 7.5, (y0 + y1) / 2, 1.4, rot=90)   # south one fills the corner)
-    sh.rect(kw - 30, KITCHEN_ROW, kw, KITCHEN_ROW + 36, eq); sh.text("FRIDGE", kw - 15, KITCHEN_ROW + 18, 3.5, rot=90)
+    for y0, y1, ty in ((KITCHEN_ROW + 36, ta, (KITCHEN_ROW + 36 + ta) / 2),  # run the whole wall, with wall
+                       (tb, S_IN, (tb + S_IN - 18) / 2)):                   # cabinets above both stretches
+        sh.msp.add_lwpolyline([(kw - 13, y0), (kw, y0), (kw, y1), (kw - 13, y1)], close=True,   # (13" deep, 18"
+                              dxfattribs={"layer": eq, "linetype": "DASHED"})   # over the counter); the hood
+        sh.text("WALL CAB. ABOVE", kw - 6.5, ty, 1.4, rot=90)                   # between them
+    sh.rect(kw - 18, S_IN - 18, kw, S_IN, eq)                                 # corner appliance garage on the
+    sh.text("APPL. GARAGE", kw - 9, S_IN - 9, 1.2)                            # counter, under the wall cabinet
+    sh.rect(kw - 30, KITCHEN_ROW, kw, KITCHEN_ROW + 36, eq); sh.text("FRIDGE", kw - 27, KITCHEN_ROW + 18, 3.5, rot=90)
+    sh.msp.add_lwpolyline([(kw - 24, KITCHEN_ROW), (kw, KITCHEN_ROW), (kw, KITCHEN_ROW + 36),   # cabinet above the
+                           (kw - 24, KITCHEN_ROW + 36)], close=True,                             # fridge, 24" deep,
+                          dxfattribs={"layer": eq, "linetype": "DASHED"})                        # to the wall
+    sh.text("CAB. ABOVE FRIDGE", kw - 12, KITCHEN_ROW + 18, 1.4, rot=90)                         # cabinets' top
     sh.rect(kw - 28, KITCHEN_ROW - 3, kw, KITCHEN_ROW, eq)                    # full-height end panel: the fridge's side
     sh.text("END PANEL", kw - 14, KITCHEN_ROW - 6, 1.6)                       # hidden from the lounge
     m0 = sh.mark()

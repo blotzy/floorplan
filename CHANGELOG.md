@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 29, 2026
 
+- **1:37 PM**: Kitchen storage: only the fridge column is full height, with a cabinet above the fridge; wall cabinets 18" over the counter on both sides of the range (replacing the tall cabinets), so the corner and window counters make one L of prep counter; a corner appliance garage on the counter under the corner wall cabinet.
+
 - **1:34 PM**: Kitchen: the two tall cabinets by the range sit on the countertop (about 15" deep) instead of running to the floor; the base cabinets and counter run the whole range wall, corner to fridge. Shown dashed on the plan and on the counter in the 3D model.
 
 - **1:30 PM**: 3D model: base cabinets (kitchen, peninsula, laundry folding counter) get a separate countertop, so they read apart from the tall cabinets.
