@@ -679,6 +679,14 @@ def build() -> Sheet:
         sh.msp.add_lwpolyline([(kw - 13, y0), (kw, y0), (kw, y1), (kw - 13, y1)], close=True,   # landing by the
                               dxfattribs={"layer": eq, "linetype": "DASHED"})   # pull-out, and from the hood
         sh.text("WALL CAB. ABOVE", kw - 6.5, ty, 1.4, rot=90)                   # to the corner (13" deep, 18" up)
+    sh.msp.add_lwpolyline([(kw - 20, r0), (kw, r0), (kw, r0 + 36), (kw - 20, r0 + 36)], close=True,   # hood
+                          dxfattribs={"layer": eq, "linetype": "DASHED"})   # cabinet over the range: 20" deep,
+    sh.text("HOOD CAB. ABOVE", kw - 16, r0 + 18, 1.4, rot=90)                   # the insert 30" over the cooktop
+    px = face("kitchen|pantry", +1)                                           # its duct: through the wall into
+    hd = (px, r0 + 2, px + 12, min(r0 + 24, face("pantry|mech", -1)))         # a soffit at the top of the
+    sh.msp.add_lwpolyline([(hd[0], hd[1]), (hd[2], hd[1]), (hd[2], hd[3]), (hd[0], hd[3])], close=True,   # pantry
+                          dxfattribs={"layer": "A-CLNG", "linetype": "DASHED"})   # wall, up through the attic
+    sh.text("HOOD DUCT", (hd[0] + hd[2]) / 2, (hd[1] + hd[3]) / 2, 1.4, "A-CLNG", rot=90)   # to the roof
     sh.rect(kw - 18, S_IN - 18, kw, S_IN, eq)                                 # corner appliance garage on the
     sh.text("APPL. GARAGE", kw - 9, S_IN - 9, 1.2)                            # counter, under the wall cabinet
     sh.rect(kw - 30, KITCHEN_ROW, kw, KITCHEN_ROW + 36, eq); sh.text("FRIDGE", kw - 27, KITCHEN_ROW + 18, 3.5, rot=90)

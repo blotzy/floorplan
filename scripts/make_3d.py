@@ -47,6 +47,7 @@ class Scene:
 # Schematic source (public): owner-drawn, no designer content
 # =============================================================================
 LABEL_H = [            # label inside a shape -> (z0, z1); first match wins
+    ("HOOD CAB", (66, 96)),    # range hood: an insert in a wall cabinet, 30" over the cooktop
     ("WALL CAB", (54, 96)), ("TALL PULL-OUT", (0, 96)), ("ABOVE FRIDGE", (72, 96)),    # kitchen wall cabinets, 18" over the counter
     ("APPL. GARAGE", (36, 54)),  # corner appliance garage, on the counter
     ("LOW BOOKSHELVES", (0, 42)), ("END PANEL", (0, 108)),   # fridge end panel, full height (to the cabinet above the fridge)
@@ -162,11 +163,13 @@ def build_schematic() -> Scene:
     pantry = (S.face("kitchen|pantry", +1), S.face("south hall wall", +1),
               S.face("pantry|laundry", -1), S.face("pantry|mech", -1))
     lounge = (S.face("foyer wall", +1), S.N_IN, S.face("lounge|gym", -1), S.face("south hall wall", -1))
-    def label_in(x0, y0, x1, y1, layers=("A-ANNO-TEXT",)):
-        for txt, lay, x, y in texts:
-            if lay in layers and x0 <= x <= x1 and y0 <= y <= y1:
-                return txt.upper()
-        return ""
+    def label_in(x0, y0, x1, y1, layers=("A-ANNO-TEXT",), overhead=None):
+        """The first label inside the box. overhead True/False: prefer labels that do / don't say ABOVE
+        (dashed cabinets above the counter vs. what's on the floor under them)."""
+        found = [txt.upper() for txt, lay, x, y in texts if lay in layers and x0 <= x <= x1 and y0 <= y <= y1]
+        if overhead is not None:
+            found = sorted(found, key=lambda s: ("ABOVE" in s) != overhead)
+        return found[0] if found else ""
     def within(b, r):
         return r[0] - 1 <= b[0] and b[2] <= r[2] + 1 and r[1] - 1 <= b[1] and b[3] <= r[3] + 1
 
@@ -182,7 +185,7 @@ def build_schematic() -> Scene:
             if len(pts) > 4:                                    # L sectional
                 sc.polys["furniture"].append([[list(p) for p in pts], 0.0, 30.0])
                 continue
-            lab = label_in(*b)
+            lab = label_in(*b, overhead=e.dxf.get("linetype", "BYLAYER").upper().startswith("DASH"))
             if not lab and min(w, h) <= 4:                      # thin wall-mounted pieces (TV, panel):
                 pad = 10.0                                      # label sits just beside them
                 lab = label_in(b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad) if w <= 4 else ""
@@ -711,25 +714,10 @@ def add_vault_ceiling(sc, vault):
             sc.polys["ceiling_cut"].append([[list(p) for p in poly.exterior.coords[:-1]], CEIL, CEIL + 1])
 
 
-def add_range_hood(sc, X):
-    """The range hood enclosure: plaster, the range's width, from 30" over the cooktop up to the chosen roof's
-    sloped ceiling. A box (shown with or without the roof) to the slope's high side; with the roof on, the
-    ceiling hides the bit above its low side."""
-    import schematic as S
-    rng = [(x, y) for txt, lay, x, y in _texts(S.build().msp) if txt == "RANGE"]
-    if not rng:
-        return
-    _, ry = rng[0]
-    kw = S.face("kitchen|pantry", -1)
-    under = X.shed_vault_under(2 / 12)
-    sc.boxes["wall"].append([kw - 21, ry - 18, kw, ry + 18, 36 + 30, max(under(ry - 18), under(ry + 18))])
-
-
 def main():
     import exterior as X        # the chosen exterior: MCM gable, stucco
     sc = build_schematic()
     X.chosen_exterior(sc)
-    add_range_hood(sc, X)
     add_vault_ceiling(sc, X.great_room_vault(to_outside=True))
     opts = X.roof_options()
     plan_boxes = {k: list(v) for k, v in sc.boxes.items()}      # the OBJ keeps the plan's carport

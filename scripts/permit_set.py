@@ -195,7 +195,7 @@ def window_type(rm, w, h, sill, kind):
 
 
 CASEWORK_WORDS = {"HANG", "SHELVES", "SHELVES ABOVE", "SHELVES TO 6'", "DRAWERS", "BENCH", "BEV",
-                  "TALL STORAGE", "WALL CAB. ABOVE", "TALL PULL-OUT", "APPL. GARAGE", "CAB. ABOVE FRIDGE", "TRASH", "ON PEDESTAL", "HIGH WINDOW", "FOLDING COUNTER",
+                  "TALL STORAGE", "WALL CAB. ABOVE", "HOOD CAB. ABOVE", "TALL PULL-OUT", "APPL. GARAGE", "CAB. ABOVE FRIDGE", "TRASH", "ON PEDESTAL", "HIGH WINDOW", "FOLDING COUNTER",
                   "LEDGE", "CURBLESS"}
 KEEP_OUTSIDE = {"CARPORT", S.carport_size(), "COVERED WALKWAY (NOT PARKING)", "CONDENSER", "PORCH", "WOOD-LOOK FEATURE WALL"}
 
@@ -536,7 +536,7 @@ def roof_plan(pdf):
     hs = text_at(sh, '14" SKYLIGHT')                                    # the hall's: dome on the street slope,
     hs = hs and (hs[0], X.RIDGE_Y - S.HALL_DOME_DOWN)                   # 3' down the street slope
     for lab, note, p in (("SKYLIGHT", "", sk),
-                         ("RANGE", "RANGE HOOD CAP, EMBER-RESISTANT DAMPER:\nshortest run; set the PV layout around it", text_at(sh, "RANGE")),
+                         ("RANGE", "RANGE HOOD CAP, EMBER-RESISTANT DAMPER: duct from the hood\ncabinet through the pantry soffit and attic; set the PV layout around it", text_at(sh, "HOOD DUCT")),
                          ("HALL", "14\" TUBULAR SKYLIGHT (CLASS A), centred in the hall; its tube\njogs 3' in the attic to a "
                           "dome on the street slope 3' below the\nridge (flashed into the panels, diverter upslope); out of the PV area", hs)):
         if p:
