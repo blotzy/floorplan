@@ -676,12 +676,12 @@ def build() -> Sheet:
     sh.text("TALL PULL-OUT", kw - 12, (KITCHEN_ROW + 36 + ta) / 2, 1.4, rot=90)
     for y0, y1, ty in ((ta, r0, (ta + r0) / 2),                              # wall cabinets right up to the
                        (r0 + 36, S_IN, (r0 + 36 + S_IN - 18) / 2)):         # hood on both sides: over the
-        sh.msp.add_lwpolyline([(kw - 13, y0), (kw, y0), (kw, y1), (kw - 13, y1)], close=True,   # landing by the
+        sh.msp.add_lwpolyline([(kw - 15, y0), (kw, y0), (kw, y1), (kw - 15, y1)], close=True,   # landing by the
                               dxfattribs={"layer": eq, "linetype": "DASHED"})   # pull-out, and from the hood
-        sh.text("WALL CAB. ABOVE", kw - 6.5, ty, 1.4, rot=90)                   # to the corner (13" deep, 18" up)
-    sh.msp.add_lwpolyline([(kw - 20, r0), (kw, r0), (kw, r0 + 36), (kw - 20, r0 + 36)], close=True,   # hood
-                          dxfattribs={"layer": eq, "linetype": "DASHED"})   # cabinet over the range: 20" deep,
-    sh.text("HOOD CAB. ABOVE", kw - 16, r0 + 18, 1.4, rot=90)                   # the insert 30" over the cooktop
+        sh.text("WALL CAB. ABOVE", kw - 7.5, ty, 1.4, rot=90)                   # to the corner (15" deep, 18" up)
+    sh.msp.add_lwpolyline([(kw - 15, r0), (kw, r0), (kw, r0 + 36), (kw - 15, r0 + 36)], close=True,   # hood
+                          dxfattribs={"layer": eq, "linetype": "DASHED"})   # cabinet over the range: 15" deep,
+    sh.text("HOOD CAB. ABOVE", kw - 4, r0 + 18, 1.4, rot=90)                    # in line with the others; the insert 27" over the cooktop
     px = face("kitchen|pantry", +1)                                           # its duct: through the wall into
     hd = (px, r0 + 2, px + 12, min(r0 + 24, face("pantry|mech", -1)))         # a soffit at the top of the
     sh.msp.add_lwpolyline([(hd[0], hd[1]), (hd[2], hd[1]), (hd[2], hd[3]), (hd[0], hd[3])], close=True,   # pantry

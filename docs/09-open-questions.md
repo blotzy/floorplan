@@ -60,7 +60,7 @@
 
 *Pick the model now (it sets framing or rough-in; buy any time before rough-in)*
 - [ ] Linear electric fireplace for the hearth bench (sets the bench framing and its dedicated circuit).
-- [ ] Range hood insert for the 36" range, 400 cfm or less, built into the hood cabinet (18"-20" deep), with a listed airflow or capture rating for the HERS check; its duct size sets the pantry soffit.
+- [ ] Range hood insert for the 36" range, 400 cfm or less, built into the 15"-deep hood cabinet (in line with the wall cabinets; a pull-out visor helps capture; check its and the range's minimum clearance for a 27" mounting height), with a listed airflow or capture rating for the HERS check; its duct size sets the pantry soffit.
 - [ ] HVAC / mechanical designer: confirm the hood duct route (from the hood cabinet through the kitchen | pantry wall into a soffit at the top of the pantry, up through the attic to the roof cap) and the duct size.
 - [ ] PoE doorbell (its chime wiring, or none for a digital chime).
 - [ ] Heat pump system first, then its thermostats (below).

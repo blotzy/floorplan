@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 29, 2026
 
+- **1:59 PM**: Kitchen: all the wall cabinets, the hood cabinet included, 15" deep with their fronts in line (wall cabinets from 13", the hood cabinet from 18"-20"); the hood insert drops to about 27" over the cooktop to keep its capture.
+
 - **1:57 PM**: Kitchen: the range hood is an insert in a wall cabinet over the range (18"-20" deep, its underside 30" over the cooktop, top on the 8' line), replacing the plaster enclosure to the ceiling; its duct runs from the cabinet top through the kitchen | pantry wall into a soffit at the top of the pantry, up through the attic to the roof cap (A-3 cap moved to match).
 
 - **1:50 PM**: Kitchen: wall cabinets butt the range hood on both sides (a 15" one over the landing by the pull-out, and the corner one extended to the hood), closing the gaps.
