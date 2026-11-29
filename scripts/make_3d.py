@@ -47,8 +47,8 @@ class Scene:
 # Schematic source (public): owner-drawn, no designer content
 # =============================================================================
 LABEL_H = [            # label inside a shape -> (z0, z1); first match wins
-    ("HOOD CAB", (63, 96)),    # range hood: an insert in a wall cabinet, 27" over the cooktop
-    ("WALL CAB", (54, 96)), ("ABOVE FRIDGE", (72, 96)),    # kitchen wall cabinets, 18" over the counter
+    ("HOOD CAB", (63, 108)),    # range hood: an insert in a wall cabinet, 27" over the cooktop
+    ("WALL CAB", (54, 108)), ("ABOVE FRIDGE", (72, 108)),    # kitchen wall cabinets, 18" over the counter
     ("APPL. GARAGE", (36, 54)),  # corner appliance garage, on the counter
     ("LOW BOOKSHELVES", (0, 42)), ("END PANEL", (0, 108)),   # fridge end panel, full height (to the cabinet above the fridge)
     ("FRIDGE", (0, 70)), ("RANGE", (0, 36)), ("DOUBLE VANITY", (0, 34)), ("VANITY", (0, 34)),
@@ -218,7 +218,10 @@ def build_schematic() -> Scene:
                 sc.boxes["fixture"].append([*b, 0, 34.5])        # base cabinets (and the range, sink,
                 sc.boxes["counter"].append([*b, 34.5, 36])       # dishwasher) under a 1 1/2" countertop
             else:
-                sc.boxes["furniture" if lay == "A-FURN" else "fixture"].append([*b, *z])
+                if "ABOVE" in lab and z[1] == 108:                   # kitchen wall cabinets to 9': stacked,
+                    sc.boxes["fixture"] += [[*b, z[0], 96], [*b, 96, 108]]   # a 12" row on top
+                else:
+                    sc.boxes["furniture" if lay == "A-FURN" else "fixture"].append([*b, *z])
         elif lay == "A-GLAZ" and inside_house(*b) and min(w, h) <= 1.5 and \
                 not (h <= 1.5 and any(abs(b[1] - f) < 10 for f in (N_, S_))) and \
                 not (w <= 1.5 and any(abs(b[0] - f) < 10 for f in (E_, W_))):   # not along an outside wall
