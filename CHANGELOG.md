@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 29, 2026
 
+- **1:46 PM**: 3D model: the range hood now shows with the roof off too (it only appeared with the Roof box checked).
+
 - **1:44 PM**: 3D model: the range hood enclosure, the range's width, from 30" over the cooktop up to the sloped ceiling.
 
 - **1:41 PM**: Kitchen: a 15" full-height pull-out pantry beside the fridge (with the cabinet above the fridge, one full-height block); the range moves 3" south so the landing between it and the pull-out is 15" (the fridge's landing too); one wall cabinet, over the corner counter.

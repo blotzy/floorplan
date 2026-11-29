@@ -713,22 +713,16 @@ def add_vault_ceiling(sc, vault):
 
 def add_range_hood(sc, X):
     """The range hood enclosure: plaster, the range's width, from 30" over the cooktop up to the chosen roof's
-    sloped ceiling, its top cut to the slope."""
+    sloped ceiling. A box (shown with or without the roof) to the slope's high side; with the roof on, the
+    ceiling hides the bit above its low side."""
     import schematic as S
     rng = [(x, y) for txt, lay, x, y in _texts(S.build().msp) if txt == "RANGE"]
     if not rng:
         return
     _, ry = rng[0]
     kw = S.face("kitchen|pantry", -1)
-    x0, x1, y0, y1, z0 = kw - 21, kw, ry - 18, ry + 18, 36 + 30
-    top = lambda y: X.shed_vault_under(2 / 12)(y) - 1                # noqa: E731  just under the ceiling
-    a, b = top(y0), top(y1)
-    q = lambda *p: X.quad(sc, "wall", *p)                            # noqa: E731
-    q([x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0])        # underside (the insert's filters)
-    q([x0, y0, z0], [x0, y1, z0], [x0, y1, b], [x0, y0, a])          # front
-    q([x0, y0, z0], [x1, y0, z0], [x1, y0, a], [x0, y0, a])          # sides
-    q([x0, y1, z0], [x1, y1, z0], [x1, y1, b], [x0, y1, b])
-    q([x0, y0, a], [x1, y0, a], [x1, y1, b], [x0, y1, b])            # top, along the slope
+    under = X.shed_vault_under(2 / 12)
+    sc.boxes["wall"].append([kw - 21, ry - 18, kw, ry + 18, 36 + 30, max(under(ry - 18), under(ry + 18))])
 
 
 def main():
