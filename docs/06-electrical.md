@@ -64,7 +64,7 @@
 - Neutral wires in all switch boxes, for Zigbee smart switches and dimmers (see the low-voltage doc).
 - Door contact sensor and smart lock (Zigbee) at the front door.
 - **Carport lights:** four surface-mount LED ceiling fixtures (damp/wet-location rated, low profile) under the carport roof, in a 2 x 2 grid (two over each parking space, the front pair also lighting the walkway), kept out of the zone where an opened liftgate swings up. Switched from inside by the front door, plus a motion sensor and photocell (Title 24 outdoor lighting controls).
-- **Carport party lighting:** a second layer on its own dimmer: warm (2700K) dimmable damp-rated fixtures or a dimmable LED strip along the beams, plus a weatherproof junction box or hooks at each corner for string lights; on Title 24 outdoor controls too (an astronomical timer with manual on). A wet-rated ceiling fan with light kit off, on the carport's fan box, separately switched. Both switched from a weatherproof box on the house wall at the carport's porch end.
+- **Carport party lighting:** a second layer on its own dimmer: warm (2700K) dimmable damp-rated fixtures or a dimmable LED strip along the beams, plus a weatherproof junction box or hooks at each corner for string lights; on Title 24 outdoor controls too (an astronomical timer with manual on). A wet-rated ceiling fan (no light kit needed) on the carport's fan box, separately switched. Both switched from a weatherproof box on the house wall at the carport's porch end.
 
 **Switches** (on the door's latch side, inside the room, unless noted)
 
