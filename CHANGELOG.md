@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 29, 2026
 
+- **2:15 PM**: Electrical: two floor boxes in the slab, at the lounge sectional's floating end and under the dining table (duplex plus USB; a Cat6A jack at the table), located from the final furniture layout before the pour.
+
 - **2:05 PM**: 3D model: room labels off by default (the Room labels box turns them on).
 
 - **2:04 PM**: Kitchen: wall cabinets, the hood cabinet and the cabinet above the fridge run to 9' (from 8'), stacked: a 42" cabinet with a 12" row on top.
