@@ -60,7 +60,7 @@
 
 *Pick the model now (it sets framing or rough-in; buy any time before rough-in)*
 - [ ] Linear electric fireplace for the hearth bench (sets the bench framing and its dedicated circuit).
-- [ ] Range hood insert, 400 cfm or less (sets the enclosure and the roof duct).
+- [ ] Range hood insert for the 36" range, 400 cfm or less (sets the enclosure and the roof duct).
 - [ ] PoE doorbell (its chime wiring, or none for a digital chime).
 - [ ] Heat pump system first, then its thermostats (below).
 

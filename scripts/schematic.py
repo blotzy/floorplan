@@ -669,11 +669,11 @@ def build() -> Sheet:
     sh.line((pen_out + 18, KITCHEN_ROW), (pen_out + 18, S_IN), eq)            # 18" overhang
     sh.rect(pen_in, S_IN - 24, kw - 24, S_IN, eq)                             # window counter, to the tall corner unit
     ta, r0 = KITCHEN_ROW + 36 + 15, KITCHEN_ROW + 36 + 15 + 12                # range wall: tall cabinet,
-    tb = r0 + 30 + 15                                                         # 12" landing, range, 15"
+    tb = r0 + 36 + 15                                                         # 12" landing, 36" range, 15"
     sh.rect(kw - 24, ta, kw, tb, eq)                                          # landing, tall cabinet
     for y0, y1 in ((KITCHEN_ROW + 36, ta), (tb, S_IN)):                     # the south one fills the corner
         sh.rect(kw - 24, y0, kw, y1, eq); sh.text("TALL STORAGE", kw - 12, (y0 + y1) / 2, 1.6, rot=90)
-    sh.rect(kw - 24, r0, kw, r0 + 30, eq); sh.text("RANGE", kw - 12, r0 + 15, 3.5, rot=90)
+    sh.rect(kw - 24, r0, kw, r0 + 36, eq); sh.text("RANGE", kw - 12, r0 + 18, 3.5, rot=90)
     sh.rect(kw - 30, KITCHEN_ROW, kw, KITCHEN_ROW + 36, eq); sh.text("FRIDGE", kw - 15, KITCHEN_ROW + 18, 3.5, rot=90)
     sh.rect(kw - 28, KITCHEN_ROW - 3, kw, KITCHEN_ROW, eq)                    # full-height end panel: the fridge's side
     sh.text("END PANEL", kw - 14, KITCHEN_ROW - 6, 1.6)                       # hidden from the lounge

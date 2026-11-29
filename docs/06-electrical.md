@@ -16,7 +16,7 @@
 | Load | Circuit (typical) | Location |
 | --- | --- | --- |
 | EV charger, hardwired | 60A (48A charger) | Carport, in 1"–1¼" conduit for future upgrades |
-| Induction range, 30" | 40–50A, 240V | Kitchen west (range) wall |
+| Induction range, 36" | 50A, 240V (confirm with the chosen model) | Kitchen west (range) wall |
 | Refrigerator | 15–20A | Kitchen west wall, fridge space |
 | Dishwasher | 15–20A, GFCI | Next to the sink |
 | Countertop outlets | 3–4 × 20A (code minimum is 2) | Spread across the U, peninsula, and appliance garage |

@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 29, 2026
 
+- **1:29 PM**: Kitchen: 36" induction range (was 30"); the tall corner cabinet narrows to about 2'-11" to make room, the landing counters and the rest of the range wall unchanged, the range now centred across from the sink; 50A circuit; 36" hood insert.
+
 - **12:36 PM**: Carport as a party space: a light-colored noncombustible ceiling under the roof framing (beams and posts stay black) with a radiant barrier above, a fan box for a wet-rated ceiling fan, a dimmable warm lighting layer with string-light points, and three weatherproof outlets on a 20A circuit.
 
 ## Nov 27, 2026
