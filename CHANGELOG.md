@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 29, 2026
 
+- **1:34 PM**: Kitchen: the two tall cabinets by the range sit on the countertop (about 15" deep) instead of running to the floor; the base cabinets and counter run the whole range wall, corner to fridge. Shown dashed on the plan and on the counter in the 3D model.
+
 - **1:30 PM**: 3D model: base cabinets (kitchen, peninsula, laundry folding counter) get a separate countertop, so they read apart from the tall cabinets.
 
 - **1:29 PM**: Kitchen: 36" induction range (was 30"); the tall corner cabinet narrows to about 2'-11" to make room, the landing counters and the rest of the range wall unchanged, the range now centred across from the sink; 50A circuit; 36" hood insert.

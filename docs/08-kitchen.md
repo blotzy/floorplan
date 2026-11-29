@@ -4,7 +4,7 @@
 
 An upside-down U: a counter on the south wall under the window (its sill about 12" above the counter, leaving a tiled backsplash with outlets and room for small appliances under it; its head in line with the other windows), the range and fridge on the **west** wall (backing onto the laundry), and a peninsula on the east side holding the **sink**, with **three stools** facing the dining area. The sink sits across the aisle from the range, so the fridge, range and sink make a compact work triangle. The aisle inside the U is about **4'-6"** between counter fronts (48" is the two-cook minimum): room to work at the oven behind someone at the sink.
 
-**West wall, from the southwest corner:** a floor-to-ceiling corner unit (about 2'-11" along the wall, filling the corner; shelving or cabinets) → 15" counter → 36" induction range → 12" counter → 15" floor-to-ceiling cabinet → 36" fridge (counter-depth or all-refrigerator column) at the north end, next to the pantry door. The two tall cabinets frame the range and its hood; the landing counters on either side meet the usual 12"/15" minimums. The window counter runs from the peninsula to the tall corner unit. The window (5'-0" wide) sits over the inside corner, running from the window counter across the peninsula's corner counter, with about 15" of wall to the tall unit.
+**West wall, from the southwest corner:** base cabinets and the countertop run the whole wall from the corner to the fridge, with the 36" induction range in them (about 2'-11" of counter at the corner, then a 15" landing, the range, a 12" landing, and a 15" stretch by the fridge), and the 36" fridge (counter-depth or all-refrigerator column) at the north end, next to the pantry door. Two tall cabinets sit on the countertop, about 15" deep, rising to the top of the cabinetry: one over the corner stretch (filling the corner) and one over the 15" stretch by the fridge. They frame the range and its hood; the landing counters on either side meet the usual 12"/15" minimums. The window counter runs from the peninsula into the corner counter. The window (5'-0" wide) sits over the inside corner, running from the window counter across the peninsula's corner counter, with about 2' of wall to the tall unit (15" deep on the counter).
 
 | Item | Spec |
 | --- | --- |
@@ -21,10 +21,10 @@ An upside-down U: a counter on the south wall under the window (its sill about 1
 
 - Doors on the dining-room side of the peninsula's corner end, turning the blind corner into a buffet cabinet.
 - 24" triple pull-out (trash, recycling, and a small lidded food-scraps bin for LA County's green organics cart) in the peninsula on the kitchen side, to the left of the sink (facing it): scrape into the bin, rinse, load the dishwasher on the right. Make recycling the larger bin.
-- Appliance garage with an outlet, on the counter beside the range or at the base of a tall unit (not in the window corner, where it would block the window).
+- Appliance garage with an outlet, at the bottom of one of the counter-sitting tall cabinets (tambour or lift-up door), not in the window corner, where it would block the window.
 - Under-cabinet lighting.
 - 42" or stacked upper cabinets to suit the tall vaulted ceiling.
 - 3" fillers at each corner so drawers and doors clear each other.
 - Peninsula seating overhang of 18" (more knee room than the 15" minimum). Behind the kitchen-side cabinets, a band of about 5" carries the sink's trap arm to the rear-wall vent; keep it clear.
 
-**Tall storage:** the two floor-to-ceiling cabinets flanking the range, plus the walk-in pantry. A built-in on the dining room's south wall could add more.
+**Tall storage:** the two tall cabinets on the counter flanking the range, plus the walk-in pantry. A built-in on the dining room's south wall could add more.
