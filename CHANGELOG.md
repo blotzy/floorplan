@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 29, 2026
 
+- **2:05 PM**: 3D model: room labels off by default (the Room labels box turns them on).
+
 - **2:04 PM**: Kitchen: wall cabinets, the hood cabinet and the cabinet above the fridge run to 9' (from 8'), stacked: a 42" cabinet with a 12" row on top.
 
 - **2:02 PM**: Kitchen: the 15" tall pull-out beside the fridge becomes counter, so 30" of counter sits between the fridge and the range, with a wall cabinet above; corner storage note updated for the two blind corners.

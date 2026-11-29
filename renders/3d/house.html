@@ -25,7 +25,7 @@
   <b>Accosting rebuild</b>
   <label><input type="checkbox" id="ceil"> Ceiling</label>
   <label><input type="checkbox" id="furn" checked> Furniture / fixtures</label>
-  <label><input type="checkbox" id="labels" checked> Room labels</label>
+  <label><input type="checkbox" id="labels"> Room labels</label>
   <label><input type="checkbox" id="grid" checked> 1' floor grid</label>
   <label><input type="checkbox" id="edges" checked> Edge lines</label>
   <label id="roofrow"><input type="checkbox" id="roofvis" checked> Roof
@@ -327,7 +327,8 @@ document.getElementById('walk').onclick = () => {
 };
 if (location.hash === '#touchwalk') startTouchWalk();         // test hook
 const bind = (id, g) => document.getElementById(id).onchange = e => g.visible = e.target.checked;
-bind('furn', groups.furn); bind('labels', groups.labels); bind('roofsh', roofCaster); bind('grid', gridGroup);
+bind('furn', groups.furn); bind('labels', groups.labels); groups.labels.visible = false;   // labels off by default
+ bind('roofsh', roofCaster); bind('grid', gridGroup);
 // With the roof on, the flat ceilings show too (whatever the Ceiling box says): otherwise the wing's walls,
 // which stop at the 9' ceiling under the attic, look as if they fall short of the roof.
 const ceilChk = document.getElementById('ceil'), roofChk = document.getElementById('roofvis');
