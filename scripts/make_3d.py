@@ -209,6 +209,9 @@ def build_schematic() -> Scene:
                 continue
             if lab.startswith("CL") or lab in ("CLOSET", "LINEN", "HANG", "SHELVES"):
                 sc.boxes["closet"].append([*b, *z])
+            elif lay == "A-EQPM" and z == (0, 36) and inside_house(*b) and "CONDENSER" not in lab and "HP" not in lab.split():
+                sc.boxes["fixture"].append([*b, 0, 34.5])        # base cabinets (and the range, sink,
+                sc.boxes["counter"].append([*b, 34.5, 36])       # dishwasher) under a 1 1/2" countertop
             else:
                 sc.boxes["furniture" if lay == "A-FURN" else "fixture"].append([*b, *z])
         elif lay == "A-GLAZ" and inside_house(*b) and min(w, h) <= 1.5 and \
