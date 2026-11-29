@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 29, 2026
 
+- **2:02 PM**: Kitchen: the 15" tall pull-out beside the fridge becomes counter, so 30" of counter sits between the fridge and the range, with a wall cabinet above; corner storage note updated for the two blind corners.
+
 - **1:59 PM**: Kitchen: all the wall cabinets, the hood cabinet included, 15" deep with their fronts in line (wall cabinets from 13", the hood cabinet from 18"-20"); the hood insert drops to about 27" over the cooktop to keep its capture.
 
 - **1:57 PM**: Kitchen: the range hood is an insert in a wall cabinet over the range (18"-20" deep, its underside 30" over the cooktop, top on the 8' line), replacing the plaster enclosure to the ceiling; its duct runs from the cabinet top through the kitchen | pantry wall into a soffit at the top of the pantry, up through the attic to the roof cap (A-3 cap moved to match).

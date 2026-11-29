@@ -668,17 +668,14 @@ def build() -> Sheet:
     sh.text("BEV", pen_out + 12, S_IN - 7.5, 3.0)                              # stool side, corner by the south wall
     sh.line((pen_out + 18, KITCHEN_ROW), (pen_out + 18, S_IN), eq)            # 18" overhang
     sh.rect(pen_in, S_IN - 24, kw - 24, S_IN, eq)                             # window counter, to the tall corner unit
-    ta, r0 = KITCHEN_ROW + 36 + 15, KITCHEN_ROW + 36 + 15 + 15                # range wall: 15" full-height
-    tb = r0 + 36 + 15                                                         # pull-out by the fridge, 15"
-    sh.rect(kw - 24, ta, kw, S_IN, eq)                                        # landing (the fridge's too),
-    sh.rect(kw - 24, r0, kw, r0 + 36, eq); sh.text("RANGE", kw - 12, r0 + 18, 3.5, rot=90)   # 36" range, then
-    sh.rect(kw - 24, KITCHEN_ROW + 36, kw, ta, eq)                            # counter to the corner
-    sh.text("TALL PULL-OUT", kw - 12, (KITCHEN_ROW + 36 + ta) / 2, 1.4, rot=90)
-    for y0, y1, ty in ((ta, r0, (ta + r0) / 2),                              # wall cabinets right up to the
-                       (r0 + 36, S_IN, (r0 + 36 + S_IN - 18) / 2)):         # hood on both sides: over the
-        sh.msp.add_lwpolyline([(kw - 15, y0), (kw, y0), (kw, y1), (kw - 15, y1)], close=True,   # landing by the
-                              dxfattribs={"layer": eq, "linetype": "DASHED"})   # pull-out, and from the hood
-        sh.text("WALL CAB. ABOVE", kw - 7.5, ty, 1.4, rot=90)                   # to the corner (15" deep, 18" up)
+    r0 = KITCHEN_ROW + 36 + 30                                                # range wall: 30" of counter by
+    sh.rect(kw - 24, KITCHEN_ROW + 36, kw, S_IN, eq)                          # the fridge (its landing and the
+    sh.rect(kw - 24, r0, kw, r0 + 36, eq); sh.text("RANGE", kw - 12, r0 + 18, 3.5, rot=90)   # range's), the 36"
+    for y0, y1, ty in ((KITCHEN_ROW + 36, r0, (KITCHEN_ROW + 36 + r0) / 2),  # range, then counter to the corner;
+                       (r0 + 36, S_IN, (r0 + 36 + S_IN - 18) / 2)):         # wall cabinets right up to the hood
+        sh.msp.add_lwpolyline([(kw - 15, y0), (kw, y0), (kw, y1), (kw - 15, y1)], close=True,   # on both sides
+                              dxfattribs={"layer": eq, "linetype": "DASHED"})   # (15" deep, 18" over the
+        sh.text("WALL CAB. ABOVE", kw - 7.5, ty, 1.4, rot=90)                   # counter)
     sh.msp.add_lwpolyline([(kw - 15, r0), (kw, r0), (kw, r0 + 36), (kw - 15, r0 + 36)], close=True,   # hood
                           dxfattribs={"layer": eq, "linetype": "DASHED"})   # cabinet over the range: 15" deep,
     sh.text("HOOD CAB. ABOVE", kw - 4, r0 + 18, 1.4, rot=90)                    # in line with the others; the insert 27" over the cooktop
