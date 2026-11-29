@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Nov 29, 2026
+
+- **12:36 PM**: Carport as a party space: a light-colored noncombustible ceiling under the roof framing (beams and posts stay black) with a radiant barrier above, a fan box for a wet-rated ceiling fan, a dimmable warm lighting layer with string-light points, and three weatherproof outlets on a 20A circuit.
+
 ## Nov 27, 2026
 
 - **5:33 PM**: Interior walls: mineral wool sound batts (e.g. Rockwool Safe'n'Sound) in every interior wall, replacing the gym-only and optional notes; A-5's W2 note updated. The insulation to-do says to quote fiberglass too and use it if mineral wool runs more than about $1,500 over.

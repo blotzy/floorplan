@@ -51,6 +51,7 @@
 - Guest room TV, on the east (ensuite) wall facing the bed, on the street side of the ensuite door (a 55" TV centred on the bed clears the door trim): a recessed TV box and blocking, as in the primary.
 - Office: outlets at desk height on the desk wall.
 - Exterior GFCI outlets outside the dining slider and near the bin pad.
+- Carport: two weatherproof (in-use cover) GFCI outlets on the house wall, one near the porch end and one toward the courtyard, and one on the carport post at the courtyard end, on a 20A circuit, for speakers, a drinks fridge or an electric patio heater.
 - Irrigation controller: an outlet where it mounts (an exterior wall near the valve manifold, or inside the carport), within Wi-Fi range for a weather-based controller.
 
 **Boxes and wiring**
@@ -63,6 +64,7 @@
 - Neutral wires in all switch boxes, for Zigbee smart switches and dimmers (see the low-voltage doc).
 - Door contact sensor and smart lock (Zigbee) at the front door.
 - **Carport lights:** four surface-mount LED ceiling fixtures (damp/wet-location rated, low profile) under the carport roof, in a 2 x 2 grid (two over each parking space, the front pair also lighting the walkway), kept out of the zone where an opened liftgate swings up. Switched from inside by the front door, plus a motion sensor and photocell (Title 24 outdoor lighting controls).
+- **Carport party lighting:** a second layer on its own dimmer: warm (2700K) dimmable damp-rated fixtures or a dimmable LED strip along the beams, plus a weatherproof junction box or hooks at each corner for string lights; on Title 24 outdoor controls too (an astronomical timer with manual on). A wet-rated ceiling fan with light kit off, on the carport's fan box, separately switched. Both switched from a weatherproof box on the house wall at the carport's porch end.
 
 **Switches** (on the door's latch side, inside the room, unless noted)
 
