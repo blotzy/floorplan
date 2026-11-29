@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461374.567337963
+2461374.5699189813
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461374.567337963
+2461374.5699189813
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{937C8202-8287-4E6C-A072-91EAA2A96C25}
+{5A6CB772-B979-4820-B46B-CF0EA811CF5D}
   9
 $VERSIONGUID
   2
-{771FA5CA-2424-4CBA-9E7C-1F21A588E586}
+{6A7274DF-273D-46DD-ACA9-BDEC662DDDB0}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -2659,30 +2659,6 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-V-SURV-LOT
- 70
-0
- 62
-5
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-2DC
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
 V-SURV-PAVE
  70
 0
@@ -2699,31 +2675,7 @@ Continuous
   0
 LAYER
   5
-2DD
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-V-SURV-WALL
- 70
-0
- 62
-1
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-2DE
+2DC
 330
 1
 100
@@ -2747,7 +2699,7 @@ Continuous
   0
 LAYER
   5
-2DF
+2DD
 330
 1
 100
@@ -2760,6 +2712,54 @@ V-SURV-FENC
 0
  62
 3
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+2DE
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+V-SURV-LOT
+ 70
+0
+ 62
+5
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+2DF
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+V-SURV-WALL
+ 70
+0
+ 62
+1
   6
 Continuous
 370
@@ -16423,11 +16423,11 @@ AcDbPolyline
  10
 647.75
  20
-497.45
+512.45
  10
 671.75
  20
-497.45
+512.45
  10
 671.75
  20
@@ -16455,19 +16455,19 @@ AcDbPolyline
  10
 647.75
  20
-524.45
+527.45
  10
 671.75
  20
-524.45
+527.45
  10
 671.75
  20
-560.45
+563.45
  10
 647.75
  20
-560.45
+563.45
   0
 TEXT
   5
@@ -16483,7 +16483,7 @@ AcDbText
  10
 659.75
  20
-542.45
+545.45
  30
 0.0
  40
@@ -16497,7 +16497,7 @@ RANGE
  11
 659.75
  21
-542.45
+545.45
  31
 0.0
 100
@@ -16514,8 +16514,6 @@ LWPOLYLINE
 AcDbEntity
   8
 A-EQPM
-  6
-DASHED
 100
 AcDbPolyline
  90
@@ -16523,7 +16521,7 @@ AcDbPolyline
  70
 1
  10
-658.75
+647.75
  20
 497.45
  10
@@ -16535,7 +16533,7 @@ AcDbPolyline
  20
 512.45
  10
-658.75
+647.75
  20
 512.45
   0
@@ -16551,7 +16549,7 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-665.25
+659.75
  20
 504.95000000000005
  30
@@ -16559,13 +16557,13 @@ AcDbText
  40
 1.4
   1
-WALL CAB. ABOVE
+TALL PULL-OUT
  50
 90.0
  72
 1
  11
-665.25
+659.75
  21
 504.95000000000005
  31
@@ -16595,11 +16593,11 @@ AcDbPolyline
  10
 658.75
  20
-575.45
+578.45
  10
 671.75
  20
-575.45
+578.45
  10
 671.75
  20
@@ -16623,7 +16621,7 @@ AcDbText
  10
 665.25
  20
-584.325
+585.825
  30
 0.0
  40
@@ -16637,7 +16635,7 @@ WALL CAB. ABOVE
  11
 665.25
  21
-584.325
+585.825
  31
 0.0
 100
@@ -37477,7 +37475,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-11-29T21:36:58.083376+00:00
+1.4.4 @ 2026-11-29T21:40:41.412066+00:00
   0
 VISUALSTYLE
   5
@@ -44039,7 +44037,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-11-29T21:36:58.291665+00:00
+1.4.4 @ 2026-11-29T21:40:41.622327+00:00
   0
 ENDSEC
   0

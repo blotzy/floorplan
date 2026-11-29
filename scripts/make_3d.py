@@ -47,7 +47,7 @@ class Scene:
 # Schematic source (public): owner-drawn, no designer content
 # =============================================================================
 LABEL_H = [            # label inside a shape -> (z0, z1); first match wins
-    ("WALL CAB", (54, 96)), ("ABOVE FRIDGE", (72, 96)),    # kitchen wall cabinets, 18" over the counter
+    ("WALL CAB", (54, 96)), ("TALL PULL-OUT", (0, 96)), ("ABOVE FRIDGE", (72, 96)),    # kitchen wall cabinets, 18" over the counter
     ("APPL. GARAGE", (36, 54)),  # corner appliance garage, on the counter
     ("LOW BOOKSHELVES", (0, 42)), ("END PANEL", (0, 108)),   # fridge end panel, full height (to the cabinet above the fridge)
     ("FRIDGE", (0, 70)), ("RANGE", (0, 36)), ("DOUBLE VANITY", (0, 34)), ("VANITY", (0, 34)),

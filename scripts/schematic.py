@@ -660,7 +660,7 @@ def build() -> Sheet:
     dw1 = S_IN - 24 - 3                                                       # a 3" filler at the corner (the DW
     sh.rect(pen_in - 24, dw1 - 24, pen_in, dw1, eq)                            # clears the corner cabinet's front)
     sh.text("DW", pen_in - 12, dw1 - 12, 3.5)                                 # dishwasher, right of the sink
-    sy0 = dw1 - 60                                                            # 36" sink base, centred on the range
+    sy0 = dw1 - 60                                                            # 36" sink base, across from the range
     sh.rect(pen_in - 20, sy0 + 3, pen_in - 4, sy0 + 33, eq); sh.text("SINK", pen_in - 12, sy0 + 18, 3.0, rot=90)
     sh.rect(pen_in - 24, sy0 - 24, pen_in, sy0, eq)                           # 24" triple pull-out, left of the
     sh.text("TRASH", pen_in - 12, sy0 - 12, 3.0)                              # sink: trash, recycling, food scraps
@@ -668,15 +668,15 @@ def build() -> Sheet:
     sh.text("BEV", pen_out + 12, S_IN - 7.5, 3.0)                              # stool side, corner by the south wall
     sh.line((pen_out + 18, KITCHEN_ROW), (pen_out + 18, S_IN), eq)            # 18" overhang
     sh.rect(pen_in, S_IN - 24, kw - 24, S_IN, eq)                             # window counter, to the tall corner unit
-    ta, r0 = KITCHEN_ROW + 36 + 15, KITCHEN_ROW + 36 + 15 + 12                # range wall: tall cabinet,
-    tb = r0 + 36 + 15                                                         # 12" landing, 36" range, 15"
-    sh.rect(kw - 24, KITCHEN_ROW + 36, kw, S_IN, eq)                          # landing, tall cabinet: the base
-    sh.rect(kw - 24, r0, kw, r0 + 36, eq); sh.text("RANGE", kw - 12, r0 + 18, 3.5, rot=90)   # cabinets and counter
-    for y0, y1, ty in ((KITCHEN_ROW + 36, ta, (KITCHEN_ROW + 36 + ta) / 2),  # run the whole wall, with wall
-                       (tb, S_IN, (tb + S_IN - 18) / 2)):                   # cabinets above both stretches
-        sh.msp.add_lwpolyline([(kw - 13, y0), (kw, y0), (kw, y1), (kw - 13, y1)], close=True,   # (13" deep, 18"
-                              dxfattribs={"layer": eq, "linetype": "DASHED"})   # over the counter); the hood
-        sh.text("WALL CAB. ABOVE", kw - 6.5, ty, 1.4, rot=90)                   # between them
+    ta, r0 = KITCHEN_ROW + 36 + 15, KITCHEN_ROW + 36 + 15 + 15                # range wall: 15" full-height
+    tb = r0 + 36 + 15                                                         # pull-out by the fridge, 15"
+    sh.rect(kw - 24, ta, kw, S_IN, eq)                                        # landing (the fridge's too),
+    sh.rect(kw - 24, r0, kw, r0 + 36, eq); sh.text("RANGE", kw - 12, r0 + 18, 3.5, rot=90)   # 36" range, then
+    sh.rect(kw - 24, KITCHEN_ROW + 36, kw, ta, eq)                            # counter to the corner
+    sh.text("TALL PULL-OUT", kw - 12, (KITCHEN_ROW + 36 + ta) / 2, 1.4, rot=90)
+    sh.msp.add_lwpolyline([(kw - 13, tb), (kw, tb), (kw, S_IN), (kw - 13, S_IN)], close=True,   # wall cabinet
+                          dxfattribs={"layer": eq, "linetype": "DASHED"})   # over the corner stretch (13" deep,
+    sh.text("WALL CAB. ABOVE", kw - 6.5, (tb + S_IN - 18) / 2, 1.4, rot=90)     # 18" over the counter)
     sh.rect(kw - 18, S_IN - 18, kw, S_IN, eq)                                 # corner appliance garage on the
     sh.text("APPL. GARAGE", kw - 9, S_IN - 9, 1.2)                            # counter, under the wall cabinet
     sh.rect(kw - 30, KITCHEN_ROW, kw, KITCHEN_ROW + 36, eq); sh.text("FRIDGE", kw - 27, KITCHEN_ROW + 18, 3.5, rot=90)
