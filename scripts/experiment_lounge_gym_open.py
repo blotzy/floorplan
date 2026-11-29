@@ -4,8 +4,7 @@
 # ///
 """Experiment: the two previous experiments together.
 
-  - 2' from the office to the lounge (experiment_lounge_wider.py): the walls between them move 2' west, the hall
-    runs 2' further and the reading nook loses 2'.
+  - 2' from the gym to the lounge (experiment_lounge_wider.py): the lounge | gym wall moves 2' west.
   - The gym opened to the lounge (experiment_gym_open.py): a 6'-0" pair of French doors centred in the (moved)
     lounge | gym wall, folding flat into the gym; the rear speakers and switches stay in the wall either side; the
     gym closet 6" off the wall; a sleeper sofa in place of the bed.
@@ -45,7 +44,7 @@ def plan():
     S.render(GO.gym_open(S.build()).doc, tmp / "_plan-combined.png", *win, width_in=10, dpi=200)
     fig, axs = plt.subplots(2, 1, figsize=(12, 7.6))
     for ax, (f, t) in zip(axs, (("current", "Current"),
-                                ("combined", "Lounge 2' wider (from the office) and the gym opened to it with French doors"))):
+                                ("combined", "Lounge 2' wider (from the gym) and the gym opened to it with French doors"))):
         p = tmp / f"_plan-{f}.png"
         ax.imshow(mpimg.imread(p)); ax.set_title(t, fontsize=10, loc="left"); ax.axis("off")
         p.unlink()
