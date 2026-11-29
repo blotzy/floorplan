@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 29, 2026
 
+- **1:50 PM**: Kitchen: wall cabinets butt the range hood on both sides (a 15" one over the landing by the pull-out, and the corner one extended to the hood), closing the gaps.
+
 - **1:46 PM**: 3D model: the range hood now shows with the roof off too (it only appeared with the Roof box checked).
 
 - **1:44 PM**: 3D model: the range hood enclosure, the range's width, from 30" over the cooktop up to the sloped ceiling.
