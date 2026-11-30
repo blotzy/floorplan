@@ -33,7 +33,7 @@ DATE = "November 30, 2026"
 FFE = 1435.50                                   # per the civil set (C-3)
 TERRACE = 1435.0                                # courtyard terrace, about 6" under the floor
 EDGE = 48.0                                     # planted slope along the east line, back up to the existing grade
-FRONT = 1434.5                                  # front yard at the house wall (about 1' of fill), a swale out from it
+FRONT = 1435.0                                  # front yard at the house wall, as the civil set (C-3): 6-9% to the street
 EARTH, FILL, PROP = "#9a7b4f", "#ecdfbd", "#1f6f43"
 HALO = [pe.withStroke(linewidth=3.5, foreground="white")]
 L0, L1, LD = S.LOT_X0, S.LOT_X0 + S.LOT_W, S.LOT_D
@@ -105,11 +105,11 @@ def plan(fig):
     ax.add_patch(Rectangle((L0, COURT[1]), EDGE, LD - COURT[1], fc="none", ec=PROP, lw=0.8, hatch="///",
                            alpha=0.6, zorder=2))
     label(ax, L0 + EDGE / 2, (COURT[1] + LD) / 2 - 40, "PLANTED SLOPE\nor seat wall", size=7, color=PROP, rotation=90)
-    label(ax, (S.E + S.W) / 2, S.N - 60, "FRONT YARD: ≈ 1' FILL AT THE HOUSE (FIN. GRADE ≈ 1434.5),\n"
-          "2% SWALE ALONG THE FRONT TO THE SIDES  ·  ≈ 15-25 CY", size=8.5, color=PROP, weight="bold")
+    label(ax, (S.E + S.W) / 2, S.N - 60, "FRONT YARD AS C-3: ≈ 1435.0 AT THE HOUSE, FALLING 6-9% TO THE STREET\n"
+          "(the existing yard slopes toward the house)  ·  ≈ 40-60 CY", size=8.5, color=PROP, weight="bold")
     ax.add_patch(MPoly(Z.FOOT, closed=True, fc=FILL, ec=INK, lw=1.8, zorder=3))
     label(ax, (S.E + S.W) / 2, (S.N + S.S) / 2 + 22, "HOUSE PAD", size=14, weight="bold")
-    label(ax, (S.E + S.W) / 2, (S.N + S.S) / 2 - 18, f"the only fill area  ·  FFE {FFE:.2f}  ·  ≈ 215 CY",
+    label(ax, (S.E + S.W) / 2, (S.N + S.S) / 2 - 18, f"engineered fill  ·  FFE {FFE:.2f}  ·  ≈ 215 CY",
           size=10)
     cx0, cy0, cx1, cy1 = S.CARPORT
     ax.add_patch(Rectangle((cx0, cy0), cx1 - cx0, cy1 - cy0, fill=False, ec="#777", lw=1.0, ls="--", zorder=3))
@@ -199,12 +199,14 @@ def section(fig, z, left, bottom, a0, a1, at, axis, title, house=None, terrace=N
         label(ax, (h0 + h1) / 2, (FFE + min(eg[m])) / 2 - 0.3, "ENGINEERED FILL", size=8)
         label(ax, h1 + 14, zz(h1) + 2.6, "stem wall holds\nthe pad", size=7, ha="left")
         prop[m] = np.nan
-        fm = (s >= h0 - 120) & (s < h0)                                  # front: about 1' up at the wall,
-        tt = (h0 - s[fm]) / 120                                          # back to the existing grade in 10'
-        prop[fm] = np.maximum(eg[fm], (1 - tt) * FRONT + tt * eg[fm])
-        label(ax, h0 - 70, FFE + 0.9, "FRONT: ≈ 1' FILL AT THE\nHOUSE, 2% SWALE", size=7, color=PROP)
+        fm = (s >= lot0) & (s < h0)                                      # front: as the civil set, about 1435.0
+        prop[fm] = np.maximum(eg[fm], FRONT - 0.075 * (h0 - s[fm]) / 12)  # at the wall, 6-9% to the street
+        label(ax, h0 - 70, FFE + 1.3, "FRONT YARD AS C-3:\n≈ 1435.0 AT THE HOUSE,\n6-9% TO THE STREET", size=7,
+              color=PROP)
         label(ax, (h1 + lot1) / 2 + 20, zz((h1 + lot1) / 2) - 1.1, "REAR YARD AT\nNATURAL GRADE", size=7, color=PROP)
     ax.plot(s, prop, color=PROP, lw=2.2)
+    if house:                                                             # the front yard is the same in both
+        ax.plot(s[fm], prop[fm], color=RED, lw=1.8, ls=(0, (5, 3)))
     for lv in range(int(lo) + 1, int(hi) + 1, 2):
         ax.plot([a0, a0 + 8], [lv, lv], color=INK, lw=0.6)
         ax.text(a0 - 4, lv, f"{lv}", fontsize=7, ha="right", va="center")
@@ -220,12 +222,12 @@ def table(fig):
     rows = [("", "Civil set (C-3/C-4)", "Proposal"),
             ("Under the house", "≈ 215 CY", "≈ 215 CY (same pad)"),
             ("Carport, driveway", "(in the 306 below)", "≈ 25-30 CY"),
-            ("Front yard", "≈ 2' up at the house", "≈ 15-25 CY (≈ 1')"),
+            ("Front yard", "≈ 2' up at the house", "same (≈ 40-60 CY)"),
             ("Side and rear yards", "raised to ≈ 1435", "none (natural grade)"),
             ("Courtyard", "raised to ≈ 1435", "level; cut = fill"),
-            ("Fill outside the house", "≈ 306 CY", "≈ 40-55 CY"),
-            ("Total fill", "≈ 521 CY", "≈ 255-270 CY"),
-            ("Imported", "≈ 500 CY", "≈ 240-255 CY"),
+            ("Fill outside the house", "≈ 306 CY", "≈ 65-90 CY"),
+            ("Total fill", "≈ 521 CY", "≈ 280-305 CY"),
+            ("Imported", "≈ 500 CY", "≈ 265-290 CY"),
             ("Property-line walls", "≈ 180 LF, to ≈ 6'", "none"),
             ("Other walls", "none", "one, ≈ 2.5'"),
             ("Floor level", "1435.50", "1435.50 (same)"),
@@ -240,13 +242,14 @@ def table(fig):
         fig.text(XC / W_IN, y / H_IN, c, color=PROP if i else INK, **kw)
         y -= 0.3
     notes = ("NOTES\n\n"
-             "1. Keeps the civil set's floor level and drainage;\n"
-             "   changes only where the fill goes.\n\n"
+             "1. Keeps the civil set's floor level, front yard,\n"
+             "   driveway and drainage; changes only the side and\n"
+             "   rear yards and the courtyard.\n\n"
              "2. Fill under the house, the carport and driveway\n"
-             "   (needed either way, for a step-free entry), and\n"
-             "   about 1' along the front of the house. The rear\n"
-             "   and west yards stay near natural grade: no\n"
-             "   retaining walls along the west or rear lines.\n\n"
+             "   (for a step-free entry) and the front yard, all as\n"
+             "   the civil set. The rear and west yards stay near\n"
+             "   natural grade: no retaining walls along the\n"
+             "   west or rear lines.\n\n"
              "3. The courtyard (the lot's high corner) becomes a\n"
              "   level terrace at about 1435.0 (1-2% to a drain,\n"
              "   away from the house): its high strip along the\n"
