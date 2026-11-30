@@ -1,6 +1,6 @@
 # Accosting rebuild: floor plan and design wishlist
 
-220 Laurel Dr, Altadena. All-electric, single-story Eaton Fire rebuild (non-like-for-like). Updated Nov 29, 2026, 4:17 PM PT · @Richard
+220 Laurel Dr, Altadena. All-electric, single-story Eaton Fire rebuild (non-like-for-like). Updated Nov 30, 2026, 3:21 PM PT · @Richard
 
 [CHANGELOG](CHANGELOG.md)
 
@@ -74,6 +74,7 @@ Walls are drawn at realistic thicknesses: exterior 8" (2x6 + sheathing + stucco)
 | Experiment: [primary suite entered from the hall's end](renders/experiments/suite-west-end.png) (vs [the current plan](renders/experiments/suite-west-end-current.png)) · [3D model](renders/experiments/suite-west-end/house.html) | From the west-wing experiment: the primary door in the hall's end wall, into an entry corner with the walk-in closet and bath doors (all three at the east end, so the closet's hanging runs are unbroken); the office gets some width back, with its closet on the wall it shares with the bedroom as a sound buffer |
 | [Fuel modification plan (PDF)](renders/fuelmod/fuel-modification-plan.pdf) | [FM-1](renders/fuelmod/FM-1-fuel-modification-plan.png): owner-prepared plan for LA County Fire: ember-resistant zone, Zone A, existing and proposed planting with botanical names |
 | [Zoning check set (PDF)](renders/zoning/zoning-check-set.pdf) | Site plan with setbacks and project data, floor plan, roof plan, elevations ([how to submit](docs/11-zoning-check.md)) |
+| [Grading proposal (PDF)](renders/civil/grading-proposal.pdf) | [GP-1](renders/civil/grading-proposal.png): owner's proposal for the civil engineer's review: fill under the house only, the courtyard as an upper terrace held by one low wall, the rear and west yards at natural grade (no property-line walls), with two sections and a fill comparison against the civil set |
 | [`accosting-owner-schematic-survey.dxf`](accosting-owner-schematic-survey.dxf) | The plan over the topographic survey as a DXF (inches) |
 | [Fire flow form, Lincoln Avenue Water Section 4 (Sep 2025)](renders/county/lawc-fire-flow-section-4-2025-09.pdf) | The water company's area fire flow data (static and residual pressure, flow at 20 psi) for the sprinkler designer and LA County Fire |
 | [Laurel Drive sewer as-built (1952)](renders/county/laurel-sewer-as-built-1952.png) | LA County Improvement 1324, sheet 10-C (from Public Works): the sewer main's profile and inverts, and the street's curb grade along the frontage |

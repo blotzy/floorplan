@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Nov 30, 2026
+
+- **3:21 PM**: Grading proposal sheet (GP-1) for the civil engineer: fill under the house only, the courtyard terrace and its low wall, the rear and west yards at natural grade, two sections and a fill comparison (≈225-235 CY vs ≈521 CY in the civil set).
+
 ## Nov 29, 2026
 
 - **4:17 PM**: Low voltage: no Cat6A jack in the dining table's floor box (power only).
