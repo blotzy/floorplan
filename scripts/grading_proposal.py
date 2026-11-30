@@ -32,7 +32,7 @@ W_IN, H_IN, INK, RED = P.W_IN, P.H_IN, P.INK, P.RED
 DATE = "November 30, 2026"
 FFE = 1435.50                                   # per the civil set (C-3)
 TERRACE = 1435.0                                # courtyard terrace, about 6" under the floor
-EDGE = 48.0                                     # planted slope along the east line, back up to the existing grade
+SEAT = (6.0, 22.0)                              # seat wall along the east fence: from the lot line (x offsets), 18" seat
 FRONT = 1435.0                                  # front yard at the house wall, as the civil set (C-3): 6-9% to the street
 EARTH, FILL, PROP = "#9a7b4f", "#ecdfbd", "#1f6f43"
 HALO = [pe.withStroke(linewidth=3.5, foreground="white")]
@@ -102,9 +102,10 @@ def plan(fig):
     label(ax, (COURT[0] + COURT[2]) / 2 + 20, (COURT[1] + S.S) / 2 + 8, f"COURTYARD\nTERRACE\nlevel ≈ {TERRACE:.1f}",
           size=10, color=PROP, weight="bold")
     label(ax, (COURT[0] + COURT[2]) / 2 + 20, (COURT[1] + S.S) / 2 - 34, "cut = fill (≈ 7 CY)", size=8, color=PROP)
-    ax.add_patch(Rectangle((L0, COURT[1]), EDGE, LD - COURT[1], fc="none", ec=PROP, lw=0.8, hatch="///",
-                           alpha=0.6, zorder=2))
-    label(ax, L0 + EDGE / 2, (COURT[1] + LD) / 2 - 40, "PLANTED SLOPE\nor seat wall", size=7, color=PROP, rotation=90)
+    ax.add_patch(Rectangle((L0 + SEAT[0], COURT[1] + 12), SEAT[1] - SEAT[0], LD - COURT[1] - 18, fc=PROP, ec=PROP,
+                           lw=0.8, alpha=0.75, zorder=5))
+    label(ax, L0 + SEAT[1] + 10, (COURT[1] + LD) / 2 - 40, "SEAT WALL ≈ 18\" (planter behind\nwhere the ground is higher)",
+          size=7.5, color=PROP, weight="bold", rotation=90)
     label(ax, (S.E + S.W) / 2, S.N - 60, "FRONT YARD AS C-3: ≈ 1435.0 AT THE HOUSE, FALLING 6-9% TO THE STREET\n"
           "(the existing yard slopes toward the house)  ·  ≈ 40-60 CY", size=8.5, color=PROP, weight="bold")
     ax.add_patch(MPoly(Z.FOOT, closed=True, fc=FILL, ec=INK, lw=1.8, zorder=3))
@@ -177,10 +178,13 @@ def section(fig, z, left, bottom, a0, a1, at, axis, title, house=None, terrace=N
         t0, t1 = terrace
         m = (s >= t0) & (s <= t1)
         prop[m] = TERRACE                                               # level (cut and fill balance),
-        e = m & (s < t0 + EDGE)                                          # rising back to the existing grade
-        top = np.nanmax(eg[m & (s < t0 + EDGE + 24)])                     # at the east line
-        prop[e] = TERRACE + (top - TERRACE) * (t0 + EDGE - s[e]) / EDGE
-        label(ax, t0 + EDGE / 2, TERRACE + 2.3, "PLANTED SLOPE\n(or seat wall)", size=7, color=PROP)
+        w0, w1 = t0 + SEAT[0], t0 + SEAT[1]                              # the seat wall at the east fence,
+        top = np.nanmax(eg[m & (s < t0 + 72)])                            # the existing grade held behind it
+        prop[(s >= t0) & (s < w1)] = np.nan
+        ax.add_patch(Rectangle((w0, TERRACE - 1.0), w1 - w0, 2.5, fc="#999", ec=INK, lw=0.8))
+        top = min(top, TERRACE + 1.5)                                    # planter soil behind, at the seat's top
+        ax.plot([t0 - 6, w0], [top, top], color=PROP, lw=2.2)
+        label(ax, w1 + 6, TERRACE + 2.2, "SEAT WALL ≈ 18\"", size=7.5, color=PROP, weight="bold", ha="left")
         zw = zz(t1)
         ax.plot([t1, t1], [zw - 0.8, TERRACE], color=PROP, lw=3.5)
         label(ax, t1 + 6, TERRACE + 0.9, f"LOW WALL ≈ {TERRACE - zw:.1f}'", size=8, color=PROP, weight="bold",
@@ -254,8 +258,9 @@ def table(fig):
              "   level terrace at about 1435.0 (1-2% to a drain,\n"
              "   away from the house): its high strip along the\n"
              "   east line is cut and the cut fills its low spot by\n"
-             "   the house, so it balances; a planted slope (or a\n"
-             "   low seat wall) along the east fence. It's held by one\n"
+             "   the house, so it balances; an 18\" seat wall along\n"
+             "   the east fence (a planter behind it where the\n"
+             "   ground is higher). It's held by one\n"
              "   low wall on the house's east wall line, from\n"
              "   the house corner to the rear fence, with 3 steps\n"
              "   down (3 risers max., no handrail).\n\n"
