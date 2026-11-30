@@ -32,6 +32,8 @@ W_IN, H_IN, INK, RED = P.W_IN, P.H_IN, P.INK, P.RED
 DATE = "November 30, 2026"
 FFE = 1435.50                                   # per the civil set (C-3)
 TERRACE = 1435.0                                # courtyard terrace, about 6" under the floor
+EDGE = 48.0                                     # planted slope along the east line, back up to the existing grade
+FRONT = 1434.5                                  # front yard at the house wall (about 1' of fill), a swale out from it
 EARTH, FILL, PROP = "#9a7b4f", "#ecdfbd", "#1f6f43"
 HALO = [pe.withStroke(linewidth=3.5, foreground="white")]
 L0, L1, LD = S.LOT_X0, S.LOT_X0 + S.LOT_W, S.LOT_D
@@ -97,15 +99,22 @@ def plan(fig):
     # courtyard terrace, house pad, carport
     ax.add_patch(Rectangle((COURT[0], COURT[1]), COURT[2] - COURT[0], COURT[3] - COURT[1],
                            fc=PROP, ec="none", alpha=0.13, zorder=2))
-    label(ax, (COURT[0] + COURT[2]) / 2, (COURT[1] + S.S) / 2 + 8, f"COURTYARD\nTERRACE\n≈ {TERRACE:.1f}",
+    label(ax, (COURT[0] + COURT[2]) / 2 + 20, (COURT[1] + S.S) / 2 + 8, f"COURTYARD\nTERRACE\nlevel ≈ {TERRACE:.1f}",
           size=10, color=PROP, weight="bold")
+    label(ax, (COURT[0] + COURT[2]) / 2 + 20, (COURT[1] + S.S) / 2 - 34, "cut = fill (≈ 7 CY)", size=8, color=PROP)
+    ax.add_patch(Rectangle((L0, COURT[1]), EDGE, LD - COURT[1], fc="none", ec=PROP, lw=0.8, hatch="///",
+                           alpha=0.6, zorder=2))
+    label(ax, L0 + EDGE / 2, (COURT[1] + LD) / 2 - 40, "PLANTED SLOPE\nor seat wall", size=7, color=PROP, rotation=90)
+    label(ax, (S.E + S.W) / 2, S.N - 60, "FRONT YARD: ≈ 1' FILL AT THE HOUSE (FIN. GRADE ≈ 1434.5),\n"
+          "2% SWALE ALONG THE FRONT TO THE SIDES  ·  ≈ 15-25 CY", size=8.5, color=PROP, weight="bold")
     ax.add_patch(MPoly(Z.FOOT, closed=True, fc=FILL, ec=INK, lw=1.8, zorder=3))
     label(ax, (S.E + S.W) / 2, (S.N + S.S) / 2 + 22, "HOUSE PAD", size=14, weight="bold")
     label(ax, (S.E + S.W) / 2, (S.N + S.S) / 2 - 18, f"the only fill area  ·  FFE {FFE:.2f}  ·  ≈ 215 CY",
           size=10)
     cx0, cy0, cx1, cy1 = S.CARPORT
     ax.add_patch(Rectangle((cx0, cy0), cx1 - cx0, cy1 - cy0, fill=False, ec="#777", lw=1.0, ls="--", zorder=3))
-    label(ax, (cx0 + cx1) / 2, (cy0 + cy1) / 2, "CARPORT", size=8, color="#555")
+    label(ax, (cx0 + cx1) / 2, (cy0 + cy1) / 2, "CARPORT AND\nDRIVEWAY\n≈ 25-30 CY FILL\n(needed in\neither plan)", size=8,
+          color="#555", weight="bold")
     # the low wall and its steps
     ax.plot([WALL_X, WALL_X], [S.S, LD], color=PROP, lw=5, solid_capstyle="butt", zorder=6)
     for k in range(4):
@@ -167,7 +176,11 @@ def section(fig, z, left, bottom, a0, a1, at, axis, title, house=None, terrace=N
     if terrace:
         t0, t1 = terrace
         m = (s >= t0) & (s <= t1)
-        prop[m] = np.maximum(eg[m], TERRACE)
+        prop[m] = TERRACE                                               # level (cut and fill balance),
+        e = m & (s < t0 + EDGE)                                          # rising back to the existing grade
+        top = np.nanmax(eg[m & (s < t0 + EDGE + 24)])                     # at the east line
+        prop[e] = TERRACE + (top - TERRACE) * (t0 + EDGE - s[e]) / EDGE
+        label(ax, t0 + EDGE / 2, TERRACE + 2.3, "PLANTED SLOPE\n(or seat wall)", size=7, color=PROP)
         zw = zz(t1)
         ax.plot([t1, t1], [zw - 0.8, TERRACE], color=PROP, lw=3.5)
         label(ax, t1 + 6, TERRACE + 0.9, f"LOW WALL ≈ {TERRACE - zw:.1f}'", size=8, color=PROP, weight="bold",
@@ -186,6 +199,10 @@ def section(fig, z, left, bottom, a0, a1, at, axis, title, house=None, terrace=N
         label(ax, (h0 + h1) / 2, (FFE + min(eg[m])) / 2 - 0.3, "ENGINEERED FILL", size=8)
         label(ax, h1 + 14, zz(h1) + 2.6, "stem wall holds\nthe pad", size=7, ha="left")
         prop[m] = np.nan
+        fm = (s >= h0 - 120) & (s < h0)                                  # front: about 1' up at the wall,
+        tt = (h0 - s[fm]) / 120                                          # back to the existing grade in 10'
+        prop[fm] = np.maximum(eg[fm], (1 - tt) * FRONT + tt * eg[fm])
+        label(ax, h0 - 70, FFE + 0.9, "FRONT: ≈ 1' FILL AT THE\nHOUSE, 2% SWALE", size=7, color=PROP)
         label(ax, (h1 + lot1) / 2 + 20, zz((h1 + lot1) / 2) - 1.1, "REAR YARD AT\nNATURAL GRADE", size=7, color=PROP)
     ax.plot(s, prop, color=PROP, lw=2.2)
     for lv in range(int(lo) + 1, int(hi) + 1, 2):
@@ -201,10 +218,14 @@ def section(fig, z, left, bottom, a0, a1, at, axis, title, house=None, terrace=N
 def table(fig):
     X0, XB, XC = 25.0, 27.6, 29.9
     rows = [("", "Civil set (C-3/C-4)", "Proposal"),
-            ("Fill under the house", "≈ 215 CY", "≈ 215 CY (same pad)"),
-            ("Fill in the yards", "≈ 306 CY", "≈ 10-20 CY (terrace)"),
-            ("Total fill", "≈ 521 CY", "≈ 225-235 CY"),
-            ("Imported", "≈ 500 CY", "≈ 210-220 CY"),
+            ("Under the house", "≈ 215 CY", "≈ 215 CY (same pad)"),
+            ("Carport, driveway", "(in the 306 below)", "≈ 25-30 CY"),
+            ("Front yard", "≈ 2' up at the house", "≈ 15-25 CY (≈ 1')"),
+            ("Side and rear yards", "raised to ≈ 1435", "none (natural grade)"),
+            ("Courtyard", "raised to ≈ 1435", "level; cut = fill"),
+            ("Fill outside the house", "≈ 306 CY", "≈ 40-55 CY"),
+            ("Total fill", "≈ 521 CY", "≈ 255-270 CY"),
+            ("Imported", "≈ 500 CY", "≈ 240-255 CY"),
             ("Property-line walls", "≈ 180 LF, to ≈ 6'", "none"),
             ("Other walls", "none", "one, ≈ 2.5'"),
             ("Floor level", "1435.50", "1435.50 (same)"),
@@ -221,12 +242,17 @@ def table(fig):
     notes = ("NOTES\n\n"
              "1. Keeps the civil set's floor level and drainage;\n"
              "   changes only where the fill goes.\n\n"
-             "2. Fill only under the house (and a little at the\n"
-             "   courtyard terrace). The rear and west yards\n"
-             "   stay near natural grade: no retaining walls\n"
-             "   along the west or rear property lines.\n\n"
-             "3. The courtyard (the lot's high corner) becomes\n"
-             "   an upper terrace at about 1435.0, held by one\n"
+             "2. Fill under the house, the carport and driveway\n"
+             "   (needed either way, for a step-free entry), and\n"
+             "   about 1' along the front of the house. The rear\n"
+             "   and west yards stay near natural grade: no\n"
+             "   retaining walls along the west or rear lines.\n\n"
+             "3. The courtyard (the lot's high corner) becomes a\n"
+             "   level terrace at about 1435.0 (1-2% to a drain,\n"
+             "   away from the house): its high strip along the\n"
+             "   east line is cut and the cut fills its low spot by\n"
+             "   the house, so it balances; a planted slope (or a\n"
+             "   low seat wall) along the east fence. It's held by one\n"
              "   low wall on the house's east wall line, from\n"
              "   the house corner to the rear fence, with 3 steps\n"
              "   down (3 risers max., no handrail).\n\n"

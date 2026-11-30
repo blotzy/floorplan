@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **3:37 PM**: Grading proposal: the courtyard terrace leveled (its east high strip cut to fill the low spot by the house, balanced, with a planted slope or seat wall at the east fence); fill shown at the carport and driveway (≈25-30 CY, needed either way) and about 1' along the front of the house with a swale (≈15-25 CY); totals ≈255-270 CY vs ≈521 CY. Docs/03 site grading to match; docs/12 pad fill per the civil set.
+
 - **3:23 PM**: Grading proposal (GP-1) redrawn for legibility: plan at 3/16", lighter contours, short haloed labels with the detail moved to the notes, larger sections and table.
 
 - **3:21 PM**: Grading proposal sheet (GP-1) for the civil engineer: fill under the house only, the courtyard terrace and its low wall, the rear and west yards at natural grade, two sections and a fill comparison (≈225-235 CY vs ≈521 CY in the civil set).
