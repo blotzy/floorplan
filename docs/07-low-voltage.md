@@ -8,7 +8,6 @@ All structured cabling home-runs to the network rack (in the mechanical / networ
 
 - **Rooms:** two smurf-tube runs with two Cat6A cables each in every room, except the dining area and kitchen.
 - **Office:** four Cat6A drops at the desk wall plus two on a second wall.
-- **Dining table:** one Cat6A jack in the floor box under the table (see electrical), its conduit in the slab to the nearest wall and on to the network rack.
 - **Wi-Fi access points:** two ceiling-mounted PoE access points, one in the bedroom hall (between the primary and the office) and one where the hall opens into the great room. Run two Cat6A cables to each.
 - **Internet service entry:** conduit from the street or utility service point to the network rack, for fiber or cable.
 - **Cameras:** PoE exterior cameras. Include drops at the carport, the corner porch, the bin pad, and under the rear eave.
