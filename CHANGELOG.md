@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **3:57 PM**: Grading proposal: the rear yard raised about 1' at the base of the courtyard wall (back to natural in 10', ≈2-4 CY) so the wall is about 2' exposed (no guard) with 3 steps (no handrail) at the house corner; note 6 corrected (expect a grading permit in either plan); totals ≈285-310 CY. Docs/03 to match.
+
 - **3:43 PM**: Courtyard: an 18" seat wall along the east fence (a planter behind it where the ground is higher) instead of a planted slope; grading proposal and docs/03 to match.
 
 - **3:41 PM**: Grading proposal: the front yard follows the civil set (about 1435.0 at the house, falling 6-9% to the street); totals ≈280-305 CY vs ≈521 CY. Docs/03 to match.

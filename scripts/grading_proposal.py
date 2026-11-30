@@ -40,7 +40,8 @@ L0, L1, LD = S.LOT_X0, S.LOT_X0 + S.LOT_W, S.LOT_D
 CY0 = S.CARPORT[3] + 3                          # the courtyard: behind the carport and its fence,
 COURT = (L0, CY0, S.E, LD)                      # east of the house, to the rear line
 WALL_X = S.E                                    # the low wall, on the house's east wall line
-STEP_Y = (S.S + 80, S.S + 116)                  # three steps down beside it
+STEP_Y = (S.S + 6, S.S + 42)                    # three steps down beside it, at the house corner (3' wide)
+BASE = 1433.1                                   # rear yard at the wall's base: raised, back to natural in 10'
 
 
 def sheet():
@@ -119,9 +120,14 @@ def plan(fig):
     # the low wall and its steps
     ax.plot([WALL_X, WALL_X], [S.S, LD], color=PROP, lw=5, solid_capstyle="butt", zorder=6)
     for k in range(4):
-        ax.plot([WALL_X - 30, WALL_X], [STEP_Y[0] + k * 12] * 2, color=PROP, lw=1.0, zorder=6)
-    label(ax, WALL_X - 34, (STEP_Y[0] + STEP_Y[1]) / 2, "3 STEPS", size=8, color=PROP, ha="right")
-    label(ax, WALL_X + 10, LD - 22, "LOW WALL ≈ 2.5'", size=9, color=PROP, weight="bold", ha="left")
+        ax.plot([WALL_X + k * 11, WALL_X + k * 11], [STEP_Y[0], STEP_Y[1]], color=PROP, lw=1.0, zorder=6)
+    ax.plot([WALL_X, WALL_X + 33], [STEP_Y[0]] * 2, color=PROP, lw=1.0, zorder=6)
+    ax.plot([WALL_X, WALL_X + 33], [STEP_Y[1]] * 2, color=PROP, lw=1.0, zorder=6)
+    label(ax, WALL_X + 38, (STEP_Y[0] + STEP_Y[1]) / 2, "3 STEPS DOWN (no handrail)", size=7.5, color=PROP, ha="left")
+    ax.add_patch(Rectangle((WALL_X, S.S), 120, LD - S.S, fc=FILL, ec="none", alpha=0.8, zorder=2))
+    label(ax, WALL_X + 64, (STEP_Y[1] + LD) / 2 - 6, f"rear yard at the wall\nraised to ≈ {BASE:.1f},\nback to natural\nin 10'  (≈ 2-4 CY)",
+          size=7, color=PROP)
+    label(ax, WALL_X + 10, LD - 16, "LOW WALL ≈ 2' (≤ 30\": no guard)", size=8.5, color=PROP, weight="bold", ha="left")
     # yards at natural grade, drainage as C-3
     label(ax, (S.E + S.W) / 2 + 60, (S.S + LD) / 2 + 6, "REAR YARD  ·  NATURAL GRADE, NO FILL", size=10,
           color=PROP, weight="bold")
@@ -185,7 +191,10 @@ def section(fig, z, left, bottom, a0, a1, at, axis, title, house=None, terrace=N
         top = min(top, TERRACE + 1.5)                                    # planter soil behind, at the seat's top
         ax.plot([t0 - 6, w0], [top, top], color=PROP, lw=2.2)
         label(ax, w1 + 6, TERRACE + 2.2, "SEAT WALL ≈ 18\"", size=7.5, color=PROP, weight="bold", ha="left")
-        zw = zz(t1)
+        bm = (s > t1) & (s <= t1 + 120)                                  # the rear yard raised at the wall's
+        tt = (s[bm] - t1) / 120                                           # base, back to natural in 10'
+        prop[bm] = np.maximum(eg[bm], (1 - tt) * BASE + tt * eg[bm])
+        zw = BASE
         ax.plot([t1, t1], [zw - 0.8, TERRACE], color=PROP, lw=3.5)
         label(ax, t1 + 6, TERRACE + 0.9, f"LOW WALL ≈ {TERRACE - zw:.1f}'", size=8, color=PROP, weight="bold",
               ha="left")
@@ -229,11 +238,11 @@ def table(fig):
             ("Front yard", "≈ 2' up at the house", "same (≈ 40-60 CY)"),
             ("Side and rear yards", "raised to ≈ 1435", "none (natural grade)"),
             ("Courtyard", "raised to ≈ 1435", "level; cut = fill"),
-            ("Fill outside the house", "≈ 306 CY", "≈ 65-90 CY"),
-            ("Total fill", "≈ 521 CY", "≈ 280-305 CY"),
-            ("Imported", "≈ 500 CY", "≈ 265-290 CY"),
+            ("Fill outside the house", "≈ 306 CY", "≈ 70-95 CY"),
+            ("Total fill", "≈ 521 CY", "≈ 285-310 CY"),
+            ("Imported", "≈ 500 CY", "≈ 270-295 CY"),
             ("Property-line walls", "≈ 180 LF, to ≈ 6'", "none"),
-            ("Other walls", "none", "one, ≈ 2.5'"),
+            ("Other walls", "none", "≈ 2' wall, 18\" seat wall"),
             ("Floor level", "1435.50", "1435.50 (same)"),
             ("Drainage", "drain line, sump", "same")]
     y = 23.1
@@ -262,8 +271,11 @@ def table(fig):
              "   the east fence (a planter behind it where the\n"
              "   ground is higher). It's held by one\n"
              "   low wall on the house's east wall line, from\n"
-             "   the house corner to the rear fence, with 3 steps\n"
-             "   down (3 risers max., no handrail).\n\n"
+             "   the house corner to the rear fence, about 2'\n"
+             "   exposed (the rear yard at its base raised about\n"
+             "   1', back to natural grade in 10'): under 30\", so\n"
+             "   no guard; 3 steps down at the house corner\n"
+             "   (3 risers max., no handrail).\n\n"
              "4. The house's perimeter footings deepen into stem\n"
              "   walls that hold the pad, deepest at the rear west\n"
              "   corner (≈ 5-6' exposed; finish it, e.g. stucco).\n"
@@ -271,9 +283,10 @@ def table(fig):
              "5. Finished grade falls away from the house: 5% for\n"
              "   10', or 2% swales where the lot line is close\n"
              "   (CRC R401.3); 6\" min. clearance to the stucco.\n\n"
-             "6. Fill under the house (footprint + 5') needs no\n"
-             "   grading permit but needs compaction testing\n"
-             "   and a report; yard fill stays under 50 CY.\n\n"
+             "6. Expect a grading permit in either plan: the fill\n"
+             "   outside the house (front yard, carport and\n"
+             "   driveway) is over 50 CY. Fill under the house\n"
+             "   needs compaction testing and a report.\n\n"
              "7. Existing grades from the topographic survey,\n"
              "   approximate. Exact grades, wall heights and\n"
              "   quantities per civil.")
