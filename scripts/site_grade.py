@@ -17,6 +17,8 @@ import schematic as S  # noqa: E402
 FFE = GP.FFE
 CARPORT_Z = 1435.2                               # carport slab, about 3" under the floor
 PORCH_Z = 1435.42
+GATE = 1432.1                                    # west fence and gate line: level, between the front yard's approach
+                                                 # (rising 2.5% to the street) and the side yard falling to the rear
 _C = {}
 
 
@@ -28,8 +30,7 @@ def _setup():
     from shapely.geometry import Polygon
     _C.update(z=z, m=m, b=b, drive=Polygon(S.driveway_outline()))
     # the west side yard's longitudinal grade: from the gate line (front) to the rear yard (back)
-    xs = [S.W + 12 * k for k in range(1, int((GP.L1 - S.W) / 12))]
-    _C["gate"] = sum(z(x, S.N) for x in xs) / len(xs)
+    _C["gate"] = GATE                                                  # the fence and gate line, graded level
 
 
 def rear(x, y):
@@ -44,6 +45,14 @@ def rear(x, y):
     return g - 0.02 * max(0.0, y - S.S) / 12
 
 
+def drive(x, y):
+    """The driveway: from the street's edge down to the carport slab."""
+    z, ep, cy0 = _C["z"], S.EDGE_OF_PAVEMENT, S.CARPORT[1]
+    z0 = z(x, ep)
+    z0 = z0 if z0 == z0 else 1436.5
+    return z0 + (CARPORT_Z - z0) * (y - ep) / (cy0 - ep)
+
+
 def fg(x, y):
     _setup()
     z = _C["z"]
@@ -56,9 +65,7 @@ def fg(x, y):
         return CARPORT_Z
     ep = S.EDGE_OF_PAVEMENT
     if _C["drive"].contains(Point(x, y)) and y < cy0:                 # driveway: street down to the carport
-        z0 = z(x, ep)
-        z0 = z0 if z0 == z0 else 1436.5
-        return z0 + (CARPORT_Z - z0) * (y - ep) / (cy0 - ep)
+        return drive(x, y)
     ex0, ey0, ex1, ey1 = S.ENTRY_COURT
     if ex0 <= x <= ex1 and ey0 <= y <= ey1:                           # entry court: paved, at the porch's level
         return PORCH_Z - 0.1
@@ -67,15 +74,12 @@ def fg(x, y):
     if S.E <= x <= L1 and S.S < y <= LD:                              # rear yard
         return rear(x, y)
     if S.W < x <= L1 and S.N <= y <= S.S:                             # west side yard: steady slope to the rear,
-        t = (y - S.N) / (S.S - S.N)                                   # 5% away from the house to a center swale
-        g = (1 - t) * _C["gate"] + t * rear(x, S.S + 1)
+        t = max(0.0, (y - S.N - 24) / (S.S - S.N - 24))               # 5% away from the house to a center swale;
+        g = (1 - t) * _C["gate"] + t * rear(x, S.S + 1)               # level for 2' behind the gate
         sw = S.W + 60
         return g + (0.05 * (sw - x) / 12 if x < sw else 0.02 * (x - sw) / 12)
-    if L0 <= x < cx0 and 0 <= y < GP.CY0:                             # east strip beside the carport
-        e = z(x, y)
-        e = e if e == e else CARPORT_Z
-        t = (cx0 - x) / (cx0 - L0)
-        return (1 - t) * CARPORT_Z + t * e
+    if L0 <= x < cx0 and 0 <= y < GP.CY0:                             # east strip beside the carport (the bin
+        return drive(cx0 + 12, y) if y < cy0 else CARPORT_Z           # pad): graded with the driveway and carport
     if 0 <= y < S.N and S.E <= x <= L1:                               # front yard, as the civil set: about
         e = z(x, y)                                                   # 1435.0 at the house (and at the entry
         e = e if e == e else 1434.0                                   # court's seat wall), falling up to 7.5%
@@ -83,12 +87,12 @@ def fg(x, y):
         if x > S.W - 240:                                             # 6" below the existing ground; easing down
             t = min(1.0, (x - (S.W - 240)) / 240)                     # to the west yard's grade over the last 20'
             top = (1 - t) * top + t * _C["gate"]
-        if x > S.W:
-            return max(e, _C["gate"] - 0.02 * (S.N - y) / 12)
+        if x > S.W:                                                   # in front of the west fence: rising 2.5%
+            return _C["gate"] + 0.025 * (S.N - y) / 12                # from the level gate line to the street
         t = min(1.0, max(0.0, (x - ex1) / 60))                        # the slope starts at the seat wall in front
         yref = ey0 + (S.N - ey0) * t                                  # of the court, at the house wall elsewhere
         return min(top, max(top - 0.075 * max(0.0, yref - y) / 12, e - 0.5))
-    if S.EDGE_OF_PAVEMENT <= y < 0 and S.E <= x <= L1:                 # parkway: from the front yard's edge
+    if S.EDGE_OF_PAVEMENT <= y < 0 and L0 <= x <= L1:                  # parkway: from the front yard's edge
         a = fg(x, 0.0)                                                 # down to the street's edge
         e = z(x, S.EDGE_OF_PAVEMENT)
         e = e if e == e else a

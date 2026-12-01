@@ -135,14 +135,14 @@ def plan(fig):
           color=PROP, weight="bold")
     wx = (S.W + L1) / 2
     label(ax, wx, (S.N + S.S) / 2 + 30, "WEST\nYARD", size=9.5, color=PROP, weight="bold")
-    label(ax, wx, (S.N + S.S) / 2 - 40, "fine-graded\nsmooth, ≈ 6-7%\nto the rear;\n5% away from\nthe house to\na center swale", size=7,
+    label(ax, wx, (S.N + S.S) / 2 - 40, "fine-graded\nsmooth, ≈ 10%\nto the rear;\n5% away from\nthe house to\na center swale", size=7,
           color=PROP)
     ax.plot([wx + 8, wx + 8], [S.N + 20, S.S - 6], color=PROP, lw=1.0, ls=(0, (6, 3)), zorder=6)   # the swale
     ax.annotate("", (wx + 8, S.S + 30), (wx + 8, S.S - 10), arrowprops=dict(arrowstyle="-|>", color=PROP, lw=1.2), zorder=6)
     ax.plot([S.W, S.W + 20], [S.N, S.N], color=INK, lw=1.4, zorder=6)                                # fence and gate
     ax.plot([S.W + 68, L1], [S.N, S.N], color=INK, lw=1.4, zorder=6)
     ax.add_patch(Rectangle((S.W + 20, S.N - 10), 48, 20, fc=PROP, ec="none", alpha=0.35, zorder=5))
-    label(ax, S.W + 44, S.N - 22, "4' GATE, LEVEL PAD", size=6.5, color=PROP)
+    label(ax, S.W + 44, S.N - 22, "FENCE AND 4' GATE ON A LEVEL LINE ≈ 1432.1;\nfront yard rising 2.5% from it to the street", size=6.5, color=PROP, ha="left")
     for (xa, ya), (xb, yb) in ((((S.E + S.W) / 2 - 160, S.S + 12), ((S.E + S.W) / 2 - 160, S.S + 70)),):
         ax.annotate("", (xb, yb), (xa, ya), arrowprops=dict(arrowstyle="-|>", color=PROP, lw=1.4), zorder=6)
     label(ax, (S.E + S.W) / 2 - 150, S.S + 40, "drains to the rear\ndrain line (C-3)", size=7, color=PROP, ha="left")
@@ -299,9 +299,10 @@ def table(fig):
              "   no guard; 3 steps down about 3'-6\" off the house\n"
              "   wall (clear of the corner downspout)\n"
              "   (3 risers max., no handrail). The west side yard\n"
-             "   is fine-graded too: a steady slope to the rear,\n"
-             "   5% away from the house to a center swale, and\n"
-             "   a level pad at its gate.\n\n"
+             "   is fine-graded too: its fence and gate on a level\n"
+             "   line (≈ 1432.1) that the front yard rises from at\n"
+             "   2.5%; behind it a steady ≈ 10% to the rear, 5%\n"
+             "   away from the house to a center swale.\n\n"
              "4. The house's perimeter footings deepen into stem\n"
              "   walls that hold the pad, deepest at the rear west\n"
              "   corner (≈ 5-6' exposed; finish it, e.g. stucco).\n"

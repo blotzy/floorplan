@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **4:34 PM**: Grading: the west fence and gate on a level line (about 1432.1) with the front yard rising 2.5% from it to the street, so the fence no longer sits in a dip; the west side yard then about 10% to the rear; the bin strip beside the carport graded with the driveway and carport; the whole parkway graded smooth to the street edge (no mound at the northeast corner). Grading proposal, docs/03 and the 3D model to match.
+
 - **4:31 PM**: 3D model grade: the entry court at the porch's level, the front yard starting at about 1435.0 at its seat wall and the house wall and falling up to 7.5% toward the street without cutting more than 6" below the existing ground (no low spots by the driveway), easing to the west yard over the last 20' of the façade.
 
 - **4:19 PM**: 3D model on the proposed finished grade: terrain from the grading proposal (front yard, driveway, courtyard terrace, rear and west yards, parkway), the foundation showing where the ground falls away, fences and site equipment on the ground, and the courtyard's low wall, seat wall and steps. Grading proposal: the courtyard steps moved about 3'-6" off the house wall (clear of the corner downspout and gravel strip); docs/03 to match.
