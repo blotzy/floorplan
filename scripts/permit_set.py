@@ -179,8 +179,8 @@ def window_type(rm, w, h, sill, kind):
         return f"Fixed, {X.CLERESTORY_UNITS} units mulled", "Clerestory"
     if kind == "interior":
         return "Fixed transom", "Interior, over the door; reeded glass"
-    if rm == "READING NOOK":                                            # a slider this narrow opens under 20"
-        return "Casement, crank", "Emergency escape (note 6)"             # clear; the casement meets it
+    if rm == "READING NOOK":                                            # for the breeze (the bedroom's escape
+        return "Casement, crank", ""                                      # window is its south slider)
     if rm in ("GYM", "GUEST", "OFFICE", "PRIMARY") and sill <= 44:
         return "Horizontal slider", "Emergency escape (note 6)"
     if rm == "LOUNGE":
