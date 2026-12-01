@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **8:55 PM**: Windows: the kitchen window a pair of crank casements (operated over the counter), and the reading nook's a crank casement that meets emergency escape (a second one for the primary bedroom); window schedule on A-2 updated, and its note 10 now describes the attic pull-down ladder.
+
 - **8:51 PM**: Attic access: an insulated, gasketed pull-down ladder in the bedroom hall ceiling (30" x 54" opening along the hall, rated 300-375 lb with a handrail) in place of the access panel, for filter changes and the attic storage; plan, A-7, docs and a shopping check updated.
 
 - **8:27 PM**: Laundry subpanel moved behind the laundry door's swing, across from the chest freezer (to-do: the electrician confirms County inspectors accept it; fallback across from the washer). Washer and dryer depth guidance relaxed to about 32" for the aisle.

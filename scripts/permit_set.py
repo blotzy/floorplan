@@ -179,6 +179,8 @@ def window_type(rm, w, h, sill, kind):
         return f"Fixed, {X.CLERESTORY_UNITS} units mulled", "Clerestory"
     if kind == "interior":
         return "Fixed transom", "Interior, over the door; reeded glass"
+    if rm == "READING NOOK":                                            # a slider this narrow opens under 20"
+        return "Casement, crank", "Emergency escape (note 6)"             # clear; the casement meets it
     if rm in ("GYM", "GUEST", "OFFICE", "PRIMARY") and sill <= 44:
         return "Horizontal slider", "Emergency escape (note 6)"
     if rm == "LOUNGE":
@@ -186,7 +188,7 @@ def window_type(rm, w, h, sill, kind):
     if rm == "DINING":
         return "Fixed, two units mulled", ""
     if rm == "KITCHEN":
-        return "Horizontal slider", ""
+        return "Casement pair, crank", "Operated over the counter"
     if rm in ("PORCH", "FOYER"):
         return "Fixed, reeded glass", "Tempered (CRC R308.4.2)"
     if "ENSUITE" in rm:
@@ -1477,7 +1479,7 @@ def floor_plan(pdf):
         "7. Smoke alarms: hard-wired, interconnected, battery\n   backup, at least 3' from bathroom doors (CRC R314),\n   supply registers and ceiling fan blade tips (NFPA 72).\n   Combination smoke / CO alarms outside the sleeping areas.\n"
         "8. All-electric: heat pump HVAC (air handlers in the sealed\n   attic; outdoor unit at the rear wall), heat pump water\n   heater (HPWH) in the mechanical closet. Whole-house\n   ventilation by a continuous exhaust fan.\n"
         "9. Fire sprinklers throughout (NFPA 13D); plans by the\n   sprinkler designer (deferred submittal).\n"
-        "10. Attic access in the hall: 22\" x 54\" insulated, gasketed\n   access panel (passes the air handler), 30\" min headroom\n   above (CRC R807.1).\n"
+        "10. Attic access in the hall: insulated, gasketed pull-down\n   ladder, 30\" x 54\" opening (passes the air handler), 30\" min\n   headroom above (CRC R807.1).\n"
         "11. Furniture not shown; closets, cabinets and fixtures\n   shown for reference.\n")
     fig.text(27.0 / W_IN, 22.9 / H_IN, notes, fontsize=8.5, va="top", linespacing=1.35)
     lg = fig.add_axes([27.0 / W_IN, 6.3 / H_IN, 5.5 / W_IN, 3.0 / H_IN]); lg.axis("off")
