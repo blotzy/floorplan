@@ -119,7 +119,7 @@ NOOK_SHELF_D, NOOK_SHELF_START, NOOK_SHELF_H = 12.0, 40.0, 42.0   # reading nook
 HALL_ARCH = 897.5                    # centreline of the threshold wall: in line with the ensuite | guest wall, just
                                      # past the hall linen closet, so the closet gets its full-width doors
 ARCH_HEAD = 90.0                     # its dropped header: 7'-6" under the 9' ceiling
-HATCH_X = 954.0                         # attic access panel (22" x 54", passes the air handler) along the hall,
+HATCH_X = 954.0                         # attic pull-down ladder (30" x 54" opening, passes the air handler) along the hall,
                                         # from here west: room for a recessed light either side of it (about 5'-8"
                                         # to the header, 5'-1" to the skylight), beside the air handler platform
 HALL_TUBE = HALL_END - INT / 2 - 32.0   # 14" tubular skylight on the hall's centreline, 2'-8" short of the end
@@ -649,11 +649,11 @@ def build() -> Sheet:
     utility_block(sh)
     wic(sh)
     room("PRIMARY", face("suite|primary", +1), srow, W_IN, S_IN, cx=(face("suite|primary", +1) + W_IN - 80) / 2)
-    hx0, hy = HATCH_X, (face("bedroom hall wall", +1) + hall_s) / 2      # attic access panel in the hall,
-    sh.msp.add_lwpolyline([(hx0, hy - 12.75), (hx0 + 54, hy - 12.75), (hx0 + 54, hy + 12.75),
-                           (hx0, hy + 12.75)], close=True,             # across from the closet wall
+    hx0, hy = HATCH_X, (face("bedroom hall wall", +1) + hall_s) / 2      # attic pull-down ladder in the hall,
+    sh.msp.add_lwpolyline([(hx0, hy - 15), (hx0 + 54, hy - 15), (hx0 + 54, hy + 15),
+                           (hx0, hy + 15)], close=True,                 # running along it
                           dxfattribs={"layer": "A-CLNG", "linetype": "DASHED"})
-    sh.text("ATTIC HATCH", hx0 + 27, hy, 2.6, "A-CLNG")
+    sh.text("ATTIC LADDER", hx0 + 27, hy, 2.6, "A-CLNG")
     sh.msp.add_circle((HALL_TUBE, HALL_TUBE_Y), 8.0, dxfattribs={"layer": "A-CLNG", "linetype": "DASHED"})
     sh.text('14" SKYLIGHT', HALL_TUBE, HALL_TUBE_Y, 1.6, "A-CLNG")
     sh.text("LOBBY", (HATCH_X + 54 + HALL_TUBE - 9) / 2, (face("bedroom hall wall", +1) + hall_s) / 2, 7.0, "A-AREA-IDEN")

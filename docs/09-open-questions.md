@@ -66,6 +66,7 @@
 - [ ] Heat pump system first, then its thermostats (below).
 
 *Before rough plumbing*
+- [ ] Attic ladder: insulated and gasketed (or with an insulated cover), 30" x 54" rough opening, Type IA (300 lb) or better with a handrail, sized to the 9' ceiling plus framing; confirm the air handler passes through it.
 - [ ] Chest freezer: about 5 cu ft, no wider than about 29" and 22" deep, about 33"-34" tall (on a 2"-3" plinth to meet the 36" counters); check its side and back clearances for ventilation. A removable bamboo or butcher-block board on the lid for folding.
 - [ ] Washer and dryer: front-loaders on pedestals, ideally about 32" deep or less including doors (with a recessed washer box) for a comfortable aisle; no more than about 35" if the panel ends up across from the washer; washer door hinged on the left.
 - [ ] Floor boxes (2: the lounge sectional's floating end, the dining table): pour-in-place, listed for floors, with their covers; lock the furniture layout and mark their locations before the slab pour.

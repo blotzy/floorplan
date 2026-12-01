@@ -1122,8 +1122,8 @@ def loads_plan(pdf):
     ax.plot([S.face("lounge|gym", +1), S.W_IN], [hy, hy], color="#8e44ad", lw=1.4, ls=(0, (8, 4)), zorder=5)
     ax.text(S.face("lounge|gym", +1) + 6, hy + 4, "HALL CENTRELINE: KEEP CLEAR FOR RECESSED LIGHTS (note 7)",
             fontsize=6, color="#8e44ad", va="bottom", zorder=6, bbox=WHITE)
-    ax.add_patch(Rectangle((hx0, hy - 12.75), 54, 25.5, fill=False, ec=INK, lw=1.2, ls="--", zorder=5))
-    ax.text(hx0 + 27, hy - 16, "ATTIC HATCH", fontsize=6, ha="center", va="top", zorder=6, bbox=WHITE)
+    ax.add_patch(Rectangle((hx0, hy - 15), 54, 30, fill=False, ec=INK, lw=1.2, ls="--", zorder=5))
+    ax.text(hx0 + 27, hy - 18, "ATTIC LADDER (30\" x 54\")", fontsize=6, ha="center", va="top", zorder=6, bbox=WHITE)
     ax.add_patch(Circle((S.HALL_TUBE, S.HALL_TUBE_Y), 8, fill=False, ec=INK, lw=1.2, ls="--", zorder=5))
     ax.text(S.HALL_TUBE, S.HALL_TUBE_Y - 12, "14\" SKYLIGHT TUBE (insulated;\njogs 3' toward the street to its dome)", fontsize=5.5, ha="center",
             va="top", zorder=6, bbox=dict(fc="white", ec="none", alpha=0.8))
