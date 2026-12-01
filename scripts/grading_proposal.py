@@ -112,7 +112,7 @@ def plan(fig):
           size=7.5, color=PROP, weight="bold", rotation=90)
     label(ax, (S.E + S.W) / 2, S.N - 70, "FRONT YARD AS C-3: ≈ 1435.0 AT THE HOUSE (AND AT THE ENTRY COURT'S SEAT WALL),\n"
           "FALLING UP TO 7.5% TO THE STREET, NEVER MORE THAN ≈ 6\" BELOW THE EXISTING GROUND  ·  ≈ 40-60 CY\n"
-          "EASING DOWN TO THE WEST FENCE LINE (≈ 1432.1) OVER THE LAST 20' OF THE FACADE", size=8, color=PROP,
+          "EASING DOWN TO THE WEST FENCE LINE (≈ 1432.1) OVER THE LAST 40' OF THE FACADE", size=8, color=PROP,
           weight="bold")
     label(ax, (S.CARPORT[0] + L0) / 2, 150, "BIN STRIP: GRADED WITH\nTHE DRIVEWAY AND CARPORT", size=6.5, color=PROP,
           rotation=90)
@@ -291,7 +291,7 @@ def table(fig):
              "   it starts at the entry court's seat wall in front of\n"
              "   the court, cuts no deeper than about 6\" below the\n"
              "   existing ground near the street, and eases down\n"
-             "   to the west fence line over the last 20' of the\n"
+             "   to the west fence line over the last 40' of the\n"
              "   facade (≈ 2.5-3' of foundation at that corner).\n"
              "   The rear and west yards stay near natural grade:\n"
              "   no retaining walls along the west or rear lines.\n\n"

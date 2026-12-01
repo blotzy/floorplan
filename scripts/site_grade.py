@@ -17,6 +17,7 @@ import schematic as S  # noqa: E402
 FFE = GP.FFE
 CARPORT_Z = 1435.2                               # carport slab, about 3" under the floor
 PORCH_Z = 1435.42
+EASE = 480.0                                     # the front yard eases down to the west fence line over 40' of facade
 GATE = 1432.1                                    # west fence and gate line: level, between the front yard's approach
                                                  # (rising 2.5% to the street) and the side yard falling to the rear
 _C = {}
@@ -84,8 +85,8 @@ def fg(x, y):
         e = z(x, y)                                                   # 1435.0 at the house (and at the entry
         e = e if e == e else 1434.0                                   # court's seat wall), falling up to 7.5%
         top = FFE - 0.5                                               # toward the street but never cut more than
-        if x > S.W - 240:                                             # 6" below the existing ground; easing down
-            t = min(1.0, (x - (S.W - 240)) / 240)                     # to the west yard's grade over the last 20'
+        if x > S.W - EASE:                                            # 6" below the existing ground; easing down
+            t = min(1.0, (x - (S.W - EASE)) / EASE)                   # to the west fence line over the last 40'
             top = (1 - t) * top + t * _C["gate"]
         if x > S.W:                                                   # in front of the west fence: rising 2.5%
             return _C["gate"] + 0.025 * (S.N - y) / 12                # from the level gate line to the street
@@ -101,7 +102,11 @@ def fg(x, y):
     e = z(x, y)
     if e == e:
         return e
-    return fg(x, 6.0) if y < 0 else FFE - 1.0                          # outside the survey: carry the lot's edge
+    if y < 0:
+        return fg(x, 6.0)
+    if x > L1 or x < L0 or y > LD:                                    # the neighbours' ground, past the survey:
+        return fg(min(max(x, L0 + 1), L1 - 1), min(y, LD - 1))        # carry our edge across
+    return FFE - 1.0                          # outside the survey: carry the lot's edge
 
 
 def zin(x, y):
