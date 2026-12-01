@@ -127,10 +127,10 @@ def plan(fig):
     label(ax, WALL_X + 38, (STEP_Y[0] + STEP_Y[1]) / 2, "3 STEPS DOWN (no handrail)", size=7.5, color=PROP, ha="left")
     ax.add_patch(Rectangle((WALL_X, S.S), RAMP, LD - S.S, fc=FILL, ec="none", alpha=0.8, zorder=2))
     label(ax, WALL_X + RAMP / 2, (STEP_Y[1] + LD) / 2 - 6, f"rear yard raised to ≈ {BASE:.1f} at the wall,\n"
-          "evened out to natural grade over 30'  (≈ 5-9 CY)", size=7, color=PROP)
+          "a steady ≈ 7% for 30', then ≈ 4% to the west line", size=7, color=PROP)
     label(ax, WALL_X + 10, LD - 16, "LOW WALL ≈ 2' (≤ 30\": no guard)", size=8.5, color=PROP, weight="bold", ha="left")
     # yards at natural grade, drainage as C-3
-    label(ax, (S.E + S.W) / 2 + 60, (S.S + LD) / 2 + 6, "REAR YARD  ·  NATURAL GRADE WEST OF THE FILL STRIP", size=10,
+    label(ax, (S.E + S.W) / 2 + 60, (S.S + LD) / 2 + 6, "REAR YARD  ·  FINE-GRADED SMOOTH (≈ 7 CY FILL, 3 CY CUT)", size=10,
           color=PROP, weight="bold")
     label(ax, (S.W + L1) / 2, (S.N + S.S) / 2, "WEST\nYARD\n\nNATURAL\nGRADE,\nNO FILL", size=9, color=PROP,
           weight="bold")
@@ -158,6 +158,15 @@ def plan(fig):
     ax.text(x0, y1, "PLAN   3/16\" = 1'-0\"   (street at the bottom; light dashed lines are the existing 1' contours "
             "from the survey; EG = existing grade)", fontsize=9, weight="bold", va="top")
     return z
+
+
+def rear_fit(z):
+    """Straight-line trend (z = m x + b) of the natural rear yard west of the 30' ramp, from the survey."""
+    import numpy as np
+    xs, ys = np.arange(WALL_X + RAMP, L1 - 6, 12.0), np.arange(S.S + 6, LD - 6, 12.0)
+    pts = [(x, z(x, y)) for x in xs for y in ys]
+    pts = [(x, v) for x, v in pts if v == v]
+    return tuple(np.polyfit([p[0] for p in pts], [p[1] for p in pts], 1))
 
 
 def section(fig, z, left, bottom, a0, a1, at, axis, title, house=None, terrace=None, scale=1 / 8, vex=2.0):
@@ -192,15 +201,17 @@ def section(fig, z, left, bottom, a0, a1, at, axis, title, house=None, terrace=N
         top = min(top, TERRACE + 1.5)                                    # planter soil behind, at the seat's top
         ax.plot([t0 - 6, w0], [top, top], color=PROP, lw=2.2)
         label(ax, w1 + 6, TERRACE + 2.2, "SEAT WALL ≈ 18\"", size=7.5, color=PROP, weight="bold", ha="left")
-        bm = (s > t1) & (s <= t1 + RAMP)                                 # the rear yard raised at the wall's
-        tt = (s[bm] - t1) / RAMP                                          # base, evened out over 30'
-        prop[bm] = np.maximum(eg[bm], (1 - tt) * BASE + tt * eg[bm])
+        m_, b_ = rear_fit(z)                                              # the rear yard, fine-graded smooth:
+        z30 = m_ * (t1 + RAMP) + b_                                       # from the wall's base down to the
+        ry = (s > t1) & (s <= lot1)                                       # trend of the natural grade over 30',
+        prop[ry] = np.where(s[ry] < t1 + RAMP,                           # then straight along that trend
+                            BASE + (z30 - BASE) * (s[ry] - t1) / RAMP, m_ * s[ry] + b_)
         zw = BASE
         ax.plot([t1, t1], [zw - 0.8, TERRACE], color=PROP, lw=3.5)
         label(ax, t1 + 6, TERRACE + 0.9, f"LOW WALL ≈ {TERRACE - zw:.1f}'", size=8, color=PROP, weight="bold",
               ha="left")
         label(ax, (t0 + t1) / 2, TERRACE + 0.9, "COURTYARD TERRACE", size=8, color=PROP)
-        label(ax, (t1 + lot1) / 2 + 60, 1432.6, "REAR YARD: EVENED OUT, THEN NATURAL GRADE", size=8, color=PROP)
+        label(ax, (t1 + lot1) / 2 + 60, 1432.6, "REAR YARD: FINE-GRADED SMOOTH", size=8, color=PROP)
     if house:
         h0, h1 = house
         m = (s >= h0) & (s <= h1)
@@ -274,7 +285,8 @@ def table(fig):
              "   low wall on the house's east wall line, from\n"
              "   the house corner to the rear fence, about 2'\n"
              "   exposed (the rear yard at its base raised about\n"
-             "   1', evened out to natural grade over 30'):\n"
+             "   1', then the whole rear yard fine-graded to a\n"
+             "   smooth slope west, ≈ 7% then ≈ 4%):\n"
              "   under 30\", so\n"
              "   no guard; 3 steps down at the house corner\n"
              "   (3 risers max., no handrail).\n\n"

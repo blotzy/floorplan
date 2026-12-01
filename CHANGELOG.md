@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **4:04 PM**: Grading proposal: the whole rear yard fine-graded to a smooth slope west (≈7% for 30' from the courtyard wall, then ≈4% along the natural trend; ≈7 CY fill, 3 CY cut), smoothing out the old terraces and bumps. Docs/03 to match.
+
 - **4:02 PM**: Grading proposal: the rear-yard fill at the courtyard wall evened out over 30' (from 10'), for a steady slope west (≈5-9 CY); totals ≈290-315 CY. Docs/03 to match.
 
 - **3:57 PM**: Grading proposal: the rear yard raised about 1' at the base of the courtyard wall (back to natural in 10', ≈2-4 CY) so the wall is about 2' exposed (no guard) with 3 steps (no handrail) at the house corner; note 6 corrected (expect a grading permit in either plan); totals ≈285-310 CY. Docs/03 to match.
