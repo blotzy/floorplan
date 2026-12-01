@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 1, 2026
 
+- **12:19 PM**: Site plan A-1 ready for SCE's application: the proposed exterior meter-main on the street wall 20" from the northwest corner (outside the side-yard gate, nearest the power pole), dimensioned to the west and front property lines (13'-2" and 20'-3¼"), with its underground service conduit (400A-sized) to the property line and the service specs; the surveyed power pole labeled as SCE's, with the area undergrounding noted. docs/06 updated (and its chest freezer row moved to the laundry).
+
 - **11:14 AM**: Site plan A-1 shows the old driveway and its street approach from the survey (about 14'-5" wide at the street), to be removed, the approach closed and the parkway restored under the County permit; the hydrant pointer moved into the street to clear it. The finished floor on A-1, A-4 and A-5 is the civil set's 1435.50 (it was an estimate from the survey). Parkway trees packet rebuilt from the current A-1 (detail and full sheet; photos unchanged).
 
 ## Nov 30, 2026

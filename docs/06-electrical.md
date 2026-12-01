@@ -6,7 +6,7 @@
 
 **Service and panels**
 
-- Exterior meter-main with a 225A busbar and 200A main (SCE-approved, "solar-ready"), which also serves as the code-required emergency disconnect. Location follows SCE's service point (utilities are at the west end).
+- Exterior meter-main with a 225A busbar and 200A main (SCE-approved, "solar-ready"), which also serves as the code-required emergency disconnect. On the street wall near the northwest corner (nearest the power pole at the west end, outside the side-yard gate so SCE can reach it, clear of the office window), shown dimensioned on A-1 for SCE; the final spot follows SCE's service point.
 - Underground conduit from the service point sized for 400A (roughly 3"), so a future upgrade means new wire and gear, not new trenching.
 - Indoor subpanel flush in the laundry's pantry-side wall behind the laundry door's swing, across from the chest freezer, with 30" x 36" of clear working space and 6'-6" of headroom. The open door stands in front of it; the code (NEC 110.26) doesn't forbid a door swinging through the working space, but confirm with the electrician that County inspectors accept it. Fallback: the pantry-side wall across from the washer, between the door's swing and the mech closet's bifold (that needs the washer and dryer no deeper than about 35" including doors and hoses).
 - Whole-house surge protector.
@@ -27,7 +27,7 @@
 | Heat pump dryer | Per model | Laundry, bath wall |
 | Washer | 20A | Laundry, bath wall |
 | Network rack | One 20A | Mechanical / network closet |
-| Chest freezer (possible) | One 15–20A, GFCI where code requires (laundry area) | Storage room behind the common bath, rear wall |
+| Chest freezer | One 20A, its own circuit, GFCI where code requires (laundry area) | Laundry, by the door, behind the freezer |
 | Gym | One 20A | Gym (bike/treadmill wall) |
 
 **Ceiling fans**
