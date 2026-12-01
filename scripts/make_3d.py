@@ -806,7 +806,7 @@ def apply_grade(sc, step=24.0):
         for cl in items:
             if cl[3] <= 0.5 and not inside.buffer(-1).contains(Point(cl[0], cl[1])):
                 d = zin(cl[0], cl[1]); cl[3] += d; cl[4] += d
-    for k in ("concrete", "planter"):
+    for k in ("concrete", "planter", "pavers"):
         for p in sc.polys.get(k, []):
             c = Polygon(p[0]).centroid
             if p[1] <= 0.5 and not inside.contains(c):
