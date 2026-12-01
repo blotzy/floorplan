@@ -71,7 +71,7 @@ def fg(x, y):
     if ex0 <= x <= ex1 and ey0 <= y <= ey1:                           # entry court: paved, at the porch's level
         return PORCH_Z - 0.1
     if L0 <= x < S.E and GP.CY0 <= y <= LD:                           # courtyard terrace, seat-wall planter behind
-        return GP.TERRACE + 1.5 if x < L0 + GP.SEAT[0] else GP.TERRACE
+        return GP.TERRACE
     if S.E <= x <= L1 and S.S < y <= LD:                              # rear yard
         return rear(x, y)
     if S.W < x <= L1 and S.N <= y <= S.S:                             # west side yard: steady slope to the rear,

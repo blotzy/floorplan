@@ -32,7 +32,13 @@ W_IN, H_IN, INK, RED = P.W_IN, P.H_IN, P.INK, P.RED
 DATE = "November 30, 2026"
 FFE = 1435.50                                   # per the civil set (C-3)
 TERRACE = 1435.0                                # courtyard terrace, about 6" under the floor
-SEAT = (6.0, 22.0)                              # seat wall along the east fence: from the lot line (x offsets), 18" seat
+EWALL, BENCH = 8.0, (8.0, 28.0)                 # the civil set's east-line retaining wall (8" thick, inside the line)
+                                                # and a built-in 18" bench against it (x offsets from the line)
+
+
+def east_tw(y):
+    """Top of the east-line wall (C-3): about 1438.5 beside the courtyard, 1437.5 at the rear corner."""
+    return 1438.5 if y <= S.S else 1438.5 - (y - S.S) / (LD - S.S)
 FRONT = 1435.0                                  # front yard at the house wall, as the civil set (C-3): 6-9% to the street
 EARTH, FILL, PROP = "#9a7b4f", "#ecdfbd", "#1f6f43"
 HALO = [pe.withStroke(linewidth=3.5, foreground="white")]
@@ -106,9 +112,10 @@ def plan(fig):
     label(ax, (COURT[0] + COURT[2]) / 2 + 20, (COURT[1] + S.S) / 2 + 8, f"COURTYARD\nTERRACE\nlevel ≈ {TERRACE:.1f}",
           size=10, color=PROP, weight="bold")
     label(ax, (COURT[0] + COURT[2]) / 2 + 20, (COURT[1] + S.S) / 2 - 34, "cut = fill (≈ 7 CY)", size=8, color=PROP)
-    ax.add_patch(Rectangle((L0 + SEAT[0], COURT[1] + 12), SEAT[1] - SEAT[0], LD - COURT[1] - 18, fc=PROP, ec=PROP,
+    ax.add_patch(Rectangle((L0, COURT[1]), EWALL, LD - COURT[1], fc="#666", ec=INK, lw=0.8, zorder=5))
+    ax.add_patch(Rectangle((L0 + BENCH[0], COURT[1] + 12), BENCH[1] - BENCH[0], LD - COURT[1] - 18, fc=PROP, ec=PROP,
                            lw=0.8, alpha=0.75, zorder=5))
-    label(ax, L0 + SEAT[1] + 10, (COURT[1] + LD) / 2 - 40, "SEAT WALL ≈ 18\" (planter behind\nwhere the ground is higher)",
+    label(ax, L0 + BENCH[1] + 12, (COURT[1] + LD) / 2 - 40, "EAST-LINE WALL AS C-3 (≈ 3.5' TO 2.5'),\nA BUILT-IN 18\" BENCH AGAINST IT",
           size=7.5, color=PROP, weight="bold", rotation=90)
     label(ax, (S.E + S.W) / 2, S.N - 70, "FRONT YARD AS C-3: ≈ 1435.0 AT THE HOUSE (AND AT THE ENTRY COURT'S SEAT WALL),\n"
           "FALLING UP TO 7.5% TO THE STREET, NEVER MORE THAN ≈ 6\" BELOW THE EXISTING GROUND  ·  ≈ 40-60 CY\n"
@@ -207,13 +214,13 @@ def section(fig, z, left, bottom, a0, a1, at, axis, title, house=None, terrace=N
         t0, t1 = terrace
         m = (s >= t0) & (s <= t1)
         prop[m] = TERRACE                                               # level (cut and fill balance),
-        w0, w1 = t0 + SEAT[0], t0 + SEAT[1]                              # the seat wall at the east fence,
-        top = np.nanmax(eg[m & (s < t0 + 72)])                            # the existing grade held behind it
-        prop[(s >= t0) & (s < w1)] = np.nan
-        ax.add_patch(Rectangle((w0, TERRACE - 1.0), w1 - w0, 2.5, fc="#999", ec=INK, lw=0.8))
-        top = min(top, TERRACE + 1.5)                                    # planter soil behind, at the seat's top
-        ax.plot([t0 - 6, w0], [top, top], color=PROP, lw=2.2)
-        label(ax, w1 + 6, TERRACE + 2.2, "SEAT WALL ≈ 18\"", size=7.5, color=PROP, weight="bold", ha="left")
+        tw = east_tw(at)                                                  # the east-line wall (as C-3), holding
+        prop[(s >= t0) & (s < t0 + BENCH[1])] = np.nan                    # the neighbour's higher yard, with a
+        ax.add_patch(Rectangle((t0, TERRACE - 1.0), EWALL, tw - TERRACE + 1.0, fc="#666", ec=INK, lw=0.8))   # bench
+        ax.add_patch(Rectangle((t0 + BENCH[0], TERRACE), BENCH[1] - BENCH[0], 1.5, fc="#999", ec=INK, lw=0.8))
+        ax.plot([t0 - 30, t0], [tw, tw], color=EARTH, lw=1.2, ls="--")
+        label(ax, t0 + BENCH[1] + 6, TERRACE + 3.0, f"EAST-LINE WALL ≈ {tw - TERRACE:.1f}' (AS C-3)\n+ 18\" BENCH",
+              size=7.5, color=PROP, weight="bold", ha="left")
         m_, b_ = rear_fit(z)                                              # the rear yard, fine-graded smooth:
         z30 = m_ * (t1 + RAMP) + b_                                       # from the wall's base down to the
         ry = (s > t1) & (s <= lot1)                                       # trend of the natural grade over 30',
@@ -269,7 +276,7 @@ def table(fig):
             ("Total fill", "≈ 521 CY", "≈ 290-315 CY"),
             ("Imported", "≈ 500 CY", "≈ 275-300 CY"),
             ("Property-line walls", "≈ 180 LF, to ≈ 6'", "none"),
-            ("Other walls", "none", "≈ 2' wall, 18\" seat wall"),
+            ("Other walls", "east-line wall ≈ 3.5'", "same + bench; ≈ 2' wall"),
             ("Floor level", "1435.50", "1435.50 (same)"),
             ("Drainage", "drain line, sump", "same")]
     y = 23.1
@@ -299,10 +306,11 @@ def table(fig):
              "   level terrace at about 1435.0, falling 1-2% to a\n"
              "   drain away from the house. Its high strip along the\n"
              "   east line fills its low spot by the house, so it\n"
-             "   balances. An 18\" seat wall runs along the east\n"
-             "   fence (a planter behind it where the ground is\n"
-             "   higher). One low wall on the house's east wall\n"
-             "   line, house corner to rear fence, holds it, about\n"
+             "   balances. Along the east line, the civil set's\n"
+             "   retaining wall (≈ 3.5', 2.5' at the rear corner; it\n"
+             "   holds the neighbour's higher yard) gets a built-in\n"
+             "   18\" bench against it. A low wall on the house's\n"
+             "   east wall\n"             "   line, house corner to rear fence, holds it, about\n"
              "   2' exposed: the rear yard at its base is raised\n"
              "   about 1', so the drop stays under 30\" (no guard).\n"
              "   3 steps down (no handrail), about 3'-6\" off the\n"

@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **4:47 PM**: Courtyard: the civil set's east-line retaining wall kept (about 3.5', 2.5' at the rear corner; it holds the neighbour's higher yard), with a built-in 18" bench against its face, replacing the freestanding seat wall. Grading proposal, docs/03 and the 3D model to match.
+
 - **4:42 PM**: 3D model: the terrain ends at the lot lines again (the 8' of neighbours' ground removed); the 40' front-yard ease stays.
 
 - **4:38 PM**: Grading: the front yard eases down to the west fence line over the last 40' of the facade (from 20', about 7% instead of 15%); the 3D model shows 8' of the neighbours' existing ground past the side and rear lot lines, so the fences no longer end at a cliff.
