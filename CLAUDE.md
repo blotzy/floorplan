@@ -4,7 +4,7 @@ Working notes for Claude Code on this repo. This repo is **public** (github.com/
 
 ## Project
 
-Richard Acosta's Eaton Fire rebuild at 220 Laurel Dr, Altadena (APN 5832-003-027): a single-story, all-electric, **non-like-for-like** house in unincorporated LA County. Zone R-1, Altadena Community Standards District (CSD), Very High Fire Hazard Severity Zone, Alquist-Priolo fault zone (no landslide or liquefaction zone). Richard is preparing the drawings himself (owner-prepared, not for construction) and is hiring a structural/civil engineer. He iterates one change at a time.
+Richard Acosta's Eaton Fire rebuild at 220 Laurel Dr, Altadena (APN 5832-003-027): a single-story, all-electric, **non-like-for-like** house in unincorporated LA County. Zone R-1, Altadena Community Standards District (CSD), Very High Fire Hazard Severity Zone; not in a fault, landslide or liquefaction zone (County agency referral, Dec 1, 2026). Richard is preparing the drawings himself (owner-prepared, not for construction) and is hiring a structural/civil engineer. He iterates one change at a time.
 
 ## Layout
 
@@ -72,5 +72,5 @@ If Windows has a PNG open, `save_png` writes a timestamped copy (`*-HHMMSS.png`)
 - **Sewer:** Public Works replied Oct 22: 8" clay main in Laurel Dr (1952 as-built in `renders/county/`), but the 1952 plan shows the lot served from Las Flores Dr with no Laurel lateral; locating the existing lateral (camera from the front cleanout) is open.
 - **Water:** Lincoln Avenue Water replied Oct 23: will-serve letter in hand (kept privately), 5/8" meter (1" service), area fire flow form in `renders/county/` (static 50+ psi, residual 42+, 1,100+ gpm; VHFHSZ, so it goes to LA County Fire Prevention for approval); 1" meter upsize applied for Oct 26, 2026 (6-12 wks); backflow preventer for the sprinklers.
 - **Engineer:** structural/civil contract being finalized (stamp/engineer of record and plan-check corrections agreed; structural observation per visit; truss review vs designing the roof framing in the set; foundation designed per the soils report).
-- **Waiting on replies** (emailed Oct 20): Urban Forestry (parkway trees). Also County Building & Safety / Geotechnical (soils report, fault investigation), emailed Oct 21. Tracked at the top of `docs/09-open-questions.md`; update or tick them off as answers come in.
-- **Open County questions:** whether a soils report is required, and whether the County requires a fault investigation despite the state's single-family exemption (PRC 2621.6). Planning confirmed the setbacks (including the shallow-lot rear yard) and the carport/porch parking layout on Oct 20, 2026; see `docs/09-open-questions.md` and `docs/11-zoning-check.md`.
+- **Waiting on replies** (emailed Oct 20): Urban Forestry (parkway trees). Also County Building & Safety / Geotechnical (soils report), emailed Oct 21. Tracked at the top of `docs/09-open-questions.md`; update or tick them off as answers come in.
+- **Open County questions:** whether a soils report is required (the lot is not in a fault, landslide or liquefaction zone, so no fault investigation). Planning confirmed the setbacks (including the shallow-lot rear yard) and the carport/porch parking layout on Oct 20, 2026; see `docs/09-open-questions.md` and `docs/11-zoning-check.md`.

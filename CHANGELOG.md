@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 1, 2026
 
+- **2:57 PM**: Site hazards corrected: the lot is not in an Alquist-Priolo fault zone (nor a landslide or liquefaction zone), per the County's agency referral; the fault-investigation question dropped from the open questions.
+
 - **1:07 PM**: Site plan A-1: the true north arrow fixed (it was mirrored; true north leans 22.4° from plan north toward the west end); parkway trees packet rebuilt with it.
 
 - **12:23 PM**: Meter-main moved to the west wall just behind the street corner, inside the side-yard fence and gate (gate unlocked for SCE and fire access): 11'-0" to the west property line and 22'-2¼" to the front, with its service conduit along the side yard to the front property line (A-1, docs/06).
