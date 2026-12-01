@@ -473,18 +473,23 @@ def utility_block(sh):
     s0 = face("bath|storage", +1)
     sh.rect(b1 - 12, s0, b1, S_IN, fu); sh.text("SHELVES", b1 - 6, (s0 + S_IN) / 2, 2.2, rot=90)
     room_label(sh, "STORAGE", b0, s0, b1, S_IN, cx=(b0 + b1 - 12) / 2, h=3.4)
-    # laundry galley, all on the bath wall: folding counter (shelves above) and sink by the door,
-    # then the dryer and washer on pedestals; panel near the door across open floor
-    sh.rect(lw - 22, hall, lw, 514.0, fu)                    # 22" deep: clears the door swing
-    sh.text("FOLDING COUNTER", lw - 11, (hall + 499.0) / 2, 2.2, rot=90)
-    sh.text("SHELVES ABOVE", lw - 5, (hall + 499.0) / 2, 1.6, rot=90)
-    vanity(sh, lw - 18, 500.0, lw, 514.0, "SINK", rot=90)    # set into the counter
-    y = 515.0
+    # laundry galley, all on the bath wall: folding counter (shelves above) by the door, the dryer and washer on
+    # pedestals, then a counter with the sink up to the rear shelves; the panel across from that counter
+    c1 = hall + 30.0
+    sh.rect(lw - 22, hall, lw, c1, fu)                       # 22" deep: clears the door swing
+    sh.text("FOLDING COUNTER", lw - 11, (hall + c1) / 2, 2.0, rot=90)
+    sh.text("SHELVES ABOVE", lw - 5, (hall + c1) / 2, 1.6, rot=90)
+    y = c1 + 1.0
     for lbl in ("DRYER", "WASHER"):                          # facing the wall, washer on the left: the
                                                              # doors open apart (left-hinged washer)
         sh.rect(lw - 30, y, lw, y + 27, eq); sh.text(lbl, lw - 17, y + 13.5, 2.6, rot=90)
         sh.text("ON PEDESTAL", lw - 9, y + 13.5, 1.6, rot=90); y += 28
-    sh.rect(l0, 496.0, l0 + 4, 516.0, eq); sh.text("PANEL", l0 + 10, 506.0, 2.5, rot=90)   # past the open door
+    c2 = S_IN - 12.0                                         # sink counter, up to the rear shelves
+    sh.rect(lw - 22, y + 1, lw, c2, fu)
+    sh.text("COUNTER", lw - 11, y + 9, 1.8, rot=90)
+    vanity(sh, lw - 18, (y + c2) / 2 - 7, lw, (y + c2) / 2 + 7, "SINK", rot=90)   # set into the counter
+    pc = 565.8 - 4.0 - 10.0                                  # panel on the pantry-side wall, between the door's
+    sh.rect(l0, pc - 10, l0 + 4, pc + 10, eq); sh.text("PANEL", l0 + 10, pc, 2.5, rot=90)   # swing and the mech closet's bifold
     sh.rect(l0 + 12, S_IN - 12, lw - 12, S_IN, fu)                           # rear wall: full-height shelves (clear of
                                                                               # the mech closet's folded bifold)
     sh.text("SHELVES TO 6'", (l0 + lw) / 2, S_IN - 6, 2.2)                  # up to the high window's sill
@@ -766,7 +771,7 @@ def build() -> Sheet:
                  (E_IN + 4, 508.0),                                    # dining slider
                  (686.0, hs_ - 4),                                     # pantry, hall side (kitchen side of the door)
                  (800.0, face("south hall wall", +1) + 4),             # laundry
-                 (face("pantry|laundry", +1) + 4, 555.0),              # mech closet + storage (2-gang)
+                 (face("pantry|laundry", +1) + 4, 534.0),              # mech closet + storage (2-gang), beside the panel
                  (872.0, face("south hall wall", +1) + 4),             # common bath
                  (face("ensuite|guest", -1) - 4, 327.0),               # guest ensuite, street side of its door
                  (face("bath|wic", -1) - 4, 500.0),                    # primary bath

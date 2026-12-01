@@ -66,6 +66,7 @@
 - [ ] Heat pump system first, then its thermostats (below).
 
 *Before rough plumbing*
+- [ ] Washer and dryer: front-loaders on pedestals, no deeper than about 35" including doors and hoses (keeps the panel's 36" of clear working space across the galley); washer door hinged on the left.
 - [ ] Floor boxes (2: the lounge sectional's floating end, the dining table): pour-in-place, listed for floors, with their covers; lock the furniture layout and mark their locations before the slab pour.
 - [ ] Primary shower: two thermostatic valves with diverters (the rough-in valve bodies), choosing the trim line with them.
 - [ ] Common bath shower valve; guest ensuite tub/shower valve.

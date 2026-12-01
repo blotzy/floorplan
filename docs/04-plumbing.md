@@ -47,7 +47,8 @@ Interior supply piping is copper. No PEX except for the fire sprinklers (a stand
 - Leak pans under the washer and fridge.
 - Primary shower (double, curbless, across the rear wall): two stations facing each other, each a fixed head and a slide-bar handheld on its own thermostatic valve with a diverter (one outlet at a time per valve, or both at a combined 1.8 gpm), so each valve stays within California's 1.8 gpm limit for multiple shower outlets (CALGreen 4.303.1.3.2) and both stations can run at once; confirm the approach with plan check. The main station on the dressing-room wall, its valve by the walk-in entry; the second on the plumbing wall, its valve toward the front of the shower. Supplies drop from the sealed (conditioned) attic. The vanity, WC and second station share the 2x6 plumbing wall with the common bath's sink and WC on its other side. Both stations running draw about 3.6 gpm, so a long double shower uses hot water about twice as fast. Linear drain along the glass line, the floor sloping one way to it from the bench along the rear wall (a shallow slab recess); its outlet at the plumbing-wall end, with a short trap arm to the plumbing wall, venting up that wall with the WC and vanity into VTR-2. No vent in the exterior rear wall, and no air admittance valves. One waterproofed zone (membrane floor, walls and the solid bench). No ceiling rain head.
 - Bidet seats at all three baths. Plan toilet locations so each bidet outlet has enough separation from tubs and showers.
-- Small utility sink beside the washer on the laundry's bath wall. The heat pump dryer's condensate drains into the washer standpipe.
+- Small utility sink beside the washer on the laundry's bath wall, in a counter running to the rear shelves. The heat pump dryer's condensate drains into the washer standpipe.
+- The washer box sits in the shared 2x4 laundry | bath wall behind the common bath's shower valve and head: put them in different stud bays.
 
 **Optional**
 
