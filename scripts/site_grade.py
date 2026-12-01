@@ -79,7 +79,7 @@ def fg(x, y):
         return GP.TERRACE
     if S.E <= x <= L1 and S.S < y <= LD:                              # rear yard
         return rear(x, y)
-    if S.W < x <= L1 and S.N <= y <= S.S:                             # west side yard: steady slope to the rear,
+    if S.W <= x <= L1 and S.N <= y <= S.S:                            # west side yard: steady slope to the rear,
         t = max(0.0, (y - S.N - 24) / (S.S - S.N - 24))               # 5% away from the house to a center swale;
         g = (1 - t) * _C["gate"] + t * rear(x, S.S + 1)               # level for 2' behind the gate
         sw = S.W + 60

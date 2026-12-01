@@ -767,14 +767,20 @@ def apply_grade(sc, step=24.0):
     entry = sbox(*S.ENTRY_COURT).buffer(2)                               # site pavers now in the terrain; the
     sc.polys["pavers"] = [p for p in sc.polys["pavers"] if Polygon(p[0]).within(entry)]   # entry court stays
 
-    def strip(mat, a, b, lo, hi, seg=12.0):
-        """A vertical band from a to b, its bottom lo(x, y) and top hi(x, y), in short pieces."""
+    def strip(mat, a, b, lo, hi, seg=12.0, level=None):
+        """A vertical band from a to b, its bottom lo(x, y) and top hi(x, y), in short pieces. level=h: fence
+        panels about seg long with level tops h above the higher end, stepping with the ground."""
         import math
-        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / seg))
+        n = max(1, math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / seg))
         for k in range(n):
             p = (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n)
             q = (a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n)
-            lp, lq, hp, hq = lo(*p), lo(*q), hi(*p), hi(*q)
+            lp, lq = lo(*p), lo(*q)
+            if level is not None:
+                hp = hq = max(lp, lq) + level
+                sc.mesh[mat] += [[[*p, lp], [*q, lq], [*q, hq]], [[*p, lp], [*q, hq], [*p, hp]]]
+                continue
+            hp, hq = hi(*p), hi(*q)
             if hp - lp < 0.5 and hq - lq < 0.5:
                 continue
             sc.mesh[mat] += [[[*p, lp], [*q, lq], [*q, hq]], [[*p, lp], [*q, hq], [*p, hp]]]
@@ -793,7 +799,7 @@ def apply_grade(sc, step=24.0):
     fences = sc.quads.pop("fence", [])                                   # fences on the finished grade
     for xa, ya, xb, yb, za, zb in fences:
         h = zb - za
-        strip("fence", (xa, ya), (xb, yb), lambda x, y: zin(x, y), lambda x, y, h=h: zin(x, y) + h, seg=24.0)
+        strip("fence", (xa, ya), (xb, yb), lambda x, y: zin(x, y) - 1, None, seg=72.0, level=h)   # 6' panels
     inside = Polygon(foot)                                               # things standing on the ground outside
     for k, items in sc.boxes.items():                                    # the house drop to the finished grade
         for bx in items:
