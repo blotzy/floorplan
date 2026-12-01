@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 1, 2026
 
+- **1:07 PM**: Site plan A-1: the true north arrow fixed (it was mirrored; true north leans 22.4° from plan north toward the west end); parkway trees packet rebuilt with it.
+
 - **12:23 PM**: Meter-main moved to the west wall just behind the street corner, inside the side-yard fence and gate (gate unlocked for SCE and fire access): 11'-0" to the west property line and 22'-2¼" to the front, with its service conduit along the side yard to the front property line (A-1, docs/06).
 
 - **12:19 PM**: Site plan A-1 ready for SCE's application: the proposed exterior meter-main on the street wall 20" from the northwest corner (outside the side-yard gate, nearest the power pole), dimensioned to the west and front property lines (13'-2" and 20'-3¼"), with its underground service conduit (400A-sized) to the property line and the service specs; the surveyed power pole labeled as SCE's, with the area undergrounding noted. docs/06 updated (and its chest freezer row moved to the laundry).

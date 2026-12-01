@@ -500,10 +500,10 @@ def site_plan_fig():
     ax.text(S.W + 48, 155, "PLAN NORTH", fontsize=6, va="center")
     import math
     az = math.radians(S.PLAN_NORTH_AZ)
-    tx, ty = 1290, 100                                   # true north: plan north is ~22° east of true
-    ax.annotate("", (tx - 55 * math.sin(az), ty - 55 * math.cos(az)), (tx, ty),
+    tx, ty = 1280, 100                                   # true north: plan north is ~22° east of true, so true
+    ax.annotate("", (tx + 55 * math.sin(az), ty - 55 * math.cos(az)), (tx, ty),   # north leans toward plan west (+x)
                 arrowprops=dict(arrowstyle="-|>", lw=1.2, color=INK))
-    ax.text(tx + 6, ty + 8, "TRUE N", fontsize=6)
+    ax.text(tx - 6, ty + 8, "TRUE N", fontsize=6, ha="right")
 
     y = 22.9                                                            # site notes (right column)
     notes = ("SITE NOTES\n"
