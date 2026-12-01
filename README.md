@@ -1,6 +1,6 @@
 # Accosting rebuild: floor plan and design wishlist
 
-220 Laurel Dr, Altadena. All-electric, single-story Eaton Fire rebuild (non-like-for-like). Updated Nov 30, 2026, 4:07 PM PT · @Richard
+220 Laurel Dr, Altadena. All-electric, single-story Eaton Fire rebuild (non-like-for-like). Updated Nov 30, 2026, 4:19 PM PT · @Richard
 
 [CHANGELOG](CHANGELOG.md)
 
@@ -26,7 +26,7 @@ Walls are drawn at realistic thicknesses: exterior 8" (2x6 + sheathing + stucco)
 
 ## 3D massing model
 
-**[Open the 3D model](https://blotzy.github.io/floorplan/renders/3d/house.html)** (GitHub Pages; GitHub's file view only shows the source). From a local clone, open `renders/3d/house.html` in a browser instead. It has orbit, zoom, toggle ceiling/furniture, a sun-position control, and a **Walk** button for eye-level navigation (WASD + mouse on a computer; on a phone or tablet, a joystick to move and drag to look). The same geometry is in `renders/3d/house.obj` for Windows 3D Viewer or Blender.
+**[Open the 3D model](https://blotzy.github.io/floorplan/renders/3d/house.html)** (GitHub Pages; GitHub's file view only shows the source). From a local clone, open `renders/3d/house.html` in a browser instead. The site is modelled on the proposed finished grade ([grading proposal](renders/civil/grading-proposal.pdf)): the sloping yards, the exposed foundation where the ground falls away, fences following the ground, and the courtyard's walls and steps. It has orbit, zoom, toggle ceiling/furniture, a sun-position control, and a **Walk** button for eye-level navigation (WASD + mouse on a computer; on a phone or tablet, a joystick to move and drag to look). The same geometry is in `renders/3d/house.obj` for Windows 3D Viewer or Blender.
 
 ![3D massing preview](renders/3d/preview.png)
 

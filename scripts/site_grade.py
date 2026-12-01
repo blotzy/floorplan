@@ -1,0 +1,98 @@
+"""Finished grade for the 3D model, per the owner's grading proposal (GP-1, scripts/grading_proposal.py).
+
+fg(x, y) -> elevation in feet at a plan point (inches): the house pad at the floor, the civil set's front
+yard, driveway and carport, the courtyard terrace, the rear yard fine-graded smooth, the west side yard with
+its swale, and the existing survey grade elsewhere. Approximate, for the model only.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import grading_proposal as GP  # noqa: E402
+import permit_set as P  # noqa: E402
+import schematic as S  # noqa: E402
+
+FFE = GP.FFE
+CARPORT_Z = 1435.2                               # carport slab, about 3" under the floor
+PORCH_Z = 1435.42
+_C = {}
+
+
+def _setup():
+    if _C:
+        return
+    _, z, _ = P.survey()
+    m, b = GP.rear_fit(z)
+    from shapely.geometry import Polygon
+    _C.update(z=z, m=m, b=b, drive=Polygon(S.driveway_outline()))
+    # the west side yard's longitudinal grade: from the gate line (front) to the rear yard (back)
+    xs = [S.W + 12 * k for k in range(1, int((GP.L1 - S.W) / 12))]
+    _C["gate"] = sum(z(x, S.N) for x in xs) / len(xs)
+
+
+def rear(x, y):
+    """The rear yard, fine-graded: a 30' ramp from the courtyard wall's base, then the natural trend; falling
+    2% away from the house."""
+    m, b = _C["m"], _C["b"]
+    if x < GP.WALL_X + GP.RAMP:
+        z30 = m * (GP.WALL_X + GP.RAMP) + b
+        g = GP.BASE + (z30 - GP.BASE) * (x - GP.WALL_X) / GP.RAMP
+    else:
+        g = m * x + b
+    return g - 0.02 * max(0.0, y - S.S) / 12
+
+
+def fg(x, y):
+    _setup()
+    z = _C["z"]
+    from shapely.geometry import Point
+    L0, L1, LD = GP.L0, GP.L1, GP.LD
+    if S.E < x < S.W and S.N < y < S.S:                               # inside the walls (the faces themselves
+        return FFE                                                    # take the yard's grade)
+    cx0, cy0, cx1, cy1 = S.CARPORT
+    if cx0 < x < cx1 and cy0 < y < cy1:
+        return CARPORT_Z
+    ep = S.EDGE_OF_PAVEMENT
+    if _C["drive"].contains(Point(x, y)) and y < cy0:                 # driveway: street down to the carport
+        z0 = z(x, ep)
+        z0 = z0 if z0 == z0 else 1436.5
+        return z0 + (CARPORT_Z - z0) * (y - ep) / (cy0 - ep)
+    if L0 <= x < S.E and GP.CY0 <= y <= LD:                           # courtyard terrace, seat-wall planter behind
+        return GP.TERRACE + 1.5 if x < L0 + GP.SEAT[0] else GP.TERRACE
+    if S.E <= x <= L1 and S.S < y <= LD:                              # rear yard
+        return rear(x, y)
+    if S.W < x <= L1 and S.N <= y <= S.S:                             # west side yard: steady slope to the rear,
+        t = (y - S.N) / (S.S - S.N)                                   # 5% away from the house to a center swale
+        g = (1 - t) * _C["gate"] + t * rear(x, S.S + 1)
+        sw = S.W + 60
+        return g + (0.05 * (sw - x) / 12 if x < sw else 0.02 * (x - sw) / 12)
+    if L0 <= x < cx0 and 0 <= y < GP.CY0:                             # east strip beside the carport
+        e = z(x, y)
+        e = e if e == e else CARPORT_Z
+        t = (cx0 - x) / (cx0 - L0)
+        return (1 - t) * CARPORT_Z + t * e
+    if 0 <= y < S.N and S.E <= x <= L1:                               # front yard, as the civil set: about
+        e = z(x, y)                                                   # 1435.0 at the house, 6-9% to the street;
+        e = e if e == e else 1434.0                                   # easing down to the west yard's grade
+        top = FFE - 0.5                                               # over the last 10' to the corner
+        if x > S.W - 120:
+            t = min(1.0, (x - (S.W - 120)) / 120)
+            top = (1 - t) * top + t * _C["gate"]
+        return top - 0.075 * (S.N - y) / 12 if x <= S.W else max(e, _C["gate"] - 0.02 * (S.N - y) / 12)
+    if S.EDGE_OF_PAVEMENT <= y < 0 and S.E <= x <= L1:                 # parkway: from the front yard's edge
+        a = fg(x, 0.0)                                                 # down to the street's edge
+        e = z(x, S.EDGE_OF_PAVEMENT)
+        e = e if e == e else a
+        t = -y / -S.EDGE_OF_PAVEMENT
+        return (1 - t) * a + t * e
+    e = z(x, y)
+    if e == e:
+        return e
+    return fg(x, 6.0) if y < 0 else FFE - 1.0                          # outside the survey: carry the lot's edge
+
+
+def zin(x, y):
+    """Finished grade in model inches (the floor is 0)."""
+    return (fg(x, y) - FFE) * 12

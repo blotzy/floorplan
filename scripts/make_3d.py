@@ -34,6 +34,7 @@ class Scene:
         self.cyls = defaultdict(list)      # material -> [[cx,cy,r,z0,z1], ...]
         self.polys = defaultdict(list)     # material -> [[[x,y],...], z0, z1]
         self.tris = defaultdict(list)      # material -> [[[x,y,z] x3], ...] (roofs, gable ends)
+        self.mesh = defaultdict(list)      # material -> [[[x,y,z] x3], ...] (always shown: the site grade)
         self.mat = {}                      # material overrides, e.g. {"exterior": {"color": 0xffffff}}
         self.labels = []                   # [text, x, y]
         self.bed_sizes = []
@@ -309,7 +310,7 @@ def write_obj(sc: Scene, path: Path):
     for mat, items in sc.quads.items():
         for x0, y0, x1, y1, z0, z1 in items:
             face(P(x0, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y0, z1))
-    for mat, items in sc.tris.items():
+    for mat, items in [*sc.tris.items(), *sc.mesh.items()]:
         for tri in items:
             face(*[P(x, y, z) for x, y, z in tri])
     for mat, items in sc.boxes.items():
@@ -466,6 +467,16 @@ for (const [k, items] of Object.entries(D.polys)) for (const [pts,z0,z1] of item
   g.rotateX(Math.PI/2);                       // shape xy -> world xz, extrude downward
   const m = new THREE.Mesh(g, mat(k)); m.position.y = z1*IN; m.receiveShadow = true;
   (k==='ceiling' ? ceilFull : k==='ceiling_cut' ? ceilCut : k==='furniture' ? groups.furn : scene).add(m);
+}
+for (const [k, tris] of Object.entries(D.mesh || {})) {    // the site grade, its fences and the foundation skirt
+  const pos = [];
+  for (const t of tris) for (const [x,y,z] of t) pos.push(...V(x,y,z).toArray());
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+  const material = mat(k); material.side = THREE.DoubleSide;
+  const m = new THREE.Mesh(g, material); m.receiveShadow = true; m.castShadow = (k === 'fence' || k === 'exterior');
+  scene.add(m);
+  if (k === 'fence' || k === 'exterior') scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), EDGE));
 }
 for (const [text,x,y,z] of D.labels) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 128;
@@ -699,7 +710,7 @@ addEventListener('resize', ()=>{ camera.aspect = innerWidth/innerHeight; camera.
 def write_model(sc: Scene, out_dir: Path, meta: dict):
     out_dir.mkdir(parents=True, exist_ok=True)
     data = {"quads": sc.quads, "boxes": sc.boxes, "cyls": sc.cyls, "polys": sc.polys,
-            "tris": sc.tris, "mat": sc.mat, "labels": sc.labels, **meta, "roof_z": CEIL + 14.0}
+            "tris": sc.tris, "mesh": sc.mesh, "mat": sc.mat, "labels": sc.labels, **meta, "roof_z": CEIL + 14.0}
     (out_dir / "house.html").write_text(HTML.replace("__DATA__", json.dumps(data)))
     write_obj(sc, out_dir / "house.obj")
     print("walls", len(sc.quads["wall"]), "windows", len(sc.quads["glass"]),
@@ -718,10 +729,109 @@ def add_vault_ceiling(sc, vault):
             sc.polys["ceiling_cut"].append([[list(p) for p in poly.exterior.coords[:-1]], CEIL, CEIL + 1])
 
 
+def apply_grade(sc, step=24.0):
+    import schematic as S
+    """The finished grade (scripts/site_grade.py, per the grading proposal GP-1) instead of the flat ground:
+    a terrain mesh coloured by surface, the foundation showing where the grade drops below the floor, the
+    fences following the ground, and the courtyard's low wall, seat wall and steps."""
+    import site_grade as G
+    import grading_proposal as GP
+    from shapely.geometry import Point, Polygon
+    zin = G.zin
+    flat = {k: [Polygon(p[0]) for p in sc.polys.get(k, [])] for k in ("lawn", "pavers")}
+    flat["gravel"] = [Polygon(p[0]) for p in sc.polys["concrete"] if p[2] == 3.0]     # bin pad, gravel strip
+    sc.polys["concrete"] = [p for p in sc.polys["concrete"] if p[2] != 3.0]
+    drive = Polygon(S.driveway_outline())
+    sc.polys["ground"] = []
+    sc.polys["lawn"] = []
+    sc.polys["concrete"] = [p for p in sc.polys["concrete"] if p[2] != 1.0]          # the driveway: in the terrain
+    house = Polygon(Z_FOOT())
+    cx0, cy0, cx1, cy1 = S.CARPORT
+    x0, x1, y0, y1 = S.LOT_X0, S.LOT_X0 + S.LOT_W, S.EDGE_OF_PAVEMENT, S.LOT_D
+    xs = [x0 + step * i for i in range(int((x1 - x0) / step) + 1)] + [x1]
+    ys = [y0 + step * j for j in range(int((y1 - y0) / step) + 1)] + [y1]
+    Zg = [[zin(x, y) for x in xs] for y in ys]
+    for j in range(len(ys) - 1):
+        for i in range(len(xs) - 1):
+            cx, cy = (xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2
+            pt = Point(cx, cy)
+            if house.contains(pt) or (cx0 < cx < cx1 and cy0 < cy < cy1):
+                continue                                                 # the slab and the carport slab
+            k = ("concrete" if drive.contains(pt) or any(p.contains(pt) for p in flat["gravel"])
+                 else "lawn" if any(p.contains(pt) for p in flat["lawn"])
+                 else "pavers" if any(p.contains(pt) for p in flat["pavers"]) else "ground")
+            a, b = [xs[i], ys[j], Zg[j][i] - 1], [xs[i + 1], ys[j], Zg[j][i + 1] - 1]
+            c, d = [xs[i + 1], ys[j + 1], Zg[j + 1][i + 1] - 1], [xs[i], ys[j + 1], Zg[j + 1][i] - 1]
+            sc.mesh[k] += [[a, b, c], [a, c, d]]
+    from shapely.geometry import box as sbox
+    entry = sbox(*S.ENTRY_COURT).buffer(2)                               # site pavers now in the terrain; the
+    sc.polys["pavers"] = [p for p in sc.polys["pavers"] if Polygon(p[0]).within(entry)]   # entry court stays
+
+    def strip(mat, a, b, lo, hi, seg=12.0):
+        """A vertical band from a to b, its bottom lo(x, y) and top hi(x, y), in short pieces."""
+        import math
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / seg))
+        for k in range(n):
+            p = (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n)
+            q = (a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n)
+            lp, lq, hp, hq = lo(*p), lo(*q), hi(*p), hi(*q)
+            if hp - lp < 0.5 and hq - lq < 0.5:
+                continue
+            sc.mesh[mat] += [[[*p, lp], [*q, lq], [*q, hq]], [[*p, lp], [*q, hq], [*p, hp]]]
+    foot = Z_FOOT()                                                      # foundation showing below the floor,
+    hp = Polygon(foot)                                                   # a hair outside the slab's edge
+    for a, b in zip(foot, foot[1:] + foot[:1]):
+        import math
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        nx, ny = (b[1] - a[1]) / L, -(b[0] - a[0]) / L
+        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        if hp.contains(Point(mx + nx, my + ny)):
+            nx, ny = -nx, -ny
+        o = 0.4
+        strip("exterior", (a[0] + nx * o, a[1] + ny * o), (b[0] + nx * o, b[1] + ny * o),
+              lambda x, y: min(0.0, zin(x, y) - 2), lambda x, y: 0.0)
+    fences = sc.quads.pop("fence", [])                                   # fences on the finished grade
+    for xa, ya, xb, yb, za, zb in fences:
+        h = zb - za
+        strip("fence", (xa, ya), (xb, yb), lambda x, y: zin(x, y), lambda x, y, h=h: zin(x, y) + h, seg=24.0)
+    inside = Polygon(foot)                                               # things standing on the ground outside
+    for k, items in sc.boxes.items():                                    # the house drop to the finished grade
+        for bx in items:
+            cx, cy = (bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2
+            if bx[4] <= 0.5 and not inside.buffer(-1).contains(Point(cx, cy)) and k not in ("roof", "post"):
+                d = zin(cx, cy)
+                if abs(d) > 1:
+                    bx[4] += d; bx[5] += d
+    for k, items in sc.cyls.items():
+        for cl in items:
+            if cl[3] <= 0.5 and not inside.buffer(-1).contains(Point(cl[0], cl[1])):
+                d = zin(cl[0], cl[1]); cl[3] += d; cl[4] += d
+    for k in ("concrete", "planter"):
+        for p in sc.polys.get(k, []):
+            c = Polygon(p[0]).centroid
+            if p[1] <= 0.5 and not inside.contains(c):
+                d = zin(c.x, c.y)
+                if abs(d) > 1:
+                    p[1] += d; p[2] += d
+    t = (GP.TERRACE - G.FFE) * 12                                       # courtyard: low wall, seat wall, steps
+    sc.boxes["concrete"].append([S.E - 8, S.S, S.E, S.LOT_D, (GP.BASE - G.FFE) * 12 - 2, t + 2])
+    sc.boxes["concrete"].append([GP.L0 + GP.SEAT[0], GP.CY0 + 12, GP.L0 + GP.SEAT[1], S.LOT_D - 6, t - 2, t + 18])
+    for k in range(3):
+        top = t - (k + 1) * (t - (GP.BASE - G.FFE) * 12) / 4
+        sc.boxes["concrete"].append([S.E, GP.STEP_Y[0], S.E + 11 * (k + 1), GP.STEP_Y[1], (GP.BASE - G.FFE) * 12 - 2, top])
+
+
+def Z_FOOT():
+    import schematic as S
+    px, py = S.PORCH_X, S.PORCH_Y
+    return [(S.E, py), (px, py), (px, S.N), (S.W, S.N), (S.W, S.S), (S.E, S.S)]
+
+
 def main():
     import exterior as X        # the chosen exterior: MCM gable, stucco
     sc = build_schematic()
     X.chosen_exterior(sc)
+    apply_grade(sc)
     add_vault_ceiling(sc, X.great_room_vault(to_outside=True))
     opts = X.roof_options()
     plan_boxes = {k: list(v) for k, v in sc.boxes.items()}      # the OBJ keeps the plan's carport

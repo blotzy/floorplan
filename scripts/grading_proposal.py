@@ -40,7 +40,8 @@ L0, L1, LD = S.LOT_X0, S.LOT_X0 + S.LOT_W, S.LOT_D
 CY0 = S.CARPORT[3] + 3                          # the courtyard: behind the carport and its fence,
 COURT = (L0, CY0, S.E, LD)                      # east of the house, to the rear line
 WALL_X = S.E                                    # the low wall, on the house's east wall line
-STEP_Y = (S.S + 6, S.S + 42)                    # three steps down beside it, at the house corner (3' wide)
+STEP_Y = (S.S + 42, S.S + 78)                   # three steps down beside it, 3'-6" off the house wall (3' wide):
+                                                # clear of the corner downspout and the gravel strip
 BASE = 1433.1                                   # rear yard at the wall's base: raised, evened out to natural
 RAMP = 360.0                                    # over 30' west of the wall
 
@@ -295,7 +296,8 @@ def table(fig):
              "   1', then the whole rear yard fine-graded to a\n"
              "   smooth slope west, ≈ 7% then ≈ 4%):\n"
              "   under 30\", so\n"
-             "   no guard; 3 steps down at the house corner\n"
+             "   no guard; 3 steps down about 3'-6\" off the house\n"
+             "   wall (clear of the corner downspout)\n"
              "   (3 risers max., no handrail). The west side yard\n"
              "   is fine-graded too: a steady slope to the rear,\n"
              "   5% away from the house to a center swale, and\n"
