@@ -6,7 +6,7 @@
 
 **Service and panels**
 
-- Exterior meter-main with a 225A busbar and 200A main (SCE-approved, "solar-ready"), which also serves as the code-required emergency disconnect. On the street wall near the northwest corner (nearest the power pole at the west end, outside the side-yard gate so SCE can reach it, clear of the office window), shown dimensioned on A-1 for SCE; the final spot follows SCE's service point.
+- Exterior meter-main with a 225A busbar and 200A main (SCE-approved, "solar-ready"), which also serves as the code-required emergency disconnect. On the west wall just behind the street corner, inside the side-yard fence and gate (hidden from the street, nearest the power pole at the west end, clear of the office's high window), shown dimensioned on A-1 for SCE; the final spot follows SCE's service point. The gate stays unlocked (or on an SCE-approved lock) and the side yard dog-free, so SCE and firefighters can reach the meter and its emergency disconnect, with 36" of clear working space in front.
 - Underground conduit from the service point sized for 400A (roughly 3"), so a future upgrade means new wire and gear, not new trenching.
 - Indoor subpanel flush in the laundry's pantry-side wall behind the laundry door's swing, across from the chest freezer, with 30" x 36" of clear working space and 6'-6" of headroom. The open door stands in front of it; the code (NEC 110.26) doesn't forbid a door swinging through the working space, but confirm with the electrician that County inspectors accept it. Fallback: the pantry-side wall across from the washer, between the door's swing and the mech closet's bifold (that needs the washer and dryer no deeper than about 35" including doors and hoses).
 - Whole-house surge protector.

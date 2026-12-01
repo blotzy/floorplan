@@ -459,16 +459,16 @@ def site_plan_fig():
         ax.add_patch(Rectangle((x - 5, y - 5), 10, 10, fc="white", ec="#1f5e9e", lw=0.8))
         ax.text(x + 9, y, lab, fontsize=5, color="#1f5e9e", va="center")
     blue = "#1f5e9e"                                                    # electric service, for SCE's site plan
-    mx, my = S.METER_X, S.N
-    ax.add_patch(Rectangle((mx - 10, my - 6), 20, 6, fc=blue, ec=INK, lw=0.6, zorder=6))
-    ax.plot([mx, mx], [my - 6, 0], color=blue, lw=1.0, ls=(0, (6, 3)), zorder=5)          # conduit to the property line
-    ax.annotate("PROPOSED METER-MAIN (EXTERIOR, STREET WALL):\n200A MAIN, 225A BUS, 120/240V 1-PHASE;\n"
-                "UNDERGROUND SERVICE CONDUIT SIZED FOR 400A\nTO THE SCE SERVICE POINT (LOCATION PER SCE)",
-                (mx, my - 3), (mx - 225, 80), fontsize=5, color=blue, va="center",
+    mx, my = S.W, S.METER_Y                                             # on the west wall, behind the side-yard gate
+    ax.add_patch(Rectangle((mx, my - 10), 6, 20, fc=blue, ec=INK, lw=0.6, zorder=6))
+    ax.plot([mx + 6, mx + 12, mx + 12], [my, my, 0], color=blue, lw=1.0, ls=(0, (6, 3)), zorder=5)   # conduit to the P/L
+    ax.annotate("PROPOSED METER-MAIN (EXTERIOR, WEST WALL, BEHIND THE\nSIDE-YARD GATE: GATE UNLOCKED FOR SCE AND FIRE ACCESS):\n"
+                "200A MAIN, 225A BUS, 120/240V 1-PHASE; UNDERGROUND SERVICE\nCONDUIT SIZED FOR 400A TO THE SCE SERVICE POINT (PER SCE)",
+                (mx + 3, my), (mx - 330, 80), fontsize=5, color=blue, va="center",
                 arrowprops=dict(arrowstyle="-|>", color=blue, lw=0.6, mutation_scale=6),
                 bbox=dict(fc="white", ec="none", pad=0.8, alpha=0.9), zorder=7)
-    Z.dim(ax, (mx, 40), (L[2], 40), f"{ftin(L[2] - mx)} TO P/L", fs=5, color=blue)
-    Z.dim(ax, (mx + 30, 0), (mx + 30, my), f"{ftin(my)} TO P/L", fs=5, color=blue, rot=90)
+    Z.dim(ax, (mx + 6, my + 40), (L[2], my + 40), f"{ftin(L[2] - mx - 6)} TO P/L", fs=5, color=blue)
+    Z.dim(ax, (mx + 122, 0), (mx + 122, my), f"{ftin(my)} TO P/L", fs=5, color=blue, rot=90)
     px, py = utils["POWER POLE"]
     ax.text(px - 8, py - 22, "EXIST. SCE POWER POLE (SURVEY);\nAREA UNDERGROUNDING IN PROGRESS.\n"
             "NO TRANSFORMER ON THE SURVEY", fontsize=4.5, color=blue, ha="right", va="top",
