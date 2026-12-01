@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **6:24 PM**: 3D model: a Midcentury look (Look menu, or ?look=mcm): procedural white-oak plank floors, walnut cabinetry, white quartz counters, plaster walls, stainless appliances, white porcelain, soft reflections; period furniture built from the plan's pieces (platform beds with walnut headboards and nightstands with lamps, a teal sectional, an oval walnut coffee table, a walnut dining table with shell chairs, counter stools with globe pendants, geometric rugs). TVs drawn in black glass in both looks.
+
 - **6:10 PM**: 3D model: fences drawn as level-topped panels (about 6' each) stepping with the ground, and the grade at the house's front-west corner taken from the side yard, so the short fence piece at the house no longer slants.
 
 - **5:01 PM**: Grading proposal sheet GP-2: a key plan and sections C (north-south through the driveway, carport and courtyard), D (east-west across the front yard and entry court) and E (east-west through the carport and house), with the existing east-line wall; cut lines C-E marked on GP-1. The carport slab slopes 2% down to the channel drain (as C-3) in the sections and the 3D model.

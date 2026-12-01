@@ -35,6 +35,7 @@ class Scene:
         self.polys = defaultdict(list)     # material -> [[[x,y],...], z0, z1]
         self.tris = defaultdict(list)      # material -> [[[x,y,z] x3], ...] (roofs, gable ends)
         self.mesh = defaultdict(list)      # material -> [[[x,y,z] x3], ...] (always shown: the site grade)
+        self.items = []                    # furniture by type, for the midcentury look ({"t": ..., ...})
         self.mat = {}                      # material overrides, e.g. {"exterior": {"color": 0xffffff}}
         self.labels = []                   # [text, x, y]
         self.bed_sizes = []
@@ -185,6 +186,7 @@ def build_schematic() -> Scene:
         if lay in ("A-EQPM", "A-FURN"):
             if len(pts) > 4:                                    # L sectional
                 sc.polys["furniture"].append([[list(p) for p in pts], 0.0, 30.0])
+                sc.items.append({"t": "sofa", "pts": [list(p) for p in pts]})
                 continue
             lab = label_in(*b, overhead=e.dxf.get("linetype", "BYLAYER").upper().startswith("DASH"))
             if not lab and min(w, h) <= 4:                      # thin wall-mounted pieces (TV, panel):
@@ -212,6 +214,25 @@ def build_schematic() -> Scene:
                 else:
                     z = (0, 36)                                  # counters
             if z is None:
+                continue
+            if lab.split()[:1] == ["TV"]:                        # TVs: black glass, in both looks
+                sc.boxes["tv"].append([*b, *z])
+                continue
+            if lay == "A-FURN":                                  # furniture by type, for the midcentury look
+                kind = {(0, 18): "coffee", (0, 44): "headboard", (0, 30): "table"}.get(tuple(z))
+                if z == (0, 24):
+                    kind = "nightstand" if max(w, h) <= 20 else "bed"
+                if kind:
+                    sc.items.append({"t": kind, "b": list(b)})
+            if lay == "A-EQPM" and lab in ("FRIDGE", "WASHER", "DRYER", "HPWH", "DW") and max(w, h) <= 40:
+                sc.boxes["appliance"].append([*b, *z])
+                continue
+            if lay == "A-EQPM" and (lab == "WC" or lab.startswith("TUB ") or lab == "TUB"):
+                sc.boxes["porcelain"].append([*b, *z])
+                continue
+            if lab == "RANGE" and abs(h - 36) < 2 and w < 26:      # the range: steel under a black glass top
+                sc.boxes["appliance"].append([*b, 0, 35])
+                sc.boxes["cooktop"].append([*b, 35, 36.2])
                 continue
             if lab.startswith("CL") or lab in ("CLOSET", "LINEN", "HANG", "SHELVES"):
                 sc.boxes["closet"].append([*b, *z])
@@ -254,6 +275,7 @@ def build_schematic() -> Scene:
             sc.cyls["fixture"].append([x, y, r, 0, 62.0 if r >= 11 else (40.0 if r >= 8 else 48.0)])
         elif c.dxf.layer == "A-FURN":
             sc.cyls["furniture"].append([x, y, r, 0, 30.0 if r >= 7.5 else 18.0])
+            sc.items.append({"t": "stool" if r >= 7.5 else "chair", "c": [x, y, r]})
     for txt, lay, x, y in texts:
         in_carport = cx0 <= x <= cx1 and cy0 <= y <= cy1
         if lay == "A-AREA-IDEN" and (inside_house(x, y, x, y) or in_carport) and "'" not in txt and '"' not in txt:
@@ -362,6 +384,7 @@ HTML = r"""<!doctype html>
     <option value="172">Jun 21</option><option value="80">Mar 20 / Sep 22</option>
     <option value="355">Dec 21</option></select></label>
   <label><input type="range" id="hour" min="6" max="19" step="0.25" value="10" style="width:150px"> <span id="hourTxt"></span></label>
+  <label>Look <select id="look"><option value="massing">Massing</option><option value="mcm">Midcentury</option></select></label>
   <button id="walk">Walk (eye level)</button>
 </div>
 <div id="help">Orbit: drag · zoom: scroll · pan: right-drag. Walk: click the button, WASD/arrows to move, mouse to look, Esc to exit.<br>&copy; 2026 Richard Acosta. All rights reserved. For 220 Laurel Dr only: not to be copied, adapted or built from elsewhere.</div>
@@ -371,6 +394,8 @@ HTML = r"""<!doctype html>
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {PointerLockControls} from 'three/addons/controls/PointerLockControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const LOOK = new URLSearchParams(location.search).get('look') === 'mcm' ? 'mcm' : 'massing';   // ?look=mcm
 const D = __DATA__;
 const IN = 1/12;                                   // inches -> feet
 const scene = new THREE.Scene();
@@ -408,11 +433,94 @@ const M = {
   chrome:{color:0xdfe3e8, roughness:0.4, metalness:0.15}, post:{color:0x2b2d30}, frame:{color:0x2B2D30}, flame:{color:0xFF8A2A, emissive:0xC0501A}, roof:{color:0x4a4f55, transparent:true, opacity:0.85},
 };
 const mat = k => new THREE.MeshStandardMaterial(Object.assign(
-  {roughness:0.9, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1}, M[k]||{color:0xcccccc}));
+  {roughness:0.9, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1},
+  LOOK === 'mcm' ? {envMapIntensity:0.45} : {}, M[k]||{color:0xcccccc}));
 // Dark outlines on walls, fences and boxes so corners and wall ends read clearly.
 const EDGE = new THREE.LineBasicMaterial({color:0x3a3d42});
 const EDGED = new Set(['wall', 'exterior', 'fence']);
 for (const [k, v] of Object.entries(D.mat || {})) M[k] = Object.assign({}, M[k] || {}, v);   // per-model colours
+const FURN = new Set(['fixture','furniture','counter','bed','chrome','appliance','porcelain','cooktop','tv']);
+M.tv = M.tv || {color:0x15171a, roughness:0.25, metalness:0.3};
+for (const k of ['appliance', 'porcelain']) M[k] = M[k] || {color:0xd9d4cc};
+M.cooktop = M.cooktop || {color:0x2a2a2a};
+// ---- the midcentury look (?look=mcm): procedural finishes, warm light, period furniture -----------------
+let seed = 7;
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const rr = (a, b) => a + rand() * (b - a);
+function canvasTex(size, draw, rep = 1) {
+  const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+  tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(rep, rep); tx.anisotropy = 8; return tx;
+}
+function grain(ctx, x0, y0, w, h, n, dark) {                   // wavy grain lines down a board
+  for (let g = 0; g < n; g++) {
+    ctx.strokeStyle = `rgba(${dark},${rr(0.05, 0.16)})`; ctx.lineWidth = rr(0.5, 1.6); ctx.beginPath();
+    const gx = x0 + rr(1, w - 1), ph = rr(0, 6);
+    ctx.moveTo(gx, y0);
+    for (let y = y0; y <= y0 + h; y += 12) ctx.lineTo(gx + Math.sin(y * 0.018 + ph) * rr(0.6, 2.4), y);
+    ctx.stroke();
+  }
+}
+const TEX = {};
+if (LOOK === 'mcm') {
+  TEX.floor = canvasTex(1024, (ctx, s) => {                      // 4' x 4' of 6" white-oak planks
+    const n = 8, pw = s / n;
+    for (let i = 0; i < n; i++) {
+      let y = -rr(0, s * 0.8);
+      while (y < s) {
+        const v = rr(-9, 7), L = s * rr(0.45, 1.1), c = [190 + v, 152 + v * 0.9, 108 + v * 0.8].map(Math.round);
+        ctx.fillStyle = `rgb(${c})`; ctx.fillRect(i * pw, y, pw, L);
+        grain(ctx, i * pw, y, pw, L, 16, '110,78,45');
+        ctx.fillStyle = 'rgba(90,62,36,0.45)'; ctx.fillRect(i * pw, y, pw, 2);
+        y += L;
+      }
+      ctx.fillStyle = 'rgba(90,62,36,0.35)'; ctx.fillRect(i * pw, 0, 2, s);
+    }
+  }, 0.25);
+  TEX.walnut = canvasTex(512, (ctx, s) => {                      // walnut veneer
+    ctx.fillStyle = '#5f3e27'; ctx.fillRect(0, 0, s, s);
+    for (let i = 0; i < 6; i++) { ctx.fillStyle = `rgba(${rand() > 0.5 ? '120,80,50' : '60,38,22'},${rr(0.08, 0.2)})`;
+      ctx.fillRect(rr(0, s), 0, rr(20, 90), s); }
+    grain(ctx, 0, 0, s, s, 120, '35,20,10');
+  });
+  TEX.quartz = canvasTex(512, (ctx, s) => {                      // white quartz
+    ctx.fillStyle = '#eceae4'; ctx.fillRect(0, 0, s, s);
+    for (let i = 0; i < 2500; i++) { ctx.fillStyle = `rgba(${rand() > 0.5 ? '170,165,155' : '255,255,255'},${rr(0.2, 0.6)})`;
+      ctx.fillRect(rr(0, s), rr(0, s), rr(0.5, 2.2), rr(0.5, 2.2)); }
+  });
+  TEX.plaster = canvasTex(256, (ctx, s) => {                     // warm white plaster
+    ctx.fillStyle = '#f2ede3'; ctx.fillRect(0, 0, s, s);
+    for (let i = 0; i < 3000; i++) { ctx.fillStyle = `rgba(${rand() > 0.5 ? '220,212,198' : '255,255,250'},0.25)`;
+      ctx.fillRect(rr(0, s), rr(0, s), 2, 2); }
+  }, 0.5);
+  TEX.weave = canvasTex(128, (ctx, s) => {                       // woven upholstery
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, s, s);
+    for (let y = 0; y < s; y += 4) { ctx.fillStyle = 'rgba(0,0,0,0.07)'; ctx.fillRect(0, y, s, 2); }
+    for (let x = 0; x < s; x += 4) { ctx.fillStyle = 'rgba(0,0,0,0.05)'; ctx.fillRect(x, 0, 2, s); }
+  }, 6);
+  TEX.rug = canvasTex(512, (ctx, s) => {                         // a period geometric rug
+    ctx.fillStyle = '#e9e0cc'; ctx.fillRect(0, 0, s, s);
+    const cols = ['#c8962e', '#2f6d68', '#b5562b', '#3a3a3a'];
+    for (let i = 0; i < 18; i++) { ctx.fillStyle = cols[i % 4]; ctx.globalAlpha = 0.85; ctx.beginPath();
+      ctx.arc(rr(0, s), rr(0, s), rr(18, 60), 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = 1; ctx.strokeStyle = '#3a3a3a'; ctx.lineWidth = 10; ctx.strokeRect(14, 14, s - 28, s - 28);
+  });
+  Object.assign(M, {
+    wall: {color:0xffffff, map:TEX.plaster, side:THREE.DoubleSide},
+    slab: {color:0xffffff, map:TEX.floor, roughness:0.55},
+    fixture: {color:0xffffff, map:TEX.walnut, roughness:0.6}, closet: {color:0xffffff, map:TEX.walnut, roughness:0.65},
+    counter: {color:0xffffff, map:TEX.quartz, roughness:0.3},
+    appliance: {color:0xc9ccd0, metalness:0.75, roughness:0.32}, porcelain: {color:0xf8f8f6, roughness:0.2},
+    cooktop: {color:0x101010, roughness:0.12, metalness:0.2},
+    walnut: {color:0xffffff, map:TEX.walnut, roughness:0.55}, leg: {color:0x3b2a1d, roughness:0.5},
+    metal: {color:0x1e1e1e, roughness:0.4, metalness:0.6}, brass: {color:0xb08d57, roughness:0.3, metalness:0.85},
+    sofa: {color:0x2f6d68, map:TEX.weave, roughness:0.95}, linen: {color:0xefe9df, roughness:0.95},
+    duvet: {color:0xc8962e, map:TEX.weave, roughness:0.95}, shell: {color:0xe9e3d7, roughness:0.35},
+    shell2: {color:0xc4622d, roughness:0.35}, leather: {color:0x6b3f22, roughness:0.6},
+    shade: {color:0xf6efe0, emissive:0x5a4a2a, roughness:0.9}, globe: {color:0xfff8ec, emissive:0xb89a6a, roughness:0.6},
+    rug: {color:0xffffff, map:TEX.rug, roughness:1.0},
+  });
+}
 // plan (x west, y south, z up) in inches -> three (x = west, y = up, z = north).
 // three.js is right-handed, so north must be +z or the model comes out mirrored.
 const V = (x,y,z) => new THREE.Vector3(x*IN, z*IN, -y*IN);
@@ -452,16 +560,19 @@ for (const [k, items] of Object.entries(D.quads)) {
   }
 }
 for (const [k, items] of Object.entries(D.boxes)) for (const [x0,y0,x1,y1,z0,z1] of items) {
+  if (LOOK === 'mcm' && (k === 'furniture' || k === 'bed')) continue;      // replaced by the period pieces
   const m = new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*IN,(z1-z0)*IN,(y1-y0)*IN), mat(k));
   m.position.set((x0+x1)/2*IN, (z0+z1)/2*IN, -(y0+y1)/2*IN); m.castShadow = m.receiveShadow = true;
   m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), EDGE));
-  (k==='fixture'||k==='furniture'||k==='counter'||k==='bed'||k==='chrome' ? groups.furn : scene).add(m);
+  (FURN.has(k) ? groups.furn : scene).add(m);
 }
 for (const [k, items] of Object.entries(D.cyls)) for (const [cx,cy,r,z0,z1] of items) {
+  if (LOOK === 'mcm' && k === 'furniture') continue;
   const m = new THREE.Mesh(new THREE.CylinderGeometry(r*IN, r*IN, (z1-z0)*IN, 24), mat(k));
   m.position.set(cx*IN, (z0+z1)/2*IN, -cy*IN); m.castShadow = true; groups.furn.add(m);
 }
 for (const [k, items] of Object.entries(D.polys)) for (const [pts,z0,z1] of items) {
+  if (LOOK === 'mcm' && k === 'furniture') continue;
   const shape = new THREE.Shape(pts.map(([x,y])=>new THREE.Vector2(x*IN, -y*IN)));
   const g = new THREE.ExtrudeGeometry(shape, {depth:(z1-z0)*IN, bevelEnabled:false});
   g.rotateX(Math.PI/2);                       // shape xy -> world xz, extrude downward
@@ -477,6 +588,110 @@ for (const [k, tris] of Object.entries(D.mesh || {})) {    // the site grade, it
   const m = new THREE.Mesh(g, material); m.receiveShadow = true; m.castShadow = (k === 'fence' || k === 'exterior');
   scene.add(m);
   if (k === 'fence' || k === 'exterior') scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), EDGE));
+}
+if (LOOK === 'mcm') {                                        // period furniture from the plan's pieces
+  const G = groups.furn;
+  const add = (geo, k, x, y, z, shadow = true) => { const m = new THREE.Mesh(geo, mat(k));
+    m.position.set(x * IN, z * IN, -y * IN); m.castShadow = shadow; m.receiveShadow = true; G.add(m); return m; };
+  const box = (x0, y0, x1, y1, z0, z1, k) =>
+    add(new THREE.BoxGeometry((x1 - x0) * IN, (z1 - z0) * IN, (y1 - y0) * IN), k, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  const leg = (x, y, z0, z1, rt = 1.1, rb = 0.55, k = 'leg') =>
+    add(new THREE.CylinderGeometry(rt * IN, rb * IN, (z1 - z0) * IN, 10), k, x, y, (z0 + z1) / 2);
+  const legs4 = (b, ins, z0, z1, rt, rb, k) => [[b[0] + ins, b[1] + ins], [b[2] - ins, b[1] + ins], [b[2] - ins, b[3] - ins],
+    [b[0] + ins, b[3] - ins]].forEach(([x, y]) => leg(x, y, z0, z1, rt, rb, k));
+  const ctr = b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
+  const rug = (b, pad) => box(b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad, 0.05, 0.45, 'rug');
+  const I = D.items || [], of = t => I.filter(i => i.t === t);
+  const inBed = b => of('bed').some(({b: B}) => b[0] >= B[0] - 1 && b[2] <= B[2] + 1 && b[1] >= B[1] - 1 && b[3] <= B[3] + 1);
+  const heads = of('headboard'), tables = of('table').filter(t => !inBed(t.b));     // (the plan's pillows aren't tables)
+  for (const {b} of of('bed')) {                                  // platform bed on tapered legs
+    const [cx, cy] = ctr(b);
+    const hb = heads.map(h => h.b).sort((p, q) => Math.hypot(...ctr(p).map((v, i) => v - [cx, cy][i])) -
+                                                  Math.hypot(...ctr(q).map((v, i) => v - [cx, cy][i])))[0];
+    rug(b, 20);
+    legs4(b, 4, 0, 7, 1.4, 0.7);
+    box(b[0], b[1], b[2], b[3], 7, 11, 'walnut');
+    box(b[0] + 1, b[1] + 1, b[2] - 1, b[3] - 1, 11, 20, 'linen');
+    const alongX = (b[2] - b[0]) > (b[3] - b[1]) || (hb && (hb[2] - hb[0]) < (hb[3] - hb[1]) && (b[2] - b[0]) > 50);
+    const hc = hb ? ctr(hb) : [b[0], cy];
+    if (Math.abs(hc[0] - cx) > Math.abs(hc[1] - cy)) {            // head toward the headboard (x)
+      const hx = hc[0] < cx ? b[0] : b[2], s = hc[0] < cx ? 1 : -1, L = b[2] - b[0];
+      const f0 = hx + s * L * 0.3, f1 = hx + s * L;
+      box(Math.min(f0, f1), b[1] + 0.5, Math.max(f0, f1), b[3] - 0.5, 20, 21.5, 'duvet');
+      const p0 = hx + s * 3, p1 = hx + s * 17, w = b[3] - b[1];
+      box(Math.min(p0, p1), b[1] + 3, Math.max(p0, p1), b[1] + w / 2 - 1, 20, 25, 'linen');
+      box(Math.min(p0, p1), b[1] + w / 2 + 1, Math.max(p0, p1), b[3] - 3, 20, 25, 'linen');
+    } else {
+      const hy = hc[1] < cy ? b[1] : b[3], s = hc[1] < cy ? 1 : -1, L = b[3] - b[1];
+      const f0 = hy + s * L * 0.3, f1 = hy + s * L;
+      box(b[0] + 0.5, Math.min(f0, f1), b[2] - 0.5, Math.max(f0, f1), 20, 21.5, 'duvet');
+      const p0 = hy + s * 3, p1 = hy + s * 17, w = b[2] - b[0];
+      box(b[0] + 3, Math.min(p0, p1), b[0] + w / 2 - 1, Math.max(p0, p1), 20, 25, 'linen');
+      box(b[0] + w / 2 + 1, Math.min(p0, p1), b[2] - 3, Math.max(p0, p1), 20, 25, 'linen');
+    }
+  }
+  for (const {b} of heads) box(b[0], b[1], b[2], b[3], 6, 40, 'walnut');            // walnut headboard panel
+  for (const {b} of of('nightstand').filter(n => !inBed(n.b))) {   // nightstand with a lamp (not the plan's pillows)
+    const [cx, cy] = ctr(b);
+    legs4(b, 2, 0, 9, 1.0, 0.5);
+    box(b[0] + 1, b[1] + 1, b[2] - 1, b[3] - 1, 9, 22, 'walnut');
+    leg(cx, cy, 22, 23, 3, 3, 'brass'); leg(cx, cy, 23, 35, 0.4, 0.4, 'brass');
+    leg(cx, cy, 35, 43, 4, 6, 'shade');
+  }
+  for (const {b} of of('coffee')) {                              // oval walnut coffee table
+    const [cx, cy] = ctr(b), m = add(new THREE.CylinderGeometry(1, 1, 1.6 * IN, 48), 'walnut', cx, cy, 15.2);
+    m.scale.set((b[2] - b[0]) / 2 * IN, 1, (b[3] - b[1]) / 2 * IN);
+    legs4(b, Math.min(b[2] - b[0], b[3] - b[1]) * 0.22, 0, 14.4, 0.9, 0.5);
+  }
+  for (const {b} of tables) {                                    // walnut dining table on tapered legs
+    rug(b, 26);
+    box(b[0], b[1], b[2], b[3], 28.5, 30, 'walnut');
+    legs4(b, 4, 0, 28.5, 1.4, 0.7);
+  }
+  let n = 0;
+  for (const {c: [x, y]} of of('chair')) {                       // molded shell chairs, backs away from the table
+    const t = tables.map(t => ctr(t.b)).sort((p, q) => Math.hypot(p[0] - x, p[1] - y) - Math.hypot(q[0] - x, q[1] - y))[0]
+              || [x + 1, y];
+    const k = n++ % 4 === 1 ? 'shell2' : 'shell', dx = t[0] - x, dy = t[1] - y, s = 8;
+    legs4([x - 6, y - 6, x + 6, y + 6], 0, 0, 16.5, 0.45, 0.45, 'leg');
+    box(x - s, y - s, x + s, y + s, 16.5, 18, k);
+    if (Math.abs(dx) > Math.abs(dy)) { const bx = dx > 0 ? x - s : x + s - 1.5; box(bx, y - s, bx + 1.5, y + s, 18, 31, k); }
+    else { const by = dy > 0 ? y - s : y + s - 1.5; box(x - s, by, x + s, by + 1.5, 18, 31, k); }
+  }
+  for (const {c: [x, y, r]} of of('stool')) {                    // counter stools, and a globe pendant over each
+    leg(x, y, 28, 30, r - 0.5, r - 0.5, 'leather');
+    for (const a of [0.8, 2.4, 3.9, 5.5]) leg(x + Math.cos(a) * 5, y + Math.sin(a) * 5, 0, 28, 0.45, 0.45, 'metal');
+    const px = x + 31;
+    leg(px, y, 72, 108, 0.15, 0.15, 'metal', false);
+    add(new THREE.SphereGeometry(6 * IN, 24, 16), 'globe', px, y, 66);
+  }
+  for (const {pts} of of('sofa')) {                              // the sectional: seat, back along the outer edges
+    const P = pts.slice(0, pts[0][0] === pts.at(-1)[0] && pts[0][1] === pts.at(-1)[1] ? -1 : undefined);
+    const inside = (x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+      const [xi, yi] = P[i], [xj, yj] = P[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+    const shape = new THREE.Shape(P.map(([x, y]) => new THREE.Vector2(x * IN, -y * IN)));
+    const seat = new THREE.ExtrudeGeometry(shape, {depth: 11 * IN, bevelEnabled: false}); seat.rotateX(Math.PI / 2);
+    const m = new THREE.Mesh(seat, mat('sofa')); m.position.y = 17 * IN; m.castShadow = m.receiveShadow = true; G.add(m);
+    const xs = P.map(p => p[0]), ys = P.map(p => p[1]);
+    const bb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    const outer = P.reduce((best, p) => (p[0] === bb[0] || p[0] === bb[2]) && (p[1] === bb[1] || p[1] === bb[3]) &&
+      !inside(p[0] + (p[0] === bb[0] ? 2 : -2), p[1] + (p[1] === bb[1] ? -2 : 2)) ? p : best, P[0]);
+    for (let i = 0; i < P.length; i++) {                           // the two edges meeting at the outer corner
+      const a = P[i], b = P[(i + 1) % P.length];
+      if (!((a[0] === outer[0] && a[1] === outer[1]) || (b[0] === outer[0] && b[1] === outer[1]))) continue;
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, horiz = a[1] === b[1];
+      const sgn = horiz ? (inside(mx, my + 3) ? 1 : -1) : (inside(mx + 3, my) ? 1 : -1);
+      if (horiz) box(Math.min(a[0], b[0]), Math.min(a[1], a[1] + sgn * 7), Math.max(a[0], b[0]), Math.max(a[1], a[1] + sgn * 7), 17, 31, 'sofa');
+      else box(Math.min(a[0], a[0] + sgn * 7), Math.min(a[1], b[1]), Math.max(a[0], a[0] + sgn * 7), Math.max(a[1], b[1]), 17, 31, 'sofa');
+    }
+    P.forEach(([x, y]) => leg(x + (x === bb[0] ? 3 : -3), y + (y === bb[1] ? 3 : -3), 0, 6, 0.8, 0.5, 'metal'));
+    for (const {b} of of('coffee')) rug(b, 30);
+  }
+  setTimeout(() => scene.traverse(o => {                           // no north arrow outside the windows
+    if (o.type === 'ArrowHelper' || (o.isSprite && !groups.labels.children.includes(o))) o.visible = false; }), 0);
+  const pmrem = new THREE.PMREMGenerator(renderer);              // soft reflections for wood, steel and quartz
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 }
 for (const [text,x,y,z] of D.labels) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 128;
@@ -674,6 +889,13 @@ roofChk.onchange = e => { groups.roof.visible = e.target.checked; syncCeil(); };
 // Outlines on every face: handy for reading the model, but they also draw the seams between wall
 // pieces, which a real stucco wall doesn't have. One shared material, so one switch hides them all.
 document.getElementById('edges').onchange = e => { EDGE.visible = e.target.checked; };
+const lookSel = document.getElementById('look'); lookSel.value = LOOK;
+lookSel.onchange = () => { const u = new URL(location.href);
+  if (lookSel.value === 'mcm') u.searchParams.set('look', 'mcm'); else u.searchParams.delete('look'); location.href = u.href; };
+if (LOOK === 'mcm') {                                            // the finished look: no CAD lines or grid
+  EDGE.visible = false; document.getElementById('edges').checked = false;
+  gridGroup.visible = false; document.getElementById('grid').checked = false;
+}
 if (location.hash.includes('smooth')) { EDGE.visible = false; document.getElementById('edges').checked = false; }
 if (D.roof_hidden && !location.hash.includes('roof')) {     // main model opens with the roof off (#roof shows it)
   groups.roof.visible = false; document.getElementById('roofvis').checked = false;
@@ -710,7 +932,7 @@ addEventListener('resize', ()=>{ camera.aspect = innerWidth/innerHeight; camera.
 def write_model(sc: Scene, out_dir: Path, meta: dict):
     out_dir.mkdir(parents=True, exist_ok=True)
     data = {"quads": sc.quads, "boxes": sc.boxes, "cyls": sc.cyls, "polys": sc.polys,
-            "tris": sc.tris, "mesh": sc.mesh, "mat": sc.mat, "labels": sc.labels, **meta, "roof_z": CEIL + 14.0}
+            "tris": sc.tris, "mesh": sc.mesh, "items": sc.items, "mat": sc.mat, "labels": sc.labels, **meta, "roof_z": CEIL + 14.0}
     (out_dir / "house.html").write_text(HTML.replace("__DATA__", json.dumps(data)))
     write_obj(sc, out_dir / "house.obj")
     print("walls", len(sc.quads["wall"]), "windows", len(sc.quads["glass"]),
