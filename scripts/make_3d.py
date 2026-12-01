@@ -73,6 +73,41 @@ def _texts(msp):
     return out
 
 
+def add_rugs(sc, S):
+    """Rugs for the midcentury look: under the dining table, the coffee table and each bed, a set margin out
+    from the piece but stopping 6" short of any wall (or the house's outer wall) in the way."""
+    from shapely.geometry import Point, box as sbox
+    walls = S.wall_geometry()
+    house = sbox(S.E_IN, S.N_IN, S.W_IN, S.S_IN)
+    blocked = lambda x, y: walls.contains(Point(x, y)) or not house.contains(Point(x, y))   # noqa: E731
+
+    def reach(b, side, pad):
+        """How far the rug can run out from side ('w'est +x, 'e'ast -x, 's'outh +y, 'n'orth -y) of box b."""
+        x0, y0, x1, y1 = b
+        dx, dy = {"w": (1, 0), "e": (-1, 0), "s": (0, 1), "n": (0, -1)}[side]
+        starts = ([(x1 if dx > 0 else x0, y0 + (y1 - y0) * f) for f in (0.05, 0.5, 0.95)] if dx else
+                  [(x0 + (x1 - x0) * f, y1 if dy > 0 else y0) for f in (0.05, 0.5, 0.95)])
+        best = pad
+        for sx, sy in starts:
+            d = 0.0
+            while d < pad + 6 and not blocked(sx + dx * d, sy + dy * d):
+                d += 2.0
+            best = min(best, max(0.0, d - 6.0))
+        return best
+
+    pads = {"table": 26.0, "coffee": 30.0, "bed": 20.0}
+    for it in list(sc.items):
+        pad = pads.get(it["t"])
+        if not pad:
+            continue
+        b = it["b"]
+        if it["t"] == "table" and any(o["t"] == "bed" and o["b"][0] - 1 <= b[0] and b[2] <= o["b"][2] + 1 and
+                                      o["b"][1] - 1 <= b[1] and b[3] <= o["b"][3] + 1 for o in sc.items):
+            continue                                             # the plan's pillows, not a table
+        sc.items.append({"t": "rug", "b": [b[0] - reach(b, "e", pad), b[1] - reach(b, "n", pad),
+                                          b[2] + reach(b, "w", pad), b[3] + reach(b, "s", pad)]})
+
+
 def build_schematic() -> Scene:
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -218,21 +253,26 @@ def build_schematic() -> Scene:
             if lab.split()[:1] == ["TV"]:                        # TVs: black glass, in both looks
                 sc.boxes["tv"].append([*b, *z])
                 continue
-            if lay == "A-FURN":                                  # furniture by type, for the midcentury look
+            if lay == "A-FURN" and lab and not lab.startswith("CL") and lab not in ("CLOSET", "LINEN", "HANG", "SHELVES"):
+                sc.boxes["builtin_plaster" if "HEARTH" in lab else "builtin"].append([*b, *z])   # built-ins: in both looks
+                continue
+            if lay == "A-FURN" and not lab:                      # loose furniture by type, for the midcentury look
                 kind = {(0, 18): "coffee", (0, 44): "headboard", (0, 30): "table"}.get(tuple(z))
                 if z == (0, 24):
                     kind = "nightstand" if max(w, h) <= 20 else "bed"
                 if kind:
                     sc.items.append({"t": kind, "b": list(b)})
-            if lay == "A-EQPM" and lab in ("FRIDGE", "WASHER", "DRYER", "HPWH", "DW") and max(w, h) <= 40:
-                sc.boxes["appliance"].append([*b, *z])
+            if lay == "A-EQPM" and lab in ("FRIDGE", "WASHER", "DRYER", "HPWH", "DW", "BEV") and max(w, h) <= 40:
+                if lab in ("DW", "BEV"):                         # under the counter, its front just proud of the
+                    z = (0, 34.5)                                # cabinets (no flicker against them)
+                sc.boxes["appliance"].append([b[0] - 0.5, b[1] - 0.5, b[2] + 0.5, b[3] + 0.5, *z])
                 continue
             if lay == "A-EQPM" and (lab == "WC" or lab.startswith("TUB ") or lab == "TUB"):
                 sc.boxes["porcelain"].append([*b, *z])
                 continue
             if lab == "RANGE" and abs(h - 36) < 2 and w < 26:      # the range: steel under a black glass top
-                sc.boxes["appliance"].append([*b, 0, 35])
-                sc.boxes["cooktop"].append([*b, 35, 36.2])
+                sc.boxes["appliance"].append([b[0] - 0.5, b[1], b[2], b[3], 0, 35])     # front 1/2" proud
+                sc.boxes["cooktop"].append([b[0] - 0.5, b[1], b[2], b[3], 35, 36.2])
                 continue
             if lab.startswith("CL") or lab in ("CLOSET", "LINEN", "HANG", "SHELVES"):
                 sc.boxes["closet"].append([*b, *z])
@@ -289,6 +329,12 @@ def build_schematic() -> Scene:
                                    x1 + (0.6 if dx == 0 else 0), y1 + (0.6 if dy == 0 else 0), 81.5, 82.7])
         sc.cyls["chrome"].append([hx, hy, 4.0, 80.0, 81.5])
 
+    add_rugs(sc, S)
+    inner = lambda a, o: a is not o and o[0] - 0.01 <= a[0] and a[2] <= o[2] + 0.01 and \
+        o[1] - 0.01 <= a[1] and a[3] <= o[3] + 0.01                                     # noqa: E731
+    for k in ("fixture", "counter"):                    # base cabinets hidden inside a bigger run of cabinets
+        keep = [a for a in sc.boxes[k] if not any(inner(a, o) and o[4:] == a[4:] for o in sc.boxes[k])]
+        sc.boxes[k] = keep                              # (the sink and trash in the peninsula): they only flicker
     sc.polys["ceiling"].append([footprint, CEIL, CEIL + 1])
     sc.meta = {"center": [(E_ + W_) / 2, (N_ + S_) / 2], "entry": [E_ + 40.0, N_ + 70.0],
                "grid": floor_grid(footprint, (S.E_IN, S.N_IN)),
@@ -439,7 +485,8 @@ const mat = k => new THREE.MeshStandardMaterial(Object.assign(
 const EDGE = new THREE.LineBasicMaterial({color:0x3a3d42});
 const EDGED = new Set(['wall', 'exterior', 'fence']);
 for (const [k, v] of Object.entries(D.mat || {})) M[k] = Object.assign({}, M[k] || {}, v);   // per-model colours
-const FURN = new Set(['fixture','furniture','counter','bed','chrome','appliance','porcelain','cooktop','tv']);
+const FURN = new Set(['fixture','furniture','counter','bed','chrome','appliance','porcelain','cooktop','tv','builtin']);
+for (const k of ['builtin', 'builtin_plaster']) M[k] = M[k] || Object.assign({}, M.furniture);
 M.tv = M.tv || {color:0x15171a, roughness:0.25, metalness:0.3};
 for (const k of ['appliance', 'porcelain']) M[k] = M[k] || {color:0xd9d4cc};
 M.cooktop = M.cooktop || {color:0x2a2a2a};
@@ -519,6 +566,8 @@ if (LOOK === 'mcm') {
     shell2: {color:0xc4622d, roughness:0.35}, leather: {color:0x6b3f22, roughness:0.6},
     shade: {color:0xf6efe0, emissive:0x5a4a2a, roughness:0.9}, globe: {color:0xfff8ec, emissive:0xb89a6a, roughness:0.6},
     rug: {color:0xffffff, map:TEX.rug, roughness:1.0},
+    builtin: {color:0xffffff, map:TEX.walnut, roughness:0.6},
+    builtin_plaster: {color:0xffffff, map:TEX.plaster, roughness:0.9},
   });
 }
 // plan (x west, y south, z up) in inches -> three (x = west, y = up, z = north).
@@ -603,12 +652,12 @@ if (LOOK === 'mcm') {                                        // period furniture
   const rug = (b, pad) => box(b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad, 0.05, 0.45, 'rug');
   const I = D.items || [], of = t => I.filter(i => i.t === t);
   const inBed = b => of('bed').some(({b: B}) => b[0] >= B[0] - 1 && b[2] <= B[2] + 1 && b[1] >= B[1] - 1 && b[3] <= B[3] + 1);
+  for (const {b} of of('rug')) box(b[0], b[1], b[2], b[3], 0.05, 0.45, 'rug');          // rugs, clear of walls
   const heads = of('headboard'), tables = of('table').filter(t => !inBed(t.b));     // (the plan's pillows aren't tables)
   for (const {b} of of('bed')) {                                  // platform bed on tapered legs
     const [cx, cy] = ctr(b);
     const hb = heads.map(h => h.b).sort((p, q) => Math.hypot(...ctr(p).map((v, i) => v - [cx, cy][i])) -
                                                   Math.hypot(...ctr(q).map((v, i) => v - [cx, cy][i])))[0];
-    rug(b, 20);
     legs4(b, 4, 0, 7, 1.4, 0.7);
     box(b[0], b[1], b[2], b[3], 7, 11, 'walnut');
     box(b[0] + 1, b[1] + 1, b[2] - 1, b[3] - 1, 11, 20, 'linen');
@@ -644,15 +693,16 @@ if (LOOK === 'mcm') {                                        // period furniture
     legs4(b, Math.min(b[2] - b[0], b[3] - b[1]) * 0.22, 0, 14.4, 0.9, 0.5);
   }
   for (const {b} of tables) {                                    // walnut dining table on tapered legs
-    rug(b, 26);
     box(b[0], b[1], b[2], b[3], 28.5, 30, 'walnut');
     legs4(b, 4, 0, 28.5, 1.4, 0.7);
   }
   let n = 0;
   for (const {c: [x, y]} of of('chair')) {                       // molded shell chairs, backs away from the table
-    const t = tables.map(t => ctr(t.b)).sort((p, q) => Math.hypot(p[0] - x, p[1] - y) - Math.hypot(q[0] - x, q[1] - y))[0]
-              || [x + 1, y];
-    const k = n++ % 4 === 1 ? 'shell2' : 'shell', dx = t[0] - x, dy = t[1] - y, s = 8;
+    const tb = tables.map(t => t.b).sort((p, q) => Math.hypot(ctr(p)[0] - x, ctr(p)[1] - y) -
+                                                    Math.hypot(ctr(q)[0] - x, ctr(q)[1] - y))[0] || [x + 1, y - 1, x + 2, y + 1];
+    const t = ctr(tb), k = n++ % 4 === 1 ? 'shell2' : 'shell', s = 8;
+    const side = x < tb[0] || x > tb[2];                         // along a long side: back away in x; at an end: in y
+    const dx = side ? t[0] - x : 0, dy = side ? 0 : t[1] - y;
     legs4([x - 6, y - 6, x + 6, y + 6], 0, 0, 16.5, 0.45, 0.45, 'leg');
     box(x - s, y - s, x + s, y + s, 16.5, 18, k);
     if (Math.abs(dx) > Math.abs(dy)) { const bx = dx > 0 ? x - s : x + s - 1.5; box(bx, y - s, bx + 1.5, y + s, 18, 31, k); }
@@ -675,8 +725,9 @@ if (LOOK === 'mcm') {                                        // period furniture
     const m = new THREE.Mesh(seat, mat('sofa')); m.position.y = 17 * IN; m.castShadow = m.receiveShadow = true; G.add(m);
     const xs = P.map(p => p[0]), ys = P.map(p => p[1]);
     const bb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-    const outer = P.reduce((best, p) => (p[0] === bb[0] || p[0] === bb[2]) && (p[1] === bb[1] || p[1] === bb[3]) &&
-      !inside(p[0] + (p[0] === bb[0] ? 2 : -2), p[1] + (p[1] === bb[1] ? -2 : 2)) ? p : best, P[0]);
+    const corners = [[bb[0], bb[1]], [bb[2], bb[1]], [bb[2], bb[3]], [bb[0], bb[3]]];   // the L's outer corner is
+    const notch = corners.find(c => !P.some(p => p[0] === c[0] && p[1] === c[1])) || corners[3];   // opposite its notch
+    const outer = [bb[0] + bb[2] - notch[0], bb[1] + bb[3] - notch[1]];
     for (let i = 0; i < P.length; i++) {                           // the two edges meeting at the outer corner
       const a = P[i], b = P[(i + 1) % P.length];
       if (!((a[0] === outer[0] && a[1] === outer[1]) || (b[0] === outer[0] && b[1] === outer[1]))) continue;
@@ -686,7 +737,6 @@ if (LOOK === 'mcm') {                                        // period furniture
       else box(Math.min(a[0], a[0] + sgn * 7), Math.min(a[1], b[1]), Math.max(a[0], a[0] + sgn * 7), Math.max(a[1], b[1]), 17, 31, 'sofa');
     }
     P.forEach(([x, y]) => leg(x + (x === bb[0] ? 3 : -3), y + (y === bb[1] ? 3 : -3), 0, 6, 0.8, 0.5, 'metal'));
-    for (const {b} of of('coffee')) rug(b, 30);
   }
   setTimeout(() => scene.traverse(o => {                           // no north arrow outside the windows
     if (o.type === 'ArrowHelper' || (o.isSprite && !groups.labels.children.includes(o))) o.visible = false; }), 0);

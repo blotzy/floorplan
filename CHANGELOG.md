@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **6:31 PM**: 3D model fixes: rugs computed from the plan and kept 6" clear of walls; no flicker in the kitchen (hidden duplicate cabinets removed, the range, dishwasher and drink fridge fronts 1/2" proud); built-ins (the hearth bench in plaster, others in walnut) shown in both looks; dining chairs face the table; the sectional has backs on both legs.
+
 - **6:24 PM**: 3D model: a Midcentury look (Look menu, or ?look=mcm): procedural white-oak plank floors, walnut cabinetry, white quartz counters, plaster walls, stainless appliances, white porcelain, soft reflections; period furniture built from the plan's pieces (platform beds with walnut headboards and nightstands with lamps, a teal sectional, an oval walnut coffee table, a walnut dining table with shell chairs, counter stools with globe pendants, geometric rugs). TVs drawn in black glass in both looks.
 
 - **6:10 PM**: 3D model: fences drawn as level-topped panels (about 6' each) stepping with the ground, and the grade at the house's front-west corner taken from the side yard, so the short fence piece at the house no longer slants.
