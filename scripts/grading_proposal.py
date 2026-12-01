@@ -132,10 +132,17 @@ def plan(fig):
     # yards at natural grade, drainage as C-3
     label(ax, (S.E + S.W) / 2 + 60, (S.S + LD) / 2 + 6, "REAR YARD  ·  FINE-GRADED SMOOTH (≈ 7 CY FILL, 3 CY CUT)", size=10,
           color=PROP, weight="bold")
-    label(ax, (S.W + L1) / 2, (S.N + S.S) / 2, "WEST\nYARD\n\nNATURAL\nGRADE,\nNO FILL", size=9, color=PROP,
-          weight="bold")
-    for (xa, ya), (xb, yb) in ((((S.E + S.W) / 2 - 160, S.S + 12), ((S.E + S.W) / 2 - 160, S.S + 70)),
-                               (((S.W + L1) / 2, S.S - 40), ((S.W + L1) / 2, S.S + 40))):
+    wx = (S.W + L1) / 2
+    label(ax, wx, (S.N + S.S) / 2 + 30, "WEST\nYARD", size=9.5, color=PROP, weight="bold")
+    label(ax, wx, (S.N + S.S) / 2 - 40, "fine-graded\nsmooth, ≈ 6-7%\nto the rear;\n5% away from\nthe house to\na center swale", size=7,
+          color=PROP)
+    ax.plot([wx + 8, wx + 8], [S.N + 20, S.S - 6], color=PROP, lw=1.0, ls=(0, (6, 3)), zorder=6)   # the swale
+    ax.annotate("", (wx + 8, S.S + 30), (wx + 8, S.S - 10), arrowprops=dict(arrowstyle="-|>", color=PROP, lw=1.2), zorder=6)
+    ax.plot([S.W, S.W + 20], [S.N, S.N], color=INK, lw=1.4, zorder=6)                                # fence and gate
+    ax.plot([S.W + 68, L1], [S.N, S.N], color=INK, lw=1.4, zorder=6)
+    ax.add_patch(Rectangle((S.W + 20, S.N - 10), 48, 20, fc=PROP, ec="none", alpha=0.35, zorder=5))
+    label(ax, S.W + 44, S.N - 22, "4' GATE, LEVEL PAD", size=6.5, color=PROP)
+    for (xa, ya), (xb, yb) in ((((S.E + S.W) / 2 - 160, S.S + 12), ((S.E + S.W) / 2 - 160, S.S + 70)),):
         ax.annotate("", (xb, yb), (xa, ya), arrowprops=dict(arrowstyle="-|>", color=PROP, lw=1.4), zorder=6)
     label(ax, (S.E + S.W) / 2 - 150, S.S + 40, "drains to the rear\ndrain line (C-3)", size=7, color=PROP, ha="left")
     # what goes away
@@ -145,7 +152,7 @@ def plan(fig):
           weight="bold", rotation=90, ha="left")
     label(ax, (S.E + L1) / 2, LD + 22, "C-4 PROPERTY-LINE WALL  ·  NOT NEEDED", size=8.5, color=RED, weight="bold")
     # existing grades
-    for x, y, d in ((S.E, S.N, (-12, -16, "right")), (S.W, S.N, (10, -16, "left")), (S.W, S.S, (10, 12, "left")),
+    for x, y, d in ((S.E, S.N, (-12, -16, "right")), (S.W, S.N, (-12, -16, "right")), (S.W, S.S, (10, 12, "left")),
                     (S.E, S.S, (-12, 12, "right")), (L1, 0, (-12, 12, "right")), (WALL_X, LD, (10, -14, "left"))):
         spot(ax, x, y, z(x, y), dx=d[0], dy=d[1], ha=d[2])
     # section cuts
@@ -289,7 +296,10 @@ def table(fig):
              "   smooth slope west, ≈ 7% then ≈ 4%):\n"
              "   under 30\", so\n"
              "   no guard; 3 steps down at the house corner\n"
-             "   (3 risers max., no handrail).\n\n"
+             "   (3 risers max., no handrail). The west side yard\n"
+             "   is fine-graded too: a steady slope to the rear,\n"
+             "   5% away from the house to a center swale, and\n"
+             "   a level pad at its gate.\n\n"
              "4. The house's perimeter footings deepen into stem\n"
              "   walls that hold the pad, deepest at the rear west\n"
              "   corner (≈ 5-6' exposed; finish it, e.g. stucco).\n"

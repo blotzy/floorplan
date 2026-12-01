@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **4:07 PM**: Grading proposal: the west side yard fine-graded smooth (a steady 6-7% to the rear, 5% away from the house into a center swale, a level pad at the gate), with its fence and gate shown. Docs/03 to match.
+
 - **4:04 PM**: Grading proposal: the whole rear yard fine-graded to a smooth slope west (≈7% for 30' from the courtyard wall, then ≈4% along the natural trend; ≈7 CY fill, 3 CY cut), smoothing out the old terraces and bumps. Docs/03 to match.
 
 - **4:02 PM**: Grading proposal: the rear-yard fill at the courtyard wall evened out over 30' (from 10'), for a steady slope west (≈5-9 CY); totals ≈290-315 CY. Docs/03 to match.
