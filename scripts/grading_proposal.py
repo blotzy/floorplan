@@ -30,7 +30,7 @@ from matplotlib.patches import Polygon as MPoly, Rectangle  # noqa: E402
 OUT = S.RENDERS / "civil"
 W_IN, H_IN, INK, RED = P.W_IN, P.H_IN, P.INK, P.RED
 DATE = "November 30, 2026"
-FFE = 1435.50                                   # per the civil set (C-3)
+FFE = P.CIVIL_FFE                               # per the civil set (C-3)
 TERRACE = 1435.0                                # courtyard terrace, about 6" under the floor
 EWALL, BENCH = 8.0, (8.0, 28.0)                 # the civil set's east-line retaining wall (8" thick, inside the line)
                                                 # and a built-in 18" bench against it (x offsets from the line)

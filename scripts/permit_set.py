@@ -281,16 +281,24 @@ def survey():
                    else [to_lot(q[0], q[1]) for q in e.get_points("xy")])
             kind = "chimney" if "chimney" in lay else ("line" if max(q[0] for q in pts) < 20 else "old")
             walls.append((kind, pts))
-    _SURF.update(shots=shots, z=z, utils=utils, grid=(xs, ys, zs, interp), walls=walls)
+    old_drive = []                                                       # the old driveway and its street approach
+    for e in O.of(msp, "HATCH"):
+        if "conc hatch" in e.dxf.layer:
+            for p in e.paths:
+                v = list(getattr(p, "vertices", [])) or [ed.start for ed in getattr(p, "edges", [])]
+                pts = [to_lot(q[0], q[1]) for q in v]
+                if pts and min(q[1] for q in pts) < 0:
+                    old_drive = pts
+    _SURF.update(shots=shots, z=z, utils=utils, grid=(xs, ys, zs, interp), walls=walls, old_drive=old_drive)
     return shots, z, utils
 
 
+CIVIL_FFE = 1435.50                     # finished floor elevation per the engineer's civil set (C-3)
+
+
 def ff_elev():
-    """Assumed finished floor elevation (ft): 6" above the highest existing grade at the house walls."""
-    _, z, _ = survey()
-    pts = [(x, y) for x in range(int(S.E), int(S.W) + 1, 24) for y in (S.N, S.S)]
-    pts += [(x, y) for y in range(int(S.N), int(S.S) + 1, 24) for x in (S.E, S.W)]
-    return round(max(z(x, y) for x, y in pts) + 0.5, 1)
+    """Finished floor elevation (ft), per the civil set."""
+    return CIVIL_FFE
 
 
 def contours(ax, x0, y0, x1, y1, color="#9a7b4f"):
@@ -308,6 +316,12 @@ def contours(ax, x0, y0, x1, y1, color="#9a7b4f"):
 
 # ---- A-1 site plan ---------------------------------------------------------------------------
 def site_plan(pdf):
+    fig, _ = site_plan_fig()
+    pdf.savefig(fig); Z.save_png(fig, OUT / "A-1-site-plan.png", dpi=80); plt.close(fig)
+
+
+def site_plan_fig():
+    """Sheet A-1 as (figure, plan axes); the parkway trees packet reuses it."""
     from matplotlib.patches import FancyArrow
     fig = sheet("A-1", "SITE PLAN")
     x0, y0, x1, y1 = S.LOT_X0 - 60, -350, S.LOT_X0 + S.LOT_W + 70, S.LOT_D + 60
@@ -330,7 +344,7 @@ def site_plan(pdf):
     # house, porch, carport, eaves
     ax.add_patch(MPoly(Z.FOOT, closed=True, fc="#cfcfcf", ec=INK, lw=1.4, hatch="////"))
     ax.text((S.E + S.W) / 2, (S.N + S.S) / 2, "NEW 1-STORY RESIDENCE\n" + f"{Z.HOUSE:,.0f} SQ FT\n"
-            f"FF {ff_elev():.1f}' (ASSUMED, PER CIVIL)", ha="center", va="center", fontsize=8, weight="bold",
+            f"FF {ff_elev():.2f}' (PER CIVIL, C-3)", ha="center", va="center", fontsize=8, weight="bold",
             bbox=dict(fc="white", ec="none", pad=1.5))
     ax.add_patch(Rectangle((S.E - X.EAVE, S.N - X.EAVE), S.W - S.E + 2 * X.EAVE, S.S - S.N + X.EAVE + X.EAVE_REAR,
                            fill=False, ec=INK, lw=0.6, ls="--"))
@@ -380,6 +394,18 @@ def site_plan(pdf):
     Z.dim(ax, (S.CARPORT[2] - 30, by0), (S.CARPORT[2] - 30, by1), f"BACKUP SPACE\n{ftin(by1 - by0)} TO PAVEMENT",
           fs=5.5, rot=90)
     # hardscape
+    survey()
+    od = _SURF["old_drive"]                                             # the old driveway (survey): removed
+    if od:
+        ax.add_patch(MPoly(od, closed=True, fc="#f6dcd8", ec="#b03a2e", lw=0.9, ls="--", hatch="xx", alpha=0.5,
+                           zorder=1))
+        ex = [q[0] for q in od if q[1] < S.EDGE_OF_PAVEMENT + 10]
+        a0, a1 = min(ex), max(ex)
+        ax.text(max(q[0] for q in od) + 8, 150, "EXIST. DRIVEWAY (SURVEY)\nTO BE REMOVED", fontsize=5,
+                color="#b03a2e", va="center", bbox=dict(fc="white", ec="none", pad=0.8, alpha=0.9), zorder=6)
+        Z.dim(ax, (a0, S.EDGE_OF_PAVEMENT - 10), (a1, S.EDGE_OF_PAVEMENT - 10),
+              f"EXIST. APPROACH ~{ftin(round(a1 - a0))}: CLOSED,\nPARKWAY RESTORED (COUNTY PERMIT)", fs=5,
+              off=(0, -24))
     ax.add_patch(MPoly(S.driveway_outline(), closed=True, fc="#f3f3f3", ec=INK, lw=0.8))
     ax.text((S.CARPORT[0] + S.CARPORT[2]) / 2, 120, "NEW DRIVEWAY", ha="center", fontsize=6.5)
     e0, e1, e2, e3 = S.ENTRY_COURT
@@ -393,7 +419,8 @@ def site_plan(pdf):
     ax.plot([x0, x1], [cl, cl], color=INK, lw=0.8, ls=(0, (12, 4, 2, 4)))
     ax.text(L[0] + 40, cl + 5, "CENTERLINE OF LAUREL DRIVE", fontsize=5.5, va="bottom")
     Z.dim(ax, (1395, cl), (1395, 0), "25'-0\"\n(PL TO CL)", fs=6, rot=90)
-    hy = -55.0                                                          # nearest public fire hydrant, off-sheet east
+    hy = -268.0                                                         # nearest public fire hydrant, off-sheet east
+                                                                        # (pointer in the street, clear of the parkway)
     ax.add_artist(FancyArrow(415, hy, x0 + 8 - 415, 0, width=1.0, head_width=10, head_length=14, color=RED,
                              length_includes_head=True, zorder=5))
     ax.text(422, hy, "NEAREST PUBLIC FIRE HYDRANT (EXIST.): ±214' EAST OF THE EAST\n"
@@ -486,7 +513,7 @@ def site_plan(pdf):
              "   sewer and water); no oak trees on the site.\n"
              "13. Fences: new 6' fences and gates as shown;\n   existing property-line fences and walls to remain.")
     fig.text(25.9 / W_IN, (y - 0.3) / H_IN, notes, fontsize=8, va="top", linespacing=1.35)
-    pdf.savefig(fig); Z.save_png(fig, OUT / "A-1-site-plan.png", dpi=80); plt.close(fig)
+    return fig, ax
 
 
 # ---- A-3 roof plan ---------------------------------------------------------------------------
@@ -797,8 +824,8 @@ def elevations(pdf):
     fence_detail(fig, 25.6, 2.2)
     fig.text(26.0 / W_IN, 22.9 / H_IN, MATERIALS, fontsize=8.5, va="top", linespacing=1.35)
     under = X.shed_vault_under(2 / 12)
-    fig.text(26.0 / W_IN, 17.4 / H_IN, f"Heights are above finished floor (0'-0\").\nAssumed finished floor: {ff:.1f}' "
-             "(6\" above the\nhighest existing grade at the walls).\nScale: 3/16\" = 1'-0\"\n\n"
+    fig.text(26.0 / W_IN, 17.4 / H_IN, f"Heights are above finished floor (0'-0\").\nFinished floor: {ff:.2f}' "
+             "(per the civil set, C-3).\nScale: 3/16\" = 1'-0\"\n\n"
              "CEILING HEIGHTS\n"
              "Flat ceilings 9'-0\" (bedroom wing, baths, hall,\nlaundry, pantry, reading nook, foyer); porch 9'-0\".\n"
              f"Great room (lounge, dining, kitchen) vaulted\nunder the roof, from about {ftin(under(S.S_IN))} at the rear\n"

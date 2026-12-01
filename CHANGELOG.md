@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 1, 2026
+
+- **11:14 AM**: Site plan A-1 shows the old driveway and its street approach from the survey (about 14'-5" wide at the street), to be removed, the approach closed and the parkway restored under the County permit; the hydrant pointer moved into the street to clear it. The finished floor on A-1, A-4 and A-5 is the civil set's 1435.50 (it was an estimate from the survey). Parkway trees packet rebuilt from the current A-1 (detail and full sheet; photos unchanged).
+
 ## Nov 30, 2026
 
 - **8:58 PM**: Reading nook window: the emergency escape note dropped (the primary bedroom's south window is its escape window); it stays a crank casement.
