@@ -253,6 +253,9 @@ def build_schematic() -> Scene:
             if lab.split()[:1] == ["TV"]:                        # TVs: black glass, in both looks
                 sc.boxes["tv"].append([*b, *z])
                 continue
+            if lay == "A-FURN" and lab in ("COUNTER", "FOLDING COUNTER"):      # laundry counters: cabinets under a top
+                sc.boxes["fixture"].append([*b, 0, 34.5]); sc.boxes["counter"].append([*b, 34.5, 36])
+                continue
             if lay == "A-FURN" and lab and not lab.startswith("CL") and lab not in ("CLOSET", "LINEN", "HANG", "SHELVES"):
                 sc.boxes["builtin_plaster" if "HEARTH" in lab else "builtin"].append([*b, *z])   # built-ins: in both looks
                 continue
@@ -266,6 +269,9 @@ def build_schematic() -> Scene:
                 if lab in ("DW", "BEV"):                         # under the counter, its front just proud of the
                     z = (0, 34.5)                                # cabinets (no flicker against them)
                 sc.boxes["appliance"].append([b[0] - 0.5, b[1] - 0.5, b[2] + 0.5, b[3] + 0.5, *z])
+                continue
+            if lay == "A-EQPM" and lab == "PANEL":                 # the electrical panel: painted steel
+                sc.boxes["appliance"].append([*b, *z])
                 continue
             if lay == "A-EQPM" and (lab == "WC" or lab.startswith("TUB ") or lab == "TUB"):
                 sc.boxes["porcelain"].append([*b, *z])

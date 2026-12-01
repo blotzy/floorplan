@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **6:46 PM**: 3D model: the laundry counters drawn as base cabinets under a countertop (the sink counter had shown as a table), and the electrical panel in steel.
+
 - **6:42 PM**: Laundry: folding counter by the door, then the dryer and washer (closer to the hall), then a counter with the utility sink (and the robot vacuum bay) up to the rear shelves; the subpanel moved across from the washer, between the door's swing and the mech closet's bifold, with its switch beside it; washer and dryer no deeper than about 35" (shopping list) for the panel's clear space; washer box in a different stud bay from the common bath's shower valve.
 
 - **6:31 PM**: 3D model fixes: rugs computed from the plan and kept 6" clear of walls; no flicker in the kitchen (hidden duplicate cabinets removed, the range, dishwasher and drink fridge fronts 1/2" proud); built-ins (the hearth bench in plaster, others in walnut) shown in both looks; dining chairs face the table; the sectional has backs on both legs.
