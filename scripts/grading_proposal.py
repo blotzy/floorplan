@@ -98,7 +98,8 @@ def plan(fig):
     ax = P.scaled_axes(fig, 0.9, 9.0, x0, y0, x1, y1, scale=3 / 16)
     contours(ax, x0, y0, x1, y1)
     ax.add_patch(Rectangle((L0, 0), S.LOT_W, LD, fill=False, ec=INK, lw=1.6, ls="-.", zorder=2))
-    label(ax, (L0 + L1) / 2, -30, "FRONT LOT LINE  (LAUREL DRIVE BEYOND)", size=8)
+    label(ax, (L0 + L1) / 2, -30, "FRONT LOT LINE  (LAUREL DRIVE BEYOND; THE PARKWAY GRADED SMOOTH TO THE STREET EDGE, "
+          "PER PUBLIC WORKS' PARKWAY SHEET)", size=8)
     # courtyard terrace, house pad, carport
     ax.add_patch(Rectangle((COURT[0], COURT[1]), COURT[2] - COURT[0], COURT[3] - COURT[1],
                            fc=PROP, ec="none", alpha=0.13, zorder=2))
@@ -109,8 +110,12 @@ def plan(fig):
                            lw=0.8, alpha=0.75, zorder=5))
     label(ax, L0 + SEAT[1] + 10, (COURT[1] + LD) / 2 - 40, "SEAT WALL ≈ 18\" (planter behind\nwhere the ground is higher)",
           size=7.5, color=PROP, weight="bold", rotation=90)
-    label(ax, (S.E + S.W) / 2, S.N - 60, "FRONT YARD AS C-3: ≈ 1435.0 AT THE HOUSE, FALLING 6-9% TO THE STREET\n"
-          "(the existing yard slopes toward the house)  ·  ≈ 40-60 CY", size=8.5, color=PROP, weight="bold")
+    label(ax, (S.E + S.W) / 2, S.N - 70, "FRONT YARD AS C-3: ≈ 1435.0 AT THE HOUSE (AND AT THE ENTRY COURT'S SEAT WALL),\n"
+          "FALLING UP TO 7.5% TO THE STREET, NEVER MORE THAN ≈ 6\" BELOW THE EXISTING GROUND  ·  ≈ 40-60 CY\n"
+          "EASING DOWN TO THE WEST FENCE LINE (≈ 1432.1) OVER THE LAST 20' OF THE FACADE", size=8, color=PROP,
+          weight="bold")
+    label(ax, (S.CARPORT[0] + L0) / 2, 150, "BIN STRIP: GRADED WITH\nTHE DRIVEWAY AND CARPORT", size=6.5, color=PROP,
+          rotation=90)
     ax.add_patch(MPoly(Z.FOOT, closed=True, fc=FILL, ec=INK, lw=1.8, zorder=3))
     label(ax, (S.E + S.W) / 2, (S.N + S.S) / 2 + 22, "HOUSE PAD", size=14, weight="bold")
     label(ax, (S.E + S.W) / 2, (S.N + S.S) / 2 - 18, f"engineered fill  ·  FFE {FFE:.2f}  ·  ≈ 215 CY",
@@ -233,13 +238,15 @@ def section(fig, z, left, bottom, a0, a1, at, axis, title, house=None, terrace=N
         label(ax, h1 + 14, zz(h1) + 2.6, "stem wall holds\nthe pad", size=7, ha="left")
         prop[m] = np.nan
         fm = (s >= lot0) & (s < h0)                                      # front: as the civil set, about 1435.0
-        prop[fm] = np.maximum(eg[fm], FRONT - 0.075 * (h0 - s[fm]) / 12)  # at the wall, 6-9% to the street
-        label(ax, h0 - 70, FFE + 1.3, "FRONT YARD AS C-3:\n≈ 1435.0 AT THE HOUSE,\n6-9% TO THE STREET", size=7,
+        civ_front = np.maximum(eg[fm], FRONT - 0.075 * (h0 - s[fm]) / 12)  # the civil set's front yard
+        import site_grade as G                                             # the proposal's, as the 3D model: eased
+        prop[fm] = [G.fg(at, v) for v in s[fm]]                            # down toward the west fence line here
+        label(ax, h0 - 70, FFE + 1.5, "FRONT YARD EASED DOWN\nTOWARD THE WEST FENCE\nLINE AT THIS END", size=7,
               color=PROP)
         label(ax, (h1 + lot1) / 2 + 20, zz((h1 + lot1) / 2) - 1.1, "REAR YARD AT\nNATURAL GRADE", size=7, color=PROP)
     ax.plot(s, prop, color=PROP, lw=2.2)
-    if house:                                                             # the front yard is the same in both
-        ax.plot(s[fm], prop[fm], color=RED, lw=1.8, ls=(0, (5, 3)))
+    if house:                                                             # the civil set's front yard
+        ax.plot(s[fm], civ_front, color=RED, lw=1.8, ls=(0, (5, 3)))
     for lv in range(int(lo) + 1, int(hi) + 1, 2):
         ax.plot([a0, a0 + 8], [lv, lv], color=INK, lw=0.6)
         ax.text(a0 - 4, lv, f"{lv}", fontsize=7, ha="right", va="center")
@@ -255,7 +262,7 @@ def table(fig):
     rows = [("", "Civil set (C-3/C-4)", "Proposal"),
             ("Under the house", "≈ 215 CY", "≈ 215 CY (same pad)"),
             ("Carport, driveway", "(in the 306 below)", "≈ 25-30 CY"),
-            ("Front yard", "≈ 2' up at the house", "same (≈ 40-60 CY)"),
+            ("Front yard", "≈ 2' up at the house", "as C-3, eased at west end"),
             ("Side and rear yards", "raised to ≈ 1435", "none (natural grade)"),
             ("Courtyard", "raised to ≈ 1435", "level; cut = fill"),
             ("Fill outside the house", "≈ 306 CY", "≈ 75-100 CY"),
@@ -275,33 +282,36 @@ def table(fig):
         fig.text(XC / W_IN, y / H_IN, c, color=PROP if i else INK, **kw)
         y -= 0.3
     notes = ("NOTES\n\n"
-             "1. Keeps the civil set's floor level, front yard,\n"
-             "   driveway and drainage; changes only the side and\n"
-             "   rear yards and the courtyard.\n\n"
+             "1. Keeps the civil set's floor level, front yard\n"
+             "   (see note 2), driveway and drainage; changes only\n"
+             "   the side and rear yards and the courtyard.\n\n"
              "2. Fill under the house, the carport and driveway\n"
-             "   (for a step-free entry) and the front yard, all as\n"
-             "   the civil set. The rear and west yards stay near\n"
-             "   natural grade: no retaining walls along the\n"
-             "   west or rear lines.\n\n"
+             "   (for a step-free entry; the bin strip graded with\n"
+             "   them) and the front yard as the civil set, except:\n"
+             "   it starts at the entry court's seat wall in front of\n"
+             "   the court, cuts no deeper than about 6\" below the\n"
+             "   existing ground near the street, and eases down\n"
+             "   to the west fence line over the last 20' of the\n"
+             "   facade (≈ 2.5-3' of foundation at that corner).\n"
+             "   The rear and west yards stay near natural grade:\n"
+             "   no retaining walls along the west or rear lines.\n\n"
              "3. The courtyard (the lot's high corner) becomes a\n"
-             "   level terrace at about 1435.0 (1-2% to a drain,\n"
-             "   away from the house): its high strip along the\n"
-             "   east line is cut and the cut fills its low spot by\n"
-             "   the house, so it balances; an 18\" seat wall along\n"
-             "   the east fence (a planter behind it where the\n"
-             "   ground is higher). It's held by one\n"
-             "   low wall on the house's east wall line, from\n"
-             "   the house corner to the rear fence, about 2'\n"
-             "   exposed (the rear yard at its base raised about\n"
-             "   1', then the whole rear yard fine-graded to a\n"
-             "   smooth slope west, ≈ 7% then ≈ 4%):\n"
-             "   under 30\", so\n"
-             "   no guard; 3 steps down about 3'-6\" off the house\n"
-             "   wall (clear of the corner downspout)\n"
-             "   (3 risers max., no handrail). The west side yard\n"
-             "   is fine-graded too: its fence and gate on a level\n"
-             "   line (≈ 1432.1) that the front yard rises from at\n"
-             "   2.5%; behind it a steady ≈ 10% to the rear, 5%\n"
+             "   level terrace at about 1435.0, falling 1-2% to a\n"
+             "   drain away from the house. Its high strip along the\n"
+             "   east line fills its low spot by the house, so it\n"
+             "   balances. An 18\" seat wall runs along the east\n"
+             "   fence (a planter behind it where the ground is\n"
+             "   higher). One low wall on the house's east wall\n"
+             "   line, house corner to rear fence, holds it, about\n"
+             "   2' exposed: the rear yard at its base is raised\n"
+             "   about 1', so the drop stays under 30\" (no guard).\n"
+             "   3 steps down (no handrail), about 3'-6\" off the\n"
+             "   house wall, clear of the corner downspout.\n"
+             "   The rear yard is fine-graded to a smooth slope\n"
+             "   west (about 7% for 30', then about 4%). The west\n"
+             "   side yard's fence and gate sit on a level line\n"
+             "   (about 1432.1) that the front yard rises from at\n"
+             "   2.5%; behind it, a steady 10% to the rear, 5%\n"
              "   away from the house to a center swale.\n\n"
              "4. The house's perimeter footings deepen into stem\n"
              "   walls that hold the pad, deepest at the rear west\n"

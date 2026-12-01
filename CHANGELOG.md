@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **4:36 PM**: Grading proposal brought in line with the 3D model: Section A's front yard eased down toward the west fence line, the front-yard details (from the entry court's seat wall, no deeper than about 6" below existing, the 20' ease at the west end), the bin strip graded with the driveway, and the parkway graded smooth (per Public Works); notes 1-3 rewritten.
+
 - **4:34 PM**: Grading: the west fence and gate on a level line (about 1432.1) with the front yard rising 2.5% from it to the street, so the fence no longer sits in a dip; the west side yard then about 10% to the rear; the bin strip beside the carport graded with the driveway and carport; the whole parkway graded smooth to the street edge (no mound at the northeast corner). Grading proposal, docs/03 and the 3D model to match.
 
 - **4:31 PM**: 3D model grade: the entry court at the porch's level, the front yard starting at about 1435.0 at its seat wall and the house wall and falling up to 7.5% toward the street without cutting more than 6" below the existing ground (no low spots by the driveway), easing to the west yard over the last 20' of the façade.
