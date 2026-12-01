@@ -38,7 +38,8 @@
 **Outlet locations** (standard outlets, no dedicated circuit needed)
 
 - In the mechanical closet, for the tankless RO filter.
-- Robot vacuum dock, in the laundry counter's floor-level bay beside the utility sink.
+- Robot vacuum dock, in the storage room off the laundry, low on its wall shared with the common bath.
+- Chest freezer in the laundry by the door: an outlet on its own 20A circuit (not shared, so a tripped breaker elsewhere can't spoil it), behind the freezer.
 - GFCI outlet beside each toilet in all three baths, for bidet seats.
 - Inside the pantry.
 - On the peninsula, under the countertop or on the end panel (code-required).

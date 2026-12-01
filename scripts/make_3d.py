@@ -270,6 +270,12 @@ def build_schematic() -> Scene:
                     z = (0, 34.5)                                # cabinets (no flicker against them)
                 sc.boxes["appliance"].append([b[0] - 0.5, b[1] - 0.5, b[2] + 0.5, b[3] + 0.5, *z])
                 continue
+            if lay == "A-EQPM" and lab == "CHEST FREEZER":         # chest freezer on a plinth, its lid at 36"
+                sc.boxes["fixture"].append([*b, 0, 2.5]); sc.boxes["porcelain"].append([*b, 2.5, 36])
+                continue
+            if lay == "A-EQPM" and lab == "ROBOT DOCK":
+                sc.boxes["appliance"].append([*b, 0, 16])
+                continue
             if lay == "A-EQPM" and lab == "PANEL":                 # the electrical panel: painted steel
                 sc.boxes["appliance"].append([*b, *z])
                 continue

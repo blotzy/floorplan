@@ -66,6 +66,7 @@
 - [ ] Heat pump system first, then its thermostats (below).
 
 *Before rough plumbing*
+- [ ] Chest freezer: about 5 cu ft, no wider than about 29" and 22" deep, about 33"-34" tall (on a 2"-3" plinth to meet the 36" counters); check its side and back clearances for ventilation. A removable bamboo or butcher-block board on the lid for folding.
 - [ ] Washer and dryer: front-loaders on pedestals, no deeper than about 35" including doors and hoses (keeps the panel's 36" of clear working space across the galley); washer door hinged on the left.
 - [ ] Floor boxes (2: the lounge sectional's floating end, the dining table): pour-in-place, listed for floors, with their covers; lock the furniture layout and mark their locations before the slab pour.
 - [ ] Primary shower: two thermostatic valves with diverters (the rough-in valve bodies), choosing the trim line with them.
@@ -121,7 +122,7 @@
 - [ ] Plumber: check the owner's side of the water service line (meter to house) for fire or debris-removal damage (pressure test, inspect where exposed); replace it if needed, at least 1" for the sprinklers. Do it with the sewer camera inspection.
 - [ ] Sprinkler designer: place the heads clear of the ceiling fans in the primary bedroom, guest bedroom and office (or confirm the fans meet the code's open-fan exception), and cover the reading nook.
 - [ ] Common bath toilet: up to about 32" deep keeps the code's 24" clear in front (the room is 4'-8" wide; a typical 28"-30" elongated toilet leaves 26"-28"). A wall-hung toilet (in-wall carrier in the 2x6 plumbing wall, laid out with the primary bath's toilet on the other side; decide before rough-in) would leave about 34"-35".
-- [ ] Plumber: confirm the robot vacuum dock's drain connection into the laundry sink's trapped drain.
+- [ ] Plumber: confirm the robot vacuum dock's supply and trapped drain in the storage room, off the laundry sink's lines.
 - [ ] Energy consultant: glazing is about 430 sq ft (about 19.3% of the floor area), just under the prescriptive 20%, with little margin; confirm the path (prescriptive or performance) and the front door's glass lite (see [Title 24 inputs](14-title24-inputs.md)).
 - [ ] HVAC and energy consultant: an ERV instead of the continuous exhaust fan (about $4,000–7,000 more installed): fresh air through a MERV 13 filter on smoke days and some heat and humidity recovery. What does it earn in the Title 24 run?
 - [ ] HVAC: Manual J load calculation and Manual D duct design to size the main system and the primary suite's ducted unit, and confirm one multi-zone outdoor unit can drive both (a full-size ducted air handler plus a slim ducted unit); otherwise a second small outdoor unit. Quote the fallback too (one variable-speed system, two zones: day / primary suite). Whatever is chosen must meet or beat the Title 24 model (SEER2 14.3, EER2 10.5, HSPF2 7.5; 36,000 Btu/h at 47°F and 22,000 at 17°F; ducts in the sealed attic), or the CF1R is re-run before install.
