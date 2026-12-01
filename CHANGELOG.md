@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **5:01 PM**: Grading proposal sheet GP-2: a key plan and sections C (north-south through the driveway, carport and courtyard), D (east-west across the front yard and entry court) and E (east-west through the carport and house), with the existing east-line wall; cut lines C-E marked on GP-1. The carport slab slopes 2% down to the channel drain (as C-3) in the sections and the 3D model.
+
 - **4:56 PM**: Grading fix: at the west end of the façade the front yard follows the existing ground (no more than 6" below it) instead of a flat cut, and Section A uses the same grade through the parkway, removing the false step at the front lot line. 3D model rebuilt.
 
 - **4:47 PM**: Courtyard: the civil set's east-line retaining wall kept (about 3.5', 2.5' at the rear corner; it holds the neighbour's higher yard), with a built-in 18" bench against its face, replacing the freestanding seat wall. Grading proposal, docs/03 and the 3D model to match.

@@ -36,6 +36,11 @@ EWALL, BENCH = 8.0, (8.0, 28.0)                 # the civil set's east-line reta
                                                 # and a built-in 18" bench against it (x offsets from the line)
 
 
+CUT_C = (S.CARPORT[0] + S.CARPORT[2]) / 2       # GP-2 sections: C north-south through the driveway, carport and
+CUT_D = 200.0                                    # courtyard; D east-west across the front yard and entry court;
+CUT_E = (S.CARPORT[1] + S.CARPORT[3]) / 2        # E east-west through the carport and the house
+
+
 def east_tw(y):
     """Top of the east-line wall (C-3): about 1438.5 beside the courtyard, 1437.5 at the rear corner."""
     return 1438.5 if y <= S.S else 1438.5 - (y - S.S) / (LD - S.S)
@@ -175,6 +180,12 @@ def plan(fig):
     sb = S.S + 60
     ax.plot([L0 - 40, L1 + 40], [sb, sb], color=INK, lw=1.2, ls=(0, (14, 4, 2, 4)), zorder=7)
     label(ax, L0 - 48, sb, "B", size=14, weight="bold")
+    for name, (xa, ya, xb, yb), (lx, ly) in (("C", (CUT_C, -40, CUT_C, LD + 30), (CUT_C, LD + 50)),
+                                             ("D", (L0 - 40, CUT_D, L1 + 40, CUT_D), (L0 - 48, CUT_D)),
+                                             ("E", (L0 - 40, CUT_E, L1 + 40, CUT_E), (L0 - 48, CUT_E))):
+        ax.plot([xa, xb], [ya, yb], color="#555", lw=1.0, ls=(0, (10, 4, 2, 4)), zorder=7)
+        label(ax, lx, ly, name, size=12, weight="bold", color="#555")
+    label(ax, L1 + 60, CUT_D, "C, D, E:\nsee GP-2", size=7, color="#555")
     ax.text(x0, y1, "PLAN   3/16\" = 1'-0\"   (street at the bottom; light dashed lines are the existing 1' contours "
             "from the survey; EG = existing grade)", fontsize=9, weight="bold", va="top")
     return z
@@ -347,6 +358,136 @@ def table(fig):
         ly -= 0.35
 
 
+def civ(x, y, z):
+    """The civil set's finished grade, approximately (C-3/C-4), for comparison: the same as the proposal at
+    the front, driveway, carport and courtyard; the side and rear yards raised to about 1435.0."""
+    import site_grade as G
+    if S.E < x < S.W and S.N < y < S.S:
+        return FFE
+    if 0 <= y < S.N and x >= S.W - G.EASE:                            # his front yard at the west end: 1435.0 at
+        e = z(x, y)                                                   # the house all the way to the corner
+        return max(e if e == e else 1433.0, FRONT - 0.075 * (S.N - y) / 12)
+    if (x >= S.W and S.N <= y <= LD) or (x >= S.E and S.S <= y <= LD):  # raised side and rear yards
+        e = z(x, y)
+        return max(e if e == e else 1430.0, 1435.0)
+    return G.fg(x, y)
+
+
+def section2(fig, z, left, bottom, axis, at, a0, a1, title, notes=(), scale=1 / 8, vex=2.0, lo=1426.0, hi=1440.0):
+    """A GP-2 section along y (axis 'y', at x) or along x (axis 'x', at y): existing grade, the civil set (where it
+    differs) and the proposal, with the house pad, carport slab and walls it crosses."""
+    import numpy as np
+    import site_grade as G
+    w, h = (a1 - a0) / 12 * scale, (hi - lo) * scale * vex
+    ax = fig.add_axes([left / W_IN, bottom / H_IN, w / W_IN, h / H_IN])
+    ax.set_xlim(a0, a1); ax.set_ylim(lo, hi); ax.axis("off")
+    pt = (lambda v: (at, v)) if axis == "y" else (lambda v: (v, at))
+    s = np.arange(a0, a1 + 1, 4.0)
+    eg = np.array([z(*pt(v)) for v in s])
+    pr = np.array([G.fg(*pt(v)) for v in s])
+    cv = np.array([civ(*pt(v), z) for v in s])
+    inh = np.array([S.E < pt(v)[0] < S.W and S.N < pt(v)[1] < S.S for v in s])
+    ax.plot(s, eg, color=EARTH, lw=1.2, ls="--")
+    if inh.any():                                                     # the house: slab on its pad, stem walls
+        h0, h1 = s[inh].min(), s[inh].max()
+        ax.fill_between(s[inh], eg[inh], FFE - 0.67, color=FILL, ec="none")
+        ax.add_patch(Rectangle((h0, FFE - 0.67), h1 - h0, 0.67, fc="#bbb", ec=INK, lw=0.8))
+        for e_ in (h0, h1):
+            ze = G.fg(*pt(e_ - 6 if e_ == h0 else e_ + 6))
+            ax.add_patch(Rectangle((e_ - (8 if e_ == h0 else 0), ze - 1.2), 8, FFE - ze + 1.2, fc="#999", ec=INK, lw=0.8))
+        label(ax, (h0 + h1) / 2, FFE + 1.0, f"HOUSE  FFE {FFE:.2f}", size=8.5, weight="bold")
+    pr[inh] = np.nan; cv[inh] = np.nan
+    lo_, hi_ = (S.EDGE_OF_PAVEMENT, LD) if axis == "y" else (L0, L1)   # only within the lot (and the parkway)
+    out = (s < lo_) | (s > hi_)
+    pr[out] = np.nan; cv[out] = np.nan
+    if axis == "x" and 0 <= at <= 516:                                # the existing east-line wall (to remain):
+        near = eg[(s >= L0 - 12) & (s <= L0 + 60)]                    # it holds the neighbour's higher yard
+        top = np.nanmax(near) if np.isfinite(near).any() else G.fg(L0 + 12, at) + 2.0
+        base = G.fg(L0 + 12, at)
+        ax.add_patch(Rectangle((L0 - 8, base - 1.0), 8, top - base + 1.0, fc="#777", ec=INK, lw=0.8))
+        label(ax, L0 + 6, top + 0.9, f"EXISTING EAST-LINE WALL\n(to remain, ≈ {top - base:.1f}')", size=7, ha="left")
+    diff = np.abs(cv - pr) > 0.05
+    cvd = np.where(diff, cv, np.nan)
+    ax.plot(s, cvd, color=RED, lw=1.8, ls=(0, (5, 3)))
+    ax.plot(s, pr, color=PROP, lw=2.2)
+    for v, txt, dz, kw in notes:                                      # labels: at a station, dz above the grade
+        zz_ = G.fg(*pt(v))
+        label(ax, v, zz_ + dz, txt, size=7.5, **kw)
+    for lv in range(int(lo) + 1, int(hi) + 1, 2):
+        ax.plot([a0, a0 + 8], [lv, lv], color=INK, lw=0.6)
+        ax.text(a0 - 4, lv, f"{lv}", fontsize=7, ha="right", va="center")
+    lots = (0.0, LD) if axis == "y" else (L0, L1)
+    for v in lots:
+        ax.plot([v, v], [lo + 0.3, lo + 1.6], color=INK, lw=0.9)
+        ax.text(v, lo + 0.1, "LOT LINE", fontsize=7, ha="center", va="top")
+    ax.text(a0, hi + 0.2, title, fontsize=9.5, weight="bold", va="bottom")
+    return ax
+
+
+def key_plan(fig, left, bottom, scale=1 / 16):
+    x0, y0, x1, y1 = L0 - 40, S.EDGE_OF_PAVEMENT - 20, L1 + 40, LD + 40
+    ax = P.scaled_axes(fig, left, bottom, x0, y0, x1, y1, scale=scale)
+    ax.add_patch(Rectangle((L0, 0), S.LOT_W, LD, fill=False, ec=INK, lw=1.2, ls="-."))
+    ax.plot([x0, x1], [S.EDGE_OF_PAVEMENT] * 2, color=INK, lw=0.8)
+    ax.add_patch(MPoly(Z.FOOT, closed=True, fc=FILL, ec=INK, lw=1.2))
+    cx0, cy0, cx1, cy1 = S.CARPORT
+    ax.add_patch(Rectangle((cx0, cy0), cx1 - cx0, cy1 - cy0, fill=False, ec="#777", lw=0.8, ls="--"))
+    ax.add_patch(Rectangle((COURT[0], COURT[1]), COURT[2] - COURT[0], COURT[3] - COURT[1], fc=PROP, ec="none", alpha=0.15))
+    for name, (xa, ya, xb, yb) in (("A", (S.W - 48, -20, S.W - 48, LD + 20)), ("B", (L0 - 20, S.S + 60, L1 + 20, S.S + 60)),
+                                   ("C", (CUT_C, S.EDGE_OF_PAVEMENT, CUT_C, LD + 20)), ("D", (L0 - 20, CUT_D, L1 + 20, CUT_D)),
+                                   ("E", (L0 - 20, CUT_E, L1 + 20, CUT_E))):
+        ax.plot([xa, xb], [ya, yb], color=INK, lw=0.9, ls=(0, (8, 3, 2, 3)))
+        label(ax, xa - (14 if ya == yb else 0), ya - (0 if ya == yb else 18), name, size=9, weight="bold")
+    label(ax, (x0 + x1) / 2, S.EDGE_OF_PAVEMENT - 12, "LAUREL DRIVE", size=7)
+    ax.text(x0, y1, "KEY PLAN  1/16\" = 1'-0\"  (A and B on GP-1)", fontsize=8.5, weight="bold", va="top")
+
+
+def sheet2(z):
+    fig = sheet()
+    fig.texts[[k for k, tx in enumerate(fig.texts) if tx.get_text() == "GP-1"][0]].set_text("GP-2")
+    fig.texts[[k for k, tx in enumerate(fig.texts) if tx.get_text() == "GRADING\nPROPOSAL"][0]].set_text(
+        "GRADING\nPROPOSAL:\nSECTIONS")
+    key_plan(fig, 0.9, 16.0)
+    cx0, cy0, cx1, cy1 = S.CARPORT
+    ex0, ey0, ex1, ey1 = S.ENTRY_COURT
+    section2(fig, z, 10.4, 17.0, "y", CUT_C, S.EDGE_OF_PAVEMENT - 20, LD + 30,
+             "SECTION C   north-south through the driveway, carport and courtyard, street on the left   "
+             "(3/16\" = 1'-0\", vertical x2)", scale=3 / 16,
+             notes=[(S.EDGE_OF_PAVEMENT + 10, "STREET\nEDGE", 0.9, {}),
+                    ((S.EDGE_OF_PAVEMENT + cy0) / 2, "DRIVEWAY, DOWN ≈ 3-4%\nTO THE CARPORT (AS C-3)", 1.6, {}),
+                    (cy0, "CHANNEL DRAIN\n(AS C-3)", -1.3, {"color": PROP}),
+                    ((cy0 + cy1) / 2, "CARPORT SLAB", 0.8, {}),
+                    ((cy1 + LD) / 2, "COURTYARD TERRACE ≈ 1435.0\n(cut = fill)", 1.2, {"color": PROP})])
+    section2(fig, z, 1.6, 9.2, "x", CUT_D, L0 - 30, L1 + 30,
+             "SECTION D   east-west across the front yard, 3'-8\" in front of the house, east on the left   "
+             "(3/16\" = 1'-0\", vertical x2)", scale=3 / 16,
+             notes=[((L0 + cx0) / 2, "BIN STRIP\n(with the drive)", 1.3, {}),
+                    ((cx0 + cx1) / 2, "DRIVEWAY", 0.9, {}),
+                    ((ex0 + ex1) / 2, "ENTRY COURT\n(porch level)", 1.2, {}),
+                    ((ex1 + S.W - EASE_X()) / 2, "FRONT YARD AS C-3", 1.0, {"color": PROP}),
+                    (S.W - 200, "EASED DOWN TOWARD\nTHE WEST FENCE LINE", 1.4, {"color": PROP}),
+                    ((S.W + L1) / 2, "IN FRONT OF THE\nWEST FENCE", 1.4, {"color": PROP})])
+    section2(fig, z, 1.6, 1.4, "x", CUT_E, L0 - 30, L1 + 30,
+             "SECTION E   east-west through the carport and the house, east on the left   (3/16\" = 1'-0\", vertical x2)", scale=3 / 16,
+             notes=[((L0 + cx0) / 2, "BIN STRIP", 1.0, {}),
+                    ((cx0 + cx1) / 2, "CARPORT SLAB", 0.9, {}),
+                    ((S.W + L1) / 2, "WEST SIDE YARD\n(≈ 10% to the rear)", 1.6, {"color": PROP})])
+    ly = 6.0
+    fig.text(23.4 / W_IN, (ly + 0.4) / H_IN, "SECTION LINES", fontsize=9, weight="bold")
+    for c, ls, lab in ((EARTH, "--", "existing grade"), (RED, (0, (5, 3)), "civil set, where it differs from the proposal"),
+                       (PROP, "-", "proposal")):
+        fig.add_artist(plt.Line2D([23.4 / W_IN, 24.3 / W_IN], [ly / H_IN] * 2, color=c, ls=ls, lw=2.2,
+                                  transform=fig.transFigure))
+        fig.text(24.5 / W_IN, ly / H_IN, lab, fontsize=8.5, va="center")
+        ly -= 0.35
+    return fig
+
+
+def EASE_X():
+    import site_grade as G
+    return G.EASE
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     fig = sheet()
@@ -357,8 +498,12 @@ def main():
             "SECTION B   across the rear yard, east on the left   (1/8\" = 1'-0\", vertical x2)", terrace=(L0, WALL_X))
     table(fig)
     Z.save_png(fig, OUT / "grading-proposal.png", dpi=110)
-    fig.savefig(OUT / "grading-proposal.pdf")
-    plt.close(fig)
+    fig2 = sheet2(z)
+    Z.save_png(fig2, OUT / "grading-proposal-sections.png", dpi=110)
+    from matplotlib.backends.backend_pdf import PdfPages
+    with PdfPages(OUT / "grading-proposal.pdf") as pdf:
+        pdf.savefig(fig); pdf.savefig(fig2)
+    plt.close(fig); plt.close(fig2)
     print("  ", OUT / "grading-proposal.png")
 
 

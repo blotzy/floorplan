@@ -46,12 +46,17 @@ def rear(x, y):
     return g - 0.02 * max(0.0, y - S.S) / 12
 
 
+def carport(y):
+    """The carport slab (C-3): about 1434.9 at the channel drain on its street edge, rising 2% to about 1435.4."""
+    return min(1435.4, 1434.9 + 0.02 * (y - S.CARPORT[1]) / 12)
+
+
 def drive(x, y):
     """The driveway: from the street's edge down to the carport slab."""
     z, ep, cy0 = _C["z"], S.EDGE_OF_PAVEMENT, S.CARPORT[1]
     z0 = z(x, ep)
     z0 = z0 if z0 == z0 else 1436.5
-    return z0 + (CARPORT_Z - z0) * (y - ep) / (cy0 - ep)
+    return z0 + (1434.9 - z0) * (y - ep) / (cy0 - ep)
 
 
 def fg(x, y):
@@ -62,8 +67,8 @@ def fg(x, y):
     if S.E < x < S.W and S.N < y < S.S:                               # inside the walls (the faces themselves
         return FFE                                                    # take the yard's grade)
     cx0, cy0, cx1, cy1 = S.CARPORT
-    if cx0 < x < cx1 and cy0 < y < cy1:
-        return CARPORT_Z
+    if cx0 < x < cx1 and cy0 < y < cy1:                               # carport slab: 2% down to the channel drain
+        return carport(y)                                             # at its street edge (as C-3)
     ep = S.EDGE_OF_PAVEMENT
     if _C["drive"].contains(Point(x, y)) and y < cy0:                 # driveway: street down to the carport
         return drive(x, y)
@@ -80,7 +85,7 @@ def fg(x, y):
         sw = S.W + 60
         return g + (0.05 * (sw - x) / 12 if x < sw else 0.02 * (x - sw) / 12)
     if L0 <= x < cx0 and 0 <= y < GP.CY0:                             # east strip beside the carport (the bin
-        return drive(cx0 + 12, y) if y < cy0 else CARPORT_Z           # pad): graded with the driveway and carport
+        return drive(cx0 + 12, y) if y < cy0 else carport(y)          # pad): graded with the driveway and carport
     if 0 <= y < S.N and S.E <= x <= L1:                               # front yard, as the civil set: about
         e = z(x, y)                                                   # 1435.0 at the house (and at the entry
         e = e if e == e else 1434.0                                   # court's seat wall), falling up to 7.5%
