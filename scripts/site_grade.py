@@ -102,11 +102,7 @@ def fg(x, y):
     e = z(x, y)
     if e == e:
         return e
-    if y < 0:
-        return fg(x, 6.0)
-    if x > L1 or x < L0 or y > LD:                                    # the neighbours' ground, past the survey:
-        return fg(min(max(x, L0 + 1), L1 - 1), min(y, LD - 1))        # carry our edge across
-    return FFE - 1.0                          # outside the survey: carry the lot's edge
+    return fg(x, 6.0) if y < 0 else FFE - 1.0                          # outside the survey: carry the lot's edge                          # outside the survey: carry the lot's edge
 
 
 def zin(x, y):

@@ -747,8 +747,7 @@ def apply_grade(sc, step=24.0):
     sc.polys["concrete"] = [p for p in sc.polys["concrete"] if p[2] != 1.0]          # the driveway: in the terrain
     house = Polygon(Z_FOOT())
     cx0, cy0, cx1, cy1 = S.CARPORT
-    x0, x1, y0, y1 = S.LOT_X0 - 96, S.LOT_X0 + S.LOT_W + 96, S.EDGE_OF_PAVEMENT, S.LOT_D + 96   # with 8' of
-                                                                         # the neighbours' ground past the lot lines
+    x0, x1, y0, y1 = S.LOT_X0, S.LOT_X0 + S.LOT_W, S.EDGE_OF_PAVEMENT, S.LOT_D
     xs = [x0 + step * i for i in range(int((x1 - x0) / step) + 1)] + [x1]
     ys = [y0 + step * j for j in range(int((y1 - y0) / step) + 1)] + [y1]
     Zg = [[zin(x, y) for x in xs] for y in ys]

@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **4:42 PM**: 3D model: the terrain ends at the lot lines again (the 8' of neighbours' ground removed); the 40' front-yard ease stays.
+
 - **4:38 PM**: Grading: the front yard eases down to the west fence line over the last 40' of the facade (from 20', about 7% instead of 15%); the 3D model shows 8' of the neighbours' existing ground past the side and rear lot lines, so the fences no longer end at a cliff.
 
 - **4:36 PM**: Grading proposal brought in line with the 3D model: Section A's front yard eased down toward the west fence line, the front-yard details (from the entry court's seat wall, no deeper than about 6" below existing, the 20' ease at the west end), the bin strip graded with the driveway, and the parkway graded smooth (per Public Works); notes 1-3 rewritten.
