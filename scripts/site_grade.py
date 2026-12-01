@@ -92,7 +92,7 @@ def fg(x, y):
             return _C["gate"] + 0.025 * (S.N - y) / 12                # from the level gate line to the street
         t = min(1.0, max(0.0, (x - ex1) / 60))                        # the slope starts at the seat wall in front
         yref = ey0 + (S.N - ey0) * t                                  # of the court, at the house wall elsewhere
-        return min(top, max(top - 0.075 * max(0.0, yref - y) / 12, e - 0.5))
+        return min(FFE - 0.5, max(top - 0.075 * max(0.0, yref - y) / 12, e - 0.5))
     if S.EDGE_OF_PAVEMENT <= y < 0 and L0 <= x <= L1:                  # parkway: from the front yard's edge
         a = fg(x, 0.0)                                                 # down to the street's edge
         e = z(x, S.EDGE_OF_PAVEMENT)

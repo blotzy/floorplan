@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **4:56 PM**: Grading fix: at the west end of the façade the front yard follows the existing ground (no more than 6" below it) instead of a flat cut, and Section A uses the same grade through the parkway, removing the false step at the front lot line. 3D model rebuilt.
+
 - **4:47 PM**: Courtyard: the civil set's east-line retaining wall kept (about 3.5', 2.5' at the rear corner; it holds the neighbour's higher yard), with a built-in 18" bench against its face, replacing the freestanding seat wall. Grading proposal, docs/03 and the 3D model to match.
 
 - **4:42 PM**: 3D model: the terrain ends at the lot lines again (the 8' of neighbours' ground removed); the 40' front-yard ease stays.

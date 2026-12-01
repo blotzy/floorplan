@@ -244,7 +244,7 @@ def section(fig, z, left, bottom, a0, a1, at, axis, title, house=None, terrace=N
         label(ax, (h0 + h1) / 2, (FFE + min(eg[m])) / 2 - 0.3, "ENGINEERED FILL", size=8)
         label(ax, h1 + 14, zz(h1) + 2.6, "stem wall holds\nthe pad", size=7, ha="left")
         prop[m] = np.nan
-        fm = (s >= lot0) & (s < h0)                                      # front: as the civil set, about 1435.0
+        fm = s < h0                                                      # front: as the civil set, about 1435.0
         civ_front = np.maximum(eg[fm], FRONT - 0.075 * (h0 - s[fm]) / 12)  # the civil set's front yard
         import site_grade as G                                             # the proposal's, as the 3D model: eased
         prop[fm] = [G.fg(at, v) for v in s[fm]]                            # down toward the west fence line here
