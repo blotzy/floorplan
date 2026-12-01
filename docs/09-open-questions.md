@@ -67,7 +67,7 @@
 
 *Before rough plumbing*
 - [ ] Chest freezer: about 5 cu ft, no wider than about 29" and 22" deep, about 33"-34" tall (on a 2"-3" plinth to meet the 36" counters); check its side and back clearances for ventilation. A removable bamboo or butcher-block board on the lid for folding.
-- [ ] Washer and dryer: front-loaders on pedestals, no deeper than about 35" including doors and hoses (keeps the panel's 36" of clear working space across the galley); washer door hinged on the left.
+- [ ] Washer and dryer: front-loaders on pedestals, ideally about 32" deep or less including doors (with a recessed washer box) for a comfortable aisle; no more than about 35" if the panel ends up across from the washer; washer door hinged on the left.
 - [ ] Floor boxes (2: the lounge sectional's floating end, the dining table): pour-in-place, listed for floors, with their covers; lock the furniture layout and mark their locations before the slab pour.
 - [ ] Primary shower: two thermostatic valves with diverters (the rough-in valve bodies), choosing the trim line with them.
 - [ ] Common bath shower valve; guest ensuite tub/shower valve.
@@ -127,6 +127,7 @@
 - [ ] HVAC and energy consultant: an ERV instead of the continuous exhaust fan (about $4,000–7,000 more installed): fresh air through a MERV 13 filter on smoke days and some heat and humidity recovery. What does it earn in the Title 24 run?
 - [ ] HVAC: Manual J load calculation and Manual D duct design to size the main system and the primary suite's ducted unit, and confirm one multi-zone outdoor unit can drive both (a full-size ducted air handler plus a slim ducted unit); otherwise a second small outdoor unit. Quote the fallback too (one variable-speed system, two zones: day / primary suite). Whatever is chosen must meet or beat the Title 24 model (SEER2 14.3, EER2 10.5, HSPF2 7.5; 36,000 Btu/h at 47°F and 22,000 at 17°F; ducts in the sealed attic), or the CF1R is re-run before install.
 - [ ] Electrician: load calculation with the full appliance list, confirming 200A.
+- [ ] Electrician: is the laundry subpanel OK behind the laundry door's swing (the open door stands in its working space)? Will County inspectors accept it? If not, move it across from the washer, between the door's swing and the mech closet's bifold.
 - [ ] Electrician: SCE service point and meter location (west end?) and the EV charger run to the carport.
 - [ ] Engineer: split roof framing: the shed over the vaulted great room and the east end of the wing, the gable over the rest of the wing, and the shed's side wall where it rises above the gable; the bearing/beam line where the vault meets the flat ceilings (the lounge/gym and kitchen/pantry walls are on one line, so the vault ends on one straight line), the tall street wall with the clerestory band, and lateral bracing along it.
 - [ ] Engineer: the foyer's flat 9' ceiling: joists spanning from the east wall to the foyer wall, carrying a decked storage space above (20 psf live load, A-7 note 6), with the drywall face above the foyer's open end (and its access panel) framed to the vault.

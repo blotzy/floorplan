@@ -8,7 +8,7 @@
 
 - Exterior meter-main with a 225A busbar and 200A main (SCE-approved, "solar-ready"), which also serves as the code-required emergency disconnect. Location follows SCE's service point (utilities are at the west end).
 - Underground conduit from the service point sized for 400A (roughly 3"), so a future upgrade means new wire and gear, not new trenching.
-- Indoor subpanel flush in the laundry's pantry-side wall, across from the washer, between the laundry door's swing and the mech closet's bifold, with 30" x 36" of clear working space and 6'-6" of headroom. The galley is about 5'-11½" wide, so the 36" of clear space in front of the panel needs the washer and dryer no deeper than about 35" including their doors and hoses.
+- Indoor subpanel flush in the laundry's pantry-side wall behind the laundry door's swing, across from the chest freezer, with 30" x 36" of clear working space and 6'-6" of headroom. The open door stands in front of it; the code (NEC 110.26) doesn't forbid a door swinging through the working space, but confirm with the electrician that County inspectors accept it. Fallback: the pantry-side wall across from the washer, between the door's swing and the mech closet's bifold (that needs the washer and dryer no deeper than about 35" including doors and hoses).
 - Whole-house surge protector.
 
 **Dedicated circuits**

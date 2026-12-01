@@ -491,8 +491,8 @@ def utility_block(sh):
     sh.rect(lw - 22, y + 1, lw, c2, fu)
     sh.text("COUNTER", lw - 11, y + 4, 1.4, rot=90)
     vanity(sh, lw - 18, (y + 1 + c2) / 2 - 7, lw, (y + 1 + c2) / 2 + 7, "SINK", rot=90)   # set into the counter
-    pc = 565.8 - 4.0 - 10.0                                  # panel on the pantry-side wall, between the door's
-    sh.rect(l0, pc - 10, l0 + 4, pc + 10, eq); sh.text("PANEL", l0 + 10, pc, 2.5, rot=90)   # swing and the mech closet's bifold
+    pc = hall + 17.0                                         # panel on the pantry-side wall behind the door's swing
+    sh.rect(l0, pc - 10, l0 + 4, pc + 10, eq); sh.text("PANEL", l0 + 10, pc, 2.5, rot=90)   # (electrician to confirm)
     sh.rect(l0 + 12, S_IN - 12, lw - 12, S_IN, fu)                           # rear wall: full-height shelves (clear of
                                                                               # the mech closet's folded bifold)
     sh.text("SHELVES TO 6'", (l0 + lw) / 2, S_IN - 6, 2.2)                  # up to the high window's sill
@@ -774,7 +774,7 @@ def build() -> Sheet:
                  (E_IN + 4, 508.0),                                    # dining slider
                  (686.0, hs_ - 4),                                     # pantry, hall side (kitchen side of the door)
                  (800.0, face("south hall wall", +1) + 4),             # laundry
-                 (face("pantry|laundry", +1) + 4, 534.0),              # mech closet + storage (2-gang), beside the panel
+                 (face("pantry|laundry", +1) + 4, 534.0),              # mech closet + storage (2-gang)
                  (872.0, face("south hall wall", +1) + 4),             # common bath
                  (face("ensuite|guest", -1) - 4, 327.0),               # guest ensuite, street side of its door
                  (face("bath|wic", -1) - 4, 500.0),                    # primary bath

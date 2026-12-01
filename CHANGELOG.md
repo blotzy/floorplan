@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Nov 30, 2026
 
+- **8:27 PM**: Laundry subpanel moved behind the laundry door's swing, across from the chest freezer (to-do: the electrician confirms County inspectors accept it; fallback across from the washer). Washer and dryer depth guidance relaxed to about 32" for the aisle.
+
 - **6:51 PM**: Laundry: a 5 cu ft chest freezer by the door in place of the folding counter (on a plinth, its lid level with the counters and doubling as a folding surface; shelves above at 5'; its own 20A circuit); the sink counter shortened to stop short of the storage room's opening (it had run across it); the robot vacuum dock moved into the storage room, on its wall shared with the common bath.
 
 - **6:46 PM**: 3D model: the laundry counters drawn as base cabinets under a countertop (the sink counter had shown as a table), and the electrical panel in steel.
