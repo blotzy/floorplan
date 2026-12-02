@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 2, 2026
+
+- **1:21 PM**: Kitchen peninsula supplies: routed from the mechanical closet in the rear wall below the kitchen window, through the corner cabinet and behind the dishwasher to the sink, drink fridge and dishwasher, so no supply lines run under the slab (docs/04, docs/08).
+
 ## Dec 1, 2026
 
 - **2:57 PM**: Site hazards corrected: the lot is not in an Alquist-Priolo fault zone (nor a landslide or liquefaction zone), per the County's agency referral; the fault-investigation question dropped from the open questions.
