@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **1:21 AM**: 3D model: room labels are off again when the model loads, matching their unchecked box.
+
 - **1:20 AM**: 3D model: the Street & elevations box (the street, lot and pavement lines, and their labels) is off by default.
 
 - **1:20 AM**: 3D model: the courtyard stays flat up to its low wall (no sloping strip before it), and the wall's top is flush with the courtyard where the steps go down.

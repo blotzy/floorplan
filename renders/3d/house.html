@@ -546,7 +546,8 @@ document.getElementById('walk').onclick = () => {
 };
 if (location.hash === '#touchwalk') startTouchWalk();         // test hook
 const bind = (id, g) => document.getElementById(id).onchange = e => g.visible = e.target.checked;
-bind('furn', groups.furn); bind('labels', groups.labels); bind('sitelab', groups.site); groups.site.visible = false;   // off by default groups.labels.visible = false;   // labels off by default
+bind('furn', groups.furn); bind('labels', groups.labels); bind('sitelab', groups.site);
+groups.labels.visible = false; groups.site.visible = false;   // room labels and street layer off by default
  bind('roofsh', roofCaster); bind('grid', gridGroup);
 // With the roof on, the flat ceilings show too (whatever the Ceiling box says): otherwise the wing's walls,
 // which stop at the 9' ceiling under the attic, look as if they fall short of the roof.
