@@ -56,7 +56,7 @@ DS1 = (S.E - 10.0, S.S + 6.0)                     # rear gutter's east downspout
 TX = S.E - 36.0                                   # trunk line, 3' east of the house wall, under the terrace and carport
 J1 = (TX, CY0 + 2)                                 # junction at the carport channel drain
 TRUNK = [DS1, (TX, DS1[1]), J1, (TX, 136.0), (500.0, 136.0), (540.0, 176.0), (G.CB1[0] - 50, 176.0), G.CB1]   # 10'+ from the new trees
-OUTLET = [G.CB1, (G.CB1[0], 14.0), (G.EMIT[0], 14.0), G.EMIT]
+OUTLET = [G.CB1, (G.CB1[0], 60.0), (G.EMIT[0], 60.0), G.EMIT]
 FORCE = [G.SUMP, (S.W + 84.0, G.SUMP[1]), (S.W + 84.0, 22.0), (G.EMIT[0] + 8, 22.0), (G.EMIT[0] + 8, G.EMIT[1] + 4)]   # to its own
                                                   # outlet beside the gravity one, sharing the trench across the parkway
 INV = {"ds1": 1433.9, "j1": 1433.45, "cb1": 1432.5}   # trunk inverts (the line sags below the emitter's rim)
@@ -179,6 +179,11 @@ def plan(fig, z):
         ax.add_patch(Circle((tx, ty), 4, fc="#2e7d32", ec="none", zorder=4))
     label(ax, 1087, -128, "EXIST. OLIVES: no grading or trenching in the root zones (dotted)", size=6.5, color="#2e7d32")
     ax.plot([CX1, G.PKWY_X], [0, 0], color=GRN, lw=3.2, alpha=0.55, zorder=6, solid_capstyle="butt")
+    arrows(ax, [(G.PKWY_X + 6, 14), (G.SOAK[0] - 10, 14), G.SOAK], BLUE, every=90, lw=1.2, ls=(0, (4, 3)))
+    ax.add_patch(Circle(G.SOAK, 14, fc="#cfd8dc", ec=BLUE, lw=1.6, hatch="...", zorder=11))
+    label(ax, G.SOAK[0] - 6, -24, "SOAK PIT (rock-filled, about 3' x 3' x 3') at the lot-line strip's low point:\n"
+          "under the olives the ground is below the street, so the parkway and this strip soak in here, as today", size=6.8, color=BLUE)
+    label(ax, 1080, 22, "lot-line strip at existing grade (berm 2' inside)", size=6.5, color=BLUE)
     label(ax, 650, -40, "PARKWAY REGRADED to fall from the lot line to the street's edge (lot line ≥ 0.1' above it):\n"
           "street water stays in the street (it pooled here, in a dip at the pavement's edge)", size=7, color=GRN)
     label(ax, (CX0 + CX1) / 2, -128, "APRON: 0.15' hump 3' in", size=7)
@@ -264,6 +269,9 @@ def tables(fig, q):
        "6. STREET WATER STAYS IN THE STREET: the parkway east of the olives is regraded\n"
        "   to fall to the pavement (the lot line just above its edge, filling the dip\n"
        "   where water used to pool), and the driveway's apron has a small hump.\n"
+       "   Under the olives the lot line stays at existing grade with the swale's berm\n"
+       "   2' inside it: that strip and the parkway are below the street and soak into\n"
+       "   a small rock pit at their low point, as the corner does today.\n"
        "7. NO PROPERTY-LINE WALLS. The rear and west yards stay near natural grade,\n"
        "   so the floor stands 3' to 6' above them: see the foundation option on the plan.")
     a_a, q_a, g_a = flow("A"); a_b, q_b, g_b = flow("B")
@@ -416,6 +424,8 @@ def sheet2(z):
         ax.text((a + b) / 2, FFE + 0.7, f"HOUSE  floor {FFE:.2f}", fontsize=8, ha="center", weight="bold")
         ax.text((a + b) / 2, 1432.6, "crawlspace (option) or engineered fill", fontsize=7.5, ha="center", color=ORG)
         ax.text((G.SW_Y - EP) / 12, G.swale(xs) - 0.35, "front swale", fontsize=7.5, ha="center", color=BLUE, va="top")
+        ax.text((14 - EP) / 12, G.fg(xs, 14) - 0.35, "lot-line strip\n(parkway's water,\nwest to the soak pit)", fontsize=7, ha="center",
+                color=BLUE, va="top")
         ax.text((G.RS_Y - EP) / 12, G.fg(xs, G.RS_Y) - 0.35, "rear swale", fontsize=7.5, ha="center", color=BLUE, va="top")
         ax.axvline(-EP / 12, color="#888", lw=0.6, ls=":"); ax.axvline((LD - EP) / 12, color="#888", lw=0.6, ls=":")
         ax.text(-EP / 12, 1437.6, "front lot line", fontsize=7, ha="center"); ax.text((LD - EP) / 12 - 1, 1437.6, "rear lot line", fontsize=7, ha="right")

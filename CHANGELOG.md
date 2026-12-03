@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 2, 2026
 
+- **11:24 PM**: Grading and drainage plan: under the olives the lot line stays at existing grade, with the front swale's low berm about 2' inside it, so the parkway no longer traps water against a raised lot line; that strip and the parkway (below the street there) drain west to a small rock-filled soak pit at their low point near the house's west corner, as the corner does today. The outlet pipe moved 5' inside the lot line, clear of the pit. GD-2's section labels the strip.
+
 - **11:19 PM**: Grading and drainage plan: the parkway east of the olives regraded to fall from the lot line to the pavement's edge, with the lot line at least 0.1' above it (water used to pool in a dip at the parkway's edge just west of the old driveway, where the yard is lower than the street), and a 0.15' hump in the driveway's apron, so street water stays in the street.
 
 - **11:10 PM**: Grading and drainage plan: the sump's pumped line runs to its own outlet beside the gravity outlet (sharing its trench across the parkway) instead of into catch basin CB-1.
