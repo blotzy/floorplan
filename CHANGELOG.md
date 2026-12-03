@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **1:20 AM**: 3D model: the Street & elevations box (the street, lot and pavement lines, and their labels) is off by default.
+
 - **1:20 AM**: 3D model: the courtyard stays flat up to its low wall (no sloping strip before it), and the wall's top is flush with the courtyard where the steps go down.
 
 - **1:15 AM**: Courtyard: the built-in bench along the east-line wall is dropped (the wall stays as the civil set draws it); the steps back 3'-6" off the house; the courtyard's low wall drawn in line with the house's east face (the 3D model had it 8" into the courtyard); the strip east of the driveway graded as C-3, from the existing ground at the front line (about 1437.6) down about 13.5% to the carport's drain line, instead of cut down with the driveway.

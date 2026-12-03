@@ -438,7 +438,7 @@ HTML = r"""<!doctype html>
     <select id="roofopt" style="display:none"><option value="0">Split: shed + gable (plan)</option></select></label>
   <label id="cportrow" style="display:none">Carport roof <select id="cportopt"></select></label>
   <label><input type="checkbox" id="roofsh" checked> Roof shadows</label>
-  <label><input type="checkbox" id="sitelab" checked> Street &amp; elevations</label>
+  <label><input type="checkbox" id="sitelab"> Street &amp; elevations</label>
   <label>Sun: <select id="day">
     <option value="172">Jun 21</option><option value="80">Mar 20 / Sep 22</option>
     <option value="355">Dec 21</option></select></label>
@@ -649,7 +649,7 @@ for (const [k, tris] of Object.entries(D.mesh || {})) {    // the site grade, it
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
   const material = mat(k); material.side = THREE.DoubleSide;
   const m = new THREE.Mesh(g, material); m.receiveShadow = true; m.castShadow = (k === 'fence' || k === 'exterior');
-  (k === 'pl_line' || k === 'ep_line' ? groups.site : scene).add(m);   // the dividing lines: Street & elevations
+  (k === 'pl_line' || k === 'ep_line' || k === 'asphalt' ? groups.site : scene).add(m);   // the dividing lines: Street & elevations
   if (k === 'fence' || k === 'exterior') scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), EDGE));
 }
 if (LOOK === 'mcm') {                                        // period furniture from the plan's pieces
@@ -952,7 +952,7 @@ document.getElementById('walk').onclick = () => {
 };
 if (location.hash === '#touchwalk') startTouchWalk();         // test hook
 const bind = (id, g) => document.getElementById(id).onchange = e => g.visible = e.target.checked;
-bind('furn', groups.furn); bind('labels', groups.labels); bind('sitelab', groups.site); groups.labels.visible = false;   // labels off by default
+bind('furn', groups.furn); bind('labels', groups.labels); bind('sitelab', groups.site); groups.site.visible = false;   // off by default groups.labels.visible = false;   // labels off by default
  bind('roofsh', roofCaster); bind('grid', gridGroup);
 // With the roof on, the flat ceilings show too (whatever the Ceiling box says): otherwise the wing's walls,
 // which stop at the 9' ceiling under the attic, look as if they fall short of the roof.
