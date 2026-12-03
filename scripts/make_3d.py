@@ -1097,7 +1097,8 @@ def apply_grade(sc, step=24.0):
     cx0, cy0, cx1, cy1 = S.CARPORT
     x0, x1, y0, y1 = S.LOT_X0, S.LOT_X0 + S.LOT_W, S.EDGE_OF_PAVEMENT, S.LOT_D
     xs = [x0 + step * i for i in range(int((x1 - x0) / step) + 1)] + [x1]
-    ys = [y0 + step * j for j in range(int((y1 - y0) / step) + 1)] + [y1]
+    xs = sorted(set(xs + [S.E, S.E + 8.0]))                              # break at the courtyard's low wall (no
+    ys = [y0 + step * j for j in range(int((y1 - y0) / step) + 1)] + [y1]   # sloping cell across it)
     Zg = [[zin(x, y) for x in xs] for y in ys]
     for j in range(len(ys) - 1):
         for i in range(len(xs) - 1):
@@ -1170,7 +1171,9 @@ def apply_grade(sc, step=24.0):
                 if abs(d) > 1:
                     p[1] += d; p[2] += d
     t = (GP.TERRACE - G.FFE) * 12                                       # courtyard: low wall, seat wall, steps
-    sc.boxes["concrete"].append([S.E, S.S, S.E + 8, S.LOT_D, (GP.BASE - G.FFE) * 12 - 2, t + 2])   # in line with the house's east face
+    for ya, yb, top in ((S.S, GP.STEP_Y[0], t + 2), (GP.STEP_Y[0], GP.STEP_Y[1], t), (GP.STEP_Y[1], S.LOT_D, t + 2)):
+        sc.boxes["concrete"].append([S.E, ya, S.E + 8, yb, (GP.BASE - G.FFE) * 12 - 2, top])   # in line with the house's
+                                                                         # east face; flush with the courtyard at the steps
     for ya, yb in ((GP.CY0, S.S), (S.S, (S.S + S.LOT_D) / 2), ((S.S + S.LOT_D) / 2, S.LOT_D)):   # the east-line wall
         sc.boxes["concrete"].append([GP.L0, ya, GP.L0 + GP.EWALL, yb, t - 12, (GP.east_tw((ya + yb) / 2) - G.FFE) * 12])
     for k in range(3):
