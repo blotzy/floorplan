@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **12:44 AM**: Rear terraces: the seat wall stops 3' short of the rear fence instead of tapering to it; the upper terrace slopes around its end (planted, about 2:1) to the lower terrace (GD-1, GC-1, 3D).
+
 - **12:39 AM**: New sheet GC-1, grading changes from the civil set, for the civil engineer: grading only, with drainage left to civil. It shows what stays as C-3 and what changes (the rear and west yards near natural grade instead of raised behind lot-line walls; two rear terraces, the seat wall, the courtyard's low wall, planted edges), spot grades and two sections against the civil set, and the fill comparison.
 
 - **12:35 AM**: Grading and drainage plan: no downspout is tight-lined. The shed roof's rear downspout (DS-1) moves from the courtyard corner to the blank rear wall between the kitchen window and the seat wall, splashing into a paved runnel across the upper terrace to AD-U; DS-2 moves west, clear of the heat pump's outdoor unit, to splash toward AD-L.

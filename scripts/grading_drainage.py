@@ -183,13 +183,13 @@ def plan(fig, z):
     ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
     label(ax, S.W + 70, S.N + 14, "FENCE, 4' GATE", size=6.5)
     label(ax, 1000, G.RS_Y + 18, "REAR DRAIN LINE 4-6\", 8' off the house: each terrace falls 2% to it (any surface: lawn, groundcover, pavers)", size=7.5, color=BLUE, weight="bold")
-    for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], LD)):
+    for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)):
         ax.add_patch(Rectangle((G.TER_X - 4, ya), 8, yb - ya, fc="#999", ec=INK, lw=0.6, zorder=7))
     for k in range(3):
         ax.add_patch(Rectangle((G.TER_X - 4 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=GRN, lw=0.8, zorder=7))
     label(ax, (S.E + G.TER_X) / 2, 670, f"UPPER REAR TERRACE\n2.5% west, {G.TER_1:.1f} to {G.terrace(G.TER_X - 7):.1f}", size=7.5, color=GRN, weight="bold")
     label(ax, (G.TER_X + G.SUMP[0]) / 2, 670, f"LOWER REAR TERRACE   2.5% west, {G.TER_2:.1f} to {G.terrace(G.SUMP[0]):.1f}", size=7.5, color=GRN, weight="bold")
-    label(ax, G.TER_X + 40, 760, f"SEAT WALL ≈ {(G.ter_wall_top(G.RS_Y) - G.TER_2) * 12:.0f}\" along the {G.terrace(G.TER_X - 7) - G.TER_2:.1f}' step, tapering to the rear fence; 3 steps in line with the courtyard's",
+    label(ax, G.TER_X + 40, 760, f"SEAT WALL ≈ {(G.ter_wall_top(G.RS_Y) - G.TER_2) * 12:.0f}\" along the {G.terrace(G.TER_X - 7) - G.TER_2:.1f}' step, stopping 3' short of the rear fence (planted slope around its end); 3 steps in line with the courtyard's",
           size=7, color=GRN, ha="left")
     label(ax, 1030, LD - 10, "planted edge inside the rear line meets the natural ground (≤ about 1'; 3' wide by the seat wall); no walls", size=6.5, color=GRN)
     arrows(ax, [(S.W + 60, S.N + 30), G.SUMP], BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))

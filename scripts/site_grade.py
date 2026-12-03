@@ -82,20 +82,16 @@ TER_2 = 1430.70                                  # lower terrace at the step (fi
 EDGE = 24.0                                      # planted 2:1 edge inside the rear and west lines, back to natural grade
 TER_STEPS = GP.STEP_Y                            # three steps through the seat wall, in line with the courtyard's steps
                                                  # (3'-6" to 6'-6" off the house)
+WALL_END = S.LOT_D - 36.0                        # the seat wall stops 3' short of the rear fence, where the planted
+                                                 # edge begins; the upper terrace slopes around its end
 AD_U = (TER_X - 14.0, RS_Y)                      # area drains on the rear drain line: the upper terrace's, at the foot
 AD_L = (980.0, RS_Y)                             # of the seat wall, and the lower terrace's, mid-way
 
 
 def ter_wall_top(y):
     """Seat wall along the terrace step: about 2" above the upper terrace (so its water runs along the wall to the
-    area drain at its foot instead of spilling over), about 22" above the lower terrace; over the last 2' it
-    tapers down to the natural ground at the rear fence."""
-    top = terrace(TER_X - 7) + 0.02 * abs(RS_Y - max(y, S.S)) / 12 + 0.17
-    y0 = S.LOT_D - EDGE
-    if y > y0:
-        e = _C["z"](TER_X, S.LOT_D - 1) + 0.17
-        top = top + (e - top) * (y - y0) / EDGE
-    return top
+    area drain at its foot instead of spilling over), about 22" above the lower terrace. It stops at WALL_END."""
+    return terrace(TER_X - 7) + 0.02 * abs(RS_Y - max(y, S.S)) / 12 + 0.17
 
 
 def terrace(x):
@@ -117,7 +113,13 @@ def rear(x, y):
     """The rear yard: two terraces at 2.5% west with a 1.7' step between them; each falls 2% away from the
     house to the swale 8' behind it and rises 2% to the rear line, meeting the natural ground at the rear and
     west lines with a planted 2:1 edge (no walls)."""
-    g = terrace(x) + 0.02 * abs(RS_Y - max(y, S.S)) / 12
+    t_ = terrace(x)
+    a0, a1 = TER_X - 42.0, TER_X + 6.0                                 # past the seat wall's end: the upper terrace
+    if y > WALL_END and a0 < x < a1:                                    # slopes down around it (about 2:1), widening
+        w = min(1.0, (y - WALL_END) / 12)                               # over the first foot
+        s = (x - a0) / (a1 - a0)
+        t_ = (1 - w) * t_ + w * ((1 - s) * terrace(a0) + s * terrace(a1))
+    g = t_ + 0.02 * abs(RS_Y - max(y, S.S)) / 12
     d = min(S.LOT_D - y, S.LOT_X0 + S.LOT_W - x)
     edge = 36.0 if TER_X - 72 <= x < TER_X else EDGE                  # 3' where the upper terrace stands highest
     if d < edge:

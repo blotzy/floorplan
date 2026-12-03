@@ -90,7 +90,7 @@ def plan(fig, z):
     ax.plot([S.E, S.E], [S.S, LD], color=GRN, lw=3.5, zorder=6)                                            # low wall
     ax.add_patch(Rectangle((S.E, GP.STEP_Y[0]), 33, GP.STEP_Y[1] - GP.STEP_Y[0], fc="white", ec=GRN, lw=0.8, zorder=6))
     label(ax, S.E + 46, 745, "① LOW WALL ≈ 2', 3 STEPS", size=7.5, color=GRN, weight="bold", ha="left")
-    for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], LD)):
+    for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)):
         ax.add_patch(Rectangle((G.TER_X - 4, ya), 8, yb - ya, fc="#999", ec=INK, lw=0.6, zorder=7))
     for k in range(3):
         ax.add_patch(Rectangle((G.TER_X - 4 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=GRN, lw=0.8, zorder=7))
@@ -165,7 +165,8 @@ def notes(fig, q):
        "② REAR YARD: two terraces, each 2.5% west and 2% from the house to a low\n"
        f"   line 8' off it: upper {G.TER_1:.1f} to {G.terrace(G.TER_X - 7):.1f}, lower {G.TER_2:.1f} to {G.terrace(G.SUMP[0]):.1f}.\n"
        "③ SEAT WALL about 22\" between them, on the lounge | bedroom-wing line, three\n"
-       "   steps in line with the courtyard's, tapering to the rear fence.\n"
+       "   steps in line with the courtyard's; it stops 3' short of the rear fence,\n"
+       "   and the upper terrace slopes around its end (planted).\n"
        "④ NO PROPERTY-LINE WALLS: planted edges about 2' wide (3' by the seat wall)\n"
        "   inside the rear and west lines meet the natural ground (about 1' or less).\n"
        "⑤ WEST SIDE YARD: level at the gate line (about 1433.0), then about 12%\n"
