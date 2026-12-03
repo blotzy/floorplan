@@ -1,8 +1,8 @@
 """Finished grade for the 3D model, per the owner's grading proposal (GP-1, scripts/grading_proposal.py).
 
 fg(x, y) -> elevation in feet at a plan point (inches): the house pad at the floor, the civil set's front
-yard, driveway and carport, the courtyard terrace, the rear yard fine-graded smooth, the west side yard with
-its swale, and the existing survey grade elsewhere. Approximate, for the model only.
+yard, driveway and carport (C-3), the courtyard terrace, the two rear terraces, the west side yard, and the
+existing survey grade elsewhere. Approximate, for the model only.
 """
 from __future__ import annotations
 
@@ -22,35 +22,20 @@ PORCH_Z = 1435.42
 EASE = 480.0                                     # legacy (the superseded GP sheets)
 GATE = 1433.0                                    # west fence and gate line: level; the strip in front of it falls 3%
                                                  # to it from the street side, the side yard falls from it to the rear
-# front yard (grading and drainage plan GD-1): falls from the house to a swale that runs west to catch basin CB-1,
-# which is piped under the parkway to an emitter at the street's edge
-SW_Y, SW_X0 = 120.0, 490.0                       # the swale: 10' inside the front line (7' or more from the new trees),
-                                                 # starting west of the entry court
-CB1 = (S.W - 60.0, SW_Y)                         # catch basin CB-1, 5' short of the house's west corner
-SW_Z0, SW_Z1 = 1434.5, 1433.7                    # swale invert at its start and at CB-1 (about 1.4%)
-EMIT = (S.LOT_X0 + S.LOT_W - 18.0, -134.0)      # outlet in the NW parkway, just inside the pavement's edge
-                                                 # (surveyed there at y = -142, 1433.37 falling to 1432.76: about 1432.9)
-EMIT_Z = 1433.0                                  # its rim: just above the street's edge there
+# front yard: as the civil set (C-3), unchanged by this proposal: 1435.0 at the house, falling to his lot-line grades
+CIVIL_PL_X = [356.0, 394.0, 664.0, 818.0, 959.0, 1088.0, 1218.0, 1320.0, 1358.0]
+CIVIL_PL_Z = [1435.4, 1435.4, 1434.7, 1433.9, 1433.6, 1433.5, 1433.3, 1433.0, 1433.0]
+EMIT = (S.LOT_X0 + S.LOT_W - 18.0, -134.0)      # the civil set's pop-up emitter in the NW parkway (C-3)
+EMIT_Z = 1433.0
 AD_T = (S.E - 84.0, S.S - 36.0)                  # courtyard terrace area drain, 7' east of the house
-RS_Y = S.S + 96.0                                # rear yard swale, 8' behind the house
+RS_Y = S.S + 96.0                                # rear drain line, 8' behind the house
 SUMP = (S.W + 60.0, RS_Y)                        # sump basin at the rear west corner (the lot's low point)
 CH_INV = 1434.3                                  # carport channel drain outlet invert
 
 
-def swale(x):
-    """Front swale invert (ft) along y = SW_Y."""
-    if x <= SW_X0:
-        return SW_Z0 + 0.005 * (SW_X0 - x) / 12
-    if x <= CB1[0]:
-        return SW_Z0 + (SW_Z1 - SW_Z0) * (x - SW_X0) / (CB1[0] - SW_X0)
-    return SW_Z1 + 0.2 * (x - CB1[0]) / (S.W - CB1[0])          # a low ridge at the house's west corner
-
-
 def house_wall(x):
-    """Front yard grade at the house wall: 6" under the floor, easing down 1' over the last 15' of facade."""
-    return GP.FRONT if x <= S.W - 180 else GP.FRONT - 1.0 * (x - (S.W - 180)) / 180
-
-
+    """Front yard grade at the house wall: 6" under the floor (C-3)."""
+    return GP.FRONT
 
 
 def edge(x):
@@ -59,28 +44,21 @@ def edge(x):
 
 
 def front_pl(x):
-    """Front yard at the front lot line: the existing ground, or a low berm keeping the swale's water in. The
-    parkway beyond stays at existing grade."""
-    e = _C["z"](x, 0.5)
-    return max(e, swale(x) + 0.25) if e == e else swale(x) + 0.25
-
+    """Front yard at the front lot line: the civil set's grades (C-3)."""
+    return float(np.interp(x, CIVIL_PL_X, CIVIL_PL_Z))
 
 
 def front(x, y):
-    """Front yard between the house (or the entry court's seat wall) and the front line, east of the west corner."""
+    """Front yard between the house (or the entry court's seat wall) and the front line: a straight fall, as C-3."""
     ex0, ey0, ex1, ey1 = S.ENTRY_COURT
     t = min(1.0, max(0.0, (x - ex1) / 60))
     yref = ey0 + (S.N - ey0) * t
-    hw, sw = house_wall(x), swale(x)
+    hw = house_wall(x)
     if y >= yref:
         return hw
-    if y < SW_Y:
-        return sw + (front_pl(x) - sw) * (SW_Y - y) / SW_Y
-    d, tot = (yref - y) / 12, (yref - SW_Y) / 12
-    if tot <= 10:
-        return hw + (sw - hw) * d / tot
-    z10 = max(hw - 0.5, sw + 0.05)                                   # 5% away from the house for 10'
-    return hw - (hw - z10) * d / 10 if d <= 10 else z10 + (sw - z10) * (d - 10) / (tot - 10)
+    return front_pl(x) + (hw - front_pl(x)) * y / yref
+
+
 _C = {}
 EP_X = [3, 131, 269, 369, 497, 542, 595, 701, 872, 1028, 1243, 1371]     # street's edge, surveyed (x, elevation)
 EP_Z = [1437.49, 1436.69, 1436.25, 1435.8, 1435.49, 1435.46, 1435.17, 1434.93, 1434.33, 1433.51, 1433.37, 1432.76]
@@ -159,10 +137,7 @@ def drive(x, y):
     """The driveway: from the street's edge down to the carport slab."""
     z, ep, cy0 = _C["z"], S.EDGE_OF_PAVEMENT, S.CARPORT[1]
     z0 = edge(x)
-    hump = z0 + 0.15                                 # apron hump 3' in, so street water stays in the street
-    if y < ep + 36:
-        return z0 + 0.15 * (y - ep) / 36
-    return hump + (1434.9 - hump) * (y - ep - 36) / (cy0 - ep - 36)
+    return z0 + (1434.9 - z0) * (y - ep) / (cy0 - ep)
 
 
 def fg(x, y):
@@ -193,11 +168,11 @@ def fg(x, y):
         return g + (0.05 * (sw - x) / 12 if x < sw else 0.02 * (x - sw) / 12)
     if L0 <= x < cx0 and 0 <= y < GP.CY0:                             # east strip beside the carport (the bin
         return drive(cx0 + 12, y) if y < cy0 else carport(y)          # pad): graded with the driveway and carport
-    if 0 <= y < S.N and S.E <= x <= S.W:                              # front yard: house to the swale to CB-1
+    if 0 <= y < S.N and S.E <= x <= S.W:                              # front yard: as C-3
         return front(x, y)
     if 0 <= y < S.N and S.W < x <= L1:                                # strip in front of the west side yard: 3%
         e = z(x, 0.5)                                                 # from the front line to the gate line,
-        pl = max(e if e == e else 1433.8, 1433.8)                     # blended into the front yard over 4'
+        pl = front_pl(x)                                              # blended into the front yard over 4'
         strip = pl + (_C["gate"] - pl) * y / S.N
         t = min(1.0, (x - S.W) / 48)
         return (1 - t) * front(S.W, y) + t * strip
