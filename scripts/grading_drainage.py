@@ -209,8 +209,9 @@ def plan(fig, z):
     arrows(ax, [G.AD_T, (TX, G.AD_T[1])], BLUE, every=40, lw=2.0)
     arrows(ax, [DS1, (TX, DS1[1])], BLUE, every=40, lw=2.0)
     arrows(ax, REARLINE, BLUE, every=140, lw=2.6)
-    for dsp in (DS2, DS3):
-        arrows(ax, [dsp, (dsp[0], G.RS_Y)], BLUE, every=40, lw=2.0)
+    for dsp in (DS2, DS3):                                             # splash pads, then across the terrace to the drains
+        ax.add_patch(Rectangle((dsp[0] - 12, dsp[1] + 6), 24, 30, fc="#cfd8dc", ec=BLUE, lw=0.8, hatch="...", zorder=10))
+        arrows(ax, [(dsp[0], dsp[1] + 40), (dsp[0], G.RS_Y - 12)], BLUE, every=40, lw=1.0, ls=(0, (3, 3)))
     for p_, nm in ((G.AD_U, "AD-U"), (G.AD_L, "AD-L")):
         ax.add_patch(Rectangle((p_[0] - 8, p_[1] - 8), 16, 16, fc="white", ec=BLUE, lw=2, zorder=11))
         label(ax, p_[0] - 10, p_[1] - 22, f"{nm} rim {G.fg(*p_):.1f}", size=7.5, color=BLUE, weight="bold", ha="right")
@@ -226,7 +227,7 @@ def plan(fig, z):
     label(ax, G.EMIT[0] + 4, G.EMIT[1] - 26, f"EMITTER / OUTLET rim {G.EMIT_Z:.1f}\n(as C-3's pop-up; street edge ≈ 1432.9)", size=7.5, color=BLUE, weight="bold", ha="center")
     for (dx, dy), nm in ((DS1, "DS-1"), ((850.0, S.S + 6), "DS-2"), ((S.W - 10.0, S.S + 6), "DS-3")):
         ax.add_patch(Circle((dx, dy), 5, fc=BLUE, ec="none", zorder=11))
-        label(ax, dx + 10, dy + 16, nm + " (tight-lined)", size=7, color=BLUE, ha="left")
+        label(ax, dx + 14, dy + 16, nm + (" (tight-lined)" if nm == "DS-1" else ": splash pad, then over the terrace to the drain"), size=7, color=BLUE, ha="left")
     label(ax, TX - 10, 600, "CARPORT LINE 4\" under the terrace (sleeved through the carport footing)", size=7, color=BLUE, rotation=90)
     label(ax, S.W + 96, 330, "PUMPED LINE 1½-2\"", size=7, rotation=90)
     # overflow routes
@@ -262,7 +263,8 @@ def tables(fig, q):
        "2. THE CARPORT AND REAR DRAIN LINES: the carport's channel drain, the terrace's\n"
        "   drain (AD-T) and the shed roof's rear gutter (DS-1) run south under the\n"
        "   terrace, under the low wall, and west in one pipe 8' off the house, picking\n"
-       "   up the terraces' area drains (AD-U, AD-L) and DS-2/DS-3, to the sump: a\n"
+       "   up the terraces' area drains (AD-U, AD-L; DS-2 and DS-3 splash onto pads and\n"
+       "   run over the terraces to them), to the sump: a\n"
        "   steady fall all the way, no sag, nothing under the front lawn.\n"
        "3. CB-1 TO THE STREET: one short pipe under the parkway, clear of the olives, to\n"
        "   an emitter at the pavement's edge, where the civil set (C-3) puts its pop-up.\n"
@@ -327,7 +329,7 @@ def tables(fig, q):
        "b. CB-1's outlet line: short; it dips near the corner, where the ground is at the street's level (weep holes in gravel), or a County parkway drain.\n"
        "c. Carport and rear drain lines: sleeved through the carport's footing and under the low wall; cleanouts at the bends and every 50'; sediment basket in the channel drain.\n"
        "d. Sump basin with two pumps for the flow shown (≈ 150 gpm), check valves, high-water alarm, battery backup; its own outlet beside the gravity outlet.\n"
-       "e. Low-impact-development measures if required for a fire rebuild: the front swale and planted areas; the roof is tight-lined, so a rain tank or infiltration may be asked for.\n"
+       "e. Low-impact-development measures if required for a fire rebuild: DS-2/DS-3 splash onto the terraces (disconnected); DS-1 is tight-lined (a rain tank on it would help).\n"
        "f. Erosion control for rainy-season grading; fill under the slab and behind any retaining stem walls per the geotechnical report.\n"
        "g. Routing clear of the water service, the electrical conduit (west side yard), the old sewer lateral (under the old driveway) and the new trees.",
        fontsize=8.3)
