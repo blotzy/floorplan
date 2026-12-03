@@ -69,8 +69,8 @@ def front_pl(x):
     return max(v, edge(x) + 0.1)
 
 
-SOAK = (1206.0, 8.0)                             # rock-filled soak pit at the strip's low point (below the street,
-                                                 # as today: the corner's water has always soaked in here)
+SOAK = (1206.0, 8.0)                             # the strip's low point, left as is: below the street, it soaks in
+                                                 # here as it always has (no pit, no pipe)
 BERM_Y = (24.0, 32.0)                            # under the olives, the swale's low berm stands 2'-2'8" inside the
                                                  # lot line; outside it a strip at existing grade carries the parkway's
                                                  # water west along the lot line to the street at the corner, as today
