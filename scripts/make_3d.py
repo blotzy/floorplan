@@ -439,6 +439,7 @@ HTML = r"""<!doctype html>
   <label id="cportrow" style="display:none">Carport roof <select id="cportopt"></select></label>
   <label><input type="checkbox" id="roofsh" checked> Roof shadows</label>
   <label><input type="checkbox" id="sitelab"> Street &amp; elevations</label>
+  <label><input type="checkbox" id="existg"> Existing grade (survey)</label>
   <label>Sun: <select id="day">
     <option value="172">Jun 21</option><option value="80">Mar 20 / Sep 22</option>
     <option value="355">Dec 21</option></select></label>
@@ -587,7 +588,7 @@ if (LOOK === 'mcm') {
 // plan (x west, y south, z up) in inches -> three (x = west, y = up, z = north).
 // three.js is right-handed, so north must be +z or the model comes out mirrored.
 const V = (x,y,z) => new THREE.Vector3(x*IN, z*IN, -y*IN);
-const groups = {furn:new THREE.Group(), ceil:new THREE.Group(), labels:new THREE.Group(), roof:new THREE.Group(), site:new THREE.Group()};
+const groups = {furn:new THREE.Group(), ceil:new THREE.Group(), labels:new THREE.Group(), roof:new THREE.Group(), site:new THREE.Group(), exist:new THREE.Group()};
 // Flat ceiling: the full one, or (when the roof vaults the great room) one with the vault cut out.
 const ceilFull = new THREE.Group(), ceilCut = new THREE.Group(); groups.ceil.add(ceilFull, ceilCut);
 Object.values(groups).forEach(g=>scene.add(g));
@@ -753,7 +754,7 @@ if (LOOK === 'mcm') {                                        // period furniture
     P.forEach(([x, y]) => leg(x + (x === bb[0] ? 3 : -3), y + (y === bb[1] ? 3 : -3), 0, 6, 0.8, 0.5, 'metal'));
   }
   setTimeout(() => scene.traverse(o => {                           // no north arrow outside the windows
-    if (o.type === 'ArrowHelper' || (o.isSprite && !groups.labels.children.includes(o) && !groups.site.children.includes(o))) o.visible = false; }), 0);
+    if (o.type === 'ArrowHelper' || (o.isSprite && !groups.labels.children.includes(o) && !groups.site.children.includes(o) && !groups.exist.children.includes(o))) o.visible = false; }), 0);
   const pmrem = new THREE.PMREMGenerator(renderer);              // soft reflections for wood, steel and quartz
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 }
@@ -764,7 +765,7 @@ for (const [text,x,y,z] of D.labels) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false}));
   s.scale.set(8, 2, 1); s.position.set(x*IN, z || 9, -y*IN); s.renderOrder = 10; groups.labels.add(s);
 }
-for (const [text, x, y, z, k, col] of (D.site_labels || [])) {   // street, parkway and lot: names and elevations
+function siteLabels(list, group, depth = false) { for (const [text, x, y, z, k, col] of (list || [])) {   // names and elevations
   const c = document.createElement('canvas'); c.width = 512; c.height = 128;
   const ctx = c.getContext('2d'); let fs = 52; ctx.font = `bold ${fs}px system-ui`;
   while (ctx.measureText(text).width > 464 && fs > 20) { fs -= 2; ctx.font = `bold ${fs}px system-ui`; }
@@ -772,9 +773,20 @@ for (const [text, x, y, z, k, col] of (D.site_labels || [])) {   // street, park
   ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fillRect(256 - w / 2, 22, w, 84);
   ctx.fillStyle = col || '#223'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 256, 64);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:false, toneMapped:false}));
-  s.scale.set(8 * k, 2 * k, 1); s.position.set(x*IN, z, -y*IN); s.renderOrder = 11; groups.site.add(s);
-}
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:depth, toneMapped:false}));
+  s.scale.set(8 * k, 2 * k, 1); s.position.set(x*IN, z, -y*IN); s.renderOrder = 11; group.add(s);
+} }
+siteLabels(D.site_labels, groups.site); siteLabels(D.exist_labels, groups.exist, true);   // the house hides these
+{ const g = new THREE.BufferGeometry(), pos = [];                     // the existing ground, see-through
+  for (const t of (D.exist_tris || [])) for (const [x, y, z] of t) pos.push(...V(x, y, z).toArray());
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: 0x8d6e63, transparent: true, opacity: 0.38,
+    side: THREE.DoubleSide, depthWrite: false}));
+  m.renderOrder = 9; groups.exist.add(m);
+  const lm = new THREE.LineDashedMaterial({color: 0x6d4c41, dashSize: 0.8, gapSize: 0.5});
+  for (const pl of (D.exist_lines || [])) {
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pl.map(([x, y, z]) => V(x, y, z))), lm);
+    l.computeLineDistances(); groups.exist.add(l); } }
 { const lm = new THREE.LineBasicMaterial({color: 0x1f6f43});        // finished-grade contours, 1'
   for (const pl of (D.site_lines || [])) {
     const g = new THREE.BufferGeometry().setFromPoints(pl.map(([x, y, z]) => V(x, y, z)));
@@ -957,9 +969,10 @@ document.getElementById('walk').onclick = () => {
 };
 if (location.hash === '#touchwalk') startTouchWalk();         // test hook
 const bind = (id, g) => document.getElementById(id).onchange = e => g.visible = e.target.checked;
-bind('furn', groups.furn); bind('labels', groups.labels); bind('sitelab', groups.site);
-groups.labels.visible = false; groups.site.visible = false;   // room labels and street layer off by default
+bind('furn', groups.furn); bind('labels', groups.labels); bind('sitelab', groups.site); bind('existg', groups.exist);
+groups.labels.visible = false; groups.site.visible = false; groups.exist.visible = false;   // off by default
 if (location.hash.includes('elevations')) { groups.site.visible = true; document.getElementById('sitelab').checked = true; }   // #elevations, #roof+elevations
+if (location.hash.includes('existing')) { groups.exist.visible = true; document.getElementById('existg').checked = true; }     // #existing
  bind('roofsh', roofCaster); bind('grid', gridGroup);
 // With the roof on, the flat ceilings show too (whatever the Ceiling box says): otherwise the wing's walls,
 // which stop at the 9' ceiling under the attic, look as if they fall short of the roof.
@@ -1085,6 +1098,60 @@ def add_street(sc, xs, step):
     lines, clab = contour_lines()
     sc.meta["site_labels"] = lab + clab
     sc.meta["site_lines"] = lines
+    sc.meta["exist_tris"], sc.meta["exist_lines"], sc.meta["exist_labels"] = existing_grade()
+
+
+def existing_grade(step=24.0):
+    """The surveyed existing ground (from the survey's surface, as on the grading sheets): a see-through surface
+    over the lot and parkway (above the finished ground = cut, below it = fill) and its 1' contours at their true
+    elevations, each level labelled once. Model inches above the floor."""
+    import numpy as np
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import schematic as S
+    import site_grade as G
+    G.fg(0.0, 0.0)
+    z, FFE = G._C["z"], G.FFE
+    xs = np.arange(S.LOT_X0, S.LOT_X0 + S.LOT_W + 0.1, step)
+    ys = np.arange(S.EDGE_OF_PAVEMENT, S.LOT_D + 0.1, step)
+    E = np.array([[z(x, y) for x in xs] for y in ys])
+    zi = lambda v: (v - FFE) * 12                                             # noqa: E731
+    zs = lambda v: zi(v) - 1.0       # noqa: E731  the surface 1" down: shows only where the ground is cut
+    tris = []
+    for j in range(len(ys) - 1):
+        for i in range(len(xs) - 1):
+            q = [E[j, i], E[j, i + 1], E[j + 1, i + 1], E[j + 1, i]]
+            if any(v != v for v in q):
+                continue
+            a, b = [xs[i], ys[j], zs(q[0])], [xs[i + 1], ys[j], zs(q[1])]
+            c, d = [xs[i + 1], ys[j + 1], zs(q[2])], [xs[i], ys[j + 1], zs(q[3])]
+            tris += [[a, b, c], [a, c, d]]
+    from shapely.geometry import Point, Polygon
+    house = Polygon(Z_FOOT()).buffer(24)
+    fx = np.arange(S.LOT_X0, S.LOT_X0 + S.LOT_W + 0.1, 12.0)
+    fy = np.arange(S.EDGE_OF_PAVEMENT, S.LOT_D + 0.1, 12.0)
+    F = np.array([[z(x, y) for x in fx] for y in fy])
+    lv = np.arange(np.floor(np.nanmin(F)) + 1, np.ceil(np.nanmax(F)), 1.0)
+    fig = plt.figure()
+    cs = plt.contour(fx, fy, np.ma.masked_invalid(F), levels=lv)
+    lines, labs = [], []
+    for lvl, segs in zip(cs.levels, cs.allsegs):
+        best = None
+        for seg in segs:
+            if len(seg) < 3:
+                continue
+            lines.append([[float(x), float(y), zi(lvl) + 0.5] for x, y in seg])
+            out = [p for p in seg if not house.contains(Point(*p))]         # label it outside the house
+            if len(out) < 3:
+                continue
+            L = float(np.sum(np.hypot(*np.diff(seg, axis=0).T)))
+            if best is None or L > best[0]:
+                best = (L, out[len(out) // 2])
+        if best and best[0] > 60:
+            labs.append([f"{lvl:.0f} existing", float(best[1][0]), float(best[1][1]), lvl - FFE + 1.0, 0.9, "#6d4c41"])
+    plt.close(fig)
+    return tris, lines, labs
 
 
 def spot_elevations():
