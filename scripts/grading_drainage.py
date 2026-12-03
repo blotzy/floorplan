@@ -13,7 +13,7 @@ gravity, leaving a small sump for the rear yard only.
     trunk, under the carport slab and the front yard, to CB-1.
   - CB-1: under the parkway to an emitter at the street's edge (the civil set's pop-up location).
   - Rear yard, west side yard, the rear gutter's west downspouts: a rock swale to a sump at the rear west corner,
-    pumped up the side yard into CB-1.
+    pumped up the side yard to its own outlet beside the gravity one.
 
 Writes renders/civil/grading-drainage-plan.pdf (+ .png, -profiles.png).
 
@@ -57,7 +57,8 @@ TX = S.E - 36.0                                   # trunk line, 3' east of the h
 J1 = (TX, CY0 + 2)                                 # junction at the carport channel drain
 TRUNK = [DS1, (TX, DS1[1]), J1, (TX, 136.0), (500.0, 136.0), (540.0, 176.0), (G.CB1[0] - 50, 176.0), G.CB1]   # 10'+ from the new trees
 OUTLET = [G.CB1, (G.CB1[0], 14.0), (G.EMIT[0], 14.0), G.EMIT]
-FORCE = [G.SUMP, (S.W + 84.0, G.SUMP[1]), (S.W + 84.0, 40.0), (G.CB1[0] + 14, 40.0), G.CB1]
+FORCE = [G.SUMP, (S.W + 84.0, G.SUMP[1]), (S.W + 84.0, 22.0), (G.EMIT[0] + 8, 22.0), (G.EMIT[0] + 8, G.EMIT[1] + 4)]   # to its own
+                                                  # outlet beside the gravity one, sharing the trench across the parkway
 INV = {"ds1": 1433.9, "j1": 1433.45, "cb1": 1432.5}   # trunk inverts (the line sags below the emitter's rim)
 
 
@@ -250,8 +251,8 @@ def tables(fig, q):
        "   (C-3) already puts its pop-up emitter. Road permit with the driveway work.\n"
        "4. REAR (orange tint) cannot reach the street by gravity (≈ 1429 against 1433).\n"
        "   It runs on the surface: 2% off the house to a rock swale, west to a sump at\n"
-       "   the low corner, pumped up the side yard into CB-1. The pump serves about a\n"
-       "   quarter of the site instead of nearly all of it.\n"
+       "   the low corner, pumped up the side yard to its own outlet beside the gravity\n"
+       "   one (same trench across the parkway). It serves about a quarter of the site.\n"
        "5. IF ANYTHING CLOGS OR FAILS (orange arrows): the driveway spills west into the\n"
        "   front swale; the swale spills over its berm at the northwest corner to the\n"
        "   street; the sump corner ponds about 6' below the floor and follows the\n"
@@ -261,7 +262,7 @@ def tables(fig, q):
     a_a, q_a, g_a = flow("A"); a_b, q_b, g_b = flow("B")
     tx(15.0, f"DRAINAGE AREAS   (rational method, i = {RAIN:g} in/hr assumed; civil to confirm)", fontsize=10, weight="bold")
     rows = [("TO THE STREET BY GRAVITY (CB-1)", "", "")] + [(f"   {n}", f"{a:,}", f"{c:.2f}") for n, a, c in AREAS["A"]] + \
-           [("   Subtotal", f"{a_a:,}", f"{q_a:.2f} cfs ({g_a:.0f} gpm)"), ("TO THE SUMP (pumped to CB-1)", "", "")] + \
+           [("   Subtotal", f"{a_a:,}", f"{q_a:.2f} cfs ({g_a:.0f} gpm)"), ("TO THE SUMP (pumped to the street)", "", "")] + \
            [(f"   {n}", f"{a:,}", f"{c:.2f}") for n, a, c in AREAS["B"]] + [("   Subtotal", f"{a_b:,}", f"{q_b:.2f} cfs ({g_b:.0f} gpm)")]
     y = 14.6
     fig.text((X + 5.2) / W_IN, y / H_IN, "sq ft", fontsize=8, weight="bold", ha="right", va="top")
@@ -302,7 +303,7 @@ def tables(fig, q):
        "b. The trunk's hydraulics: head from the channel drain (1434.9) and AD-T (1434.75) to the outlet (1433.0); 6\" is suggested from the carport junction on.\n"
        "   Weep holes in gravel at CB-1 and the outlet's elbow so the sag drains between storms, or a continuously graded line if the cover can be made to work.\n"
        "c. Sleeves for the trunk through the carport's footings and under its slab; cleanouts at each bend; sediment basket in the channel drain.\n"
-       "d. Sump basin, pump, check valve, high-water alarm and battery backup for the flow shown; discharge into CB-1 (air gap) or beside it.\n"
+       "d. Sump basin, pump, check valve, high-water alarm and battery backup for the flow shown; its line runs to its own outlet beside the gravity outlet.\n"
        "e. Low-impact-development measures if required for a fire rebuild: the swales and DS-2/DS-3's rock splash pads already disconnect most of the roof.\n"
        "f. Erosion control for rainy-season grading; fill under the slab and behind any retaining stem walls per the geotechnical report.\n"
        "g. Routing clear of the water service, the electrical conduit (west side yard), the old sewer lateral (under the old driveway) and the new trees.",
@@ -419,9 +420,9 @@ def sheet2(z):
     p5 = [(xw, EP), (xw, 0), (xw, S.N), G.SUMP, (xw, LD)]
     sg = (S.N - EP) / 12
     ss = (G.SUMP[1] - EP) / 12
-    profile(fig, z, 17.2, 1.6, 14.5, 5.8, p5, "5.  WEST SIDE YARD (street on the left): the strip and the side yard fall to the sump; the pumped line climbs back to CB-1",
+    profile(fig, z, 17.2, 1.6, 14.5, 5.8, p5, "5.  WEST SIDE YARD (street on the left): the strip and the side yard fall to the sump; the pumped line climbs back to the street",
             1426.0, 1436.0, [(sg, G.GATE, f"GATE {G.GATE:.1f}", INK), (ss, G.fg(*G.SUMP) - 0.3, "SUMP", RED)],
-            [(ss, G.fg(*G.SUMP) - 2.5), (sg, G.GATE - 1.2), ((40 - EP) / 12, G.fg(xw, 40) - 1.2)], None)
+            [(ss, G.fg(*G.SUMP) - 2.5), (sg, G.GATE - 1.2), ((22 - EP) / 12, G.fg(xw, 22) - 1.2), ((G.EMIT[1] - EP) / 12, G.EMIT_Z - 1.0)], None)
     return fig
 
 
