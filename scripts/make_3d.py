@@ -771,9 +771,14 @@ for (const [text, x, y, z, k, col] of (D.site_labels || [])) {   // street, park
   const w = Math.min(500, ctx.measureText(text).width + 36);
   ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fillRect(256 - w / 2, 22, w, 84);
   ctx.fillStyle = col || '#223'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 256, 64);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false}));
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:false, toneMapped:false}));
   s.scale.set(8 * k, 2 * k, 1); s.position.set(x*IN, z, -y*IN); s.renderOrder = 11; groups.site.add(s);
 }
+{ const lm = new THREE.LineBasicMaterial({color: 0x1f6f43});        // finished-grade contours, 1'
+  for (const pl of (D.site_lines || [])) {
+    const g = new THREE.BufferGeometry().setFromPoints(pl.map(([x, y, z]) => V(x, y, z)));
+    groups.site.add(new THREE.Line(g, lm)); } }
 // Roofs, gable ends and clerestories as triangles. The main model also carries alternative roofs
 // (D.roof_options), one shown at a time through the Roof selector.
 function addTris(all, group) {
@@ -1075,7 +1080,70 @@ def add_street(sc, xs, step):
             ["EDGE OF PAVEMENT", 520.0, ep - 40, ft(G.edge(520.0)) + 3.2, 1.3, "#111"],
             ["PARKWAY (County)", 1000.0, ep / 2, ft(G.fg(1000.0, ep / 2)) + 3.2, 1.4, "#33691e"],
             ["PROPERTY LINE", 520.0, 30.0, ft(G.fg(520.0, 1.0)) + 3.2, 1.3, "#b71c1c"]]
-    sc.meta["site_labels"] = lab
+    lab += spot_elevations()
+    lines, clab = contour_lines()
+    sc.meta["site_labels"] = lab + clab
+    sc.meta["site_lines"] = lines
+
+
+def spot_elevations():
+    """Finished-grade spot elevations at the places that matter, as site labels (feet above the floor)."""
+    import schematic as S
+    import site_grade as G
+    import grading_proposal as GP
+    fg, FFE = G.fg, G.FFE
+    cx0, cy0, cx1, cy1 = S.CARPORT
+    pts = [("FLOOR", (S.E + S.W) / 2, (S.N + S.S) / 2, FFE + 0.0),
+           ("carport drain", (cx0 + cx1) / 2, cy0 + 6, None), ("carport", (cx0 + cx1) / 2, cy1 - 12, None),
+           ("driveway at PL", (cx0 + cx1) / 2, 2, None), ("entry court", (S.ENTRY_COURT[0] + S.ENTRY_COURT[2]) / 2, (S.ENTRY_COURT[1] + S.ENTRY_COURT[3]) / 2, None),
+           ("front yard at house", 900, S.N - 6, None), ("front yard at PL", 900, 4, None),
+           ("courtyard at slider", S.E - 30, 550, None), ("courtyard drain", *G.AD_T, None),
+           ("upper terrace", S.E + 60, G.RS_Y, None), ("upper terrace at seat wall", G.TER_X - 16, G.RS_Y + 30, None),
+           ("lower terrace at seat wall", G.TER_X + 16, G.RS_Y + 30, None), ("lower terrace", 980, G.RS_Y, None),
+           ("sump corner", *G.SUMP, None), ("rear yard at fence", 1000, S.LOT_D - 4, None),
+           ("gate landing", S.W + 60, S.N + 24, None),
+           ("side yard below steps", S.W + 60, G.SIDE_STEPS[0] + G.SIDE_STEPS[2] * (G.SIDE_STEPS[1] - 1) + 12, None),
+           ("bin pad", S.LOT_X0 + 40, cy0 - 60, None)]
+    out = []
+    for name, x, y, z_ in pts:
+        z_ = fg(x, y) if z_ is None else z_
+        h = (z_ - FFE) + (4.0 if name == "FLOOR" else 1.6)
+        out.append([f"{name} {z_:.2f}" if name == "FLOOR" else f"{name} {z_:.1f}", x, y, h, 0.95, "#0d47a1"])
+    return out
+
+
+def contour_lines(step=12.0):
+    """Finished-grade contours at 1' (lot and parkway; not through the house) as polylines in plan inches, draped
+    just above the ground, and a label on each level's longest line."""
+    import numpy as np
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import schematic as S
+    import site_grade as G
+    from shapely.geometry import Point, Polygon
+    house = Polygon(Z_FOOT()).buffer(2)
+    xs = np.arange(S.LOT_X0, S.LOT_X0 + S.LOT_W + 0.1, step)
+    ys = np.arange(S.EDGE_OF_PAVEMENT, S.LOT_D + 0.1, step)
+    Zg = np.array([[np.nan if house.contains(Point(x, y)) else G.fg(x, y) for x in xs] for y in ys])
+    lv = np.arange(np.floor(np.nanmin(Zg)) + 1, np.ceil(np.nanmax(Zg)), 1.0)
+    fig = plt.figure()
+    cs = plt.contour(xs, ys, np.ma.masked_invalid(Zg), levels=lv)
+    lines, labs = [], []
+    for lvl, segs in zip(cs.levels, cs.allsegs):
+        best = None
+        for seg in segs:
+            if len(seg) < 3:
+                continue
+            lines.append([[float(x), float(y), G.zin(float(x), float(y)) + 1.0] for x, y in seg])
+            L = float(np.sum(np.hypot(*np.diff(seg, axis=0).T)))
+            if best is None or L > best[0]:
+                best = (L, seg[len(seg) // 2])
+        if best and best[0] > 60:
+            x, y = best[1]
+            labs.append([f"{lvl:.0f}", float(x), float(y), lvl - G.FFE + 0.7, 0.55, "#1f6f43"])
+    plt.close(fig)
+    return lines, labs
 
 
 def apply_grade(sc, step=24.0):

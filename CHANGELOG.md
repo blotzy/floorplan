@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **1:29 AM**: 3D model: the Street & elevations layer adds 1' finished-grade contours (labelled) and spot elevations at the key places (floor, carport and its drain, driveway, entry court, front yard, courtyard and its drain, both terraces and each side of the seat wall, the rear fence, the sump corner, the side-yard landing and steps, the bin pad); its labels render crisper.
+
 - **1:27 AM**: 3D model: the upper and lower rear terraces run flat right up to the seat wall (the step between them happens inside the wall, not as a ramp beside it).
 
 - **1:26 AM**: 3D model: the strip of courtyard along its low wall no longer slopes down to the terrace's level (the ground at the wall's courtyard face takes the courtyard's grade).
