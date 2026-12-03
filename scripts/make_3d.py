@@ -1170,13 +1170,12 @@ def apply_grade(sc, step=24.0):
                 if abs(d) > 1:
                     p[1] += d; p[2] += d
     t = (GP.TERRACE - G.FFE) * 12                                       # courtyard: low wall, seat wall, steps
-    sc.boxes["concrete"].append([S.E - 8, S.S, S.E, S.LOT_D, (GP.BASE - G.FFE) * 12 - 2, t + 2])
+    sc.boxes["concrete"].append([S.E, S.S, S.E + 8, S.LOT_D, (GP.BASE - G.FFE) * 12 - 2, t + 2])   # in line with the house's east face
     for ya, yb in ((GP.CY0, S.S), (S.S, (S.S + S.LOT_D) / 2), ((S.S + S.LOT_D) / 2, S.LOT_D)):   # the east-line wall
         sc.boxes["concrete"].append([GP.L0, ya, GP.L0 + GP.EWALL, yb, t - 12, (GP.east_tw((ya + yb) / 2) - G.FFE) * 12])
-    sc.boxes["concrete"].append([GP.L0 + GP.BENCH[0], GP.CY0 + 12, GP.L0 + GP.BENCH[1], S.LOT_D - 6, t - 2, t + 18])
     for k in range(3):
         top = t - (k + 1) * (t - (GP.BASE - G.FFE) * 12) / 4
-        sc.boxes["concrete"].append([S.E, GP.STEP_Y[0], S.E + 11 * (k + 1), GP.STEP_Y[1], (GP.BASE - G.FFE) * 12 - 2, top])
+        sc.boxes["concrete"].append([S.E + 8, GP.STEP_Y[0], S.E + 8 + 11 * (k + 1), GP.STEP_Y[1], (GP.BASE - G.FFE) * 12 - 2, top])
     y0, n, tread, rise = G.SIDE_STEPS                                    # west side yard: 4 landscape steps
     for k in range(n):
         top = (G.GATE - G.FFE) * 12 - rise * (k + 1)
@@ -1184,7 +1183,7 @@ def apply_grade(sc, step=24.0):
         sc.boxes["concrete"].append([G.SIDE_PATH[0], ya, G.SIDE_PATH[1], ya + tread, top - 8, top])
     lo = (G.TER_2 - G.FFE) * 12                                          # rear terraces: seat wall along the step,
     segs = [(S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)]       # stopping 3' short of the fence
-    for ya, yb in [s for s in segs if s[1] - s[0] > 1]:                  # and steps through it
+    for ya, yb in segs:                                                  # and steps through it
         top = (G.ter_wall_top((ya + yb) / 2) - G.FFE) * 12
         bot = min(lo, (G.fg(G.TER_X + 6, yb) - G.FFE) * 12) - 3
         sc.boxes["concrete"].append([G.TER_X - 4, ya, G.TER_X + 4, yb, bot, top])

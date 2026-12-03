@@ -87,12 +87,10 @@ def plan(fig, z):
     for tx, ty in S.EXIST_TREES:
         ax.add_patch(Circle((tx, ty), 4, fc="#2e7d32", ec="none", zorder=4))
     # the changes
-    ax.plot([S.E, S.E], [S.S, LD], color=GRN, lw=3.5, zorder=6)                                            # low wall
-    ax.add_patch(Rectangle((S.E, GP.STEP_Y[0]), 33, GP.STEP_Y[1] - GP.STEP_Y[0], fc="white", ec=GRN, lw=0.8, zorder=6))
+    ax.plot([S.E + 4, S.E + 4], [S.S, LD], color=GRN, lw=3.5, zorder=6)                                            # low wall
+    ax.add_patch(Rectangle((S.E + 8, GP.STEP_Y[0]), 33, GP.STEP_Y[1] - GP.STEP_Y[0], fc="white", ec=GRN, lw=0.8, zorder=6))
     label(ax, S.E + 46, 745, "① LOW WALL ≈ 2', 3 STEPS", size=7.5, color=GRN, weight="bold", ha="left")
     for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)):
-        if yb - ya < 1:
-            continue
         ax.add_patch(Rectangle((G.TER_X - 4, ya), 8, yb - ya, fc="#999", ec=INK, lw=0.6, zorder=7))
     for k in range(3):
         ax.add_patch(Rectangle((G.TER_X - 4 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=GRN, lw=0.8, zorder=7))

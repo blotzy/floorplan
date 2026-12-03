@@ -167,8 +167,8 @@ def plan(fig, z):
     for b in S.ENTRY_WALLS:
         ax.add_patch(Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fc="#999", ec=INK, lw=0.5, zorder=5))
     ax.add_patch(Rectangle((L0, GP.CY0), GP.EWALL, LD - GP.CY0, fc="#555", ec=INK, lw=0.5, zorder=5))     # east-line wall
-    ax.plot([S.E, S.E], [S.S, LD], color=GRN, lw=3.5, zorder=6)                                            # low wall
-    ax.add_patch(Rectangle((S.E, GP.STEP_Y[0]), 33, GP.STEP_Y[1] - GP.STEP_Y[0], fc="white", ec=GRN, lw=0.8, zorder=6))
+    ax.plot([S.E + 4, S.E + 4], [S.S, LD], color=GRN, lw=3.5, zorder=6)                                            # low wall
+    ax.add_patch(Rectangle((S.E + 8, GP.STEP_Y[0]), 33, GP.STEP_Y[1] - GP.STEP_Y[0], fc="white", ec=GRN, lw=0.8, zorder=6))
     label(ax, 150, 700, "COURTYARD TERRACE\n1435.0, 2% to AD-T", size=8, color=GRN, weight="bold")
     label(ax, S.E + 60, 745, "LOW WALL ≈ 2', 3 STEPS", size=7, color=GRN, ha="left")
     for tx, ty in S.EXIST_TREES:
@@ -184,8 +184,6 @@ def plan(fig, z):
     label(ax, S.W + 70, S.N + 14, "FENCE, 4' GATE", size=6.5)
     label(ax, 1000, G.RS_Y + 18, "REAR DRAIN LINE 4-6\", 8' off the house: each terrace falls 2% to it (any surface: lawn, groundcover, pavers)", size=7.5, color=BLUE, weight="bold")
     for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)):
-        if yb - ya < 1:
-            continue
         ax.add_patch(Rectangle((G.TER_X - 4, ya), 8, yb - ya, fc="#999", ec=INK, lw=0.6, zorder=7))
     for k in range(3):
         ax.add_patch(Rectangle((G.TER_X - 4 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=GRN, lw=0.8, zorder=7))
@@ -301,7 +299,7 @@ def tables(fig, q):
             ("Fill outside the house", "≈ 306 CY", f"≈ {q['fill']:.0f} CY  (cut ≈ {q['cut']:.0f} CY)"),
             ("Total fill", "≈ 521 CY", f"≈ {tot_slab:.0f} CY slab  /  ≈ {tot_split:.0f} CY split"),
             ("Property-line walls", "≈ 180 LF, to ≈ 6'", "none"),
-            ("Other site walls", "east line ≈ 3.5'", "same + bench; low wall ≈ 2'"),
+            ("Other site walls", "east line ≈ 3.5'", "same; low wall ≈ 2'"),
             ("Area drains", "≈ 12 + linear drain", "3 + linear drain + sump basin"),
             ("Buried gravity pipe", f"≈ 260 LF", f"≈ {length(CARLINE) + length(REARLINE) + 20:.0f} LF"),
             ("Pumped line", "≈ 75 LF", f"≈ {length(FORCE):.0f} LF"),

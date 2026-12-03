@@ -81,7 +81,7 @@ TER_1 = 1433.1                                   # upper terrace at the courtyar
 TER_2 = 1430.70                                  # lower terrace at the step (fitted to the natural ground)
 EDGE = 24.0                                      # planted 2:1 edge inside the rear and west lines, back to natural grade
 TER_STEPS = GP.STEP_Y                            # three steps through the seat wall, in line with the courtyard's steps
-                                                 # (against the house, flush with its rear-east corner; 3' wide)
+                                                 # (3'-6" to 6'-6" off the house)
 WALL_END = S.LOT_D - 36.0                        # the seat wall stops 3' short of the rear fence, where the planted
                                                  # edge begins; the upper terrace slopes around its end
 SIDE_STEPS = (S.N + 48.0, 4, 14.0, 6.5)          # west side yard: a 4' landing inside the gate (the meter-main's
@@ -187,7 +187,11 @@ def fg(x, y):
             return g + (0.015 * (sw - x) / 12 if x < sw else 0.015 * (x - sw) / 12)
         return g + (0.05 * (sw - x) / 12 if x < sw else 0.02 * (x - sw) / 12)
     if L0 <= x < cx0 and 0 <= y < GP.CY0:                             # east strip beside the carport (the bin
-        return drive(cx0 + 12, y) if y < cy0 else carport(y)          # pad): graded with the driveway and carport
+        if y >= cy0:                                                  # pad): as C-3, existing grade at the front
+            return carport(y)                                         # line (about 1437.6), falling about 13.5% to
+        e = z(x, 1.0)                                                 # the carport's drain line
+        e = e if e == e else 1437.6
+        return e + (1434.9 - e) * y / cy0
     if 0 <= y < S.N and S.E <= x <= S.W:                              # front yard: as C-3
         return front(x, y)
     if 0 <= y < S.N and S.W < x <= L1:                                # strip in front of the west side yard: 3%

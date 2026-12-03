@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **1:15 AM**: Courtyard: the built-in bench along the east-line wall is dropped (the wall stays as the civil set draws it); the steps back 3'-6" off the house; the courtyard's low wall drawn in line with the house's east face (the 3D model had it 8" into the courtyard); the strip east of the driveway graded as C-3, from the existing ground at the front line (about 1437.6) down about 13.5% to the carport's drain line, instead of cut down with the driveway.
+
 - **1:11 AM**: Rear terraces: both flights of three steps (courtyard to upper terrace, and through the seat wall) sit against the house, flush with its rear-east corner, instead of 3'-6" off it (GD-1, GC-1, 3D, docs 03).
 
 - **1:09 AM**: 3D model: Laurel Drive (asphalt, 20' out from the surveyed edge, approximate past it) and the parkway in its own colour, with the lot lines in red and the edge of pavement in white on the ground, and labels for the surveyed edge-of-pavement elevations, the finished grade at the front lot line, the street, parkway and property line; a new Street & elevations box (on by default).
