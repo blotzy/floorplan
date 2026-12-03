@@ -438,6 +438,7 @@ HTML = r"""<!doctype html>
     <select id="roofopt" style="display:none"><option value="0">Split: shed + gable (plan)</option></select></label>
   <label id="cportrow" style="display:none">Carport roof <select id="cportopt"></select></label>
   <label><input type="checkbox" id="roofsh" checked> Roof shadows</label>
+  <label><input type="checkbox" id="sitelab" checked> Street &amp; elevations</label>
   <label>Sun: <select id="day">
     <option value="172">Jun 21</option><option value="80">Mar 20 / Sep 22</option>
     <option value="355">Dec 21</option></select></label>
@@ -484,6 +485,7 @@ const M = {
   fence:{color:0x2b2d30, side:THREE.DoubleSide},
   ground:{color:0xc9c2a8}, slab:{color:0xb9a98f}, concrete:{color:0xbdbdbd},
   pavers:{color:0xa89f94}, lawn:{color:0x6fa04a}, planter:{color:0x7d6a55},
+  parkway:{color:0xb3b98c}, asphalt:{color:0x55585c, roughness:0.95}, pl_line:{color:0xd32f2f}, ep_line:{color:0xffffff},
   ceiling:{color:0xffffff, side:THREE.DoubleSide, transparent:true, opacity:0.92},
   ceiling_cut:{color:0xffffff, side:THREE.DoubleSide, transparent:true, opacity:0.92},
   fixture:{color:0xd9d4cc}, furniture:{color:0x8fa3b8}, counter:{color:0x9a8f84},
@@ -585,7 +587,7 @@ if (LOOK === 'mcm') {
 // plan (x west, y south, z up) in inches -> three (x = west, y = up, z = north).
 // three.js is right-handed, so north must be +z or the model comes out mirrored.
 const V = (x,y,z) => new THREE.Vector3(x*IN, z*IN, -y*IN);
-const groups = {furn:new THREE.Group(), ceil:new THREE.Group(), labels:new THREE.Group(), roof:new THREE.Group()};
+const groups = {furn:new THREE.Group(), ceil:new THREE.Group(), labels:new THREE.Group(), roof:new THREE.Group(), site:new THREE.Group()};
 // Flat ceiling: the full one, or (when the roof vaults the great room) one with the vault cut out.
 const ceilFull = new THREE.Group(), ceilCut = new THREE.Group(); groups.ceil.add(ceilFull, ceilCut);
 Object.values(groups).forEach(g=>scene.add(g));
@@ -647,7 +649,7 @@ for (const [k, tris] of Object.entries(D.mesh || {})) {    // the site grade, it
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
   const material = mat(k); material.side = THREE.DoubleSide;
   const m = new THREE.Mesh(g, material); m.receiveShadow = true; m.castShadow = (k === 'fence' || k === 'exterior');
-  scene.add(m);
+  (k === 'pl_line' || k === 'ep_line' ? groups.site : scene).add(m);   // the dividing lines: Street & elevations
   if (k === 'fence' || k === 'exterior') scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), EDGE));
 }
 if (LOOK === 'mcm') {                                        // period furniture from the plan's pieces
@@ -751,7 +753,7 @@ if (LOOK === 'mcm') {                                        // period furniture
     P.forEach(([x, y]) => leg(x + (x === bb[0] ? 3 : -3), y + (y === bb[1] ? 3 : -3), 0, 6, 0.8, 0.5, 'metal'));
   }
   setTimeout(() => scene.traverse(o => {                           // no north arrow outside the windows
-    if (o.type === 'ArrowHelper' || (o.isSprite && !groups.labels.children.includes(o))) o.visible = false; }), 0);
+    if (o.type === 'ArrowHelper' || (o.isSprite && !groups.labels.children.includes(o) && !groups.site.children.includes(o))) o.visible = false; }), 0);
   const pmrem = new THREE.PMREMGenerator(renderer);              // soft reflections for wood, steel and quartz
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 }
@@ -761,6 +763,16 @@ for (const [text,x,y,z] of D.labels) {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 256, 64);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false}));
   s.scale.set(8, 2, 1); s.position.set(x*IN, z || 9, -y*IN); s.renderOrder = 10; groups.labels.add(s);
+}
+for (const [text, x, y, z, k, col] of (D.site_labels || [])) {   // street, parkway and lot: names and elevations
+  const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+  const ctx = c.getContext('2d'); let fs = 52; ctx.font = `bold ${fs}px system-ui`;
+  while (ctx.measureText(text).width > 464 && fs > 20) { fs -= 2; ctx.font = `bold ${fs}px system-ui`; }
+  const w = Math.min(500, ctx.measureText(text).width + 36);
+  ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fillRect(256 - w / 2, 22, w, 84);
+  ctx.fillStyle = col || '#223'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 256, 64);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false}));
+  s.scale.set(8 * k, 2 * k, 1); s.position.set(x*IN, z, -y*IN); s.renderOrder = 11; groups.site.add(s);
 }
 // Roofs, gable ends and clerestories as triangles. The main model also carries alternative roofs
 // (D.roof_options), one shown at a time through the Roof selector.
@@ -940,7 +952,7 @@ document.getElementById('walk').onclick = () => {
 };
 if (location.hash === '#touchwalk') startTouchWalk();         // test hook
 const bind = (id, g) => document.getElementById(id).onchange = e => g.visible = e.target.checked;
-bind('furn', groups.furn); bind('labels', groups.labels); groups.labels.visible = false;   // labels off by default
+bind('furn', groups.furn); bind('labels', groups.labels); bind('sitelab', groups.site); groups.labels.visible = false;   // labels off by default
  bind('roofsh', roofCaster); bind('grid', gridGroup);
 // With the roof on, the flat ceilings show too (whatever the Ceiling box says): otherwise the wing's walls,
 // which stop at the 9' ceiling under the attic, look as if they fall short of the roof.
@@ -1013,6 +1025,58 @@ def add_vault_ceiling(sc, vault):
             sc.polys["ceiling_cut"].append([[list(p) for p in poly.exterior.coords[:-1]], CEIL, CEIL + 1])
 
 
+STREET_W = 240.0                                  # street shown 20' out from the edge of pavement
+
+
+def add_street(sc, xs, step):
+    """Laurel Drive, the parkway and the lot, told apart: the street in asphalt (surveyed at its edge; beyond it a
+    typical 2% rise to the crown, approximate), red lot lines and a white edge-of-pavement line on the ground,
+    and labels with the surveyed edge elevations and the finished grade at the front lot line."""
+    import schematic as S
+    import site_grade as G
+    ep, FFE, zin = S.EDGE_OF_PAVEMENT, G.FFE, G.zin
+
+    def zst(x, y):
+        return (G.edge(x) + 0.02 * max(0.0, ep - y) / 12 - FFE) * 12
+    ys = [ep - STREET_W + step * j for j in range(int(STREET_W / step) + 1)]
+    for j in range(len(ys) - 1):
+        for i in range(len(xs) - 1):
+            a, b = [xs[i], ys[j], zst(xs[i], ys[j]) - 1], [xs[i + 1], ys[j], zst(xs[i + 1], ys[j]) - 1]
+            c, d = [xs[i + 1], ys[j + 1], zst(xs[i + 1], ys[j + 1]) - 1], [xs[i], ys[j + 1], zst(xs[i], ys[j + 1]) - 1]
+            sc.mesh["asphalt"] += [[a, b, c], [a, c, d]]
+
+    def ribbon(mat, a, b, w=4.0, seg=12.0, zf=zin):
+        """A flat band w wide lying just above the ground from a to b."""
+        import math
+        L = math.hypot(b[0] - a[0], b[1] - a[1]); n = max(1, math.ceil(L / seg))
+        nx, ny = -(b[1] - a[1]) / L * w / 2, (b[0] - a[0]) / L * w / 2
+        for k in range(n):
+            p = (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n)
+            q = (a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n)
+            zp, zq = zf(*p) + 0.6, zf(*q) + 0.6
+            sc.mesh[mat] += [[[p[0] - nx, p[1] - ny, zp], [q[0] - nx, q[1] - ny, zq], [q[0] + nx, q[1] + ny, zq]],
+                             [[p[0] - nx, p[1] - ny, zp], [q[0] + nx, q[1] + ny, zq], [p[0] + nx, p[1] + ny, zp]]]
+    x0, x1, ld = S.LOT_X0, S.LOT_X0 + S.LOT_W, S.LOT_D
+    for a, b in (((x0, 0.0), (x1, 0.0)), ((x0, 0.0), (x0, ld)), ((x1, 0.0), (x1, ld)), ((x0, ld), (x1, ld))):
+        ribbon("pl_line", a, b, w=5.0)                                 # the lot lines
+    ribbon("ep_line", (x0, ep), (x1, ep), w=5.0, zf=lambda x, y: zst(x, y + 1))   # the edge of pavement
+    for xx in (x0, x1):                                                 # the parkway's ends (the lot's frontage)
+        ribbon("ep_line", (xx, ep), (xx, 0.0), w=2.5)
+    ft = lambda z_: z_ - FFE                                            # noqa: E731  feet above the floor
+    lab = []
+    for x, z_ in zip(G.EP_X, G.EP_Z):                                   # the surveyed edge of pavement
+        if x0 <= x <= x1:
+            lab.append([f"EP {z_:.2f}", x, ep - 14, ft(z_) + 1.5, 1.1, "#111"])
+    for x in (60.0, 420.0, 700.0, 1000.0, 1300.0):                      # finished grade at the front lot line
+        lab.append([f"PL {G.fg(x, 1.0):.1f}", x, 10.0, ft(G.fg(x, 1.0)) + 1.5, 1.1, "#b71c1c"])
+    lab += [["LAUREL DRIVE", 700.0, ep - 150, ft(G.edge(700.0)) + 4.5, 2.2, "#111"],
+            ["(past the edge: approximate)", 700.0, ep - 150, ft(G.edge(700.0)) + 2.2, 1.4, "#444"],
+            ["EDGE OF PAVEMENT", 520.0, ep - 40, ft(G.edge(520.0)) + 3.2, 1.3, "#111"],
+            ["PARKWAY (County)", 1000.0, ep / 2, ft(G.fg(1000.0, ep / 2)) + 3.2, 1.4, "#33691e"],
+            ["PROPERTY LINE", 520.0, 30.0, ft(G.fg(520.0, 1.0)) + 3.2, 1.3, "#b71c1c"]]
+    sc.meta["site_labels"] = lab
+
+
 def apply_grade(sc, step=24.0):
     import schematic as S
     """The finished grade (scripts/site_grade.py, per the grading proposal GP-1) instead of the flat ground:
@@ -1043,10 +1107,12 @@ def apply_grade(sc, step=24.0):
                 continue                                                 # the slab and the carport slab
             k = ("concrete" if drive.contains(pt) or any(p.contains(pt) for p in flat["gravel"])
                  else "lawn" if any(p.contains(pt) for p in flat["lawn"])
-                 else "pavers" if any(p.contains(pt) for p in flat["pavers"]) else "ground")
+                 else "pavers" if any(p.contains(pt) for p in flat["pavers"])
+                 else "parkway" if cy < 0 else "ground")
             a, b = [xs[i], ys[j], Zg[j][i] - 1], [xs[i + 1], ys[j], Zg[j][i + 1] - 1]
             c, d = [xs[i + 1], ys[j + 1], Zg[j + 1][i + 1] - 1], [xs[i], ys[j + 1], Zg[j + 1][i] - 1]
             sc.mesh[k] += [[a, b, c], [a, c, d]]
+    add_street(sc, xs, step)
     from shapely.geometry import box as sbox
     entry = sbox(*S.ENTRY_COURT).buffer(2)                               # site pavers now in the terrain; the
     sc.polys["pavers"] = [p for p in sc.polys["pavers"] if Polygon(p[0]).within(entry)]   # entry court stays
