@@ -184,6 +184,8 @@ def plan(fig, z):
     label(ax, S.W + 70, S.N + 14, "FENCE, 4' GATE", size=6.5)
     label(ax, 1000, G.RS_Y + 18, "REAR DRAIN LINE 4-6\", 8' off the house: each terrace falls 2% to it (any surface: lawn, groundcover, pavers)", size=7.5, color=BLUE, weight="bold")
     for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)):
+        if yb - ya < 1:
+            continue
         ax.add_patch(Rectangle((G.TER_X - 4, ya), 8, yb - ya, fc="#999", ec=INK, lw=0.6, zorder=7))
     for k in range(3):
         ax.add_patch(Rectangle((G.TER_X - 4 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=GRN, lw=0.8, zorder=7))

@@ -81,7 +81,7 @@ TER_1 = 1433.1                                   # upper terrace at the courtyar
 TER_2 = 1430.70                                  # lower terrace at the step (fitted to the natural ground)
 EDGE = 24.0                                      # planted 2:1 edge inside the rear and west lines, back to natural grade
 TER_STEPS = GP.STEP_Y                            # three steps through the seat wall, in line with the courtyard's steps
-                                                 # (3'-6" to 6'-6" off the house)
+                                                 # (against the house, flush with its rear-east corner; 3' wide)
 WALL_END = S.LOT_D - 36.0                        # the seat wall stops 3' short of the rear fence, where the planted
                                                  # edge begins; the upper terrace slopes around its end
 SIDE_STEPS = (S.N + 48.0, 4, 14.0, 6.5)          # west side yard: a 4' landing inside the gate (the meter-main's

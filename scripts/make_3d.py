@@ -1184,7 +1184,7 @@ def apply_grade(sc, step=24.0):
         sc.boxes["concrete"].append([G.SIDE_PATH[0], ya, G.SIDE_PATH[1], ya + tread, top - 8, top])
     lo = (G.TER_2 - G.FFE) * 12                                          # rear terraces: seat wall along the step,
     segs = [(S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)]       # stopping 3' short of the fence
-    for ya, yb in segs:                                                  # and steps through it
+    for ya, yb in [s for s in segs if s[1] - s[0] > 1]:                  # and steps through it
         top = (G.ter_wall_top((ya + yb) / 2) - G.FFE) * 12
         bot = min(lo, (G.fg(G.TER_X + 6, yb) - G.FFE) * 12) - 3
         sc.boxes["concrete"].append([G.TER_X - 4, ya, G.TER_X + 4, yb, bot, top])
