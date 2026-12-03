@@ -1098,7 +1098,7 @@ def apply_grade(sc, step=24.0):
     cx0, cy0, cx1, cy1 = S.CARPORT
     x0, x1, y0, y1 = S.LOT_X0, S.LOT_X0 + S.LOT_W, S.EDGE_OF_PAVEMENT, S.LOT_D
     xs = [x0 + step * i for i in range(int((x1 - x0) / step) + 1)] + [x1]
-    xs = sorted(set(xs + [S.E, S.E + 8.0]))                              # break at the courtyard's low wall (no
+    xs = sorted(set(xs + [S.E, S.E + 8.0, G.TER_X - 4, G.TER_X + 4]))   # break at the low wall and the seat wall (no
     ys = [y0 + step * j for j in range(int((y1 - y0) / step) + 1)] + [y1]   # sloping cell across it)
     Zg = [[zin(x - 0.01 if x == S.E else x, y) for x in xs] for y in ys]   # the wall's courtyard face takes the
                                                                          # courtyard's grade, its other face the terrace's

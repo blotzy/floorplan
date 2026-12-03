@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **1:27 AM**: 3D model: the upper and lower rear terraces run flat right up to the seat wall (the step between them happens inside the wall, not as a ramp beside it).
+
 - **1:26 AM**: 3D model: the strip of courtyard along its low wall no longer slopes down to the terrace's level (the ground at the wall's courtyard face takes the courtyard's grade).
 
 - **1:24 AM**: Courtyard: one even plane falling about 1.5% away from the house and 1% toward the rear, to its area drain (AD-T) moved to the low rear-east corner and piped back to the carport line, instead of a shallow dish around a drain in front of the dining slider (GD-1, 3D, docs 03).

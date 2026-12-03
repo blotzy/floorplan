@@ -105,11 +105,11 @@ def terrace(x):
     1% fall to the west line (the overflow path)."""
     up = TER_1 - TER_S * (x - GP.WALL_X) / 12
     lo = TER_2 - TER_S * (x - TER_X) / 12
-    if x < TER_X - 6:
+    if x <= TER_X - 4:
         return up
-    if x < TER_X + 6:                                                   # the step (three risers)
-        t = (x - (TER_X - 6)) / 12
-        return (1 - t) * (TER_1 - TER_S * (TER_X - 6 - GP.WALL_X) / 12) + t * (TER_2 - TER_S * 6 / 12)
+    if x < TER_X + 4:                                                   # the step, inside the seat wall
+        t = (x - (TER_X - 4)) / 8
+        return (1 - t) * (TER_1 - TER_S * (TER_X - 4 - GP.WALL_X) / 12) + t * (TER_2 - TER_S * 4 / 12)
     if x <= SUMP[0]:
         return lo
     return TER_2 - TER_S * (SUMP[0] - TER_X) / 12 - 0.01 * (x - SUMP[0]) / 12
