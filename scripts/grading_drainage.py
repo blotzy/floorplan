@@ -193,7 +193,10 @@ def plan(fig, z):
           size=7, color=GRN, ha="left")
     label(ax, 1030, LD - 10, "planted edge inside the rear line meets the natural ground (≤ about 1'; 3' wide by the seat wall); no walls", size=6.5, color=GRN)
     arrows(ax, [(S.W + 60, S.N + 30), G.SUMP], BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))
-    label(ax, S.W + 34, 430, "SIDE YARD about 12%:\nlandscape steps", size=7, color=BLUE, rotation=90)
+    y0_, n_, tr_, ri_ = G.SIDE_STEPS
+    for k in range(n_):
+        ax.add_patch(Rectangle((G.SIDE_PATH[0], y0_ + tr_ * k), G.SIDE_PATH[1] - G.SIDE_PATH[0], tr_, fc="white", ec=GRN, lw=0.8, zorder=7))
+    label(ax, S.W + 24, 470, "SIDE YARD: 3' landing, 4 steps (≈ 2'), then ≈ 5%", size=7, color=BLUE, rotation=90)
     # pipes, drains
     ax.plot([L0 + 30, CX1], [CY0, CY0], color=BLUE, lw=5, zorder=9, solid_capstyle="butt")
     label(ax, (CX0 + CX1) / 2, CY0 - 14, "CHANNEL DRAIN 1434.9, sediment basket", size=7.5, color=BLUE, weight="bold")

@@ -42,7 +42,7 @@ CHG = "#fdebd3"                                   # tint: changed from C-3
 SAME = "#eeeeee"                                  # tint: as C-3
 SPOTS = [(420, S.S + 48), (600, S.S + 48), (790, S.S + 48), (1000, S.S + 48), (1200, S.S + 48),
          (1000, LD - 24), (1200, LD - 24),
-         (S.W + 50, 330), (S.W + 50, 520)]
+         (S.W + 110, 400), (S.W + 50, 520)]
 
 
 def civ(x, y, z):
@@ -101,7 +101,10 @@ def plan(fig, z):
     ax.plot([S.E, L1 - 24], [G.RS_Y, G.RS_Y], color=GRN, lw=1.3, ls=(0, (8, 3, 2, 3)), zorder=6)
     label(ax, 1000, G.RS_Y - 12, "LOW LINE 8' off the house: each terrace falls 2% from the house to it (drains or swale per civil)", size=7, color=GRN)
     label(ax, 1030, LD - 10, "④ planted edge inside the line meets the natural ground (≤ about 1'; 3' wide by the seat wall)", size=6.8, color=GRN)
-    label(ax, S.W + 30, 430, "⑤ SIDE YARD ≈ 12% from the\ngate (1433.0) to the rear yard", size=7, color=GRN, weight="bold", rotation=90)
+    y0_, n_, tr_, ri_ = G.SIDE_STEPS
+    for k in range(n_):
+        ax.add_patch(Rectangle((G.SIDE_PATH[0], y0_ + tr_ * k), G.SIDE_PATH[1] - G.SIDE_PATH[0], tr_, fc="white", ec=GRN, lw=0.8, zorder=7))
+    label(ax, S.W + 22, 470, "⑤ SIDE YARD: 3' landing, 4 steps, then ≈ 5%", size=7, color=GRN, weight="bold", rotation=90)
     ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
     label(ax, S.W + 70, S.N + 14, "FENCE, GATE", size=6.5)
     # the civil set's lot-line walls, not built
@@ -169,8 +172,9 @@ def notes(fig, q):
        "   and the upper terrace slopes around its end (planted).\n"
        "④ NO PROPERTY-LINE WALLS: planted edges about 2' wide (3' by the seat wall)\n"
        "   inside the rear and west lines meet the natural ground (about 1' or less).\n"
-       "⑤ WEST SIDE YARD: level at the gate line (about 1433.0), then about 12%\n"
-       "   down to the rear yard (landscape steps), falling away from the house.\n"
+       "⑤ WEST SIDE YARD: a 3' landing inside the gate (about 1433.0), four\n"
+       "   landscape steps (about 2', where the ground already drops), then about\n"
+       "   5% to the rear yard, falling away from the house.\n"
        "⑥ FOUNDATION: the floor stands 3' to 6' above the rear and west yards, so\n"
        "   the foundation there is a raised floor over a sealed crawlspace (west of\n"
        "   the lounge | bedroom-wing line) or a slab on fill behind retaining stem\n"

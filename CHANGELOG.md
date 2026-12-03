@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **12:49 AM**: West side yard: a 3' landing inside the gate (about 1433.0), four landscape steps down (about 2', where the natural ground already drops), then about 5% to the rear yard, replacing the steady 11-12% slope; no walls (GD-1, GC-1, 3D).
+
 - **12:44 AM**: Rear terraces: the seat wall stops 3' short of the rear fence instead of tapering to it; the upper terrace slopes around its end (planted, about 2:1) to the lower terrace (GD-1, GC-1, 3D).
 
 - **12:39 AM**: New sheet GC-1, grading changes from the civil set, for the civil engineer: grading only, with drainage left to civil. It shows what stays as C-3 and what changes (the rear and west yards near natural grade instead of raised behind lot-line walls; two rear terraces, the seat wall, the courtyard's low wall, planted edges), spot grades and two sections against the civil set, and the fill comparison.

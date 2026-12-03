@@ -84,6 +84,10 @@ TER_STEPS = GP.STEP_Y                            # three steps through the seat 
                                                  # (3'-6" to 6'-6" off the house)
 WALL_END = S.LOT_D - 36.0                        # the seat wall stops 3' short of the rear fence, where the planted
                                                  # edge begins; the upper terrace slopes around its end
+SIDE_STEPS = (S.N + 36.0, 4, 14.0, 6.5)          # west side yard: a 3' landing inside the gate, then 4 risers of
+                                                 # about 6 1/2" on 14" treads (where the natural ground already drops),
+                                                 # then about 5% to the rear yard
+SIDE_PATH = (S.W + 36.0, S.W + 84.0)             # the steps' width: 4', on the side yard's centre line
 AD_U = (TER_X - 14.0, RS_Y)                      # area drains on the rear drain line: the upper terrace's, at the foot
 AD_L = (980.0, RS_Y)                             # of the seat wall, and the lower terrace's, mid-way
 
@@ -130,6 +134,18 @@ def rear(x, y):
     return g
 
 
+def side(x, y):
+    """The west side yard's grade along its centre line: level at the gate, the steps, then down to the rear."""
+    y0, n, tread, rise = SIDE_STEPS
+    y1, drop = y0 + tread * (n - 1), n * rise / 12
+    if y <= y0:
+        return GATE
+    if y < y1:
+        return GATE - rise / 12 * (1 + int((y - y0) // tread))
+    r = rear(x, S.S + 1)
+    return GATE - drop + (r - (GATE - drop)) * min(1.0, (y - y1) / (S.S - y1))
+
+
 def carport(y):
     """The carport slab (C-3): about 1434.9 at the channel drain on its street edge, rising 2% to about 1435.4."""
     return min(1435.4, 1434.9 + 0.02 * (y - S.CARPORT[1]) / 12)
@@ -164,8 +180,8 @@ def fg(x, y):
     if S.E <= x <= L1 and S.S < y <= LD:                              # rear yard
         return rear(x, y)
     if S.W <= x <= L1 and S.N <= y <= S.S:                            # west side yard: steady slope to the rear,
-        t = max(0.0, (y - S.N - 24) / (S.S - S.N - 24))               # 5% away from the house to a center swale;
-        g = (1 - t) * _C["gate"] + t * rear(x, S.S + 1)               # level for 2' behind the gate
+        g = side(x, y)                                                # 5% away from the house to a centre swale;
+                                                                      # a landing, 4 steps, then about 5%
         sw = S.W + 60
         return g + (0.05 * (sw - x) / 12 if x < sw else 0.02 * (x - sw) / 12)
     if L0 <= x < cx0 and 0 <= y < GP.CY0:                             # east strip beside the carport (the bin
