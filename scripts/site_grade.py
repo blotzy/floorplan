@@ -22,7 +22,8 @@ GATE = 1433.0                                    # west fence and gate line: lev
                                                  # to it from the street side, the side yard falls from it to the rear
 # front yard (grading and drainage plan GD-1): falls from the house to a swale that runs west to catch basin CB-1,
 # which is piped under the parkway to an emitter at the street's edge
-SW_Y, SW_X0 = 72.0, 490.0                        # the swale: 6' inside the front line, starting west of the entry court
+SW_Y, SW_X0 = 120.0, 490.0                       # the swale: 10' inside the front line (7' or more from the new trees),
+                                                 # starting west of the entry court
 CB1 = (S.W - 60.0, SW_Y)                         # catch basin CB-1, 5' short of the house's west corner
 SW_Z0, SW_Z1 = 1434.5, 1433.7                    # swale invert at its start and at CB-1 (about 1.4%)
 EMIT = (S.LOT_X0 + S.LOT_W - 18.0, -134.0)      # outlet in the NW parkway, just inside the pavement's edge

@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 2, 2026
 
+- **11:10 PM**: Grading and drainage plan: the front swale moved to about 10' inside the front line (7' or more from the new toyon and redbud) and the trunk line closer to the house (10' or more from them).
+
 - **11:05 PM**: Survey terrain corrected: existing grades now come from the surveyor's surface mesh (the measured points) instead of the elevation labels, which sit up to 6' off their points (the old model was off by about 0.4' on average, up to 2'). Contours, sections, the 3D ground and the grading and drainage plan rebuilt; GD-1's outlet set at the true street edge (about 1432.9 at the northwest corner, rim 1433.0); earthwork about 305 cy with a slab, about 170 cy with a raised floor at the west end.
 
 - **10:49 PM**: Grading and drainage plan GD-1/GD-2 (owner's proposal for the civil engineer), replacing the GP sheets: no property-line walls; the front yard falls to a swale and catch basin CB-1 at the west end; one tight-lined trunk carries the carport's channel drain, the terrace's drain and the shed roof's rear downspout under the carport slab and front yard to CB-1; one outlet under the parkway at the northwest corner; the rear and west yards run on the surface (rock swale) to a small sump pumped into CB-1; overflow routes, drainage areas and flows, earthwork (about 283 cy with a slab, about 151 cy with a raised floor at the west end) and a comparison with the civil set. Site grade model and 3D ground updated to match: west gate line at about 1433.0, terrace 2% to an area drain, gravel strip (no drain) under the street eave.

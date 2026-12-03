@@ -55,7 +55,7 @@ label = GP.label
 DS1 = (S.E - 10.0, S.S + 6.0)                     # rear gutter's east downspout (the shed roof), tight-lined
 TX = S.E - 36.0                                   # trunk line, 3' east of the house wall, under the terrace and carport
 J1 = (TX, CY0 + 2)                                 # junction at the carport channel drain
-TRUNK = [DS1, (TX, DS1[1]), J1, (TX, 120.0), (G.CB1[0] - 60, 120.0), G.CB1]
+TRUNK = [DS1, (TX, DS1[1]), J1, (TX, 136.0), (500.0, 136.0), (540.0, 176.0), (G.CB1[0] - 50, 176.0), G.CB1]   # 10'+ from the new trees
 OUTLET = [G.CB1, (G.CB1[0], 14.0), (G.EMIT[0], 14.0), G.EMIT]
 FORCE = [G.SUMP, (S.W + 84.0, G.SUMP[1]), (S.W + 84.0, 40.0), (G.CB1[0] + 14, 40.0), G.CB1]
 INV = {"ds1": 1433.9, "j1": 1433.45, "cb1": 1432.5}   # trunk inverts (the line sags below the emitter's rim)
@@ -184,7 +184,7 @@ def plan(fig, z):
     # swales
     fsw = [(CX1 + 6, G.SW_Y), (G.SW_X0, G.SW_Y), G.CB1]
     arrows(ax, fsw, BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))
-    label(ax, 800, G.SW_Y + 16, f"FRONT SWALE  {100 * (G.SW_Z0 - G.SW_Z1) / ((G.CB1[0] - G.SW_X0) / 12):.1f}%  (planted or cobble; 6' inside the lot line)", size=8, color=BLUE, weight="bold")
+    label(ax, 800, G.SW_Y + 16, f"FRONT SWALE  {100 * (G.SW_Z0 - G.SW_Z1) / ((G.CB1[0] - G.SW_X0) / 12):.1f}%  (planted or cobble; 10' inside the lot line, 7'+ from the new trees)", size=8, color=BLUE, weight="bold")
     rsw = [(S.E + 30, G.RS_Y), G.SUMP]
     arrows(ax, rsw, BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))
     label(ax, 800, G.RS_Y + 16, "REAR SWALE  about 4-7%  (river rock on fabric, 2-3' wide, 8' off the house)", size=8, color=BLUE, weight="bold")
@@ -209,7 +209,7 @@ def plan(fig, z):
         ax.add_patch(Circle((dx, dy), 5, fc=BLUE, ec="none", zorder=11))
         label(ax, dx + 10, dy + 16, nm + (" (tight-lined)" if nm == "DS-1" else " to rock splash"), size=7, color=BLUE, ha="left")
     label(ax, TX - 10, 380, "TRUNK under the terrace and carport slab (sleeved)", size=7, color=BLUE, rotation=90)
-    label(ax, 800, 132, "TRUNK: 4-6\" solid pipe, 12\" min. cover; runs full (sags below the outlet): cleanouts at bends and every 50'", size=7.5, color=BLUE)
+    label(ax, 830, 190, "TRUNK: 4-6\" solid pipe, 12\" min. cover; runs full (sags below the outlet): cleanouts at bends and every 50'", size=7.5, color=BLUE)
     label(ax, S.W + 96, 330, "PUMPED LINE 1½-2\"", size=7, rotation=90)
     # overflow routes
     for a, b in (((CX1 - 30, 150), (CX1 + 50, 90)), ((G.CB1[0] + 40, 50), (G.CB1[0] + 150, -60)), ((G.SUMP[0] + 20, G.SUMP[1] - 10), (L1 + 30, G.SUMP[1] - 40))):
@@ -238,7 +238,7 @@ def tables(fig, q):
     tx(23.2, "HOW IT WORKS", fontsize=11, weight="bold")
     tx(22.85,
        "1. FRONT (blue tint) drains to the street by gravity. The yard falls 5% from the\n"
-       "   house to a swale 6' inside the front line; the swale runs west at 1.4% to\n"
+       "   house to a swale 10' inside the front line; the swale runs west at 1.4% to\n"
        "   catch basin CB-1. The street's edge is higher than the yard along most of\n"
        "   the frontage, so the only gravity outlet is the northwest corner (≈ 1432.9).\n"
        "2. ONE TRUNK LINE carries the carport's channel drain, the terrace's drain (AD-T)\n"
@@ -360,7 +360,7 @@ def sheet2(z):
     for a, b in zip(path, path[1:]):
         cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]) / 12)
     s_j1, s_cb, s_em = cum[2], cum[len(TRUNK) - 1], cum[-1]
-    pipe = [(0, INV["ds1"]), (s_j1, INV["j1"]), (cum[3], 1433.2), (s_cb, INV["cb1"]), (s_em - 1.5, INV["cb1"] - 0.15), (s_em - 1.5, G.EMIT_Z)]
+    pipe = [(0, INV["ds1"]), (s_j1, INV["j1"]), (cum[4], 1433.15), (s_cb, INV["cb1"]), (s_em - 1.5, INV["cb1"] - 0.15), (s_em - 1.5, G.EMIT_Z)]
 
     def ex1(ax, st, pts):
         ax.plot([0, s_em], [G.EMIT_Z, G.EMIT_Z], color=BLUE, lw=0.8, ls=":")
