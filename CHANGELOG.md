@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 2, 2026
 
+- **10:49 PM**: Grading and drainage plan GD-1/GD-2 (owner's proposal for the civil engineer), replacing the GP sheets: no property-line walls; the front yard falls to a swale and catch basin CB-1 at the west end; one tight-lined trunk carries the carport's channel drain, the terrace's drain and the shed roof's rear downspout under the carport slab and front yard to CB-1; one outlet under the parkway at the northwest corner; the rear and west yards run on the surface (rock swale) to a small sump pumped into CB-1; overflow routes, drainage areas and flows, earthwork (about 283 cy with a slab, about 151 cy with a raised floor at the west end) and a comparison with the civil set. Site grade model and 3D ground updated to match: west gate line at about 1433.0, terrace 2% to an area drain, gravel strip (no drain) under the street eave.
+
 - **1:21 PM**: Kitchen peninsula supplies: routed from the mechanical closet in the rear wall below the kitchen window, through the corner cabinet and behind the dishwasher to the sink, drink fridge and dishwasher, so no supply lines run under the slab (docs/04, docs/08).
 
 ## Dec 1, 2026
