@@ -55,8 +55,10 @@ label = GP.label
 DS1 = (S.E - 10.0, S.S + 6.0)                     # rear gutter's east downspout (the shed roof), tight-lined
 TX = S.E - 36.0                                   # carport line, 3' east of the house wall, under the terrace
 J1 = (TX, CY0 + 2)                                 # its start at the carport channel drain
-DAY = (S.E + 6.0, G.RS_Y)                         # where it daylights, through the low wall's face, onto the rear swale
-CARLINE = [J1, (TX, G.RS_Y), DAY]
+CARLINE = [J1, (TX, G.RS_Y)]                       # to the rear drain line
+REARLINE = [(TX, G.RS_Y), G.AD_U, G.AD_L, G.SUMP]   # under the low wall and the terraces, 8' off the house, to the sump
+DS2, DS3 = (850.0, S.S + 6), (S.W - 10.0, S.S + 6)
+REAR_INV = {"tx": 1432.3, "adu": 1429.9, "adl": 1428.9, "sump": 1428.5}   # rear drain line inverts
 OUTLET = [G.CB1, (G.CB1[0], 60.0), (G.EMIT[0], 60.0), G.EMIT]
 FORCE = [G.SUMP, (S.W + 84.0, G.SUMP[1]), (S.W + 84.0, 22.0), (G.EMIT[0] + 8, 22.0), (G.EMIT[0] + 8, G.EMIT[1] + 4)]   # to its own
                                                   # outlet beside the gravity one, sharing the trench across the parkway
@@ -188,17 +190,14 @@ def plan(fig, z):
     fsw = [(CX1 + 6, G.SW_Y), (G.SW_X0, G.SW_Y), G.CB1]
     arrows(ax, fsw, BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))
     label(ax, 800, G.SW_Y + 16, f"FRONT SWALE  {100 * (G.SW_Z0 - G.SW_Z1) / ((G.CB1[0] - G.SW_X0) / 12):.1f}%  (planted or cobble; 10' inside the lot line, 7'+ from the new trees)", size=8, color=BLUE, weight="bold")
-    rsw = [(S.E + 30, G.RS_Y), G.SUMP]
-    arrows(ax, rsw, BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))
-    label(ax, 800, G.RS_Y + 16, "REAR SWALE  2.5%  (8' off the house; surface per landscape: lawn, groundcover or pavers)", size=8, color=BLUE, weight="bold")
-    for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.TER_SPILL[0]), (G.TER_SPILL[1], LD - G.EDGE)):
+    label(ax, 1000, G.RS_Y + 18, "REAR DRAIN LINE 4-6\", 8' off the house: each terrace falls 2% to it (any surface: lawn, groundcover, pavers)", size=7.5, color=BLUE, weight="bold")
+    for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], LD - G.EDGE)):
         ax.add_patch(Rectangle((G.TER_X - 4, ya), 8, yb - ya, fc="#999", ec=INK, lw=0.6, zorder=7))
     for k in range(3):
         ax.add_patch(Rectangle((G.TER_X - 4 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=GRN, lw=0.8, zorder=7))
-    ax.add_patch(Rectangle((G.TER_X - 4, G.TER_SPILL[0]), 34, G.TER_SPILL[1] - G.TER_SPILL[0], fc="#cfd8dc", ec=BLUE, lw=1.0, hatch="...", zorder=7))
     label(ax, (S.E + G.TER_X) / 2, 670, f"UPPER REAR TERRACE\n2.5% west, {G.TER_1:.1f} to {G.terrace(G.TER_X - 7):.1f}", size=7.5, color=GRN, weight="bold")
     label(ax, (G.TER_X + G.SUMP[0]) / 2, 670, f"LOWER REAR TERRACE   2.5% west, {G.TER_2:.1f} to {G.terrace(G.SUMP[0]):.1f}", size=7.5, color=GRN, weight="bold")
-    label(ax, G.TER_X + 40, 760, f"SEAT WALL ≈ {(G.ter_wall_top(G.RS_Y) - G.TER_2) * 12:.0f}\" along the {G.terrace(G.TER_X - 7) - G.TER_2:.1f}' step (2\" above the upper terrace), 3 steps, swale notch + spillway",
+    label(ax, G.TER_X + 40, 760, f"SEAT WALL ≈ {(G.ter_wall_top(G.RS_Y) - G.TER_2) * 12:.0f}\" along the {G.terrace(G.TER_X - 7) - G.TER_2:.1f}' step (2\" above the upper terrace), 3 steps",
           size=7, color=GRN, ha="left")
     label(ax, 1030, LD - 10, "planted 2:1 edge inside the rear line meets the natural ground (≤ about 1'); no walls", size=6.5, color=GRN)
     arrows(ax, [(S.W + 60, S.N + 30), G.SUMP], BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))
@@ -209,8 +208,12 @@ def plan(fig, z):
     arrows(ax, CARLINE, BLUE, every=90, lw=2.6)
     arrows(ax, [G.AD_T, (TX, G.AD_T[1])], BLUE, every=40, lw=2.0)
     arrows(ax, [DS1, (TX, DS1[1])], BLUE, every=40, lw=2.0)
-    ax.add_patch(Rectangle((DAY[0], DAY[1] - 14), 22, 28, fc="#cfd8dc", ec=BLUE, lw=1.2, hatch="...", zorder=11))
-    label(ax, DAY[0] + 30, DAY[1] - 30, f"CARPORT LINE DAYLIGHTS through the low wall onto splash rock (≈ {G.fg(*DAY) + 0.15:.1f})", size=7, color=BLUE, ha="left")
+    arrows(ax, REARLINE, BLUE, every=140, lw=2.6)
+    for dsp in (DS2, DS3):
+        arrows(ax, [dsp, (dsp[0], G.RS_Y)], BLUE, every=40, lw=2.0)
+    for p_, nm in ((G.AD_U, "AD-U"), (G.AD_L, "AD-L")):
+        ax.add_patch(Rectangle((p_[0] - 8, p_[1] - 8), 16, 16, fc="white", ec=BLUE, lw=2, zorder=11))
+        label(ax, p_[0] - 10, p_[1] - 22, f"{nm} rim {G.fg(*p_):.1f}", size=7.5, color=BLUE, weight="bold", ha="right")
     arrows(ax, OUTLET, BLUE, lw=3.2)
     arrows(ax, FORCE, INK, every=220, lw=1.8, ls=(0, (5, 3)))
     for p_, s_ in ((G.AD_T, "AD-T 1434.75"), (G.CB1, f"CB-1  rim {G.SW_Z1:.1f}")):
@@ -223,7 +226,7 @@ def plan(fig, z):
     label(ax, G.EMIT[0] + 4, G.EMIT[1] - 26, f"EMITTER / OUTLET rim {G.EMIT_Z:.1f}\n(as C-3's pop-up; street edge ≈ 1432.9)", size=7.5, color=BLUE, weight="bold", ha="center")
     for (dx, dy), nm in ((DS1, "DS-1"), ((850.0, S.S + 6), "DS-2"), ((S.W - 10.0, S.S + 6), "DS-3")):
         ax.add_patch(Circle((dx, dy), 5, fc=BLUE, ec="none", zorder=11))
-        label(ax, dx + 10, dy + 16, nm + (" (tight-lined)" if nm == "DS-1" else " to rock splash"), size=7, color=BLUE, ha="left")
+        label(ax, dx + 10, dy + 16, nm + " (tight-lined)", size=7, color=BLUE, ha="left")
     label(ax, TX - 10, 600, "CARPORT LINE 4\" under the terrace (sleeved through the carport footing)", size=7, color=BLUE, rotation=90)
     label(ax, S.W + 96, 330, "PUMPED LINE 1½-2\"", size=7, rotation=90)
     # overflow routes
@@ -256,16 +259,17 @@ def tables(fig, q):
        "   house to a swale 10' inside the front line; the swale runs west at 1.4% to\n"
        "   catch basin CB-1. The street's edge is higher than the yard along most of\n"
        "   the frontage, so the only gravity outlet is the northwest corner (≈ 1432.9).\n"
-       "2. THE CARPORT LINE: the carport's channel drain, the terrace's drain (AD-T) and\n"
-       "   the shed roof's rear gutter (DS-1) run south in one short pipe under the\n"
-       "   terrace and out through the low wall's face onto the rear swale: about 2' of\n"
-       "   fall in 25', no sag, nothing under the front lawn.\n"
+       "2. THE CARPORT AND REAR DRAIN LINES: the carport's channel drain, the terrace's\n"
+       "   drain (AD-T) and the shed roof's rear gutter (DS-1) run south under the\n"
+       "   terrace, under the low wall, and west in one pipe 8' off the house, picking\n"
+       "   up the terraces' area drains (AD-U, AD-L) and DS-2/DS-3, to the sump: a\n"
+       "   steady fall all the way, no sag, nothing under the front lawn.\n"
        "3. CB-1 TO THE STREET: one short pipe under the parkway, clear of the olives, to\n"
        "   an emitter at the pavement's edge, where the civil set (C-3) puts its pop-up.\n"
        "   It dips near the corner, where the ground is at the street's level.\n"
-       "4. EVERYTHING ELSE (orange tint) goes to the sump: the carport, terrace and shed\n"
-       "   roof, the rear and west yards, on the surface in a rock swale to the low\n"
-       "   corner, pumped up the side yard to its own outlet beside the gravity one.\n"
+       "4. EVERYTHING ELSE (orange tint) goes to the sump at the low corner: the carport,\n"
+       "   terrace, roof and rear yard through the rear drain line, the west side yard on\n"
+       "   the surface; pumped up the side yard to its own outlet beside the gravity one.\n"
        "   That is most of the peak flow, so two pumps, an alarm and battery backup.\n"
        "5. IF ANYTHING CLOGS OR FAILS (orange arrows): the driveway spills west into the\n"
        "   front swale; the swale spills over its berm at the northwest corner to the\n"
@@ -275,10 +279,10 @@ def tables(fig, q):
        "   the yard's water in the swale; the parkway drains as it always has. The\n"
        "   new driveway's apron has a small hump so street water doesn't run into it.\n"
        "7. NO PROPERTY-LINE WALLS. The rear yard is two gentle terraces (2.5%) with one\n"
-       "   1.7' step held by a 22\" seat wall on the foundation-option line (3 steps;\n"
-       "   the swale passes through a notch onto a spillway); planted 2:1 edges meet the\n"
-       "   natural ground at the rear and west lines. The floor stands 3' to 6' above\n"
-       "   the rear and west yards: see the foundation option on the plan.")
+       "   1.7' step held by a 22\" seat wall (3 steps) on the foundation-option line;\n"
+       "   planted 2:1 edges meet the natural ground at the rear and west lines. The\n"
+       "   floor stands 3' to 6' above the rear and west yards: see the foundation\n"
+       "   option on the plan.")
     a_a, q_a, g_a = flow("A"); a_b, q_b, g_b = flow("B")
     tx(15.0, f"DRAINAGE AREAS   (rational method, i = {RAIN:g} in/hr assumed; civil to confirm)", fontsize=10, weight="bold")
     rows = [("TO THE STREET BY GRAVITY (CB-1)", "", "")] + [(f"   {n}", f"{a:,}", f"{c:.2f}") for n, a, c in AREAS["A"]] + \
@@ -302,8 +306,8 @@ def tables(fig, q):
             ("Total fill", "≈ 521 CY", f"≈ {tot_slab:.0f} CY slab  /  ≈ {tot_split:.0f} CY split"),
             ("Property-line walls", "≈ 180 LF, to ≈ 6'", "none"),
             ("Other site walls", "east line ≈ 3.5'", "same + bench; low wall ≈ 2'"),
-            ("Area drains", "≈ 12 + linear drain", "2 + linear drain + sump basin"),
-            ("Buried gravity pipe", f"≈ 260 LF", f"≈ {length(CARLINE) + length(OUTLET) + 12:.0f} LF"),
+            ("Area drains", "≈ 12 + linear drain", "4 + linear drain + sump basin"),
+            ("Buried gravity pipe", f"≈ 260 LF", f"≈ {length(CARLINE) + length(REARLINE) + length(OUTLET) + 20:.0f} LF"),
             ("Pumped line", "≈ 75 LF", f"≈ {length(FORCE):.0f} LF"),
             ("Runoff that depends on the pump", "all but the front yard", f"≈ {100 * q_b / (q_a + q_b):.0f}% of the peak flow (front yard: gravity)"),
             ("Floor above the yards", "≈ 6\" all round", "6\" front/east; 3' to 6' rear/west")]
@@ -321,9 +325,9 @@ def tables(fig, q):
        "   outlet, with no shot between them: please shoot it) and the County's outlet detail in the parkway;\n"
        "   CB-1's rim must stay above the outlet. If the corner is flatter than surveyed, raise the west end of the swale and the berm together.\n"
        "b. CB-1's outlet line: short; it dips near the corner, where the ground is at the street's level (weep holes in gravel), or a County parkway drain.\n"
-       "c. Carport line: sleeved through the carport's footing; cleanout at its bend; sediment basket in the channel drain; daylight through the low wall onto rock.\n"
+       "c. Carport and rear drain lines: sleeved through the carport's footing and under the low wall; cleanouts at the bends and every 50'; sediment basket in the channel drain.\n"
        "d. Sump basin with two pumps for the flow shown (≈ 150 gpm), check valves, high-water alarm, battery backup; its own outlet beside the gravity outlet.\n"
-       "e. Low-impact-development measures if required for a fire rebuild: the swales and DS-2/DS-3's rock splash pads already disconnect most of the roof.\n"
+       "e. Low-impact-development measures if required for a fire rebuild: the front swale and planted areas; the roof is tight-lined, so a rain tank or infiltration may be asked for.\n"
        "f. Erosion control for rainy-season grading; fill under the slab and behind any retaining stem walls per the geotechnical report.\n"
        "g. Routing clear of the water service, the electrical conduit (west side yard), the old sewer lateral (under the old driveway) and the new trees.",
        fontsize=8.3)
@@ -374,22 +378,21 @@ def profile(fig, z, left, bottom, w, h, path, title, lo, hi, marks=(), pipe=None
 def sheet2(z):
     fig = sheet("GD-2", "DRAINAGE\nPROFILES")
     fig.text(0.9 / W_IN, 23.15 / H_IN, "PROFILES   (vertical exaggerated; elevations in feet; lines keyed to GD-1)", fontsize=10.5, weight="bold", va="top")
-    # 1a. the carport line: channel drain to the rear swale
+    # 1a. the carport and rear drain lines: channel drain to the sump
+    path = CARLINE + REARLINE[1:]
     cum = [0.0]
-    for a, b in zip(CARLINE, CARLINE[1:]):
+    for a, b in zip(path, path[1:]):
         cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]) / 12)
-    zday = G.fg(*DAY) + 0.15
     s_ad, s_ds = (G.AD_T[1] - J1[1]) / 12, (DS1[1] - J1[1]) / 12
-    pipe = [(0, CH_OUT), (cum[-1], zday)]
+    pipe = [(0, CH_OUT), (cum[1], REAR_INV["tx"]), (cum[2], REAR_INV["adu"]), (cum[3], REAR_INV["adl"]), (cum[4], REAR_INV["sump"])]
 
     def ex1(ax, st, pts):
         ax.plot([0, cum[-1]], [FFE, FFE], color=INK, lw=0.8); ax.text(0.5, FFE + 0.05, f"floor {FFE:.2f}", fontsize=7.5)
-        ax.text(cum[-1] * 0.5, CH_OUT - 1.0, f"4\" pipe at ≈ {100 * (CH_OUT - zday) / cum[-1]:.0f}%: no sag, no standing water",
-                fontsize=7.5, color=BLUE, ha="center")
-    marks = [(0, 1434.9, "CHANNEL DRAIN\ngrate 1434.9", BLUE), (s_ad, 1434.75, "AD-T joins", BLUE), (s_ds, 1434.9, "DS-1 joins", BLUE),
-             (cum[-1], zday, "DAYLIGHT\nat the low wall", BLUE)]
-    profile(fig, z, 1.3, 16.6, 14.4, 5.6, CARLINE, "1a.  CARPORT LINE: channel drain → under the terrace → through the low wall → rear swale",
-            1431.0, 1436.2, marks, pipe, ex1)
+        ax.text(cum[-1] * 0.55, 1433.6, "4-6\" pipe falling 2-8% all the way: no sag, no standing water", fontsize=7.5, color=BLUE, ha="center")
+    marks = [(0, 1434.9, "CHANNEL\nDRAIN", BLUE), (s_ad, 1434.75, "AD-T", BLUE), (s_ds, 1434.9, "DS-1", BLUE),
+             (cum[2], G.fg(*G.AD_U), "AD-U", BLUE), (cum[3], G.fg(*G.AD_L), "AD-L", BLUE), (cum[4], G.fg(*G.SUMP) - 0.3, "SUMP", RED)]
+    profile(fig, z, 1.3, 16.6, 14.4, 5.6, path, "1a.  CARPORT + REAR DRAIN LINE: channel drain → under the terrace and low wall → terraces' drains → sump",
+            1427.5, 1436.2, marks, pipe, ex1)
     # 1b. CB-1 to the street
     cum2 = [0.0]
     for a, b in zip(OUTLET, OUTLET[1:]):
@@ -425,7 +428,7 @@ def sheet2(z):
         ax.text((S.W + S.E) / 2 / 12 - 2, 1433.6, "floor above the rear yard: 3' at the east end, 6' at the west end\n(crawlspace stem wall, or a retaining stem wall holding the slab's fill)",
                 fontsize=7.5, ha="center", color=ORG)
     ssu = (S.E - L0 - 20 + 2 + G.SUMP[0] - S.E - 1) / 12
-    profile(fig, z, 17.2, 9.2, 14.5, 5.6, p3, "3.  REAR SWALE, east to west: courtyard, low wall, upper terrace, step, lower terrace, sump",
+    profile(fig, z, 17.2, 9.2, 14.5, 5.6, p3, "3.  REAR YARD along the drain line, east to west: courtyard, low wall, upper terrace, seat wall, lower terrace, sump",
             1427.5, 1437.0, [(ssu, G.fg(*G.SUMP) - 0.3, "SUMP", RED)], None, ex3)
     # 4. north-south section through the bedroom wing
     xs = 1000.0

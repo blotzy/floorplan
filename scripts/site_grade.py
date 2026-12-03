@@ -103,12 +103,13 @@ TER_1 = 1433.1                                   # upper terrace at the courtyar
 TER_2 = 1430.70                                  # lower terrace at the step (fitted to the natural ground)
 EDGE = 24.0                                      # planted 2:1 edge inside the rear and west lines, back to natural grade
 TER_STEPS = (S.S + 24.0, S.S + 60.0)            # three steps through the seat wall, 2' off the house (3' wide)
-TER_SPILL = (RS_Y - 12.0, RS_Y + 12.0)           # the swale's notch and spillway through the seat wall
+AD_U = (TER_X - 14.0, RS_Y)                      # area drains on the rear drain line: the upper terrace's, at the foot
+AD_L = (980.0, RS_Y)                             # of the seat wall, and the lower terrace's, mid-way
 
 
 def ter_wall_top(y):
-    """Seat wall along the terrace step: about 2" above the upper terrace (so its sheet flow turns along the wall
-    to the swale's notch instead of spilling over), about 22" above the lower terrace."""
+    """Seat wall along the terrace step: about 2" above the upper terrace (so its water runs along the wall to the
+    area drain at its foot instead of spilling over), about 22" above the lower terrace."""
     return terrace(TER_X - 7) + 0.02 * abs(RS_Y - max(y, S.S)) / 12 + 0.17
 
 
