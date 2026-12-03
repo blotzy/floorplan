@@ -1111,6 +1111,15 @@ def apply_grade(sc, step=24.0):
     for k in range(3):
         top = t - (k + 1) * (t - (GP.BASE - G.FFE) * 12) / 4
         sc.boxes["concrete"].append([S.E, GP.STEP_Y[0], S.E + 11 * (k + 1), GP.STEP_Y[1], (GP.BASE - G.FFE) * 12 - 2, top])
+    lo = (G.TER_2 - G.FFE) * 12                                          # rear terraces: seat wall along the step,
+    for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.TER_SPILL[0]), (G.TER_SPILL[1], S.LOT_D - G.EDGE)):   # steps
+        top = (G.ter_wall_top((ya + yb) / 2) - G.FFE) * 12                # and the swale's notch through it
+        sc.boxes["concrete"].append([G.TER_X - 4, ya, G.TER_X + 4, yb, lo - 3, top])
+    up = (G.terrace(G.TER_X - 7) - G.FFE) * 12
+    for k in range(3):
+        top = up - (k + 1) * (up - lo) / 3
+        sc.boxes["concrete"].append([G.TER_X - 4, G.TER_STEPS[0], G.TER_X + 4 + 12 * (k + 1), G.TER_STEPS[1], lo - 3, top + (up - lo) / 3])
+    sc.boxes["concrete"].append([G.TER_X - 4, G.TER_SPILL[0], G.TER_X + 30, G.TER_SPILL[1], lo - 4, lo + 1])
 
 
 def Z_FOOT():

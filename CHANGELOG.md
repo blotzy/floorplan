@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **12:07 AM**: Rear terraces: the 1.7' step held by a seat wall about 22" tall, 2" above the upper terrace (its water turns along the wall to the swale instead of spilling over), with three steps through it near the house and a notch where the swale passes onto a rock or concrete spillway (GD-1, the 3D model, docs/03).
+
 - **12:02 AM**: Grading and drainage plan: the rear yard as two gentle terraces, each falling 2.5% west, with one 1.7' step (three risers, no handrail or guard) on the line between the great room and the bedroom wing; planted 2:1 edges meet the natural ground at the rear and west lines (no walls). The rear swale's surface left to the landscape (lawn, groundcover or pavers; rock only at the downspouts, the carport line's outlet and the step).
 
 ## Dec 2, 2026
