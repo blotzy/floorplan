@@ -104,7 +104,10 @@ def plan(fig, z):
     y0_, n_, tr_, ri_ = G.SIDE_STEPS
     for k in range(n_):
         ax.add_patch(Rectangle((G.SIDE_PATH[0], y0_ + tr_ * k), G.SIDE_PATH[1] - G.SIDE_PATH[0], tr_, fc="white", ec=GRN, lw=0.8, zorder=7))
-    label(ax, S.W + 22, 470, "⑤ SIDE YARD: 3' landing, 4 steps, then ≈ 5%", size=7, color=GRN, weight="bold", rotation=90)
+    ax.add_patch(Rectangle((S.W, S.METER_Y - 15), 36, 30, fc="none", ec=INK, lw=0.9, ls=(0, (2, 2)), zorder=8))
+    ax.add_patch(Rectangle((S.W - 3, S.METER_Y - 8), 6, 16, fc=INK, ec=INK, zorder=9))
+    label(ax, S.W + 40, S.METER_Y + 8, "METER-MAIN 36\" x 30\" WORKING SPACE (4' landing)", size=6, ha="left")
+    label(ax, S.W + 22, 470, "⑤ SIDE YARD: 4' landing, 4 steps, then ≈ 5%", size=7, color=GRN, weight="bold", rotation=90)
     ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
     label(ax, S.W + 70, S.N + 14, "FENCE, GATE", size=6.5)
     # the civil set's lot-line walls, not built
@@ -172,7 +175,8 @@ def notes(fig, q):
        "   and the upper terrace slopes around its end (planted).\n"
        "④ NO PROPERTY-LINE WALLS: planted edges about 2' wide (3' by the seat wall)\n"
        "   inside the rear and west lines meet the natural ground (about 1' or less).\n"
-       "⑤ WEST SIDE YARD: a 3' landing inside the gate (about 1433.0), four\n"
+       "⑤ WEST SIDE YARD: a 4' landing inside the gate (about 1433.0, 1.5%: the\n"
+       "   meter-main's working space and the gate's swing on it), four\n"
        "   landscape steps (about 2', where the ground already drops), then about\n"
        "   5% to the rear yard, falling away from the house.\n"
        "⑥ FOUNDATION: the floor stands 3' to 6' above the rear and west yards, so\n"

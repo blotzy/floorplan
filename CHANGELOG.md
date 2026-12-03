@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **12:55 AM**: West side yard: the landing inside the gate deepened to 4' and nearly level (1.5%), so the meter-main's 36" x 30" working space and the gate's swing sit on it; the steps start past it, 3' out from the wall (GD-1, GC-1, 3D; docs 03 and 06).
+
 - **12:49 AM**: West side yard: a 3' landing inside the gate (about 1433.0), four landscape steps down (about 2', where the natural ground already drops), then about 5% to the rear yard, replacing the steady 11-12% slope; no walls (GD-1, GC-1, 3D).
 
 - **12:44 AM**: Rear terraces: the seat wall stops 3' short of the rear fence instead of tapering to it; the upper terrace slopes around its end (planted, about 2:1) to the lower terrace (GD-1, GC-1, 3D).

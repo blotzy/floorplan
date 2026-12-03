@@ -84,7 +84,8 @@ TER_STEPS = GP.STEP_Y                            # three steps through the seat 
                                                  # (3'-6" to 6'-6" off the house)
 WALL_END = S.LOT_D - 36.0                        # the seat wall stops 3' short of the rear fence, where the planted
                                                  # edge begins; the upper terrace slopes around its end
-SIDE_STEPS = (S.N + 36.0, 4, 14.0, 6.5)          # west side yard: a 3' landing inside the gate, then 4 risers of
+SIDE_STEPS = (S.N + 48.0, 4, 14.0, 6.5)          # west side yard: a 4' landing inside the gate (the meter-main's
+                                                 # working space and the gate's swing on it), then 4 risers of
                                                  # about 6 1/2" on 14" treads (where the natural ground already drops),
                                                  # then about 5% to the rear yard
 SIDE_PATH = (S.W + 36.0, S.W + 84.0)             # the steps' width: 4', on the side yard's centre line
@@ -180,9 +181,10 @@ def fg(x, y):
     if S.E <= x <= L1 and S.S < y <= LD:                              # rear yard
         return rear(x, y)
     if S.W <= x <= L1 and S.N <= y <= S.S:                            # west side yard: steady slope to the rear,
-        g = side(x, y)                                                # 5% away from the house to a centre swale;
-                                                                      # a landing, 4 steps, then about 5%
-        sw = S.W + 60
+        g = side(x, y)                                                # a landing, 4 steps, then about 5%; 5% away
+        sw = S.W + 60                                                 # from the house to a centre swale
+        if y <= SIDE_STEPS[0]:                                        # (on the landing, 1.5%: the meter's pad)
+            return g + (0.015 * (sw - x) / 12 if x < sw else 0.015 * (x - sw) / 12)
         return g + (0.05 * (sw - x) / 12 if x < sw else 0.02 * (x - sw) / 12)
     if L0 <= x < cx0 and 0 <= y < GP.CY0:                             # east strip beside the carport (the bin
         return drive(cx0 + 12, y) if y < cy0 else carport(y)          # pad): graded with the driveway and carport
