@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **1:24 AM**: Courtyard: one even plane falling about 1.5% away from the house and 1% toward the rear, to its area drain (AD-T) moved to the low rear-east corner and piped back to the carport line, instead of a shallow dish around a drain in front of the dining slider (GD-1, 3D, docs 03).
+
 - **1:21 AM**: 3D model: room labels are off again when the model loads, matching their unchecked box.
 
 - **1:20 AM**: 3D model: the Street & elevations box (the street, lot and pavement lines, and their labels) is off by default.

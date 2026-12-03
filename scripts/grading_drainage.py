@@ -169,7 +169,7 @@ def plan(fig, z):
     ax.add_patch(Rectangle((L0, GP.CY0), GP.EWALL, LD - GP.CY0, fc="#555", ec=INK, lw=0.5, zorder=5))     # east-line wall
     ax.plot([S.E + 4, S.E + 4], [S.S, LD], color=GRN, lw=3.5, zorder=6)                                            # low wall
     ax.add_patch(Rectangle((S.E + 8, GP.STEP_Y[0]), 33, GP.STEP_Y[1] - GP.STEP_Y[0], fc="white", ec=GRN, lw=0.8, zorder=6))
-    label(ax, 150, 700, "COURTYARD TERRACE\n1435.0, 2% to AD-T", size=8, color=GRN, weight="bold")
+    label(ax, 150, 640, f"COURTYARD TERRACE\n{G.fg(S.E - 1, GP.CY0):.1f}, 1.5% east + 1% south\nto AD-T in the low corner", size=8, color=GRN, weight="bold")
     label(ax, S.E + 60, 745, "LOW WALL ≈ 2', 3 STEPS", size=7, color=GRN, ha="left")
     for tx, ty in S.EXIST_TREES:
         ax.add_patch(Circle((tx, ty), 60, fill=False, ec="#2e7d32", lw=0.6, ls=":", zorder=4))
@@ -204,7 +204,7 @@ def plan(fig, z):
     ax.plot([L0 + 30, CX1], [CY0, CY0], color=BLUE, lw=5, zorder=9, solid_capstyle="butt")
     label(ax, (CX0 + CX1) / 2, CY0 - 14, "CHANNEL DRAIN 1434.9, sediment basket", size=7.5, color=BLUE, weight="bold")
     arrows(ax, CARLINE, BLUE, every=90, lw=2.6)
-    arrows(ax, [G.AD_T, (TX, G.AD_T[1])], BLUE, every=40, lw=2.0)
+    arrows(ax, [G.AD_T, (TX, G.AD_T[1]), (TX, G.RS_Y)], BLUE, every=60, lw=2.0)
     ax.add_patch(Rectangle((DS1[0] - 10, DS1[1] + 6), 20, G.RS_Y - DS1[1] - 14, fc="#b0bec5", ec=BLUE, lw=0.8, hatch="xx", zorder=10))
     arrows(ax, [(DS1[0], DS1[1] + 10), (DS1[0], G.RS_Y - 10)], BLUE, every=40, lw=1.2)
     arrows(ax, REARLINE, BLUE, every=140, lw=2.6)
@@ -216,7 +216,7 @@ def plan(fig, z):
         label(ax, p_[0] - (24 if nm == "AD-U" else 10), p_[1] - 22, f"{nm} rim {G.fg(*p_):.1f}", size=7.5, color=BLUE, weight="bold", ha="right")
     arrows(ax, FORCE, INK, every=220, lw=1.8, ls=(0, (5, 3)))
     ax.add_patch(Rectangle((G.AD_T[0] - 8, G.AD_T[1] - 8), 16, 16, fc="white", ec=BLUE, lw=2, zorder=11))
-    label(ax, G.AD_T[0] - 12, G.AD_T[1] - 20, "AD-T rim 1434.75", size=7.5, color=BLUE, weight="bold")
+    label(ax, G.AD_T[0] + 12, G.AD_T[1] - 22, f"AD-T rim {G.fg(*G.AD_T):.2f}", size=7.5, color=BLUE, weight="bold", ha="left")
     ax.add_patch(Circle(G.SUMP, 13, fc=RED, ec=INK, lw=1.2, zorder=11))
     label(ax, G.SUMP[0] - 20, G.SUMP[1] + 30, f"SUMP rim ≈ {G.fg(*G.SUMP) - 0.3:.1f}: two pumps (≈ 150 gpm),\nhigh-water alarm, battery backup", size=7.5, color=RED, weight="bold", ha="right")
     ax.add_patch(Circle(G.EMIT, 10, fc="white", ec=BLUE, lw=2.4, zorder=11))
@@ -258,8 +258,8 @@ def tables(fig, q):
        "1. FRONT (gray): the civil set's front yard, driveway, carport and front\n"
        "   drainage (C-3) are kept as drawn. This proposal covers the rest of the lot.\n"
        "2. THE CARPORT AND REAR DRAIN LINES: the carport's channel drain and the\n"
-       "   terrace's drain (AD-T) run south under the terrace, under the low wall, and\n"
-       "   west in one pipe 8' off the house, picking up the terraces' area drains\n"
+       "   courtyard's drain (AD-T, in its low corner) run under the courtyard and the\n"
+       "   low wall, then west in one pipe 8' off the house, picking up the terraces' area drains\n"
        "   (AD-U, AD-L), to the sump: a\n"
        "   steady fall all the way, no sag. (C-3 runs this water around the house to\n"
        "   its sump; here the route is shorter and the yards stay near natural grade.)\n"
@@ -375,13 +375,12 @@ def sheet2(z):
     cum = [0.0]
     for a, b in zip(path, path[1:]):
         cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]) / 12)
-    s_ad = (G.AD_T[1] - J1[1]) / 12
     pipe = [(0, CH_OUT), (cum[1], REAR_INV["tx"]), (cum[2], REAR_INV["adu"]), (cum[3], REAR_INV["adl"]), (cum[4], REAR_INV["sump"])]
 
     def ex1(ax, st, pts):
         ax.plot([0, cum[-1]], [FFE, FFE], color=INK, lw=0.8); ax.text(0.5, FFE + 0.05, f"floor {FFE:.2f}", fontsize=7.5)
         ax.text(cum[-1] * 0.55, 1433.6, "4-6\" pipe falling 2-8% all the way: no sag, no standing water", fontsize=7.5, color=BLUE, ha="center")
-    marks = [(0, 1434.9, "CHANNEL\nDRAIN", BLUE), (s_ad, 1434.75, "AD-T", BLUE),
+    marks = [(0, 1434.9, "CHANNEL\nDRAIN", BLUE), 
              (cum[2], G.fg(*G.AD_U), "AD-U", BLUE), (cum[3], G.fg(*G.AD_L), "AD-L", BLUE), (cum[4], G.fg(*G.SUMP) - 0.3, "SUMP", RED)]
     profile(fig, z, 1.3, 16.6, 14.4, 5.6, path, "1a.  CARPORT + REAR DRAIN LINE: channel drain → under the terrace and low wall → terraces' drains → sump",
             1427.5, 1436.2, marks, pipe, ex1)

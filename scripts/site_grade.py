@@ -27,7 +27,8 @@ CIVIL_PL_X = [356.0, 394.0, 664.0, 818.0, 959.0, 1088.0, 1218.0, 1320.0, 1358.0]
 CIVIL_PL_Z = [1435.4, 1435.4, 1434.7, 1433.9, 1433.6, 1433.5, 1433.3, 1433.0, 1433.0]
 EMIT = (S.LOT_X0 + S.LOT_W - 18.0, -134.0)      # the civil set's pop-up emitter in the NW parkway (C-3)
 EMIT_Z = 1433.0
-AD_T = (S.E - 84.0, S.S - 36.0)                  # courtyard terrace area drain, 7' east of the house
+CT_S = (0.015, 0.01)                             # courtyard: one plane, 1.5% away from the house (east), 1% to the rear
+AD_T = (S.LOT_X0 + 30.0, S.LOT_D - 30.0)        # its area drain at the low (rear-east) corner
 RS_Y = S.S + 96.0                                # rear drain line, 8' behind the house
 SUMP = (S.W + 60.0, RS_Y)                        # sump basin at the rear west corner (the lot's low point)
 CH_INV = 1434.3                                  # carport channel drain outlet invert
@@ -177,7 +178,7 @@ def fg(x, y):
         return PORCH_Z - 0.1
     if L0 <= x < S.E and GP.CY0 <= y <= LD:                           # courtyard terrace: 2% to its area drain
         import math
-        return min(GP.TERRACE, GP.TERRACE - 0.25 + 0.02 * math.hypot(x - AD_T[0], y - AD_T[1]) / 12)
+        return GP.TERRACE - CT_S[0] * (S.E - x) / 12 - CT_S[1] * max(0.0, y - GP.CY0) / 12
     if S.E <= x <= L1 and S.S < y <= LD:                              # rear yard
         return rear(x, y)
     if S.W <= x <= L1 and S.N <= y <= S.S:                            # west side yard: steady slope to the rear,
