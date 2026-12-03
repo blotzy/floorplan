@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **12:35 AM**: Grading and drainage plan: no downspout is tight-lined. The shed roof's rear downspout (DS-1) moves from the courtyard corner to the blank rear wall between the kitchen window and the seat wall, splashing into a paved runnel across the upper terrace to AD-U; DS-2 moves west, clear of the heat pump's outdoor unit, to splash toward AD-L.
+
 - **12:29 AM**: Grading and drainage plan: the front yard, driveway and front drainage return to the civil set (C-3): the front swale, catch basin CB-1, its outlet pipe, the lot-line berm and the apron hump are removed. GD-1/GD-2 now propose changes only behind the house and in the west side yard (terraces, seat wall, rear drain line, sump), with the sump pumped to C-3's pop-up emitter.
 
 - **12:20 AM**: Rear terraces: the seat wall runs to the rear fence, tapering down to the natural ground over its last 2'; its three steps moved in line with the courtyard's steps (3'-6" to 6'-6" off the house); the planted edge at the rear line widened to 3' where the upper terrace stands about 1' above the ground there. No wall along the rear line.
