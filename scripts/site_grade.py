@@ -102,15 +102,22 @@ TER_S = 0.025                                    # line (the foundation option's
 TER_1 = 1433.1                                   # upper terrace at the courtyard wall's base (the wall about 1.9')
 TER_2 = 1430.70                                  # lower terrace at the step (fitted to the natural ground)
 EDGE = 24.0                                      # planted 2:1 edge inside the rear and west lines, back to natural grade
-TER_STEPS = (S.S + 24.0, S.S + 60.0)            # three steps through the seat wall, 2' off the house (3' wide)
+TER_STEPS = GP.STEP_Y                            # three steps through the seat wall, in line with the courtyard's steps
+                                                 # (3'-6" to 6'-6" off the house)
 AD_U = (TER_X - 14.0, RS_Y)                      # area drains on the rear drain line: the upper terrace's, at the foot
 AD_L = (980.0, RS_Y)                             # of the seat wall, and the lower terrace's, mid-way
 
 
 def ter_wall_top(y):
     """Seat wall along the terrace step: about 2" above the upper terrace (so its water runs along the wall to the
-    area drain at its foot instead of spilling over), about 22" above the lower terrace."""
-    return terrace(TER_X - 7) + 0.02 * abs(RS_Y - max(y, S.S)) / 12 + 0.17
+    area drain at its foot instead of spilling over), about 22" above the lower terrace; over the last 2' it
+    tapers down to the natural ground at the rear fence."""
+    top = terrace(TER_X - 7) + 0.02 * abs(RS_Y - max(y, S.S)) / 12 + 0.17
+    y0 = S.LOT_D - EDGE
+    if y > y0:
+        e = _C["z"](TER_X, S.LOT_D - 1) + 0.17
+        top = top + (e - top) * (y - y0) / EDGE
+    return top
 
 
 def terrace(x):
@@ -134,10 +141,11 @@ def rear(x, y):
     west lines with a planted 2:1 edge (no walls)."""
     g = terrace(x) + 0.02 * abs(RS_Y - max(y, S.S)) / 12
     d = min(S.LOT_D - y, S.LOT_X0 + S.LOT_W - x)
-    if d < EDGE:
+    edge = 36.0 if TER_X - 72 <= x < TER_X else EDGE                  # 3' where the upper terrace stands highest
+    if d < edge:
         e = _C["z"](x, y)
         if e == e:
-            t = (EDGE - max(d, 0.0)) / EDGE
+            t = (edge - max(d, 0.0)) / edge
             g = (1 - t) * g + t * e
     return g
 

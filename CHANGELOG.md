@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **12:20 AM**: Rear terraces: the seat wall runs to the rear fence, tapering down to the natural ground over its last 2'; its three steps moved in line with the courtyard's steps (3'-6" to 6'-6" off the house); the planted edge at the rear line widened to 3' where the upper terrace stands about 1' above the ground there. No wall along the rear line.
+
 - **12:13 AM**: Grading and drainage plan: the gable's rear downspouts (DS-2, DS-3) splash onto pads and run over the terraces to their area drains instead of being tight-lined (disconnected, as the County prefers); only the shed roof's corner downspout (DS-1) stays tight-lined.
 
 - **12:10 AM**: Grading and drainage plan: the rear swale, the seat wall's notch and the spillway replaced by a rear drain line about 8' off the house: the carport line continues under the courtyard's low wall and west to the sump, with an area drain on each rear terrace (one at the foot of the seat wall) and the gable's rear downspouts tight-lined into it; it falls steadily the whole way. The seat wall runs continuous with its three steps.
