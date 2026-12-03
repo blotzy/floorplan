@@ -63,17 +63,11 @@ def front_pl(x):
     """Front yard at the front lot line: the existing ground, a low berm keeping the swale's water in, and east of
     the olives at least 0.1' above the street's edge opposite, so street water can't step off into the lot."""
     e = _C["z"](x, 0.5)
-    if x >= PKWY_X:                                  # under the olives: left at existing grade (the berm is inside)
-        return e if e == e else swale(x) + 0.25
-    v = max(e, swale(x) + 0.25) if e == e else swale(x) + 0.25
+    v = max(e, swale(x) + 0.25) if e == e else swale(x) + 0.25   # a low berm at the lot line; under the olives
+    if x >= PKWY_X:                                               # the parkway keeps its water and sheds it
+        return v                                                  # between the trees to the street
     return max(v, edge(x) + 0.1)
 
-
-SOAK = (1206.0, 8.0)                             # the strip's low point, left as is: below the street, it soaks in
-                                                 # here as it always has (no pit, no pipe)
-BERM_Y = (24.0, 32.0)                            # under the olives, the swale's low berm stands 2'-2'8" inside the
-                                                 # lot line; outside it a strip at existing grade carries the parkway's
-                                                 # water west along the lot line to the street at the corner, as today
 
 
 def front(x, y):
@@ -84,16 +78,6 @@ def front(x, y):
     hw, sw = house_wall(x), swale(x)
     if y >= yref:
         return hw
-    if y < SW_Y and x >= PKWY_X:
-        z = _C["z"]
-        crest = max(z(x, BERM_Y[1]), sw + 0.25)
-        if y >= BERM_Y[1]:
-            return sw + (crest - sw) * (SW_Y - y) / (SW_Y - BERM_Y[1])
-        if y >= BERM_Y[0]:
-            e0 = z(x, BERM_Y[0])
-            return e0 + (crest - e0) * (y - BERM_Y[0]) / (BERM_Y[1] - BERM_Y[0])
-        e = z(x, y)
-        return e if e == e else crest
     if y < SW_Y:
         return sw + (front_pl(x) - sw) * (SW_Y - y) / SW_Y
     d, tot = (yref - y) / 12, (yref - SW_Y) / 12

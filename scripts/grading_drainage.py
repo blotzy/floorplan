@@ -179,11 +179,8 @@ def plan(fig, z):
         ax.add_patch(Circle((tx, ty), 4, fc="#2e7d32", ec="none", zorder=4))
     label(ax, 1087, -128, "EXIST. OLIVES: no grading or trenching in the root zones (dotted)", size=6.5, color="#2e7d32")
     ax.plot([CX1, G.PKWY_X], [0, 0], color=GRN, lw=3.2, alpha=0.55, zorder=6, solid_capstyle="butt")
-    arrows(ax, [(G.PKWY_X + 6, 14), (G.SOAK[0] - 10, 14), G.SOAK], BLUE, every=90, lw=1.2, ls=(0, (4, 3)))
-    ax.add_patch(Circle(G.SOAK, 14, fc="none", ec=BLUE, lw=1.2, ls=(0, (2, 2)), zorder=11))
-    label(ax, G.SOAK[0] - 6, -24, "NATURAL LOW SPOT (existing condition, left as is): under the olives the parkway and this strip are\n"
-          "below the street and soak in here, as they always have. Gravel or groundcover; no pit, no pipe", size=6.8, color=BLUE)
-    label(ax, 1080, 22, "lot-line strip at existing grade (berm 2' inside)", size=6.5, color=BLUE)
+    label(ax, 1150, -52, "LOW BERM AT THE LOT LINE; the parkway under the olives sheds its own water between the trees to the street\n"
+          "(a shallow pocket, about 3\" after a big storm, soaks in at the west olive's base)", size=6.8, color=BLUE)
     label(ax, 650, -40, "PARKWAY REGRADED to fall from the lot line to the street's edge (lot line ≥ 0.1' above it):\n"
           "street water stays in the street (it pooled here, in a dip at the pavement's edge)", size=7, color=GRN)
     label(ax, (CX0 + CX1) / 2, -128, "APRON: 0.15' hump 3' in", size=7)
@@ -269,9 +266,8 @@ def tables(fig, q):
        "6. STREET WATER STAYS IN THE STREET: the parkway east of the olives is regraded\n"
        "   to fall to the pavement (the lot line just above its edge, filling the dip\n"
        "   where water used to pool), and the driveway's apron has a small hump.\n"
-       "   Under the olives the lot line stays at existing grade with the swale's berm\n"
-       "   2' inside it: that strip and the parkway, below the street, soak in at their\n"
-       "   low point near the west corner, as they always have (left as is).\n"
+       "   Under the olives a low berm at the lot line keeps the parkway's water on the\n"
+       "   parkway, which sheds it between the trees to the street.\n"
        "7. NO PROPERTY-LINE WALLS. The rear and west yards stay near natural grade,\n"
        "   so the floor stands 3' to 6' above them: see the foundation option on the plan.")
     a_a, q_a, g_a = flow("A"); a_b, q_b, g_b = flow("B")
@@ -424,8 +420,6 @@ def sheet2(z):
         ax.text((a + b) / 2, FFE + 0.7, f"HOUSE  floor {FFE:.2f}", fontsize=8, ha="center", weight="bold")
         ax.text((a + b) / 2, 1432.6, "crawlspace (option) or engineered fill", fontsize=7.5, ha="center", color=ORG)
         ax.text((G.SW_Y - EP) / 12, G.swale(xs) - 0.35, "front swale", fontsize=7.5, ha="center", color=BLUE, va="top")
-        ax.text((14 - EP) / 12, G.fg(xs, 14) - 0.35, "lot-line strip\n(parkway's water,\nwest to the low spot)", fontsize=7, ha="center",
-                color=BLUE, va="top")
         ax.text((G.RS_Y - EP) / 12, G.fg(xs, G.RS_Y) - 0.35, "rear swale", fontsize=7.5, ha="center", color=BLUE, va="top")
         ax.axvline(-EP / 12, color="#888", lw=0.6, ls=":"); ax.axvline((LD - EP) / 12, color="#888", lw=0.6, ls=":")
         ax.text(-EP / 12, 1437.6, "front lot line", fontsize=7, ha="center"); ax.text((LD - EP) / 12 - 1, 1437.6, "rear lot line", fontsize=7, ha="right")
