@@ -258,6 +258,15 @@ def survey():
             x, y = to_lot(m.dxf.insert.x, m.dxf.insert.y)
             if -200 < y < S.LOT_D + 60 and -80 < x < S.LOT_W + 100:
                 shots.append((x, y, float(hit.group(2))))
+    mesh = {}                                        # the surveyor's surface mesh: its vertices are the measured
+    for e in O.of(msp, "LINE"):                      # points themselves (the labels sit up to 6' off their points)
+        if "SRF-VIEW" in e.dxf.layer:
+            for q in (e.dxf.start, e.dxf.end):
+                x, y = to_lot(q.x, q.y)
+                if q.z > 1000 and -200 < y < S.LOT_D + 60 and -80 < x < S.LOT_W + 100:
+                    mesh[(round(x, 1), round(y, 1))] = q.z
+    if len(mesh) > 50:
+        shots = [(x, y, v) for (x, y), v in mesh.items()]
     xs, ys, zs = (np.array(v) for v in zip(*shots))
     tri = mtri.Triangulation(xs, ys)
     t = tri.triangles

@@ -204,7 +204,7 @@ def plan(fig, z):
     ax.add_patch(Circle(G.SUMP, 13, fc=RED, ec=INK, lw=1.2, zorder=11))
     label(ax, G.SUMP[0] - 20, G.SUMP[1] + 30, f"SUMP rim ≈ {G.fg(*G.SUMP) - 0.3:.1f}\npump + alarm + battery backup", size=7.5, color=RED, weight="bold", ha="right")
     ax.add_patch(Circle(G.EMIT, 10, fc="white", ec=BLUE, lw=2.4, zorder=11))
-    label(ax, G.EMIT[0] + 4, G.EMIT[1] - 26, f"EMITTER / OUTLET rim {G.EMIT_Z:.1f}\n(as C-3's pop-up; street edge ≈ 1433.0)", size=7.5, color=BLUE, weight="bold", ha="center")
+    label(ax, G.EMIT[0] + 4, G.EMIT[1] - 26, f"EMITTER / OUTLET rim {G.EMIT_Z:.1f}\n(as C-3's pop-up; street edge ≈ 1432.9)", size=7.5, color=BLUE, weight="bold", ha="center")
     for (dx, dy), nm in ((DS1, "DS-1"), ((850.0, S.S + 6), "DS-2"), ((S.W - 10.0, S.S + 6), "DS-3")):
         ax.add_patch(Circle((dx, dy), 5, fc=BLUE, ec="none", zorder=11))
         label(ax, dx + 10, dy + 16, nm + (" (tight-lined)" if nm == "DS-1" else " to rock splash"), size=7, color=BLUE, ha="left")
@@ -226,7 +226,7 @@ def plan(fig, z):
         fgs(S.W + 4, y)
     for pt in ((S.W + 60, S.N - 4), (S.W + 60, 2), (60, 560), (L1 - 10, LD - 10), (S.E + 30, LD - 8), (700, LD - 8)):
         fgs(*pt)
-    for x, v in ((283, 1436.25), (620, 1435.17), (902, 1434.33), (1054, 1433.51), (1210, 1433.4)):
+    for x, v in ((269, 1436.25), (595, 1435.17), (872, 1434.33), (1028, 1433.51), (1243, 1433.37)):
         label(ax, x, EP + 12, f"EP {v:.2f}", size=7, color="#6b5230", weight="bold")
     label(ax, 400, 216, "ENTRY COURT\n1435.3", size=7)
     return ax
@@ -240,11 +240,11 @@ def tables(fig, q):
        "1. FRONT (blue tint) drains to the street by gravity. The yard falls 5% from the\n"
        "   house to a swale 6' inside the front line; the swale runs west at 1.4% to\n"
        "   catch basin CB-1. The street's edge is higher than the yard along most of\n"
-       "   the frontage, so the only gravity outlet is the northwest corner (≈ 1433.0).\n"
+       "   the frontage, so the only gravity outlet is the northwest corner (≈ 1432.9).\n"
        "2. ONE TRUNK LINE carries the carport's channel drain, the terrace's drain (AD-T)\n"
        "   and the shed roof's rear gutter (DS-1) under the carport slab and the front\n"
        "   yard to CB-1. It is tight-lined and runs under a little head (its outlet is\n"
-       "   only 1.8' below the channel drain), like a downspout line to a pop-up emitter.\n"
+       "   only 1.9' below the channel drain), like a downspout line to a pop-up emitter.\n"
        "3. CB-1 TO THE STREET: one pipe under the parkway, clear of the olives, to an\n"
        "   emitter or County-standard outlet at the pavement's edge, where the civil set\n"
        "   (C-3) already puts its pop-up emitter. Road permit with the driveway work.\n"
@@ -296,9 +296,10 @@ def tables(fig, q):
     bx = lambda xi, y, s, **k: fig.text(xi / W_IN, y / H_IN, s, va="top", **{"fontsize": 8.6, **k})   # noqa: E731
     bx(0.9, 7.25, "FOR THE CIVIL ENGINEER TO VERIFY AND DESIGN", fontsize=11, weight="bold")
     bx(0.9, 6.85,
-       "a. Street-edge elevations at the outlet (survey: EP 1433.37 at 105' and 1432.76 at 117' from the east line) and the County's outlet detail in the parkway;\n"
+       "a. Street-edge elevations at the outlet (survey: EP 1433.37 at 103' from the east line and 1432.76 a foot past the west corner, so about 1432.9 at the\n"
+       "   outlet, with no shot between them: please shoot it) and the County's outlet detail in the parkway;\n"
        "   CB-1's rim must stay above the outlet. If the corner is flatter than surveyed, raise the west end of the swale and the berm together.\n"
-       "b. The trunk's hydraulics: head from the channel drain (1434.9) and AD-T (1434.75) to the outlet (1433.1); 6\" is suggested from the carport junction on.\n"
+       "b. The trunk's hydraulics: head from the channel drain (1434.9) and AD-T (1434.75) to the outlet (1433.0); 6\" is suggested from the carport junction on.\n"
        "   Weep holes in gravel at CB-1 and the outlet's elbow so the sag drains between storms, or a continuously graded line if the cover can be made to work.\n"
        "c. Sleeves for the trunk through the carport's footings and under its slab; cleanouts at each bend; sediment basket in the channel drain.\n"
        "d. Sump basin, pump, check valve, high-water alarm and battery backup for the flow shown; discharge into CB-1 (air gap) or beside it.\n"
@@ -363,13 +364,13 @@ def sheet2(z):
 
     def ex1(ax, st, pts):
         ax.plot([0, s_em], [G.EMIT_Z, G.EMIT_Z], color=BLUE, lw=0.8, ls=":")
-        ax.text(s_em * 0.45, G.EMIT_Z - 0.16, "outlet rim 1433.1: the line below this holds water after a storm (weep holes in gravel at CB-1 and the outlet)",
+        ax.text(s_em * 0.45, G.EMIT_Z - 0.16, f"outlet rim {G.EMIT_Z:.1f}: the line below this holds water after a storm (weep holes in gravel at CB-1 and the outlet)",
                 fontsize=7.5, color=BLUE, ha="center", va="top")
         hg = [G.EMIT_Z + 0.3 + 0.006 * (s_em - s) for s in st]
         ax.plot(st, hg, color=ORG, lw=1.2, ls=(0, (6, 2)), label="hydraulic grade at peak flow (≈ 0.6'/100')")
         ax.plot([0, s_em], [FFE, FFE], color=INK, lw=0.8); ax.text(2, FFE + 0.05, f"floor {FFE:.2f}", fontsize=7.5)
     marks = [(0, 1434.9, "DS-1\n(gutter above)", BLUE), (cum[1] + (G.AD_T[1] - DS1[1]) / -12 if False else cum[1] + 3.5, 1434.75, "AD-T\nrim 1434.75", BLUE),
-             (s_j1, 1434.9, "CHANNEL DRAIN\ngrate 1434.9", BLUE), (s_cb, G.SW_Z1, f"CB-1\nrim {G.SW_Z1:.1f}", BLUE), (s_em - 1.5, G.EMIT_Z, "OUTLET\n1433.1", BLUE)]
+             (s_j1, 1434.9, "CHANNEL DRAIN\ngrate 1434.9", BLUE), (s_cb, G.SW_Z1, f"CB-1\nrim {G.SW_Z1:.1f}", BLUE), (s_em - 1.5, G.EMIT_Z, f"OUTLET\n{G.EMIT_Z:.1f}", BLUE)]
     profile(fig, z, 1.3, 16.6, 30.4, 5.6, path, "1.  TRUNK LINE: rear-east downspout (DS-1) → terrace drain → carport channel drain → under the front yard → CB-1 → outlet at the street",
             1431.5, 1436.2, marks, pipe, ex1)
     # 2. front swale
@@ -378,7 +379,7 @@ def sheet2(z):
     def ex2(ax, st, pts):
         hw = [G.house_wall(min(p[0], S.W)) if p[0] <= S.W else np.nan for p in pts]
         ax.plot(st, hw, color=INK, lw=1.0, ls="-.", label="grade at the house wall")
-        ep = [np.interp(p[0], [158, 283, 620, 730, 902, 1054, 1263, 1401], [1436.69, 1436.25, 1435.17, 1434.93, 1434.33, 1433.51, 1433.37, 1432.76]) for p in pts]
+        ep = [np.interp(p[0], [131, 269, 595, 701, 872, 1028, 1243, 1371], [1436.69, 1436.25, 1435.17, 1434.93, 1434.33, 1433.51, 1433.37, 1432.76]) for p in pts]
         ax.plot(st, ep, color=RED, lw=1.2, ls=":", label="street edge opposite (survey)")
         pl = [G.fg(p[0], 1.0) for p in pts]
         ax.plot(st, pl, color=GRN, lw=0.8, ls=(0, (2, 2)), label="front lot line (berm at the west end)")

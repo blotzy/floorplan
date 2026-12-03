@@ -25,8 +25,9 @@ GATE = 1433.0                                    # west fence and gate line: lev
 SW_Y, SW_X0 = 72.0, 490.0                        # the swale: 6' inside the front line, starting west of the entry court
 CB1 = (S.W - 60.0, SW_Y)                         # catch basin CB-1, 5' short of the house's west corner
 SW_Z0, SW_Z1 = 1434.5, 1433.7                    # swale invert at its start and at CB-1 (about 1.4%)
-EMIT = (L1X - 18.0, S.EDGE_OF_PAVEMENT + 8.0) if (L1X := S.LOT_X0 + S.LOT_W) else None   # emitter, NW parkway
-EMIT_Z = 1433.1                                  # its rim: just above the street's edge there (about 1433.0)
+EMIT = (S.LOT_X0 + S.LOT_W - 18.0, -134.0)      # outlet in the NW parkway, just inside the pavement's edge
+                                                 # (surveyed there at y = -142, 1433.37 falling to 1432.76: about 1432.9)
+EMIT_Z = 1433.0                                  # its rim: just above the street's edge there
 AD_T = (S.E - 84.0, S.S - 36.0)                  # courtyard terrace area drain, 7' east of the house
 RS_Y = S.S + 96.0                                # rear yard swale, 8' behind the house
 SUMP = (S.W + 60.0, RS_Y)                        # sump basin at the rear west corner (the lot's low point)
