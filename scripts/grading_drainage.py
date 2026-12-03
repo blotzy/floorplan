@@ -178,11 +178,9 @@ def plan(fig, z):
         ax.add_patch(Circle((tx, ty), 60, fill=False, ec="#2e7d32", lw=0.6, ls=":", zorder=4))
         ax.add_patch(Circle((tx, ty), 4, fc="#2e7d32", ec="none", zorder=4))
     label(ax, 1087, -128, "EXIST. OLIVES: no grading or trenching in the root zones (dotted)", size=6.5, color="#2e7d32")
-    ax.plot([CX1, G.PKWY_X], [0, 0], color=GRN, lw=3.2, alpha=0.55, zorder=6, solid_capstyle="butt")
     label(ax, 1150, -52, "LOW BERM AT THE LOT LINE; the parkway under the olives sheds its own water between the trees to the street\n"
           "(a shallow pocket, about 3\" after a big storm, soaks in at the west olive's base)", size=6.8, color=BLUE)
-    label(ax, 650, -40, "PARKWAY REGRADED to fall from the lot line to the street's edge (lot line ≥ 0.1' above it):\n"
-          "street water stays in the street (it pooled here, in a dip at the pavement's edge)", size=7, color=GRN)
+    label(ax, 650, -40, "PARKWAY: EXISTING GRADE (no regrading; owner reports no drainage problems in the past)", size=7, color=GRN)
     label(ax, (CX0 + CX1) / 2, -128, "APRON: 0.15' hump 3' in", size=7)
     for tx, ty in (S.PRIVACY_TREE, S.FRONT_TREE):
         ax.add_patch(Circle((tx, ty), 26, fill=False, ec="#2e7d32", lw=0.8, zorder=4))
@@ -263,11 +261,9 @@ def tables(fig, q):
        "   front swale; the swale spills over its berm at the northwest corner to the\n"
        "   street; the sump corner ponds about 6' below the floor and follows the\n"
        "   natural (existing) path west. Nothing drains toward the house.\n"
-       "6. STREET WATER STAYS IN THE STREET: the parkway east of the olives is regraded\n"
-       "   to fall to the pavement (the lot line just above its edge, filling the dip\n"
-       "   where water used to pool), and the driveway's apron has a small hump.\n"
-       "   Under the olives a low berm at the lot line keeps the parkway's water on the\n"
-       "   parkway, which sheds it between the trees to the street.\n"
+       "6. THE PARKWAY STAYS AT EXISTING GRADE. A low berm along the lot line keeps\n"
+       "   the yard's water in the swale; the parkway drains as it always has. The\n"
+       "   new driveway's apron has a small hump so street water doesn't run into it.\n"
        "7. NO PROPERTY-LINE WALLS. The rear and west yards stay near natural grade,\n"
        "   so the floor stands 3' to 6' above them: see the foundation option on the plan.")
     a_a, q_a, g_a = flow("A"); a_b, q_b, g_b = flow("B")

@@ -51,7 +51,6 @@ def house_wall(x):
     return GP.FRONT if x <= S.W - 180 else GP.FRONT - 1.0 * (x - (S.W - 180)) / 180
 
 
-PKWY_X = 940.0                                   # east of here (clear of the olives' root zones) the parkway is regraded
 
 
 def edge(x):
@@ -60,13 +59,10 @@ def edge(x):
 
 
 def front_pl(x):
-    """Front yard at the front lot line: the existing ground, a low berm keeping the swale's water in, and east of
-    the olives at least 0.1' above the street's edge opposite, so street water can't step off into the lot."""
+    """Front yard at the front lot line: the existing ground, or a low berm keeping the swale's water in. The
+    parkway beyond stays at existing grade."""
     e = _C["z"](x, 0.5)
-    v = max(e, swale(x) + 0.25) if e == e else swale(x) + 0.25   # a low berm at the lot line; under the olives
-    if x >= PKWY_X:                                               # the parkway keeps its water and sheds it
-        return v                                                  # between the trees to the street
-    return max(v, edge(x) + 0.1)
+    return max(e, swale(x) + 0.25) if e == e else swale(x) + 0.25
 
 
 
@@ -164,10 +160,7 @@ def fg(x, y):
         strip = pl + (_C["gate"] - pl) * y / S.N
         t = min(1.0, (x - S.W) / 48)
         return (1 - t) * front(S.W, y) + t * strip
-    if S.EDGE_OF_PAVEMENT <= y < 0 and L0 <= x < PKWY_X:              # parkway east of the olives: regraded to fall
-        a, b = fg(x, 0.0), edge(x)                                     # evenly from the lot line to the street's edge
-        return a + (b - a) * y / S.EDGE_OF_PAVEMENT
-    if S.EDGE_OF_PAVEMENT <= y < 0 and L0 <= x <= L1:                  # parkway: existing (the olives' roots),
+    if S.EDGE_OF_PAVEMENT <= y < 0 and L0 <= x <= L1:                  # parkway: existing grade,
         a, e = fg(x, 0.0), z(x, y)                                     # met within 3' of the front line
         if e != e:
             e2 = z(x, S.EDGE_OF_PAVEMENT)

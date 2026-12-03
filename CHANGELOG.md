@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 2, 2026
 
+- **11:43 PM**: Grading and drainage plan: the parkway stays at existing grade along the whole frontage (no regrading; it has drained without problems); a low berm along the lot line keeps the yard's water in the front swale. The driveway apron's small hump stays.
+
 - **11:41 PM**: Grading and drainage plan: under the olives, a low berm at the lot line (no lot-line strip or low spot in the yard); the parkway keeps its own water and sheds it between the trees to the street, with a shallow pocket (about 3" after a big storm) soaking in at the west olive's base.
 
 - **11:34 PM**: Grading and drainage plan: the soak pit dropped; the low spot near the house's west corner, where the parkway under the olives and the lot-line strip drain, is left as is (it soaks in there, as it always has; gravel or groundcover).
