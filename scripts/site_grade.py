@@ -97,16 +97,40 @@ def _setup():
     _C["gate"] = GATE                                                  # the fence and gate line, graded level
 
 
+TER_X = 690.0                                    # the step between the two rear terraces: on the lounge | bedroom-wing
+TER_S = 0.025                                    # line (the foundation option's line); each terrace falls 2.5% west
+TER_1 = 1433.1                                   # upper terrace at the courtyard wall's base (the wall about 1.9')
+TER_2 = 1430.70                                  # lower terrace at the step (fitted to the natural ground)
+EDGE = 24.0                                      # planted 2:1 edge inside the rear and west lines, back to natural grade
+
+
+def terrace(x):
+    """The rear terraces' line (at the swale): upper and lower at 2.5% west, a step between, and past the sump a
+    1% fall to the west line (the overflow path)."""
+    up = TER_1 - TER_S * (x - GP.WALL_X) / 12
+    lo = TER_2 - TER_S * (x - TER_X) / 12
+    if x < TER_X - 6:
+        return up
+    if x < TER_X + 6:                                                   # the step (three risers)
+        t = (x - (TER_X - 6)) / 12
+        return (1 - t) * (TER_1 - TER_S * (TER_X - 6 - GP.WALL_X) / 12) + t * (TER_2 - TER_S * 6 / 12)
+    if x <= SUMP[0]:
+        return lo
+    return TER_2 - TER_S * (SUMP[0] - TER_X) / 12 - 0.01 * (x - SUMP[0]) / 12
+
+
 def rear(x, y):
-    """The rear yard, fine-graded: a 30' ramp from the courtyard wall's base, then the natural trend; falling
-    2% away from the house to a swale 8' behind it, and 2% back up to the rear line."""
-    m, b = _C["m"], _C["b"]
-    if x < GP.WALL_X + GP.RAMP:
-        z30 = m * (GP.WALL_X + GP.RAMP) + b
-        g = GP.BASE + (z30 - GP.BASE) * (x - GP.WALL_X) / GP.RAMP
-    else:
-        g = m * x + b
-    return g + 0.02 * abs(RS_Y - max(y, S.S)) / 12
+    """The rear yard: two terraces at 2.5% west with a 1.7' step between them; each falls 2% away from the
+    house to the swale 8' behind it and rises 2% to the rear line, meeting the natural ground at the rear and
+    west lines with a planted 2:1 edge (no walls)."""
+    g = terrace(x) + 0.02 * abs(RS_Y - max(y, S.S)) / 12
+    d = min(S.LOT_D - y, S.LOT_X0 + S.LOT_W - x)
+    if d < EDGE:
+        e = _C["z"](x, y)
+        if e == e:
+            t = (EDGE - max(d, 0.0)) / EDGE
+            g = (1 - t) * g + t * e
+    return g
 
 
 def carport(y):

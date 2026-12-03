@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 3, 2026
+
+- **12:02 AM**: Grading and drainage plan: the rear yard as two gentle terraces, each falling 2.5% west, with one 1.7' step (three risers, no handrail or guard) on the line between the great room and the bedroom wing; planted 2:1 edges meet the natural ground at the rear and west lines (no walls). The rear swale's surface left to the landscape (lawn, groundcover or pavers; rock only at the downspouts, the carport line's outlet and the step).
+
 ## Dec 2, 2026
 
 - **11:51 PM**: Grading and drainage plan: the long trunk under the front lawn replaced by a short carport line: the channel drain, the terrace's drain and the shed roof's rear downspout run about 25' south under the terrace and out through the low wall onto the rear swale (2' of fall, no sag). The front yard alone drains by gravity to CB-1 and its short outlet; everything else goes to the sump (about 150 gpm: two pumps, alarm, battery backup). GD-2's first profile split into the carport line and CB-1's outlet.

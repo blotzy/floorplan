@@ -190,7 +190,12 @@ def plan(fig, z):
     label(ax, 800, G.SW_Y + 16, f"FRONT SWALE  {100 * (G.SW_Z0 - G.SW_Z1) / ((G.CB1[0] - G.SW_X0) / 12):.1f}%  (planted or cobble; 10' inside the lot line, 7'+ from the new trees)", size=8, color=BLUE, weight="bold")
     rsw = [(S.E + 30, G.RS_Y), G.SUMP]
     arrows(ax, rsw, BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))
-    label(ax, 800, G.RS_Y + 16, "REAR SWALE  about 4-7%  (river rock on fabric, 2-3' wide, 8' off the house)", size=8, color=BLUE, weight="bold")
+    label(ax, 800, G.RS_Y + 16, "REAR SWALE  2.5%  (8' off the house; surface per landscape: lawn, groundcover or pavers)", size=8, color=BLUE, weight="bold")
+    ax.plot([G.TER_X, G.TER_X], [S.S, LD], color=GRN, lw=3.0, zorder=7)
+    label(ax, (S.E + G.TER_X) / 2, 670, f"UPPER REAR TERRACE\n2.5% west, {G.TER_1:.1f} to {G.terrace(G.TER_X - 7):.1f}", size=7.5, color=GRN, weight="bold")
+    label(ax, (G.TER_X + G.SUMP[0]) / 2, 670, f"LOWER REAR TERRACE   2.5% west, {G.TER_2:.1f} to {G.terrace(G.SUMP[0]):.1f}", size=7.5, color=GRN, weight="bold")
+    label(ax, G.TER_X + 8, 760, f"STEP ≈ {G.terrace(G.TER_X - 7) - G.TER_2:.1f}': 3 risers (no handrail, no guard); rock spillway where the swale drops", size=7, color=GRN, ha="left")
+    label(ax, 1030, LD - 10, "planted 2:1 edge inside the rear line meets the natural ground (≤ about 1'); no walls", size=6.5, color=GRN)
     arrows(ax, [(S.W + 60, S.N + 30), G.SUMP], BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))
     label(ax, S.W + 34, 430, "SIDE YARD about 12%:\nlandscape steps", size=7, color=BLUE, rotation=90)
     # pipes, drains
@@ -264,8 +269,10 @@ def tables(fig, q):
        "6. THE PARKWAY STAYS AT EXISTING GRADE. A low berm along the lot line keeps\n"
        "   the yard's water in the swale; the parkway drains as it always has. The\n"
        "   new driveway's apron has a small hump so street water doesn't run into it.\n"
-       "7. NO PROPERTY-LINE WALLS. The rear and west yards stay near natural grade,\n"
-       "   so the floor stands 3' to 6' above them: see the foundation option on the plan.")
+       "7. NO PROPERTY-LINE WALLS. The rear yard is two gentle terraces (2.5%) with one\n"
+       "   1.7' step on the foundation-option line; planted 2:1 edges meet the natural\n"
+       "   ground at the rear and west lines. The floor stands 3' to 6' above the rear\n"
+       "   and west yards: see the foundation option on the plan.")
     a_a, q_a, g_a = flow("A"); a_b, q_b, g_b = flow("B")
     tx(15.0, f"DRAINAGE AREAS   (rational method, i = {RAIN:g} in/hr assumed; civil to confirm)", fontsize=10, weight="bold")
     rows = [("TO THE STREET BY GRAVITY (CB-1)", "", "")] + [(f"   {n}", f"{a:,}", f"{c:.2f}") for n, a, c in AREAS["A"]] + \
@@ -412,7 +419,7 @@ def sheet2(z):
         ax.text((S.W + S.E) / 2 / 12 - 2, 1433.6, "floor above the rear yard: 3' at the east end, 6' at the west end\n(crawlspace stem wall, or a retaining stem wall holding the slab's fill)",
                 fontsize=7.5, ha="center", color=ORG)
     ssu = (S.E - L0 - 20 + 2 + G.SUMP[0] - S.E - 1) / 12
-    profile(fig, z, 17.2, 9.2, 14.5, 5.6, p3, "3.  REAR SWALE, east to west: terrace, low wall, then a steady fall to the sump",
+    profile(fig, z, 17.2, 9.2, 14.5, 5.6, p3, "3.  REAR SWALE, east to west: courtyard, low wall, upper terrace, step, lower terrace, sump",
             1427.5, 1437.0, [(ssu, G.fg(*G.SUMP) - 0.3, "SUMP", RED)], None, ex3)
     # 4. north-south section through the bedroom wing
     xs = 1000.0
