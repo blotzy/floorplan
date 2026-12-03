@@ -1100,7 +1100,8 @@ def apply_grade(sc, step=24.0):
     xs = [x0 + step * i for i in range(int((x1 - x0) / step) + 1)] + [x1]
     xs = sorted(set(xs + [S.E, S.E + 8.0]))                              # break at the courtyard's low wall (no
     ys = [y0 + step * j for j in range(int((y1 - y0) / step) + 1)] + [y1]   # sloping cell across it)
-    Zg = [[zin(x, y) for x in xs] for y in ys]
+    Zg = [[zin(x - 0.01 if x == S.E else x, y) for x in xs] for y in ys]   # the wall's courtyard face takes the
+                                                                         # courtyard's grade, its other face the terrace's
     for j in range(len(ys) - 1):
         for i in range(len(xs) - 1):
             cx, cy = (xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2
