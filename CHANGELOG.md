@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **9:38 AM**: New grading DXF, accosting-owner-grading.dxf: the plan with the proposed finished grade (1' and 6" contours), the existing grade (1' contours from the survey's surface), finished spot elevations, the site walls and steps and the low line, each on its own C- layer, in the schematic's coordinates; contours and points carry their elevation as Z.
+
 - **9:36 AM**: 3D model: a new Existing grade (survey) box (off by default; `#existing` in the link): the surveyed ground as a see-through brown surface, visible where the ground is cut and hidden under fill, with dashed 1' existing contours at their true elevations, labelled.
 
 - **1:31 AM**: 3D model: `#elevations` in the link opens it with the Street & elevations layer on (e.g. `house.html#roof+elevations`); linked from the README.
