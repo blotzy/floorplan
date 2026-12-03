@@ -9,6 +9,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import grading_proposal as GP  # noqa: E402
 import permit_set as P  # noqa: E402
@@ -49,10 +51,20 @@ def house_wall(x):
     return GP.FRONT if x <= S.W - 180 else GP.FRONT - 1.0 * (x - (S.W - 180)) / 180
 
 
+PKWY_X = 940.0                                   # east of here (clear of the olives' root zones) the parkway is regraded
+
+
+def edge(x):
+    """Street's edge (survey) opposite plan x."""
+    return float(np.interp(x, EP_X, EP_Z))
+
+
 def front_pl(x):
-    """Front yard at the front lot line: the existing ground, or a low berm keeping the swale's water in."""
+    """Front yard at the front lot line: the existing ground, a low berm keeping the swale's water in, and east of
+    the olives at least 0.1' above the street's edge opposite, so street water can't step off into the lot."""
     e = _C["z"](x, 0.5)
-    return max(e, swale(x) + 0.25) if e == e else swale(x) + 0.25
+    v = max(e, swale(x) + 0.25) if e == e else swale(x) + 0.25
+    return max(v, edge(x) + 0.1) if x < PKWY_X else v
 
 
 def front(x, y):
@@ -71,6 +83,8 @@ def front(x, y):
     z10 = max(hw - 0.5, sw + 0.05)                                   # 5% away from the house for 10'
     return hw - (hw - z10) * d / 10 if d <= 10 else z10 + (sw - z10) * (d - 10) / (tot - 10)
 _C = {}
+EP_X = [3, 131, 269, 369, 497, 542, 595, 701, 872, 1028, 1243, 1371]     # street's edge, surveyed (x, elevation)
+EP_Z = [1437.49, 1436.69, 1436.25, 1435.8, 1435.49, 1435.46, 1435.17, 1434.93, 1434.33, 1433.51, 1433.37, 1432.76]
 
 
 def _setup():
@@ -104,9 +118,11 @@ def carport(y):
 def drive(x, y):
     """The driveway: from the street's edge down to the carport slab."""
     z, ep, cy0 = _C["z"], S.EDGE_OF_PAVEMENT, S.CARPORT[1]
-    z0 = z(x, ep)
-    z0 = z0 if z0 == z0 else 1436.5
-    return z0 + (1434.9 - z0) * (y - ep) / (cy0 - ep)
+    z0 = edge(x)
+    hump = z0 + 0.15                                 # apron hump 3' in, so street water stays in the street
+    if y < ep + 36:
+        return z0 + 0.15 * (y - ep) / 36
+    return hump + (1434.9 - hump) * (y - ep - 36) / (cy0 - ep - 36)
 
 
 def fg(x, y):
@@ -145,6 +161,9 @@ def fg(x, y):
         strip = pl + (_C["gate"] - pl) * y / S.N
         t = min(1.0, (x - S.W) / 48)
         return (1 - t) * front(S.W, y) + t * strip
+    if S.EDGE_OF_PAVEMENT <= y < 0 and L0 <= x < PKWY_X:              # parkway east of the olives: regraded to fall
+        a, b = fg(x, 0.0), edge(x)                                     # evenly from the lot line to the street's edge
+        return a + (b - a) * y / S.EDGE_OF_PAVEMENT
     if S.EDGE_OF_PAVEMENT <= y < 0 and L0 <= x <= L1:                  # parkway: existing (the olives' roots),
         a, e = fg(x, 0.0), z(x, y)                                     # met within 3' of the front line
         if e != e:

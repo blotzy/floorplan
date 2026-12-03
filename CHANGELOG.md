@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 2, 2026
 
+- **11:19 PM**: Grading and drainage plan: the parkway east of the olives regraded to fall from the lot line to the pavement's edge, with the lot line at least 0.1' above it (water used to pool in a dip at the parkway's edge just west of the old driveway, where the yard is lower than the street), and a 0.15' hump in the driveway's apron, so street water stays in the street.
+
 - **11:10 PM**: Grading and drainage plan: the sump's pumped line runs to its own outlet beside the gravity outlet (sharing its trench across the parkway) instead of into catch basin CB-1.
 
 - **11:10 PM**: Grading and drainage plan: the front swale moved to about 10' inside the front line (7' or more from the new toyon and redbud) and the trunk line closer to the house (10' or more from them).
