@@ -1,6 +1,6 @@
 # Accosting rebuild: floor plan and design wishlist
 
-220 Laurel Dr, Altadena. All-electric, single-story Eaton Fire rebuild (non-like-for-like). Updated Dec 3, 2026, 9:38 AM PT · @Richard
+220 Laurel Dr, Altadena. All-electric, single-story Eaton Fire rebuild (non-like-for-like). Updated Dec 3, 2026, 9:49 AM PT · @Richard
 
 [CHANGELOG](CHANGELOG.md)
 
@@ -14,7 +14,7 @@
 
 *The house at a larger scale.*
 
-**Download the plan as a DXF: [accosting-owner-schematic.dxf](accosting-owner-schematic.dxf)** (units are inches; opens in QCAD, AutoCAD or any DXF viewer). With the survey underneath: [accosting-owner-schematic-survey.dxf](accosting-owner-schematic-survey.dxf). With the proposed grading: [accosting-owner-grading.dxf](accosting-owner-grading.dxf) (finished 1' and 6" contours, existing 1' contours, finished spot elevations, site walls and steps, each on its own C- layer; contours carry their elevation as Z; [preview](renders/civil/grading-dxf-preview.png)).
+**Download the plan as a DXF: [accosting-owner-schematic.dxf](accosting-owner-schematic.dxf)** (units are inches; opens in QCAD, AutoCAD or any DXF viewer). With the survey underneath: [accosting-owner-schematic-survey.dxf](accosting-owner-schematic-survey.dxf). With the proposed grading: [accosting-owner-grading.dxf](accosting-owner-grading.dxf) (finished 1' and 6" contours, existing 1' contours, finished spot elevations, site walls and steps, each on its own C- layer; everything at its true elevation as Z, the plan at the floor, so it can be orbited in 3D, e.g. in the free Autodesk Viewer; [preview](renders/civil/grading-dxf-preview.png)).
 
 Walls are drawn at realistic thicknesses: exterior 8" (2x6 + sheathing + stucco), interior 4½", plumbing walls 6½". Room sizes on the drawing are clear dimensions, finish face to finish face. Sizes and fine details are the architect's call; the drawing shows one way the [wishlist](#design-wishlist-by-trade) fits.
 

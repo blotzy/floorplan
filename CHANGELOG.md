@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **9:49 AM**: Grading DXF: the plan is lifted to the floor's true elevation (1435.50), the site walls to their tops and the spot elevations and contour labels to theirs, so in a 3D viewer the grading wraps the house instead of floating far above it.
+
 - **9:38 AM**: New grading DXF, accosting-owner-grading.dxf: the plan with the proposed finished grade (1' and 6" contours), the existing grade (1' contours from the survey's surface), finished spot elevations, the site walls and steps and the low line, each on its own C- layer, in the schematic's coordinates; contours and points carry their elevation as Z.
 
 - **9:36 AM**: 3D model: a new Existing grade (survey) box (off by default; `#existing` in the link): the surveyed ground as a see-through brown surface, visible where the ground is cut and hidden under fill, with dashed 1' existing contours at their true elevations, labelled.

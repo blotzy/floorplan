@@ -14,7 +14,8 @@ accosting-owner-schematic.dxf (inches; +x west, +y south: the street at the bott
   C-WALL-SITE       site walls and steps: the courtyard's low wall, the seat wall, the steps
   C-TOPO-NOTE       the low line 8' off the house, notes
 
-Contours and points carry their elevation as Z, in inches (elevation in feet x 12), so a 3D view is to scale.
+Everything carries its true elevation as Z, in inches (elevation in feet x 12): contours and spots at theirs, site
+walls at their tops, the plan at the floor (1435.50), so a 3D view (Autodesk Viewer, FreeCAD, AutoCAD) is to scale.
 Also writes a preview, renders/civil/grading-dxf-preview.png.
 
     uv run scripts/grading_dxf.py
@@ -73,10 +74,12 @@ def add_contours(sh, cons, layer, label_layer=None, suffix=""):
         ang = ang + 180 if ang > 90 else ang - 180 if ang < -90 else ang
         t = sh.msp.add_text(f"{lv:.0f}{suffix}", height=6.0, rotation=ang, dxfattribs={"layer": label_layer})
         t.set_placement(pts[i], align=TextEntityAlignment.MIDDLE_CENTER)
+        t.translate(0, 0, lv * 12)
 
 
 def main():
     sh = S.build()
+    plan = set(id(e) for e in sh.msp)                                  # the plan: lifted to the floor's elevation below
     for name, color in LAYERS:
         sh.doc.layers.add(name, color=color)
     sh.doc.layers.get("C-TOPO-EXST").dxf.linetype = "DASHED"
@@ -93,11 +96,15 @@ def main():
     for text, x, y, h, k, col in M.spot_elevations():
         name, el = text.rsplit(" ", 1)
         e = float(el)
-        sh.msp.add_point((x, y, e * 12), dxfattribs={"layer": "C-TOPO-SPOT"})
+        n0 = len(sh.msp)
         sh.line((x - 4, y - 4), (x + 4, y + 4), "C-TOPO-SPOT"); sh.line((x - 4, y + 4), (x + 4, y - 4), "C-TOPO-SPOT")
         sh.text(f"{e:.2f}" if name == "FLOOR" else f"{e:.1f}", x, y - 10, 6.0, "C-TOPO-SPOT")
         sh.text(name.upper(), x, y - 19, 3.5, "C-TOPO-SPOT")
-    # site walls and steps
+        for ent in list(sh.msp)[n0:]:                                  # the cross and text at the spot's elevation
+            ent.translate(0, 0, e * 12)
+        sh.msp.add_point((x, y, e * 12), dxfattribs={"layer": "C-TOPO-SPOT"})
+    # site walls and steps (each outline at its top's elevation)
+    n_walls = len(sh.msp)
     sh.rect(S.E, S.S, S.E + 8, S.LOT_D, "C-WALL-SITE")                                   # courtyard low wall
     for k in range(3):
         sh.rect(S.E + 8 + 11 * k, GP.STEP_Y[0], S.E + 8 + 11 * (k + 1), GP.STEP_Y[1], "C-WALL-SITE")
@@ -113,17 +120,36 @@ def main():
     sh.text(f"SEAT WALL (top {G.ter_wall_top(G.RS_Y):.1f}), 3 STEPS; STOPS 3' FROM THE FENCE", G.TER_X - 12, (G.RS_Y + G.WALL_END) / 2,
             4.0, "C-WALL-SITE", rot=90)
     sh.text("4' LANDING, 4 STEPS", G.SIDE_PATH[1] + 14, y0 + 30, 4.0, "C-WALL-SITE", rot=90)
+    for ent in list(sh.msp)[n_walls:]:
+        if ent.dxftype() == "LWPOLYLINE":
+            pts = list(ent.get_points("xy"))
+            cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+            top = GP.TERRACE + 2 / 12 if abs(cx - (S.E + 4)) < 1 else G.ter_wall_top(cy) if abs(cx - G.TER_X) < 1 else G.fg(cx, cy)
+            ent.translate(0, 0, top * 12)
+        else:
+            p = ent.dxf.insert
+            ent.translate(0, 0, G.fg(p.x, p.y) * 12)
     # notes
     sh.line((S.E, G.RS_Y), (S.LOT_X0 + S.LOT_W - 24, G.RS_Y), "C-TOPO-NOTE")
     sh.text("LOW LINE 8' OFF THE HOUSE: EACH TERRACE FALLS 2% FROM THE HOUSE TO IT (DRAINS OR SWALE PER CIVIL)",
             1000, G.RS_Y - 8, 4.0, "C-TOPO-NOTE")
     notes = ["OWNER'S PROPOSED GRADING (approximate), for the civil engineer's reference: not for construction.",
-             "Elevations in feet on the survey's assumed datum; contours and points carry Z in inches (ft x 12).",
+             "Elevations in feet on the survey's assumed datum. Z in inches (ft x 12): contours and spots at theirs, walls at their tops, the plan at the floor.",
              "Front yard, entry court, driveway and carport as the civil set (C-3); changes behind the house and in the west side yard.",
              "C-TOPO-PROP finished 1' / -MINR 6\"; C-TOPO-EXST existing 1' (survey surface); C-TOPO-SPOT finished spots."]
     for i, s in enumerate(notes):
         t = sh.msp.add_text(s, height=6.0, dxfattribs={"layer": "C-TOPO-NOTE"})
         t.set_placement((S.LOT_X0 + S.LOT_W + 60, 560 - 12 * i), align=TextEntityAlignment.LEFT)
+    dz = G.FFE * 12                                                    # the plan and notes at the floor's true
+    bad = 0                                                            # elevation, so the grading wraps the house in 3D
+    for ent in sh.msp:
+        if id(ent) in plan or ent.dxf.layer == "C-TOPO-NOTE":
+            try:
+                ent.translate(0, 0, dz)
+            except Exception:                                          # noqa: BLE001
+                bad += 1
+    if bad:
+        print("  not lifted:", bad)
     sh.doc.saveas(OUT)
     # preview
     from ezdxf.addons.drawing import Frontend, RenderContext
