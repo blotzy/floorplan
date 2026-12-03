@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 2, 2026
 
+- **11:51 PM**: Grading and drainage plan: the long trunk under the front lawn replaced by a short carport line: the channel drain, the terrace's drain and the shed roof's rear downspout run about 25' south under the terrace and out through the low wall onto the rear swale (2' of fall, no sag). The front yard alone drains by gravity to CB-1 and its short outlet; everything else goes to the sump (about 150 gpm: two pumps, alarm, battery backup). GD-2's first profile split into the carport line and CB-1's outlet.
+
 - **11:43 PM**: Grading and drainage plan: the parkway stays at existing grade along the whole frontage (no regrading; it has drained without problems); a low berm along the lot line keeps the yard's water in the front swale. The driveway apron's small hump stays.
 
 - **11:41 PM**: Grading and drainage plan: under the olives, a low berm at the lot line (no lot-line strip or low spot in the yard); the parkway keeps its own water and sheds it between the trees to the street, with a shallow pocket (about 3" after a big storm) soaking in at the west olive's base.
