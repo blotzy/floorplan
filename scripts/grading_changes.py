@@ -1,0 +1,240 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["ezdxf>=1.4", "matplotlib", "shapely>=2", "numpy"]
+# ///
+"""Owner's grading changes from the civil set (GC-1), for the civil engineer: grading only, drainage by civil.
+
+The finished surface is scripts/site_grade.py (also the 3D model's ground); the civil set's grade, approximately,
+is grading_proposal.civ (C-3/C-4: the side and rear yards raised to about 1435.0 behind lot-line walls).
+
+Writes renders/civil/grading-changes.pdf (+ .png).
+
+    uv run scripts/grading_changes.py
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import numpy as np  # noqa: E402
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.patches import Circle, Polygon as MPoly, Rectangle  # noqa: E402
+
+import grading_drainage as GD  # noqa: E402
+import grading_proposal as GP  # noqa: E402
+import permit_set as P  # noqa: E402
+import schematic as S  # noqa: E402
+import site_grade as G  # noqa: E402
+import zoning_set as Z  # noqa: E402
+
+OUT = GD.OUT
+W_IN, H_IN, INK, RED = P.W_IN, P.H_IN, P.INK, P.RED
+GRN, EARTH, ORG, BLUE = GD.GRN, GD.EARTH, GD.ORG, GD.BLUE
+L0, L1, LD, EP = GD.L0, GD.L1, GD.LD, GD.EP
+CX0, CY0, CX1, CY1 = S.CARPORT
+FFE = G.FFE
+label = GP.label
+CHG = "#fdebd3"                                   # tint: changed from C-3
+SAME = "#eeeeee"                                  # tint: as C-3
+SPOTS = [(420, S.S + 48), (600, S.S + 48), (790, S.S + 48), (1000, S.S + 48), (1200, S.S + 48),
+         (1000, LD - 24), (1200, LD - 24),
+         (S.W + 50, 330), (S.W + 50, 520)]
+
+
+def civ(x, y, z):
+    return GP.civ(x, y, z)
+
+
+def plan(fig, z):
+    x0, y0, x1, y1 = L0 - 40, EP - 32, L1 + 50, LD + 8
+    ax = P.scaled_axes(fig, 0.75, 7.55, x0, y0, x1, y1, scale=3 / 16)
+    ax.add_patch(Rectangle((L0, 0), L1 - L0, LD, fc=SAME, ec="none", zorder=0))
+    ax.add_patch(Rectangle((S.E, S.S), L1 - S.E, LD - S.S, fc=CHG, ec="none", zorder=0))      # rear yard
+    ax.add_patch(Rectangle((S.W, S.N), L1 - S.W, S.S - S.N, fc=CHG, ec="none", zorder=0))     # west side yard
+    GP.contours(ax, x0, y0, x1, y1)
+    gx, gy = np.meshgrid(np.arange(L0, L1 + 1, 6.0), np.arange(0, LD + 1, 6.0))
+    gz = np.vectorize(G.fg)(gx, gy)
+    from shapely.geometry import Point, Polygon
+    hp = Polygon(Z.FOOT).buffer(1)
+    gz = np.ma.masked_where(np.vectorize(lambda a, b: hp.contains(Point(a, b)))(gx, gy), gz)
+    lv = np.arange(1428.0, 1438.01, 0.5)
+    cs = ax.contour(gx, gy, gz, levels=lv, colors=GRN, linewidths=[1.1 if v % 1 == 0 else 0.45 for v in lv], zorder=3)
+    for txt in ax.clabel(cs, levels=[v for v in lv if v % 1 == 0], fmt=lambda v: f"{v:.0f}", fontsize=6.5, inline=True):
+        txt.set_path_effects(GP.HALO)
+    ax.add_patch(Rectangle((L0, 0), L1 - L0, LD, fill=False, ec=INK, lw=1.6, ls="-.", zorder=5))
+    ax.plot([x0, x1], [EP, EP], color=INK, lw=0.9)
+    label(ax, 700, EP - 22, "LAUREL DRIVE   (edge of pavement; no curb)", size=10, weight="bold")
+    ax.add_patch(MPoly(Z.FOOT, closed=True, fc="#f4ecd6", ec=INK, lw=1.8, zorder=4))
+    ax.plot([GD.SPLIT, GD.SPLIT], [S.N, S.S], color=ORG, lw=1.4, ls=(0, (6, 3)), zorder=6)
+    label(ax, (S.E + GD.SPLIT) / 2, 430, f"HOUSE   FF {FFE:.2f}  (as C-3)\nSLAB ON GRADE on engineered fill", size=9, weight="bold")
+    label(ax, (GD.SPLIT + S.W) / 2, 430, "FOUNDATION OPTION (structural / geotech):\nthe floor stands 3' to 6' above the rear and west yards:\n"
+          "raised floor over a sealed crawlspace west of this line,\nor slab on fill behind retaining stem walls", size=8, color=ORG)
+    ax.add_patch(Rectangle((CX0, CY0), CX1 - CX0, CY1 - CY0, fc="#e4e4e4", ec=INK, lw=1.0, ls="--", zorder=4))
+    label(ax, (CX0 + CX1) / 2, 400, "CARPORT SLAB\n(as C-3)", size=8)
+    ax.add_patch(MPoly(S.driveway_outline(), closed=True, fc="#f3f3f3", ec=INK, lw=0.8, zorder=2))
+    label(ax, (CX0 + CX1) / 2, 60, "DRIVEWAY\n(as C-3)", size=7.5)
+    e0, e1, e2, e3 = S.ENTRY_COURT
+    ax.add_patch(Rectangle((e0, e1), e2 - e0, e3 - e1, fc="#f3f3f3", ec=INK, lw=0.6, zorder=4))
+    ax.add_patch(Rectangle((L0, GP.CY0), GP.EWALL, LD - GP.CY0, fc="#555", ec=INK, lw=0.5, zorder=5))     # east-line wall
+    label(ax, L0 + 22, 560, "EAST-LINE WALL (as C-3)", size=6.5, rotation=90)
+    label(ax, 150, 700, "COURTYARD\n≈ 1435.0 (as C-3)", size=8, weight="bold")
+    label(ax, 800, 120, "FRONT YARD, ENTRY COURT, DRIVEWAY AND CARPORT AS THE CIVIL SET (C-3)  (gray)", size=8.5, weight="bold")
+    label(ax, 650, -40, "PARKWAY: existing grade", size=7, color=GRN)
+    for tx, ty in S.EXIST_TREES:
+        ax.add_patch(Circle((tx, ty), 4, fc="#2e7d32", ec="none", zorder=4))
+    # the changes
+    ax.plot([S.E, S.E], [S.S, LD], color=GRN, lw=3.5, zorder=6)                                            # low wall
+    ax.add_patch(Rectangle((S.E, GP.STEP_Y[0]), 33, GP.STEP_Y[1] - GP.STEP_Y[0], fc="white", ec=GRN, lw=0.8, zorder=6))
+    label(ax, S.E + 46, 745, "① LOW WALL ≈ 2', 3 STEPS", size=7.5, color=GRN, weight="bold", ha="left")
+    for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], LD)):
+        ax.add_patch(Rectangle((G.TER_X - 4, ya), 8, yb - ya, fc="#999", ec=INK, lw=0.6, zorder=7))
+    for k in range(3):
+        ax.add_patch(Rectangle((G.TER_X - 4 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=GRN, lw=0.8, zorder=7))
+    label(ax, G.TER_X - 12, LD - 22, f"③ SEAT WALL ≈ {(G.ter_wall_top(G.RS_Y) - G.TER_2) * 12:.0f}\", 3 steps",
+          size=7.5, color=GRN, weight="bold", ha="right")
+    label(ax, (S.E + G.TER_X) / 2, 690, f"② UPPER TERRACE\n2.5% west, {G.TER_1:.1f} to {G.terrace(G.TER_X - 7):.1f}", size=8, color=GRN, weight="bold")
+    label(ax, (G.TER_X + G.SUMP[0]) / 2, 690, f"② LOWER TERRACE   2.5% west, {G.TER_2:.1f} to {G.terrace(G.SUMP[0]):.1f}", size=8, color=GRN, weight="bold")
+    ax.plot([S.E, L1 - 24], [G.RS_Y, G.RS_Y], color=GRN, lw=1.3, ls=(0, (8, 3, 2, 3)), zorder=6)
+    label(ax, 1000, G.RS_Y - 12, "LOW LINE 8' off the house: each terrace falls 2% from the house to it (drains or swale per civil)", size=7, color=GRN)
+    label(ax, 1030, LD - 10, "④ planted edge inside the line meets the natural ground (≤ about 1'; 3' wide by the seat wall)", size=6.8, color=GRN)
+    label(ax, S.W + 30, 430, "⑤ SIDE YARD ≈ 12% from the\ngate (1433.0) to the rear yard", size=7, color=GRN, weight="bold", rotation=90)
+    ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
+    label(ax, S.W + 70, S.N + 14, "FENCE, GATE", size=6.5)
+    # the civil set's lot-line walls, not built
+    ax.plot([S.E, L1], [LD + 3, LD + 3], color=RED, lw=3, ls=(0, (4, 3)), zorder=8)
+    ax.plot([L1 + 3, L1 + 3], [S.N, LD], color=RED, lw=3, ls=(0, (4, 3)), zorder=8)
+    label(ax, 560, LD + 18, "C-4 LOT-LINE WALLS (≈ 180 LF, to ≈ 6'): NOT NEEDED", size=8, color=RED, weight="bold")
+    # spot grades: C-3 vs proposed
+    for x, y in SPOTS:
+        c, p = civ(x, y, z), G.fg(x, y)
+        ax.plot([x], [y], marker="x", color=INK, ms=5, zorder=9)
+        ax.text(x, y - 7, f"C-3 {c:.1f}\nnew {p:.1f}  ({p - c:+.1f}')", fontsize=6.5, ha="center", va="top", color=INK,
+                zorder=9, path_effects=GP.HALO)
+    return ax
+
+
+def section(fig, z, left, bottom, w, h, pts, title, lo, hi, notes=()):
+    ax = fig.add_axes([left / W_IN, bottom / H_IN, w / W_IN, h / H_IN])
+    (ax0, ay0), (ax1, ay1) = pts
+    n = 300
+    xs, ys = np.linspace(ax0, ax1, n), np.linspace(ay0, ay1, n)
+    st = np.hypot(xs - ax0, ys - ay0) / 12
+    inside = np.array([S.E < x < S.W and S.N < y < S.S for x, y in zip(xs, ys)])
+    ex = np.array([z(x, y) for x, y in zip(xs, ys)])
+    cv = np.array([civ(x, y, z) for x, y in zip(xs, ys)])
+    pr = np.array([G.fg(x, y) for x, y in zip(xs, ys)])
+    cv[inside] = np.nan; pr[inside] = np.nan
+    ax.plot(st, ex, color=EARTH, lw=1.0, ls="--", label="existing grade (survey)")
+    ax.plot(st, cv, color=RED, lw=1.8, ls=(0, (5, 3)), label="civil set C-3/C-4 (approx.)")
+    ax.plot(st, pr, color=GRN, lw=2.2, label="proposed")
+    if inside.any():
+        s0, s1 = st[inside][0], st[inside][-1]
+        ax.add_patch(Rectangle((s0, FFE - 0.67), s1 - s0, 0.67, fc="#bbb", ec=INK, lw=0.8))
+        ax.text((s0 + s1) / 2, FFE + 0.25, f"HOUSE  floor {FFE:.2f}", fontsize=8, ha="center", weight="bold")
+    for s, v, t in notes:
+        ax.annotate(t, (s, v), (s, v + (hi - lo) * 0.16), fontsize=7.5, ha="center", color=GRN, weight="bold",
+                    arrowprops=dict(arrowstyle="-", color=GRN, lw=0.6), path_effects=GP.HALO)
+    ax.set_xlim(st[0], st[-1]); ax.set_ylim(lo, hi)
+    ax.set_title(title, fontsize=10, weight="bold", loc="left")
+    ax.set_xlabel("feet along the line", fontsize=8); ax.tick_params(labelsize=7.5)
+    ax.grid(True, color="#ddd", lw=0.5); ax.legend(fontsize=7.5, loc="lower left", framealpha=0.95)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    return ax
+
+
+def notes(fig, q):
+    X = 23.6
+    tx = lambda y, s, **k: fig.text(X / W_IN, y / H_IN, s, va="top", **{"fontsize": 8.6, **k})   # noqa: E731
+    tx(23.2, "KEPT AS THE CIVIL SET (C-3)", fontsize=11, weight="bold")
+    tx(22.85,
+       "Floor 1435.50 and the house pad; the front yard, entry court, driveway,\n"
+       "carport slab and channel drain; the courtyard (about 1435.0) and the\n"
+       "east-line wall; the parkway at existing grade.")
+    tx(21.8, "CHANGES (orange tint): the rear and west yards stay near natural grade", fontsize=11, weight="bold")
+    tx(21.45,
+       "Instead of raising the side and rear yards to about 1435.0 behind lot-line\n"
+       "walls (C-4: about 180 LF, up to about 6'), they follow the natural fall to\n"
+       "the rear west corner:\n"
+       "① COURTYARD EDGE: a low wall about 2' on the house's east wall line, with\n"
+       "   three steps down to the rear yard.\n"
+       "② REAR YARD: two terraces, each 2.5% west and 2% from the house to a low\n"
+       f"   line 8' off it: upper {G.TER_1:.1f} to {G.terrace(G.TER_X - 7):.1f}, lower {G.TER_2:.1f} to {G.terrace(G.SUMP[0]):.1f}.\n"
+       "③ SEAT WALL about 22\" between them, on the lounge | bedroom-wing line, three\n"
+       "   steps in line with the courtyard's, tapering to the rear fence.\n"
+       "④ NO PROPERTY-LINE WALLS: planted edges about 2' wide (3' by the seat wall)\n"
+       "   inside the rear and west lines meet the natural ground (about 1' or less).\n"
+       "⑤ WEST SIDE YARD: level at the gate line (about 1433.0), then about 12%\n"
+       "   down to the rear yard (landscape steps), falling away from the house.\n"
+       "⑥ FOUNDATION: the floor stands 3' to 6' above the rear and west yards, so\n"
+       "   the foundation there is a raised floor over a sealed crawlspace (west of\n"
+       "   the lounge | bedroom-wing line) or a slab on fill behind retaining stem\n"
+       "   walls: structural and geotechnical engineers' call.")
+    tx(15.9, "DRAINAGE: BY THE CIVIL ENGINEER", fontsize=11, weight="bold")
+    tx(15.55,
+       "The rear and west yards still fall to the lot's low (rear west) corner, so\n"
+       "C-3's approach carries over (area drains and pipe to a sump, pumped to the\n"
+       "pop-up emitter), with the drains placed for the terraces: along the low\n"
+       "line, at the seat wall's foot and in the courtyard. The terraces fall 2% for\n"
+       "8' to the low line (CRC R401.3: drains or a swale where 5% for 10' doesn't\n"
+       "fit). The yards are lower than C-3's, so the sump sits lower and the pump\n"
+       "lifts farther to the street. Downspouts: the owner prefers splash pads\n"
+       "onto the terraces over tight-lining where it works.")
+    tot_slab, tot_split = q["fill"] + q["slab"], q["fill"] + q["split"]
+    tx(12.4, "COMPARISON (approximate)", fontsize=11, weight="bold")
+    rows = [("", "Civil set C-3/C-4", "Proposed"),
+            ("Fill under the house", "≈ 215 CY", f"≈ {q['slab']:.0f} CY slab  /  ≈ {q['split']:.0f} CY split"),
+            ("Fill outside the house", "≈ 306 CY", f"≈ {q['fill']:.0f} CY  (cut ≈ {q['cut']:.0f} CY)"),
+            ("Total fill", "≈ 521 CY", f"≈ {tot_slab:.0f} CY slab  /  ≈ {tot_split:.0f} CY split"),
+            ("Property-line walls", "≈ 180 LF, to ≈ 6'", "none"),
+            ("Other site walls", "east line ≈ 3.5'", "same; low wall ≈ 2'; seat wall ≈ 22\""),
+            ("Rear and west yards", "≈ 1435.0 (raised)", "≈ 1429 to 1433 (near natural)"),
+            ("Floor above the yards", "≈ 6\" all round", "6\" front/east; 3' to 6' rear/west")]
+    y = 12.0
+    for i, (a, b, c) in enumerate(rows):
+        w = "bold" if i == 0 else "normal"
+        fig.text(X / W_IN, y / H_IN, a, fontsize=8.3, va="top", weight=w)
+        fig.text((X + 3.1) / W_IN, y / H_IN, b, fontsize=8.3, va="top", weight=w, color=RED)
+        fig.text((X + 5.2) / W_IN, y / H_IN, c, fontsize=8.3, va="top", weight=w, color=GRN)
+        y -= 0.29
+    tx(9.2, "LEGEND", fontsize=10, weight="bold")
+    tx(8.85,
+       "Green solid: proposed finished contour, 6\" (1' labelled)\n"
+       "Tan dashed: existing 1' contour (survey)\n"
+       "Gray tint: as C-3        Orange tint: changed\n"
+       "x  spot grade: C-3 (approx.) / proposed (difference)\n"
+       "Red dashed: C-4 lot-line walls, not needed\n"
+       "Orange dashed: foundation option line")
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    _, z, _ = P.survey()
+    q = GD.quantities(z)
+    fig = GD.sheet("GC-1", "GRADING CHANGES\nFROM THE CIVIL SET")
+    fig.text(0.9 / W_IN, 23.2 / H_IN, "GRADING CHANGES FROM THE CIVIL SET (C-3/C-4)   3/16\" = 1'-0\"   (street at the bottom; plan north is down)",
+             fontsize=10, weight="bold", va="top")
+    plan(fig, z)
+    notes(fig, q)
+    xs = 1000.0
+    section(fig, z, 1.3, 0.9, 14.4, 5.4, [(xs, EP), (xs, LD)],
+            f"A.  SECTION through the bedroom wing (street on the left): front as C-3; the rear yard near natural grade",
+            1427.0, 1437.5, [((S.S + 48 - EP) / 12, G.fg(xs, S.S + 48), "lower terrace"),
+                             ((LD - EP) / 12 - 1, G.fg(xs, LD - 12), "planted edge")])
+    ys = G.RS_Y
+    section(fig, z, 17.2, 0.9, 14.5, 5.4, [(L0, ys), (L1, ys)],
+            "B.  REAR YARD along the low line, east to west: courtyard, low wall, upper terrace, seat wall, lower terrace",
+            1427.0, 1437.5, [((S.E + 6 - L0) / 12, G.fg(S.E + 6, ys), "low wall"),
+                             ((G.TER_X + 8 - L0) / 12, G.fg(G.TER_X + 8, ys), "seat wall")])
+    Z.save_png(fig, OUT / "grading-changes.png", dpi=110)
+    fig.savefig(OUT / "grading-changes.pdf")
+    plt.close(fig)
+    print("  ", OUT / "grading-changes.pdf", {k: round(v) for k, v in q.items()})
+
+
+if __name__ == "__main__":
+    main()

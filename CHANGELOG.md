@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 3, 2026
 
+- **12:39 AM**: New sheet GC-1, grading changes from the civil set, for the civil engineer: grading only, with drainage left to civil. It shows what stays as C-3 and what changes (the rear and west yards near natural grade instead of raised behind lot-line walls; two rear terraces, the seat wall, the courtyard's low wall, planted edges), spot grades and two sections against the civil set, and the fill comparison.
+
 - **12:35 AM**: Grading and drainage plan: no downspout is tight-lined. The shed roof's rear downspout (DS-1) moves from the courtyard corner to the blank rear wall between the kitchen window and the seat wall, splashing into a paved runnel across the upper terrace to AD-U; DS-2 moves west, clear of the heat pump's outdoor unit, to splash toward AD-L.
 
 - **12:29 AM**: Grading and drainage plan: the front yard, driveway and front drainage return to the civil set (C-3): the front swale, catch basin CB-1, its outlet pipe, the lot-line berm and the apron hump are removed. GD-1/GD-2 now propose changes only behind the house and in the west side yard (terraces, seat wall, rear drain line, sump), with the sump pumped to C-3's pop-up emitter.
