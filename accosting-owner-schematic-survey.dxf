@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461382.5052430555
+2461382.5063194446
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461382.5052546295
+2461382.5063194446
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{89A12AF4-9AAB-4D23-A887-6857E9FEF2C5}
+{7D3CF1AF-2D79-44B8-BCC2-B8CAE1BD5572}
   9
 $VERSIONGUID
   2
-{FEAC867E-60F5-4037-B34D-6D9892A4C319}
+{DF8B5277-DE00-473F-B4A3-E97A39B94CE3}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -2659,54 +2659,6 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-V-SURV-MISC
- 70
-0
- 62
-4
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-2E6
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-V-SURV-LOT
- 70
-0
- 62
-5
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-2E7
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
 V-SURV-WALL
  70
 0
@@ -2723,7 +2675,7 @@ Continuous
   0
 LAYER
   5
-2E8
+2E6
 330
 1
 100
@@ -2747,7 +2699,31 @@ Continuous
   0
 LAYER
   5
-2E9
+2E7
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+V-SURV-LOT
+ 70
+0
+ 62
+5
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+2E8
 330
 1
 100
@@ -2760,6 +2736,30 @@ V-SURV-FENC
 0
  62
 3
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+2E9
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+V-SURV-MISC
+ 70
+0
+ 62
+4
   6
 Continuous
 370
@@ -23621,7 +23621,7 @@ AcDbText
  40
 3.0
   1
-PAVERS
+DG
  50
 90.0
  72
@@ -37817,7 +37817,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-07T20:07:33.946779+00:00
+1.4.4 @ 2026-12-07T20:09:06.598756+00:00
   0
 VISUALSTYLE
   5
@@ -44379,7 +44379,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-07T20:07:34.145483+00:00
+1.4.4 @ 2026-12-07T20:09:06.801041+00:00
   0
 ENDSEC
   0

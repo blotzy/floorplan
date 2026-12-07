@@ -68,7 +68,7 @@ def plan(fig, z):
     ax.add_patch(MPoly(S.driveway_outline(), closed=True, fc=SURF["concrete"][0], ec="#888", lw=0.4, zorder=2))
     patch(ax, "concrete", CX0, CY0, CX1, CY1, 2)
     patch(ax, "ground", L0, 0, CX0, fy, 1)                             # the east strip beside the carport (as C-3)
-    patch(ax, "pavers", CX0 - 60, CY0 - 60, CX0, fy, 2)                # 5' noncombustible zone beside the carport,
+    patch(ax, "dg", CX0 - 60, 258, CX0, fy, 2)                         # 5' noncombustible zone beside the carport (DG),
     patch(ax, "pavers", L0 + 6, CY0 - 60, CX0, 258, 3)                 # and the apron across to the bin enclosure
     py_ = S.PORCH_Y
     patch(ax, "concrete", E, min(py_, N), S.PORCH_X, max(py_, N), 5)     # the porch
