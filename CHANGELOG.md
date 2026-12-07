@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 6, 2026
 
+- **9:15 PM**: Courtyard: its plane falls 2% away from the house (the minimum for a hard surface within 10' of it) and 1% toward the rear, to the single drain in the rear-east corner (rim about 1434.26), instead of 1.5% (GD-1, grading DXF, 3D, docs 03).
+
 - **9:13 PM**: GD-1 and GC-1: overlapping labels cleared (the rear strip's drain line, terrace wall, planted edge and sump labels; the curb label at the west gate); GD-1's note b updated for the terrace wall, side-yard steps, swale and curb.
 
 - **9:10 PM**: 3D model: the curb under the west fence is one piece with its top sloping with the front yard (2" above it), instead of stepped blocks.

@@ -169,7 +169,7 @@ def plan(fig, z):
     ax.add_patch(Rectangle((L0, GP.CY0), GP.EWALL, LD - GP.CY0, fc="#555", ec=INK, lw=0.5, zorder=5))     # east-line wall
     ax.plot([S.E + 4, S.E + 4], [S.S, LD], color=GRN, lw=3.5, zorder=6)                                            # low wall
     ax.add_patch(Rectangle((S.E + 8, GP.STEP_Y[0]), 33, GP.STEP_Y[1] - GP.STEP_Y[0], fc="white", ec=GRN, lw=0.8, zorder=6))
-    label(ax, 150, 640, f"COURTYARD TERRACE\n{G.fg(S.E - 1, GP.CY0):.1f}, 1.5% east + 1% south\nto AD-T in the low corner", size=8, color=GRN, weight="bold")
+    label(ax, 150, 640, f"COURTYARD TERRACE\n{G.fg(S.E - 1, GP.CY0):.1f}, 2% east + 1% south\nto AD-T in the low corner", size=8, color=GRN, weight="bold")
     label(ax, S.E + 60, 745, "RETAINING WALL ≈ 2' (concrete/CMU), 3 STEPS", size=7, color=GRN, ha="left")
     for tx, ty in S.EXIST_TREES:
         ax.add_patch(Circle((tx, ty), 60, fill=False, ec="#2e7d32", lw=0.6, ls=":", zorder=4))
