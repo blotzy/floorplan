@@ -68,6 +68,7 @@ def plan(fig, z):
     ax.add_patch(MPoly(S.driveway_outline(), closed=True, fc=SURF["concrete"][0], ec="#888", lw=0.4, zorder=2))
     patch(ax, "concrete", CX0, CY0, CX1, CY1, 2)
     patch(ax, "ground", L0, 0, CX0, fy, 1)                             # the east strip beside the carport (as C-3)
+    patch(ax, "dg", CX0 - 60, CY0 - 60, CX0, fy, 2)                    # 5' noncombustible zone beside the carport
     py_ = S.PORCH_Y
     patch(ax, "concrete", E, min(py_, N), S.PORCH_X, max(py_, N), 5)     # the porch
     patch(ax, "concrete", L0 + 6, 262, L0 + 54, 382, 3)                 # the bin pad beside the carport
@@ -208,14 +209,6 @@ def main():
              fontsize=10, weight="bold", va="top")
     plan(fig, z)
     notes(fig)
-    fig.text(0.9 / W_IN, 6.6 / H_IN,
-             "PLANTING: per the fuel modification plan (FM-1): Zone A within 30' of the house; the toyon and western\n"
-             "redbud in the front yard; a drip-irrigated bed along the west and rear fences (3', wrapping the corner); the 0-5' zone around\n"
-             "the house noncombustible throughout (pavers, DG, and gravel under the gutterless front eave); no woody\n"
-             "shrubs over 12\" within 10' of the house; nothing combustible in the 0-5' zone (gravel or pavers).\n\n"
-             "SITE FURNISHINGS (for reference): the courtyard patio (pavers from the house wall out to the lawn, at grade); the heat pump's\n"
-             "outdoor unit behind the storage room on the lower terrace; bins on the east strip beside the carport.",
-             fontsize=8.6, va="top")
     Z.save_png(fig, OUT / "site-landscape-plan.png", dpi=110)
     fig.savefig(OUT / "site-landscape-plan.pdf")
     plt.close(fig)

@@ -35,7 +35,7 @@ from shapely.ops import unary_union  # noqa: E402
 OUT = S.RENDERS / "permit"
 W_IN, H_IN = 36.0, 24.0                         # ARCH D sheet, landscape
 INK, RED = "#111", "#b03a2e"
-REV_DATE = "October 28, 2026"                         # the set's revision date (title block); bump with each issue
+REV_DATE = "December 7, 2026"                         # the set's revision date (title block); bump with each issue
 SETBACK = "#7b2fbe"                                    # A-1 setback lines and required yards (purple)
 ftin = Z.ftin
 DOOR_H = 96.0                                   # interior and front doors: 8' (headers at 8')
@@ -398,6 +398,23 @@ def site_plan_fig():
     ax.plot([S.WEST_GATE[0], S.WEST_GATE[1]], [S.N, S.N], color=FENCE_C, lw=1.2, zorder=4)    # its 4' gate
     tag((S.WEST_GATE[0] + S.WEST_GATE[1]) / 2, S.N - 18, "4' GATE, 6' HIGH"); tag((S.W + S.WEST_GATE[0]) / 2, S.N + 18, "6' FENCE")
     tag((S.ENTRY_WALLS[0][0] + S.ENTRY_WALLS[0][2]) / 2, S.ENTRY_WALLS[0][1] - 18, "24\" SEAT WALL")
+    import site_grade as G                                              # site walls and steps (see L-1)
+    import grading_proposal as GP
+    WALL_C = "#5d5d5d"
+    ax.add_patch(Rectangle((S.E, S.S), 8, L[3] - S.S, fc=WALL_C, ec="none", zorder=5))           # W1
+    for k in range(3):
+        ax.add_patch(Rectangle((S.E + 8 + 11 * k, GP.STEP_Y[0]), 11, GP.STEP_Y[1] - GP.STEP_Y[0], fc="white", ec=WALL_C, lw=0.6, zorder=6))
+    for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)):                          # W2
+        if yb - ya > 1:
+            ax.add_patch(Rectangle((G.TER_X - 6, ya), 12, yb - ya, fc="#8d6e63", ec="none", zorder=5))
+    for k in range(3):
+        ax.add_patch(Rectangle((G.TER_X + 6 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=WALL_C, lw=0.6, zorder=6))
+    for ya_, yb_, _ in G.side_layout()[1]:                                                          # side-yard steps
+        ax.add_patch(Rectangle((G.SIDE_PATH[0], ya_), G.SIDE_PATH[1] - G.SIDE_PATH[0], yb_ - ya_, fc="white", ec=WALL_C, lw=0.6, zorder=6))
+    ax.add_patch(Rectangle((S.W, S.N - 4), S.WEST_GATE[0] - S.W, 8, fc=WALL_C, ec="none", zorder=6))   # W3
+    tag(S.E + 60, L[3] - 30, "NEW RETAINING WALL ~2' (W1) + 3 STEPS")
+    tag(G.TER_X + 70, L[3] - 30, "TERRACE WALL ~22\" (W2) + 3 STEPS")
+    tag(G.SIDE_PATH[1] + 40, (S.N + S.S) / 2 + 60, "2 x 3 STEPS", rot=90)
     # vehicle parking and backup space: the drive from the parking spaces to the street
     by0, by1 = S.EDGE_OF_PAVEMENT, S.N + S.CARPORT_WALK
     Z.dim(ax, (S.CARPORT[2] - 30, by0), (S.CARPORT[2] - 30, by1), f"BACKUP SPACE\n{ftin(by1 - by0)} TO PAVEMENT",
@@ -494,8 +511,8 @@ def site_plan_fig():
                                 ((S.W + 10, 330), (60, 0)), ((S.W + 10, 540), (60, 0)),
                                 ((S.E - 10, 560), (-50, 0))]:
         ax.add_artist(FancyArrow(ax_, ay, dx, dy, **arr))
-    ax.text(1180, S.S + 120, "DRAINAGE: finished grade slopes away from\nthe house (5% for 10' or 2% at paving,\n"
-            "CRC R401.3); site drainage per civil.", fontsize=5.5, color="#1f5e9e", va="top")
+    ax.text(1180, S.S + 120, "DRAINAGE: finished grade slopes away from\nthe house (6\" in 10', or 2% to drains or\n"
+            "swales within 10', CRC R401.3); site\ndrainage per civil.", fontsize=5.5, color="#1f5e9e", va="top")
     # dimensions
     Z.dim(ax, (950, 0), (950, S.N), f"{ftin(S.N)}\n(20'-0\" req.)", fs=6.5, rot=90)
     Z.dim(ax, (950, S.S), (950, S.LOT_D), f"{ftin(S.LOT_D - S.S)} ({ftin(Z.REAR_REQ)} req.)", fs=6.5, rot=90)
@@ -534,7 +551,8 @@ def site_plan_fig():
              "11. Parking: 2 covered spaces (carport), 8'-6\" x 18'-0\",\n   backing out over the driveway to the street.\n"
              "12. Not applicable: bike parking (single-family);\n   on-site access roads; septic and wells (public\n"
              "   sewer and water); no oak trees on the site.\n"
-             "13. Fences: new 6' fences and gates as shown;\n   existing property-line fences and walls to remain.")
+             "13. Fences: new 6' fences and gates as shown;\n   existing property-line fences and walls to remain.\n"
+             "14. Site walls and steps: W1 new retaining wall\n   along the house's east face (per civil/\n   structural); W2 terrace wall, reclaimed\n   concrete; W3 curb under the west fence;\n   surfaces and walls per L-1 (site plan).")
     fig.text(25.9 / W_IN, (y - 0.3) / H_IN, notes, fontsize=8, va="top", linespacing=1.35)
     return fig, ax
 
