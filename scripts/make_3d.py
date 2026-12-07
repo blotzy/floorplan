@@ -1317,10 +1317,17 @@ def apply_grade(sc, step=24.0):
     for k in range(3):
         top = t - (k + 1) * (t - (GP.BASE - G.FFE) * 12) / 4
         sc.boxes["concrete"].append([S.E + 8, GP.STEP_Y[0], S.E + 8 + 11 * (k + 1), GP.STEP_Y[1], (GP.BASE - G.FFE) * 12 - 2, top])
-    for k in range(int((S.WEST_GATE[0] - S.W) // 12)):                  # the curb under the west fence, house to gate
-        xa, xb = S.W + 12 * k, min(S.W + 12 * (k + 1), S.WEST_GATE[0])
-        top = (G.fg((xa + xb) / 2, S.N - 6) - G.FFE) * 12 + 2
-        sc.boxes["concrete"].append([xa, S.N - 4, xb, S.N + 4, (G.GATE - G.FFE) * 12 - 6, top])
+    cx = [S.W + (S.WEST_GATE[0] - S.W) * k / 12 for k in range(13)]   # the curb under the west fence, house to gate:
+    top = [(G.fg(x, S.N - 6) - G.FFE) * 12 + 2 for x in cx]            # one piece, its top sloping with the front yard,
+    bot = (G.GATE - G.FFE) * 12 - 6                                      # 2" above it
+    y0, y1 = S.N - 4, S.N + 4
+    for k in range(12):
+        xa, xb, ta, tb = cx[k], cx[k + 1], top[k], top[k + 1]
+        sc.mesh["concrete"] += [[[xa, y0, ta], [xb, y0, tb], [xb, y1, tb]], [[xa, y0, ta], [xb, y1, tb], [xa, y1, ta]]]   # top
+        for yy in (y0, y1):                                              # the two faces
+            sc.mesh["concrete"] += [[[xa, yy, bot], [xb, yy, bot], [xb, yy, tb]], [[xa, yy, bot], [xb, yy, tb], [xa, yy, ta]]]
+    xe, te = cx[-1], top[-1]                                             # its end at the gate
+    sc.mesh["concrete"] += [[[xe, y0, bot], [xe, y1, bot], [xe, y1, te]], [[xe, y0, bot], [xe, y1, te], [xe, y0, te]]]
     for ya, yb, top_ in G.side_layout()[1]:                              # west side yard: two flights of 3 steps
         top = (top_ - G.FFE) * 12
         sc.boxes["concrete"].append([G.SIDE_PATH[0], ya, G.SIDE_PATH[1], yb, top - 8, top])

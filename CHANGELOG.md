@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 6, 2026
 
+- **9:10 PM**: 3D model: the curb under the west fence is one piece with its top sloping with the front yard (2" above it), instead of stepped blocks.
+
 - **9:09 PM**: GD-1's comparison and notes now set against the civil set's latest C-3/C-4 (fill, the rear and west slopes, the lot-line channel, walls, drains, the shared rear pipe and sump, downspouts) instead of its original version.
 
 - **9:07 PM**: West side yard drainage: the gate landing falls 2% (the minimum for a hard surface beside the house); across the side yard the ground falls 5% from the house to the walk, the walk 2% to a shallow gravel swale along its west edge that steps down beside each flight to the lower terrace, so water runs beside the walk instead of down it (GD-1, GC-1, grading DXF, 3D, docs 03).
