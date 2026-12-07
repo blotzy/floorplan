@@ -16,6 +16,7 @@ Richard Acosta's Eaton Fire rebuild at 220 Laurel Dr, Altadena (APN 5832-003-027
 - `scripts/permit_set.py`: architectural set A-0 to A-7 (`renders/permit/`).
 - `scripts/fuel_mod.py`: fuel modification plan FM-1 (`renders/fuelmod/`).
 - `scripts/parkway_packet.py`: the parkway trees packet for Public Works (`renders/county/220-Laurel-parkway-trees.pdf`), pages 1-2 from A-1, the photo pages carried over.
+- `scripts/site_plan_l1.py`: L-1, the owner's final site / landscape plan (surfaces, walls, steps, fences, target elevations, limits) for the civil engineer to design the grading and drainage to (`renders/civil/site-landscape-plan.pdf`).
 - `scripts/grading_dxf.py`: `accosting-owner-grading.dxf`, the plan with the proposed and existing grading on C-TOPO layers, for the civil engineer (`renders/civil/grading-dxf-preview.png`).
 - `scripts/grading_changes.py`: GC-1, the owner's grading changes from the civil set, grading only (drainage by civil) (`renders/civil/grading-changes.pdf`).
 - `scripts/grading_drainage.py`: owner's grading and drainage plan GD-1/GD-2 for the civil engineer (`renders/civil/grading-drainage-plan.pdf`); `scripts/site_grade.py`: its finished grade, also used by `make_3d.py`; `scripts/grading_proposal.py`: the earlier GP sheets, superseded (kept for its helpers and constants).

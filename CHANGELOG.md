@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 7, 2026
+
+- **11:40 AM**: New sheet L-1, the owner's final site / landscape plan for the civil engineer to design the grading and drainage to: every surface (lawn, pavers, the 0-5' gravel zone, DG walks and landing, gravel swale, planted edges, concrete), walls W1-W3 and the steps with their tops, fences and gates, target finished elevations, the terrace-wall detail, planting per FM-1, and the limits the grading and drainage must keep (no walking surface over 5%, no lot-line walls or channels, 2% away from the house, one-plane courtyard, tight-lined downspouts).
+
 ## Dec 6, 2026
 
 - **10:33 PM**: West fence curb: a level top (about 1435.1, 2" above the front yard at the house corner) instead of sloping, about 2' above the landing; the fence panel on it is shorter (about 4') so the whole fence top runs level at 6' above the landing through the gate (GD-1, GC-1, grading DXF, 3D, docs 03).

@@ -62,7 +62,7 @@ FORCE = [G.SUMP, (S.W + 84.0, G.SUMP[1]), (S.W + 84.0, 22.0), (G.EMIT[0], 22.0),
 CH_OUT = 1434.3                                   # channel drain's outlet invert
 
 
-def sheet(num, title):
+def sheet(num, title, note=None):
     fig = plt.figure(figsize=(W_IN, H_IN))
     fig.add_artist(Rectangle((0.5 / W_IN, 0.5 / H_IN), (W_IN - 1) / W_IN, (H_IN - 1) / H_IN,
                              transform=fig.transFigure, fill=False, lw=2, ec=INK))
@@ -71,7 +71,7 @@ def sheet(num, title):
     t = lambda y, s, **k: fig.text(tb + 0.12 / W_IN, y / H_IN, s, va="top", **k)   # noqa: E731
     t(23.3, "ACOSTA RESIDENCE", fontsize=16, weight="bold")
     t(22.85, "220 Laurel Dr\nAltadena, CA 91001\nAPN 5832-003-027", fontsize=10)
-    t(21.6, "OWNER'S PROPOSAL\nfor the civil engineer's\nreview and design.\nNot for construction:\nelevations, pipe sizes\nand quantities are\napproximate, to be\nverified by civil.", fontsize=10,
+    t(21.6, note or "OWNER'S PROPOSAL\nfor the civil engineer's\nreview and design.\nNot for construction:\nelevations, pipe sizes\nand quantities are\napproximate, to be\nverified by civil.", fontsize=10,
       color=RED, weight="bold")
     t(18.6, f"Date: {DATE}", fontsize=9)
     t(6.2, "© 2026 Richard Acosta.\nAll rights reserved.", fontsize=8.5)
