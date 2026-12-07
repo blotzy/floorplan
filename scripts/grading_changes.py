@@ -129,6 +129,8 @@ def plan(fig, z):
     ax.add_patch(Rectangle((S.W - 3, S.METER_Y - 8), 6, 16, fc=INK, ec=INK, zorder=9))
     label(ax, S.W + 40, S.METER_Y + 8, "METER-MAIN 36\" x 30\" WORKING SPACE (4' landing)", size=6, ha="left")
     label(ax, S.W + 22, 470, "⑤ SIDE YARD: 4' landing, 2 × 3 steps, walks ≤ 2%", size=7, color=GRN, weight="bold", rotation=90)
+    ax.plot([G.SIDE_SWALE, G.SIDE_SWALE], [S.N + 30, S.S + 20], color=GRN, lw=1.3, ls=(0, (8, 3, 2, 3)), zorder=6)
+    label(ax, G.SIDE_SWALE + 12, 560, "gravel swale beside the walk", size=6, color=GRN, rotation=90)
     ax.plot([S.W, S.WEST_GATE[0]], [S.N, S.N], color="#777", lw=4, zorder=8, solid_capstyle="butt")   # curb under the fence
     label(ax, S.W + 6, S.N - 16, "CONCRETE CURB under the fence, house to gate (retains up to about 2')", size=6, ha="left")
     ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
@@ -244,7 +246,8 @@ def notes(fig, q):
        "of the terrace wall. The terraces fall 2% away from the house to it (CRC\n"
        "R401.3: drains within 10' where 5% doesn't fit); hard surfaces within 10'\n"
        "at 2% or more. The west side yard drains down its walk into the lower\n"
-       "terrace. With nothing draining toward the lot lines, the 12\" concrete\n"
+       "terrace: 5% from the house, the walk 2% across, to a gravel swale along its\n"
+       "west edge. With nothing draining toward the lot lines, the 12\" concrete\n"
        "channel and catch basin along the west and rear lines can go. The yards\n"
        "are lower than C-3's, so the sump sits lower and the pump lifts farther.\n"
        "Downspouts: tight-lined to the rear pipe (short laterals, a cleanout and an\n"

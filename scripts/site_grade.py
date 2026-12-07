@@ -90,6 +90,8 @@ SIDE_LANDING = S.N + 48.0                        # west side yard: a 4' landing 
                                                  # working space and the gate's swing on it), then two flights of
 SIDE_FLIGHTS = (3, 3)                            # 3 risers (no handrail: under 4), each with a 3' landing at its foot
 SIDE_RISE, SIDE_TREAD, SIDE_LAND = 6.0, 14.0, 36.0   # and the second's head, the walks between about 1-2%
+SIDE_SWALE = S.W + 90.0                          # a shallow gravel swale along the walk's west edge, stepping down
+                                                 # beside each flight: the side yard's water runs in it, not on the walk
 SIDE_PATH = (S.W + 36.0, S.W + 84.0)             # the steps' width: 4', on the side yard's centre line
 AD_U = (TER_X - 14.0, RS_Y)                      # area drains on the rear drain line: the upper terrace's, at the foot
 AD_L = (980.0, RS_Y)                             # of the seat wall, and the lower terrace's, mid-way
@@ -204,11 +206,15 @@ def fg(x, y):
     if S.E <= x <= L1 and S.S < y <= LD:                              # rear yard
         return rear(x, y)
     if S.W <= x <= L1 and S.N <= y <= S.S:                            # west side yard: steady slope to the rear,
-        g = side(x, y)                                                # a landing, 4 steps, then about 5%; 5% away
-        sw = S.W + 60                                                 # from the house to a centre swale
-        if y <= SIDE_LANDING:                                         # (on the landing, 1.5%: the meter's pad)
-            return g + (0.015 * (sw - x) / 12 if x < sw else 0.015 * (x - sw) / 12)
-        return g + (0.05 * (sw - x) / 12 if x < sw else 0.02 * (x - sw) / 12)
+        g = side(x, y)                                                # the walk's profile at the swale; across it:
+        sw, p0 = SIDE_SWALE, SIDE_PATH[0]                             # 5% from the house to the walk, the walk 2%
+        if y <= SIDE_LANDING:                                         # to the swale, 2% up to the west line; the
+            return g + 0.02 * abs(x - sw) / 12                        # landing 2% (the meter's pad, hard surface)
+        if x >= sw:
+            return g + 0.02 * (x - sw) / 12
+        if x >= p0:
+            return g + 0.02 * (sw - x) / 12
+        return g + 0.02 * (sw - p0) / 12 + 0.05 * (p0 - x) / 12
     if L0 <= x < cx0 and 0 <= y < GP.CY0:                             # east strip beside the carport (the bin
         if y >= cy0:                                                  # pad): as C-3, existing grade at the front
             return carport(y)                                         # line (about 1437.6), falling about 13.5% to

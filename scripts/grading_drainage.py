@@ -194,7 +194,8 @@ def plan(fig, z):
     label(ax, G.TER_X + 40, 760, f"RECLAIMED-CONCRETE WALL ≈ {(G.ter_wall_top(G.RS_Y) - G.TER_2) * 12:.0f}\" along the {G.terrace(G.TER_X - 7) - G.TER_2:.1f}' step, stopping 3' short of the rear fence (planted slope around its end); 3 steps in line with the courtyard's",
           size=7, color=GRN, ha="left")
     label(ax, 1030, LD - 10, "planted edge inside the rear line meets the natural ground (≤ about 1'; 3' wide by the seat wall); no walls", size=6.5, color=GRN)
-    arrows(ax, [(S.W + 60, S.N + 30), G.SUMP], BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))
+    arrows(ax, [(G.SIDE_SWALE, S.N + 30), (G.SIDE_SWALE, S.S + 30), G.SUMP], BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))
+    label(ax, G.SIDE_SWALE + 12, 560, "gravel swale beside the walk\n(steps down with the flights)", size=6, color=BLUE, rotation=90)
     for ya_, yb_, top_ in G.side_layout()[1]:
         ax.add_patch(Rectangle((G.SIDE_PATH[0], ya_), G.SIDE_PATH[1] - G.SIDE_PATH[0], yb_ - ya_, fc="white", ec=GRN, lw=0.8, zorder=7))
     ax.add_patch(Rectangle((S.W, S.METER_Y - 15), 36, 30, fc="none", ec=INK, lw=0.9, ls=(0, (2, 2)), zorder=8))

@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 6, 2026
 
+- **9:07 PM**: West side yard drainage: the gate landing falls 2% (the minimum for a hard surface beside the house); across the side yard the ground falls 5% from the house to the walk, the walk 2% to a shallow gravel swale along its west edge that steps down beside each flight to the lower terrace, so water runs beside the walk instead of down it (GD-1, GC-1, grading DXF, 3D, docs 03).
+
 - **9:05 PM**: West side-yard gate moved about 4' west, to where the front yard and the landing are both about 1433.0, with a concrete curb under the fence from the house to the gate holding the front yard's corner (up to about 2'); rear downspouts tight-lined to the rear drain line in short laterals, each with a cleanout and an overflow at its base, unless the soils report or County LID rules say otherwise (plan, A-1, GD-1, GC-1, grading DXF, 3D, docs 03).
 
 - **8:59 PM**: Rear drain line moved to about 9'-6" off the house, onto the civil set's rear pipe (the terraces still fall 2% to it, inside the 10' of CRC R401.3). GC-1 rebased on the civil set's latest C-3/C-4 (yards near natural grade, 12-13% and 22-27% slopes to a 12" concrete channel at the lot lines, about 284 CY of fill): spot grades, sections and comparison against it; its drainage note now keeps the civil set's rear pipe and sump with area drains on it, drops the channel, and leaves downspouts to the civil engineer and the soils report.
