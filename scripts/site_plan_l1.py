@@ -83,10 +83,11 @@ def plan(fig, z):
     # rear terraces
     patch(ax, "dg", E + 8, Sy, L1, LD)                                 # terraces: DG now, owner's planting later
     patch(ax, "ground", E + 8, LD - 36, L1, LD, 2)                     # planting bed along the rear fence, drip
-    label(ax, 1000, LD - 18, "3' PLANTING BED along the rear fence, drip irrigation (FM-1 G1 groundcover, low shrubs)", size=6.5, color=GRN)
+    label(ax, 1000, LD - 18, "3' PLANTING BED along the rear and west fences, drip irrigation (FM-1 G1 groundcover, low shrubs)", size=6.5, color=GRN)
     patch(ax, "gravel", E + 8, Sy, W + 60, Sy + 60, 2)
     # west side yard
-    patch(ax, "ground", W, N, L1, Sy + 60)
+    patch(ax, "ground", G.SIDE_SWALE + 6, N + 48, L1, LD, 2)           # planting bed along the west fence, joining
+                                                                        # the rear fence's bed at the corner
     patch(ax, "gravel", W, N + 48, W + 36, Sy, 2)
     patch(ax, "dg", W, N, L1, N + 48, 3)                               # the gate landing
     patch(ax, "dg", G.SIDE_PATH[0], N + 48, G.SIDE_PATH[1], Sy + 60, 3)  # the walk
@@ -211,7 +212,7 @@ def main():
     GC.detail(fig, 1.3, 0.9, 5.6, 5.6)
     fig.text(8.0 / W_IN, 6.6 / H_IN,
              "PLANTING: per the fuel modification plan (FM-1): Zone A within 30' of the house; the toyon and western\n"
-             "redbud in the front yard; low, irrigated groundcover in the side yard and a 3' drip-irrigated bed along the rear fence; no woody\n"
+             "redbud in the front yard; a drip-irrigated bed along the west and rear fences (3', wrapping the corner); no woody\n"
              "shrubs over 12\" within 10' of the house; nothing combustible in the 0-5' zone (gravel or pavers).\n\n"
              "SITE FURNISHINGS (for reference): the courtyard patio (pavers from the house wall out to the lawn, at grade); the heat pump's\n"
              "outdoor unit behind the storage room on the lower terrace; bins on the east strip beside the carport.",
