@@ -154,10 +154,7 @@ def plan(fig, z):
     ax.plot([x0, x1], [EP, EP], color=INK, lw=0.9)
     label(ax, 700, EP - 22, "LAUREL DRIVE   (edge of pavement; no curb)", size=10, weight="bold")
     ax.add_patch(MPoly(Z.FOOT, closed=True, fc="#f4ecd6", ec=INK, lw=1.8, zorder=4))
-    ax.plot([SPLIT, SPLIT], [S.N, S.S], color=ORG, lw=1.4, ls=(0, (6, 3)), zorder=6)
-    label(ax, (S.E + SPLIT) / 2, 430, f"HOUSE   FF {FFE:.2f}\n(civil C-3)\n\nSLAB ON GRADE\non engineered fill", size=9, weight="bold")
-    label(ax, (SPLIT + S.W) / 2, 430, "FOUNDATION OPTION (structural / geotech):\nRAISED FLOOR OVER A SEALED CRAWLSPACE\nwest of this line, stem walls to the floor framing\n"
-          "(the floor is 3' to 6' above the rear and west yards);\notherwise slab on fill behind retaining stem walls", size=8, color=ORG)
+    label(ax, (S.E + S.W) / 2, 430, f"HOUSE   FF {FFE:.2f}  (civil C-3)\nSLAB ON GRADE on engineered fill; retaining stem walls where\nthe floor stands 3' to 6' above the rear and west yards", size=9, weight="bold")
     ax.add_patch(Rectangle((CX0, CY0), CX1 - CX0, CY1 - CY0, fc="#eeeeee", ec=INK, lw=1.0, ls="--", zorder=4))
     label(ax, (CX0 + CX1) / 2, 400, "CARPORT SLAB\n1434.9 at the drain\nto 1435.4 (2%)", size=8)
     ax.add_patch(MPoly(S.driveway_outline(), closed=True, fc="#f3f3f3", ec=INK, lw=0.8, zorder=2))
@@ -269,7 +266,7 @@ def tables(fig, q):
        "   the house.\n"
        "5. NO LOT-LINE WALLS OR CHANNEL. The rear yard is two gentle terraces (2.5%)\n"
        "   with one 1.7' step held by a 22\" reclaimed-concrete wall (3 steps) on the\n"
-       "   foundation-option line; planted 2:1 edges meet the natural ground at the rear\n"
+       "   lounge | bedroom-wing line; planted 2:1 edges meet the natural ground at the rear\n"
        "   and west lines, so nothing drains toward them. The\n"
        "   floor stands 3' to 6' above the rear and west yards: see the foundation\n"
        "   option on the plan.")
@@ -291,9 +288,9 @@ def tables(fig, q):
     fig.text(X / W_IN, y / H_IN, "COMPARISON (approximate)", fontsize=10, weight="bold", va="top")
     tot_slab, tot_split = q["fill"] + q["slab"], q["fill"] + q["split"]
     cmp_ = [("", "Latest C-3/C-4", "This plan"),
-            ("Fill under the house", "≈ 191 CY", f"≈ {q['slab']:.0f} CY slab  /  ≈ {q['split']:.0f} CY split"),
+            ("Fill under the house", "≈ 191 CY", f"≈ {q['slab']:.0f} CY (slab)"),
             ("Fill outside the house", "≈ 93 CY (cut ≈ 19)", f"≈ {q['fill']:.0f} CY  (cut ≈ {q['cut']:.0f} CY)"),
-            ("Total fill", "≈ 284 CY", f"≈ {tot_slab:.0f} CY slab  /  ≈ {tot_split:.0f} CY split"),
+            ("Total fill", "≈ 284 CY", f"≈ {tot_slab:.0f} CY"),
             ("Rear / west side yards", "12-13% / 22-27%", "terraces 2.5% / walks 1-2%"),
             ("At the lot lines", "12\" channel + basin", "planted edges only"),
             ("Site walls", "east line; courtyard edge", "same + terrace wall ≈ 22\""),
@@ -324,7 +321,7 @@ def tables(fig, q):
     items = [("Finished contour, 6\" interval (1' bold)", dict(color=GRN, lw=1.1)), ("Existing 1' contour (survey)", dict(color="#c8b089", lw=0.8, ls="--")),
              ("Surface flow (side yard)", dict(color=BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))), ("Gravity pipe (carport and rear drain line)", dict(color=BLUE, lw=2.8)),
              ("Pumped line", dict(color=INK, lw=1.8, ls=(0, (5, 3)))), ("Overflow route if a drain clogs or the pump fails", dict(color=ORG, lw=2.2, ls=(0, (3, 2)))),
-             ("Foundation option line (slab | raised floor)", dict(color=ORG, lw=1.4, ls=(0, (6, 3))))]
+             ]
     for i, (s, kw) in enumerate(items):
         yy = ly - 0.36 - 0.3 * (i % 4); xx = lx + 7.6 * (i // 4)
         fig.add_artist(plt.Line2D([xx / W_IN, (xx + 0.8) / W_IN], [(yy - 0.07) / H_IN] * 2, transform=fig.transFigure, **kw))
@@ -386,7 +383,7 @@ def sheet2(z):
     def ex3(ax, st, pts):
         ax.plot([st[0], st[-1]], [FFE, FFE], color=INK, lw=1.0); ax.text(st[-1] * 0.5, FFE + 0.1, f"house floor {FFE:.2f}", fontsize=7.5, ha="center")
         ax.fill_between(st, [G.fg(*p) for p in pts], FFE, where=[S.E < p[0] < S.W for p in pts], color="#f4ecd6", alpha=0.6, lw=0)
-        ax.text((S.W + S.E) / 2 / 12 - 2, 1433.6, "floor above the rear yard: 3' at the east end, 6' at the west end\n(crawlspace stem wall, or a retaining stem wall holding the slab's fill)",
+        ax.text((S.W + S.E) / 2 / 12 - 2, 1433.6, "floor above the rear yard: 3' at the east end, 6' at the west end\n(retaining stem walls holding the slab's fill)",
                 fontsize=7.5, ha="center", color=ORG)
     ssu = (S.E - L0 - 20 + 2 + G.SUMP[0] - S.E - 1) / 12
     profile(fig, z, 17.2, 16.6, 14.5, 5.6, p3, "3.  REAR YARD along the drain line, east to west: courtyard, low wall, upper terrace, seat wall, lower terrace, sump",
@@ -400,7 +397,7 @@ def sheet2(z):
         ax.add_patch(Rectangle((a, FFE), b - a, 0.45, fc="#bbb", ec=INK, lw=0.8))
         ax.plot([a, a], [G.fg(xs, S.N - 2) - 1.5, FFE], color=INK, lw=2.5); ax.plot([b, b], [G.fg(xs, S.S + 2) - 1.5, FFE], color=INK, lw=2.5)
         ax.text((a + b) / 2, FFE + 0.7, f"HOUSE  floor {FFE:.2f}", fontsize=8, ha="center", weight="bold")
-        ax.text((a + b) / 2, 1432.6, "crawlspace (option) or engineered fill", fontsize=7.5, ha="center", color=ORG)
+        ax.text((a + b) / 2, 1432.6, "engineered fill under the slab", fontsize=7.5, ha="center", color=ORG)
         ax.text((100 - EP) / 12, G.fg(xs, 100) - 0.4, "front yard (C-3)", fontsize=7.5, ha="center", color=INK, va="top")
         ax.text((G.RS_Y - EP) / 12, G.fg(xs, G.RS_Y) - 0.35, "rear drain line", fontsize=7.5, ha="center", color=BLUE, va="top")
         ax.axvline(-EP / 12, color="#888", lw=0.6, ls=":"); ax.axvline((LD - EP) / 12, color="#888", lw=0.6, ls=":")

@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 6, 2026
 
+- **9:26 PM**: Foundation: slab on grade on engineered fill throughout, as the civil set (retaining stem walls where the floor stands 3' to 6' above the rear and west yards); the raised-floor/crawlspace option is dropped from GD-1, GD-2, GC-1 and docs 03, and the fill comparisons show the slab only.
+
 - **9:15 PM**: Courtyard: its plane falls 2% away from the house (the minimum for a hard surface within 10' of it) and 1% toward the rear, to the single drain in the rear-east corner (rim about 1434.26), instead of 1.5% (GD-1, grading DXF, 3D, docs 03).
 
 - **9:13 PM**: GD-1 and GC-1: overlapping labels cleared (the rear strip's drain line, terrace wall, planted edge and sump labels; the curb label at the west gate); GD-1's note b updated for the terrace wall, side-yard steps, swale and curb.

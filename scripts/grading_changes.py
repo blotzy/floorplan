@@ -91,10 +91,7 @@ def plan(fig, z):
     ax.plot([x0, x1], [EP, EP], color=INK, lw=0.9)
     label(ax, 700, EP - 22, "LAUREL DRIVE   (edge of pavement; no curb)", size=10, weight="bold")
     ax.add_patch(MPoly(Z.FOOT, closed=True, fc="#f4ecd6", ec=INK, lw=1.8, zorder=4))
-    ax.plot([GD.SPLIT, GD.SPLIT], [S.N, S.S], color=ORG, lw=1.4, ls=(0, (6, 3)), zorder=6)
-    label(ax, (S.E + GD.SPLIT) / 2, 430, f"HOUSE   FF {FFE:.2f}  (as C-3)\nSLAB ON GRADE on engineered fill", size=9, weight="bold")
-    label(ax, (GD.SPLIT + S.W) / 2, 430, "FOUNDATION OPTION (structural / geotech):\nthe floor stands 3' to 6' above the rear and west yards:\n"
-          "raised floor over a sealed crawlspace west of this line,\nor slab on fill behind retaining stem walls", size=8, color=ORG)
+    label(ax, (S.E + S.W) / 2, 430, f"HOUSE   FF {FFE:.2f}  (as C-3)\nSLAB ON GRADE on engineered fill; retaining stem walls where\nthe floor stands 3' to 6' above the rear and west yards", size=9, weight="bold")
     ax.add_patch(Rectangle((CX0, CY0), CX1 - CX0, CY1 - CY0, fc="#e4e4e4", ec=INK, lw=1.0, ls="--", zorder=4))
     label(ax, (CX0 + CX1) / 2, 400, "CARPORT SLAB\n(as C-3)", size=8)
     ax.add_patch(MPoly(S.driveway_outline(), closed=True, fc="#f3f3f3", ec=INK, lw=0.8, zorder=2))
@@ -230,14 +227,13 @@ def notes(fig, q):
        "   same material; it stops 3' short of the rear fence, planted around its end.\n"
        "④ NO PROPERTY-LINE WALLS: planted edges about 2' wide (3' by the seat wall)\n"
        "   inside the rear and west lines meet the natural ground (about 1' or less).\n"
-       "⑤ WEST SIDE YARD: a 4' landing inside the gate (about 1433.0, 1.5%: the\n"
+       "⑤ WEST SIDE YARD: a 4' landing inside the gate (about 1433.0, 2%: the\n"
        "   meter-main's working space and the gate's swing on it), then two flights\n"
        "   of three reclaimed-concrete steps (6\" risers; no handrail under 4 risers),\n"
        "   each with 3' landings, walks of about 1-2% between, down to the rear yard.\n"
-       "⑥ FOUNDATION: the floor stands 3' to 6' above the rear and west yards, so\n"
-       "   the foundation there is a raised floor over a sealed crawlspace (west of\n"
-       "   the lounge | bedroom-wing line) or a slab on fill behind retaining stem\n"
-       "   walls: structural and geotechnical engineers' call.")
+       "⑥ FOUNDATION: slab on grade on engineered fill, as C-3; the floor stands 3'\n"
+       "   to 6' above the rear and west yards, so retaining stem walls hold the\n"
+       "   slab's fill there (structural / geotechnical).")
     tx(15.9, "DRAINAGE: BY THE CIVIL ENGINEER", fontsize=11, weight="bold")
     tx(15.55,
        "Keep C-3's rear pipe (about 9'-6\" off the house) and its sump at the rear\n"
@@ -255,9 +251,9 @@ def notes(fig, q):
     tot_slab, tot_split = q["fill"] + q["slab"], q["fill"] + q["split"]
     tx(12.4, "COMPARISON (approximate)", fontsize=11, weight="bold")
     rows = [("", "Latest C-3/C-4", "Proposed"),
-            ("Fill under the house", "≈ 191 CY", f"≈ {q['slab']:.0f} CY slab  /  ≈ {q['split']:.0f} CY split"),
+            ("Fill under the house", "≈ 191 CY", f"≈ {q['slab']:.0f} CY (slab)"),
             ("Fill outside the house", "≈ 93 CY (cut ≈ 19)", f"≈ {q['fill']:.0f} CY  (cut ≈ {q['cut']:.0f} CY)"),
-            ("Total fill", "≈ 284 CY", f"≈ {tot_slab:.0f} CY slab  /  ≈ {tot_split:.0f} CY split"),
+            ("Total fill", "≈ 284 CY", f"≈ {tot_slab:.0f} CY"),
             ("Rear yard", "12-13% to the rear line", "two terraces at 2.5%, 2% to drains"),
             ("West side yard", "22-27% to the west line", "landing, 2 x 3 steps, walks 1-2%"),
             ("At the lot lines", "12\" concrete channel", "planted edges; no channel"),
@@ -277,7 +273,7 @@ def notes(fig, q):
        "Gray tint: as C-3        Orange tint: changed\n"
        "x  spot grade: latest C-3 (approx.) / proposed (difference)\n"
        "Red dashed: C-3's concrete channel, not needed\n"
-       "Orange dashed: foundation option line")
+       "")
 
 
 def main():
