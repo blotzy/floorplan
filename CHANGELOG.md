@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 7, 2026
 
+- **11:53 AM**: L-1 simplified at the lot lines: the rear terraces show DG to the fences, the edge strips and their legend entry are gone, and limit 4 states the rule (no walls or channels at the property lines; the grading meets the existing ground there, 2:1 max, steeper bits armored with reclaimed concrete), leaving the transition to the civil engineer; docs 03 to match.
+
 - **11:47 AM**: Rear terraces: stabilized decomposed granite (DG), not lawn, with any planting later the owner's choice (outside the fuel modification plan for now); the edge slopes at the lot lines are rock or low groundcover (L-1, GD-1, docs 03).
 
 - **11:44 AM**: Courtyard patio: pavers from the house wall out to the lawn (about 13'), at grade, replacing the gravel strip along the house and the separate landing outside the dining slider; it covers the 5' ember-resistant zone as one paved surface (plan, L-1, A-1, FM-1, 3D, docs 03).

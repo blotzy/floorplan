@@ -47,7 +47,6 @@ SURF = {
     "ground":  ("#d9e8b8", "", "Low groundcover / planting, irrigated (per FM-1)"),
     "gravel":  ("#e3dcd5", "oo", "Gravel: 0-5' noncombustible zone along the house"),
     "dg":      ("#f3e2c2", "", "Decomposed granite (DG), stabilized: walks, landing, rear terraces"),
-    "edge":    ("#e8e2c8", "//", "Edge slope to natural grade at the lot line, 2:1 max: rock or groundcover"),
     "concrete": ("#c8c8c8", "", "Concrete (driveway, carport slab, entry court)"),
     "swale":   ("#cfc9c2", "xx", "Gravel swale (side yard)"),
 }
@@ -84,16 +83,12 @@ def plan(fig, z):
     # rear terraces
     patch(ax, "dg", E + 8, Sy, L1, LD)                                 # terraces: DG now, owner's planting later
     patch(ax, "gravel", E + 8, Sy, W + 60, Sy + 60, 2)
-    for xa, xb, w in ((E + 8, G.TER_X - 72, G.EDGE), (G.TER_X - 72, G.TER_X, 36.0), (G.TER_X, L1, G.EDGE)):
-        patch(ax, "edge", xa, LD - w, xb, LD, 2)                        # planted edge at the rear line
-    patch(ax, "edge", G.TER_X - 42, G.WALL_END, G.TER_X + 6, LD - G.EDGE, 2)   # around the terrace wall's end
     # west side yard
     patch(ax, "ground", W, N, L1, Sy + 60)
     patch(ax, "gravel", W, N + 48, W + 36, Sy, 2)
     patch(ax, "dg", W, N, L1, N + 48, 3)                               # the gate landing
     patch(ax, "dg", G.SIDE_PATH[0], N + 48, G.SIDE_PATH[1], Sy + 60, 3)  # the walk
     patch(ax, "swale", G.SIDE_SWALE - 6, N + 48, G.SIDE_SWALE + 6, Sy + 60, 4)
-    patch(ax, "edge", L1 - G.EDGE, N + 48, L1, LD, 3)
     # lot, street, house
     ax.add_patch(Rectangle((L0, 0), L1 - L0, LD, fill=False, ec=INK, lw=1.6, ls="-.", zorder=8))
     ax.plot([x0, x1], [EP, EP], color=INK, lw=0.9)
@@ -176,7 +171,7 @@ def notes(fig):
             ("STEPS", "Courtyard (W1) and terrace (W2): 3 risers each, 3' wide, in line, 3'-6\" off the house.",
              "Side yard: two flights of 3 risers (6\"), 14\" treads, 3' landings; reclaimed concrete."),
             ("FENCES", "6' fence + 4' gate across the west side yard; 14' gate carport to courtyard;",
-             "lot-line fences at natural grade, posts clear of the edge slopes.")]
+             "lot-line fences at natural grade.")]
     for a, b, c in rows:
         fig.text(X / W_IN, y / H_IN, a, fontsize=8.4, va="top", weight="bold")
         fig.text((X + 0.85) / W_IN, y / H_IN, b + "\n" + c, fontsize=8.2, va="top")
@@ -188,8 +183,9 @@ def notes(fig):
        "2. No walking surface steeper than 5% (walks, landings, terraces, courtyard).\n"
        "3. Ground and hard surfaces fall away from the house: hard surfaces 2% min. within 10';\n"
        "   drains or swales within 10' where 5% doesn't fit (CRC R401.3).\n"
-       "4. No retaining walls or concrete channels at the property lines; edge slopes meet\n"
-       "   natural grade there (2:1 max). Walls only as W1-W3 above and the existing east-line wall.\n"
+       "4. No walls or channels at the property lines; the grading meets the existing ground there\n"
+       "   (2:1 max; steeper bits armored with the reclaimed concrete). Walls only as W1-W3 above\n"
+       "   and the existing east-line wall.\n"
        "5. Courtyard: one plane (no dished drains in the paving), drain at its low corner.\n"
        "6. Rear terraces: two, about 2.5% west, with W2 between; drains where needed (the rear\n"
        "   pipe and sump of the latest C-3 can stay).\n"
@@ -213,7 +209,7 @@ def main():
     GC.detail(fig, 1.3, 0.9, 5.6, 5.6)
     fig.text(8.0 / W_IN, 6.6 / H_IN,
              "PLANTING: per the fuel modification plan (FM-1): Zone A within 30' of the house; the toyon and western\n"
-             "redbud in the front yard; low, irrigated groundcover in the side yard; rock or groundcover on the edge slopes; no woody\n"
+             "redbud in the front yard; low, irrigated groundcover in the side yard; no woody\n"
              "shrubs over 12\" within 10' of the house; nothing combustible in the 0-5' zone (gravel or pavers).\n\n"
              "SITE FURNISHINGS (for reference): the courtyard patio (pavers from the house wall out to the lawn, at grade); the heat pump's\n"
              "outdoor unit behind the storage room on the lower terrace; bins on the east strip beside the carport.",
