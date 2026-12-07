@@ -849,10 +849,9 @@ def build() -> Sheet:
     # courtyard
     fy = cy1 + 3
     sh.rect(LOT_X0 + 6, fy + 1, E, fy + 61, "L-SITE"); sh.text("PAVERS", LOT_X0 + 106, fy + 31, 6.0)
-    sh.rect(E - 60, fy + 61, E, LOT_D - 6, "L-SITE")                                   # 5' noncombustible strip
-    sh.text("GRAVEL", E - 30, 660.0, 4.0, rot=90)                                     # along the house (no patio)
-    sx0, sx1 = next(o[1:3] for o in OPENINGS if o[0] == "east" and o[3] == "slider")
-    sh.rect(E - 36, sx0, E, sx1, "L-SITE"); sh.text("LANDING", E - 18, (sx0 + sx1) / 2, 3.5, rot=90)  # at grade
+    sh.rect(LAWN[2], fy + 61, E, LOT_D - 6, "L-SITE")                                  # patio: pavers from the house
+    sh.text("PAVERS (PATIO)", (LAWN[2] + E) / 2, 660.0, 4.0, rot=90)                  # wall out to the lawn, at grade:
+                                                                                        # the 0-5' zone and the slider's landing
     sh.rect(*LAWN, "L-PLNT")                                                            # pavers to the rear fence
     sh.text("LAWN", (LAWN[0] + LAWN[2]) / 2, (LAWN[1] + LAWN[3]) / 2, 7.0)
     # courtyard at floor level, rear yard lower (near natural grade): a low retaining wall on the line of the

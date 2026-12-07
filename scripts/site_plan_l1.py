@@ -79,8 +79,7 @@ def plan(fig, z):
     # courtyard
     patch(ax, "ground", L0, fy, E, LD)
     patch(ax, "pavers", L0 + 6, fy + 1, E, fy + 61, 2)
-    patch(ax, "pavers", S.LAWN[2], fy + 61, E - 60, LD, 2)             # patio outside the slider
-    patch(ax, "gravel", E - 60, fy + 61, E, LD, 3)
+    patch(ax, "pavers", S.LAWN[2], fy + 61, E, LD, 2)                  # patio: house wall out to the lawn (0-5' zone)
     patch(ax, "lawn", *S.LAWN, 2)
     # rear terraces
     patch(ax, "lawn", E + 8, Sy, L1, LD)
@@ -216,7 +215,7 @@ def main():
              "PLANTING: per the fuel modification plan (FM-1): Zone A within 30' of the house; the toyon and western\n"
              "redbud in the front yard; low, irrigated groundcover on the planted edges and the side yard; no woody\n"
              "shrubs over 12\" within 10' of the house; nothing combustible in the 0-5' zone (gravel or pavers).\n\n"
-             "SITE FURNISHINGS (for reference): the courtyard patio outside the dining slider; the heat pump's\n"
+             "SITE FURNISHINGS (for reference): the courtyard patio (pavers from the house wall out to the lawn, at grade); the heat pump's\n"
              "outdoor unit behind the storage room on the lower terrace; bins on the east strip beside the carport.",
              fontsize=8.6, va="top")
     Z.save_png(fig, OUT / "site-landscape-plan.png", dpi=110)
