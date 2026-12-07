@@ -219,9 +219,9 @@ def fg(x, y):
         return front(x, y)
     if 0 <= y < S.N and S.W < x <= L1:                                # strip in front of the west side yard: 3%
         e = z(x, 0.5)                                                 # from the front line to the gate line,
-        pl = front_pl(x)                                              # blended into the front yard over 4'
+        pl = front_pl(x)                                              # blended into the front yard up to the gate
         strip = pl + (_C["gate"] - pl) * y / S.N
-        t = min(1.0, (x - S.W) / 48)
+        t = min(1.0, (x - S.W) / (S.WEST_GATE[0] - S.W))             # to the gate, behind the fence's curb
         return (1 - t) * front(S.W, y) + t * strip
     if S.EDGE_OF_PAVEMENT <= y < 0 and L0 <= x <= L1:                  # parkway: existing grade,
         a, e = fg(x, 0.0), z(x, y)                                     # met within 3' of the front line

@@ -51,7 +51,7 @@ label = GP.label
 # the drainage system (plan inches)
 DS1 = (G.AD_U[0] - 6.0, S.S + 6.0)               # the shed roof's rear downspout: on the blank rear wall between the
                                                   # kitchen window's canopy and the seat wall (its gutter falls to it from
-                                                  # both ends); splashes into a paved runnel to AD-U
+                                                  # both ends); tight-lined to the rear pipe
 TX = S.E - 36.0                                   # carport line, 3' east of the house wall, under the terrace
 J1 = (TX, CY0 + 2)                                 # its start at the carport channel drain
 CARLINE = [J1, (TX, G.RS_Y)]                       # to the rear drain line
@@ -180,6 +180,8 @@ def plan(fig, z):
     label(ax, 650, -40, "PARKWAY: EXISTING GRADE (no regrading; owner reports no drainage problems in the past)", size=7, color=GRN)
     for tx, ty in (S.PRIVACY_TREE, S.FRONT_TREE):
         ax.add_patch(Circle((tx, ty), 26, fill=False, ec="#2e7d32", lw=0.8, zorder=4))
+    ax.plot([S.W, S.WEST_GATE[0]], [S.N, S.N], color="#777", lw=4, zorder=8, solid_capstyle="butt")   # curb under the fence
+    label(ax, S.W + 6, S.N - 16, "CONCRETE CURB under the fence, house to gate (retains up to about 2')", size=6, ha="left")
     ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
     label(ax, S.W + 70, S.N + 14, "FENCE, 4' GATE", size=6.5)
     label(ax, 1000, G.RS_Y + 18, "REAR DRAIN LINE 4-6\", about 9½' off the house: each terrace falls 2% to it (any surface: lawn, groundcover, pavers)", size=7.5, color=BLUE, weight="bold")
@@ -204,12 +206,9 @@ def plan(fig, z):
     label(ax, (CX0 + CX1) / 2, CY0 - 14, "CHANNEL DRAIN 1434.9, sediment basket", size=7.5, color=BLUE, weight="bold")
     arrows(ax, CARLINE, BLUE, every=90, lw=2.6)
     arrows(ax, [G.AD_T, (TX, G.AD_T[1]), (TX, G.RS_Y)], BLUE, every=60, lw=2.0)
-    ax.add_patch(Rectangle((DS1[0] - 10, DS1[1] + 6), 20, G.RS_Y - DS1[1] - 14, fc="#b0bec5", ec=BLUE, lw=0.8, hatch="xx", zorder=10))
-    arrows(ax, [(DS1[0], DS1[1] + 10), (DS1[0], G.RS_Y - 10)], BLUE, every=40, lw=1.2)
     arrows(ax, REARLINE, BLUE, every=140, lw=2.6)
-    for dsp in (DS2, DS3):                                             # splash pads, then across the terrace to the drains
-        ax.add_patch(Rectangle((dsp[0] - 12, dsp[1] + 6), 24, 30, fc="#cfd8dc", ec=BLUE, lw=0.8, hatch="...", zorder=10))
-        arrows(ax, [(dsp[0], dsp[1] + 40), (dsp[0], G.RS_Y - 12)], BLUE, every=40, lw=1.0, ls=(0, (3, 3)))
+    for dsp in (DS1, DS2, DS3):                                        # downspouts tight-lined to the rear pipe
+        arrows(ax, [dsp, (dsp[0], G.RS_Y)], BLUE, every=40, lw=2.0)
     for p_, nm in ((G.AD_U, "AD-U"), (G.AD_L, "AD-L")):
         ax.add_patch(Rectangle((p_[0] - 8, p_[1] - 8), 16, 16, fc="white", ec=BLUE, lw=2, zorder=11))
         label(ax, p_[0] - (24 if nm == "AD-U" else 10), p_[1] - 22, f"{nm} rim {G.fg(*p_):.1f}", size=7.5, color=BLUE, weight="bold", ha="right")
@@ -222,10 +221,8 @@ def plan(fig, z):
     label(ax, G.EMIT[0] + 4, G.EMIT[1] - 26, "POP-UP EMITTER (C-3)\nfor the sump's pumped line", size=7.5, color=BLUE, weight="bold", ha="center")
     for (dx, dy), nm in ((DS1, "DS-1"), (DS2, "DS-2"), (DS3, "DS-3")):
         ax.add_patch(Circle((dx, dy), 5, fc=BLUE, ec="none", zorder=11))
-        if nm == "DS-1":
-            label(ax, dx - 14, dy + 30, "DS-1 (shed roof): splash into a paved\nrunnel across the terrace to AD-U", size=7, color=BLUE, ha="right")
-        else:
-            label(ax, dx + 14, dy + 16, nm + ": splash pad, then over the terrace to the drain", size=7, color=BLUE, ha="left")
+        label(ax, dx - 14 if nm == "DS-1" else dx + 14, dy + 16, nm + " (tight-lined; cleanout + overflow at its base)", size=7, color=BLUE,
+              ha="right" if nm == "DS-1" else "left")
     label(ax, TX - 10, 600, "CARPORT LINE 4\" under the terrace (sleeved through the carport footing)", size=7, color=BLUE, rotation=90)
     label(ax, S.W + 96, 330, "PUMPED LINE 1½-2\"", size=7, rotation=90)
     # overflow routes
@@ -262,9 +259,8 @@ def tables(fig, q):
        "   (AD-U, AD-L), to the sump: a\n"
        "   steady fall all the way, no sag. (C-3 runs this water around the house to\n"
        "   its sump; here the route is shorter and the yards stay near natural grade.)\n"
-       "   NO DOWNSPOUT IS TIGHT-LINED: DS-1 (the shed roof) splashes into a paved\n"
-       "   runnel across the upper terrace to AD-U; DS-2 and DS-3 splash onto pads and\n"
-       "   run over the lower terrace to AD-L and the sump.\n"
+       "   THE DOWNSPOUTS (DS-1 to DS-3) are tight-lined to it in short laterals, each\n"
+       "   with a cleanout and an overflow at its base, so a clog shows as a spill.\n"
        "3. THE SUMP at the low corner takes the carport, terrace, roof and rear yard\n"
        "   through that line and the west side yard on the surface; pumped up the side\n"
        "   yard to C-3's pop-up emitter. Two pumps, an alarm and battery backup.\n"
@@ -318,7 +314,7 @@ def tables(fig, q):
        "b. Rear and west yards: two terraces and a 22\" seat wall as drawn; planted edges at the rear and west lines (no walls); the west gate line about 1433.0.\n"
        "c. Carport and rear drain lines: sleeved through the carport's footing and under the low wall; cleanouts at the bends and every 50'; sediment basket in the channel drain.\n"
        "d. Sump basin with two pumps for the flow shown (≈ 150 gpm), check valves, high-water alarm, battery backup; discharge to C-3's pop-up emitter.\n"
-       "e. Low-impact-development measures if required for a fire rebuild: every downspout splashes onto the terraces (disconnected); none is tight-lined.\n"
+       "e. Low-impact-development measures if required for a fire rebuild: downspouts tight-lined, their base overflows can discharge to planting.\n"
        "f. Erosion control for rainy-season grading; fill under the slab and behind any retaining stem walls per the geotechnical report.\n"
        "g. Routing clear of the water service, the electrical conduit (west side yard), the old sewer lateral (under the old driveway) and the new trees.",
        fontsize=8.3)

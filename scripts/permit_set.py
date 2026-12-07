@@ -394,9 +394,9 @@ def site_plan_fig():
     tag((L[0] + gx) / 2, fy + 18, "6' FENCE"); tag((gx + S.E) / 2, fy + 18, "14' GATE, 6' HIGH")
     fence([(L[0], 386), (L[0] + 60, 386), (L[0] + 60, 258)])          # bin pad enclosure
     tag(L[0] + 76, 322, "6' FENCE (BIN PAD)", rot=90)
-    fence([(S.W, S.N), (S.W + 20, S.N)]); fence([(S.W + 68, S.N), (L[2], S.N)])   # west side yard
-    ax.plot([S.W + 20, S.W + 68], [S.N, S.N], color=FENCE_C, lw=1.2, zorder=4)    # its 4' gate
-    tag(S.W + 44, S.N - 18, "4' GATE, 6' HIGH"); tag((S.W + 68 + L[2]) / 2 + 20, S.N + 18, "6' FENCE")
+    fence([(S.W, S.N), (S.WEST_GATE[0], S.N)]); fence([(S.WEST_GATE[1], S.N), (L[2], S.N)])   # west side yard
+    ax.plot([S.WEST_GATE[0], S.WEST_GATE[1]], [S.N, S.N], color=FENCE_C, lw=1.2, zorder=4)    # its 4' gate
+    tag((S.WEST_GATE[0] + S.WEST_GATE[1]) / 2, S.N - 18, "4' GATE, 6' HIGH"); tag((S.W + S.WEST_GATE[0]) / 2, S.N + 18, "6' FENCE")
     tag((S.ENTRY_WALLS[0][0] + S.ENTRY_WALLS[0][2]) / 2, S.ENTRY_WALLS[0][1] - 18, "24\" SEAT WALL")
     # vehicle parking and backup space: the drive from the parking spaces to the street
     by0, by1 = S.EDGE_OF_PAVEMENT, S.N + S.CARPORT_WALK

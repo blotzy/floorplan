@@ -113,6 +113,8 @@ def main():
             sh.rect(G.TER_X - 4, ya, G.TER_X + 4, yb, "C-WALL-SITE")
     for k in range(3):
         sh.rect(G.TER_X - 4 + 12 * k, G.TER_STEPS[0], G.TER_X + 8 + 12 * k, G.TER_STEPS[1], "C-WALL-SITE")
+    sh.rect(S.W, S.N - 4, S.WEST_GATE[0], S.N + 4, "C-WALL-SITE")                         # curb under the fence
+    sh.text("CONCRETE CURB (RETAINS UP TO ~2')", (S.W + S.WEST_GATE[0]) / 2, S.N - 12, 3.5, "C-WALL-SITE")
     for ya_, yb_, top_ in G.side_layout()[1]:                                         # side-yard steps
         sh.rect(G.SIDE_PATH[0], ya_, G.SIDE_PATH[1], yb_, "C-WALL-SITE")
     sh.text(f"LOW WALL (top {GP.TERRACE + 2 / 12:.1f}), 3 STEPS", S.E + 60, S.LOT_D - 40, 4.0, "C-WALL-SITE", rot=90)

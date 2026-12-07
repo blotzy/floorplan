@@ -129,6 +129,8 @@ def plan(fig, z):
     ax.add_patch(Rectangle((S.W - 3, S.METER_Y - 8), 6, 16, fc=INK, ec=INK, zorder=9))
     label(ax, S.W + 40, S.METER_Y + 8, "METER-MAIN 36\" x 30\" WORKING SPACE (4' landing)", size=6, ha="left")
     label(ax, S.W + 22, 470, "⑤ SIDE YARD: 4' landing, 2 × 3 steps, walks ≤ 2%", size=7, color=GRN, weight="bold", rotation=90)
+    ax.plot([S.W, S.WEST_GATE[0]], [S.N, S.N], color="#777", lw=4, zorder=8, solid_capstyle="butt")   # curb under the fence
+    label(ax, S.W + 6, S.N - 16, "CONCRETE CURB under the fence, house to gate (retains up to about 2')", size=6, ha="left")
     ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
     label(ax, S.W + 70, S.N + 14, "FENCE, GATE", size=6.5)
     # the civil set's lot-line walls, not built
@@ -245,7 +247,8 @@ def notes(fig, q):
        "terrace. With nothing draining toward the lot lines, the 12\" concrete\n"
        "channel and catch basin along the west and rear lines can go. The yards\n"
        "are lower than C-3's, so the sump sits lower and the pump lifts farther.\n"
-       "Downspouts: tight-lined or splash pads, per civil and the soils report.")
+       "Downspouts: tight-lined to the rear pipe (short laterals, a cleanout and an\n"
+       "overflow at each), unless the soils report or County LID rules say otherwise.")
     tot_slab, tot_split = q["fill"] + q["slab"], q["fill"] + q["split"]
     tx(12.4, "COMPARISON (approximate)", fontsize=11, weight="bold")
     rows = [("", "Latest C-3/C-4", "Proposed"),

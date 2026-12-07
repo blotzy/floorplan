@@ -1317,6 +1317,10 @@ def apply_grade(sc, step=24.0):
     for k in range(3):
         top = t - (k + 1) * (t - (GP.BASE - G.FFE) * 12) / 4
         sc.boxes["concrete"].append([S.E + 8, GP.STEP_Y[0], S.E + 8 + 11 * (k + 1), GP.STEP_Y[1], (GP.BASE - G.FFE) * 12 - 2, top])
+    for k in range(int((S.WEST_GATE[0] - S.W) // 12)):                  # the curb under the west fence, house to gate
+        xa, xb = S.W + 12 * k, min(S.W + 12 * (k + 1), S.WEST_GATE[0])
+        top = (G.fg((xa + xb) / 2, S.N - 6) - G.FFE) * 12 + 2
+        sc.boxes["concrete"].append([xa, S.N - 4, xb, S.N + 4, (G.GATE - G.FFE) * 12 - 6, top])
     for ya, yb, top_ in G.side_layout()[1]:                              # west side yard: two flights of 3 steps
         top = (top_ - G.FFE) * 12
         sc.boxes["concrete"].append([G.SIDE_PATH[0], ya, G.SIDE_PATH[1], yb, top - 8, top])
