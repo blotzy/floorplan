@@ -12,7 +12,7 @@ accosting-owner-schematic.dxf (inches; +x west, +y south: the street at the bott
   C-TOPO-EXST       existing grade, 1' contours (labelled), from the survey's surface
   C-TOPO-SPOT       finished spot elevations at the key places (a POINT at its elevation, and text)
   C-WALL-SITE       site walls and steps: the courtyard's low wall, the seat wall, the steps
-  C-TOPO-NOTE       the low line 8' off the house, notes
+  C-TOPO-NOTE       the low line about 9½' off the house, notes
 
 Everything carries its true elevation as Z, in inches (elevation in feet x 12): contours and spots at theirs, site
 walls at their tops, the plan at the floor (1435.50), so a 3D view (Autodesk Viewer, FreeCAD, AutoCAD) is to scale.
@@ -130,7 +130,7 @@ def main():
             ent.translate(0, 0, G.fg(p.x, p.y) * 12)
     # notes
     sh.line((S.E, G.RS_Y), (S.LOT_X0 + S.LOT_W - 24, G.RS_Y), "C-TOPO-NOTE")
-    sh.text("LOW LINE 8' OFF THE HOUSE: EACH TERRACE FALLS 2% FROM THE HOUSE TO IT (DRAINS OR SWALE PER CIVIL)",
+    sh.text("LOW LINE 9½' OFF THE HOUSE: EACH TERRACE FALLS 2% FROM THE HOUSE TO IT (DRAINS OR SWALE PER CIVIL)",
             1000, G.RS_Y - 8, 4.0, "C-TOPO-NOTE")
     notes = ["OWNER'S PROPOSED GRADING (approximate), for the civil engineer's reference: not for construction.",
              "Elevations in feet on the survey's assumed datum. Z in inches (ft x 12): contours and spots at theirs, walls at their tops, the plan at the floor.",

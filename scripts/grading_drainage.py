@@ -9,7 +9,7 @@ pad, front yard, driveway, carport and front drainage (C-3) as they are, and pro
 no property-line walls, the rear yard as two terraces, the west side yard at natural grade, and the drainage there.
 
   - Carport channel drain, the courtyard terrace's drain and the shed roof's rear downspout: one pipe under the
-    terrace and the courtyard's low wall, west along the rear 8' off the house, with an area drain on each terrace,
+    terrace and the courtyard's low wall, west along the rear about 9½' off the house, with an area drain on each terrace,
     to a sump at the rear west corner, pumped up the side yard to the civil set's pop-up emitter at the street.
 
 Writes renders/civil/grading-drainage-plan.pdf (+ .png; GD-2 as grading-drainage-profiles.png).
@@ -55,7 +55,7 @@ DS1 = (G.AD_U[0] - 6.0, S.S + 6.0)               # the shed roof's rear downspou
 TX = S.E - 36.0                                   # carport line, 3' east of the house wall, under the terrace
 J1 = (TX, CY0 + 2)                                 # its start at the carport channel drain
 CARLINE = [J1, (TX, G.RS_Y)]                       # to the rear drain line
-REARLINE = [(TX, G.RS_Y), G.AD_U, G.AD_L, G.SUMP]   # under the low wall and the terraces, 8' off the house, to the sump
+REARLINE = [(TX, G.RS_Y), G.AD_U, G.AD_L, G.SUMP]   # under the low wall and the terraces, about 9½' off the house, to the sump
 DS2, DS3 = (990.0, S.S + 6), (S.W - 10.0, S.S + 6)   # gable's rear downspouts (DS-2 clear of the condenser)
 REAR_INV = {"tx": 1432.3, "adu": 1429.9, "adl": 1428.9, "sump": 1428.5}   # rear drain line inverts
 FORCE = [G.SUMP, (S.W + 84.0, G.SUMP[1]), (S.W + 84.0, 22.0), (G.EMIT[0], 22.0), G.EMIT]   # to the civil set's pop-up
@@ -182,7 +182,7 @@ def plan(fig, z):
         ax.add_patch(Circle((tx, ty), 26, fill=False, ec="#2e7d32", lw=0.8, zorder=4))
     ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
     label(ax, S.W + 70, S.N + 14, "FENCE, 4' GATE", size=6.5)
-    label(ax, 1000, G.RS_Y + 18, "REAR DRAIN LINE 4-6\", 8' off the house: each terrace falls 2% to it (any surface: lawn, groundcover, pavers)", size=7.5, color=BLUE, weight="bold")
+    label(ax, 1000, G.RS_Y + 18, "REAR DRAIN LINE 4-6\", about 9½' off the house: each terrace falls 2% to it (any surface: lawn, groundcover, pavers)", size=7.5, color=BLUE, weight="bold")
     for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)):
         ax.add_patch(Rectangle((G.TER_X - 4, ya), 8, yb - ya, fc="#999", ec=INK, lw=0.6, zorder=7))
     for k in range(3):
@@ -258,7 +258,7 @@ def tables(fig, q):
        "   drainage (C-3) are kept as drawn. This proposal covers the rest of the lot.\n"
        "2. THE CARPORT AND REAR DRAIN LINES: the carport's channel drain and the\n"
        "   courtyard's drain (AD-T, in its low corner) run under the courtyard and the\n"
-       "   low wall, then west in one pipe 8' off the house, picking up the terraces' area drains\n"
+       "   low wall, then west in one pipe about 9½' off the house, picking up the terraces' area drains\n"
        "   (AD-U, AD-L), to the sump: a\n"
        "   steady fall all the way, no sag. (C-3 runs this water around the house to\n"
        "   its sump; here the route is shorter and the yards stay near natural grade.)\n"

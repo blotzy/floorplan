@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 6, 2026
 
+- **8:59 PM**: Rear drain line moved to about 9'-6" off the house, onto the civil set's rear pipe (the terraces still fall 2% to it, inside the 10' of CRC R401.3). GC-1 rebased on the civil set's latest C-3/C-4 (yards near natural grade, 12-13% and 22-27% slopes to a 12" concrete channel at the lot lines, about 284 CY of fill): spot grades, sections and comparison against it; its drainage note now keeps the civil set's rear pipe and sump with area drains on it, drops the channel, and leaves downspouts to the civil engineer and the soils report.
+
 - **8:53 PM**: West side yard: after the 4' gate landing, two flights of three reclaimed-concrete steps (6" risers, so no handrail), each with 3' landings, and walks of about 1-2% between, instead of four steps and a 5% walk; no walking surface steeper than 5% (GC-1, GD-1, grading DXF, 3D, docs 03).
 
 - **8:47 PM**: Rear walls: the courtyard edge is a concrete or CMU retaining wall in line with the house's east face, replacing the existing wall there (designed by the civil/structural engineer); the wall between the terraces, its steps and the west side yard's steps are dry-stacked reclaimed concrete from the site's demolished paving. GC-1 adds a typical section of the terrace wall (detail C) and section B is narrowed to make room; GD-1 labels updated.

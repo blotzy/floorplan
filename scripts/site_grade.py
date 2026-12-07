@@ -29,7 +29,7 @@ EMIT = (S.LOT_X0 + S.LOT_W - 18.0, -134.0)      # the civil set's pop-up emitter
 EMIT_Z = 1433.0
 CT_S = (0.015, 0.01)                             # courtyard: one plane, 1.5% away from the house (east), 1% to the rear
 AD_T = (S.LOT_X0 + 30.0, S.LOT_D - 30.0)        # its area drain at the low (rear-east) corner
-RS_Y = S.S + 96.0                                # rear drain line, 8' behind the house
+RS_Y = S.S + 114.0                               # rear drain line, about 9½' behind the house (on the civil set's rear pipe)
 SUMP = (S.W + 60.0, RS_Y)                        # sump basin at the rear west corner (the lot's low point)
 CH_INV = 1434.3                                  # carport channel drain outlet invert
 
@@ -118,7 +118,7 @@ def terrace(x):
 
 def rear(x, y):
     """The rear yard: two terraces at 2.5% west with a 1.7' step between them; each falls 2% away from the
-    house to the swale 8' behind it and rises 2% to the rear line, meeting the natural ground at the rear and
+    house to the drain line about 9½' behind it and rises 2% to the rear line, meeting the natural ground at the rear and
     west lines with a planted 2:1 edge (no walls)."""
     t_ = terrace(x)
     a0, a1 = TER_X - 42.0, TER_X + 6.0                                 # past the seat wall's end: the upper terrace
