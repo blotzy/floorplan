@@ -882,8 +882,9 @@ def build() -> Sheet:
     tx = sum(t[0] for t in EXIST_TREES) / len(EXIST_TREES)
     sh.text("EXIST. MATURE OLIVE TREES TO REMAIN", tx, -140.0, 5.0)
     sh.rect(LOT_X0 + 6, 262, LOT_X0 + 54, 382, "L-SITE"); sh.text("BINS", LOT_X0 + 30, 322, 5.0, rot=90)        # bin pad
-    sh.rect(LOT_X0 + 6, 210, CARPORT[0], 258, "L-SITE"); sh.text("PAVERS", (LOT_X0 + CARPORT[0]) / 2, 234, 3.5)  # path:
+    sh.rect(LOT_X0 + 6, CARPORT[1] - 60, CARPORT[0], 258, "L-SITE"); sh.text("PAVERS", (LOT_X0 + CARPORT[0]) / 2, 220, 3.5)  # path:
                                                                                         # driveway to the bin enclosure
+    sh.rect(CARPORT[0] - 60, 258, CARPORT[0], CARPORT[3] + 3, "L-SITE"); sh.text("PAVERS", CARPORT[0] - 30, 420, 3.0, rot=90)  # 5' beside the carport
     hx = sum(next(w[3:5] for w in WALLS if w[0] == "bath|storage")) / 2               # heat pump outdoor: behind the storage
                                                                                         # room, between the two high windows
     sh.rect(hx - 21, S + 10, hx + 21, S + 30, "A-EQPM")                                 # unit behind the laundry
