@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 6, 2026
+
+- **8:47 PM**: Rear walls: the courtyard edge is a concrete or CMU retaining wall in line with the house's east face, replacing the existing wall there (designed by the civil/structural engineer); the wall between the terraces, its steps and the west side yard's steps are dry-stacked reclaimed concrete from the site's demolished paving. GC-1 adds a typical section of the terrace wall (detail C) and section B is narrowed to make room; GD-1 labels updated.
+
 ## Dec 3, 2026
 
 - **9:49 AM**: Grading DXF: the plan is lifted to the floor's true elevation (1435.50), the site walls to their tops and the spot elevations and contour labels to theirs, so in a 3D viewer the grading wraps the house instead of floating far above it.

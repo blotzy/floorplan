@@ -89,12 +89,12 @@ def plan(fig, z):
     # the changes
     ax.plot([S.E + 4, S.E + 4], [S.S, LD], color=GRN, lw=3.5, zorder=6)                                            # low wall
     ax.add_patch(Rectangle((S.E + 8, GP.STEP_Y[0]), 33, GP.STEP_Y[1] - GP.STEP_Y[0], fc="white", ec=GRN, lw=0.8, zorder=6))
-    label(ax, S.E + 46, 745, "① LOW WALL ≈ 2', 3 STEPS", size=7.5, color=GRN, weight="bold", ha="left")
+    label(ax, S.E + 46, 745, "① RETAINING WALL ≈ 2' (concrete or CMU, per civil/structural), 3 STEPS", size=7.5, color=GRN, weight="bold", ha="left")
     for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)):
         ax.add_patch(Rectangle((G.TER_X - 4, ya), 8, yb - ya, fc="#999", ec=INK, lw=0.6, zorder=7))
     for k in range(3):
         ax.add_patch(Rectangle((G.TER_X - 4 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=GRN, lw=0.8, zorder=7))
-    label(ax, G.TER_X - 12, LD - 22, f"③ SEAT WALL ≈ {(G.ter_wall_top(G.RS_Y) - G.TER_2) * 12:.0f}\", 3 steps",
+    label(ax, G.TER_X - 12, LD - 22, f"③ RECLAIMED-CONCRETE WALL ≈ {(G.ter_wall_top(G.RS_Y) - G.TER_2) * 12:.0f}\", 3 steps (detail C)",
           size=7.5, color=GRN, weight="bold", ha="right")
     label(ax, (S.E + G.TER_X) / 2, 690, f"② UPPER TERRACE\n2.5% west, {G.TER_1:.1f} to {G.terrace(G.TER_X - 7):.1f}", size=8, color=GRN, weight="bold")
     label(ax, (G.TER_X + G.SUMP[0]) / 2, 690, f"② LOWER TERRACE   2.5% west, {G.TER_2:.1f} to {G.terrace(G.SUMP[0]):.1f}", size=8, color=GRN, weight="bold")
@@ -153,6 +153,34 @@ def section(fig, z, left, bottom, w, h, pts, title, lo, hi, notes=()):
     return ax
 
 
+def detail(fig, left, bottom, w, h):
+    """Detail C: the terrace wall, dry-stacked reclaimed concrete (typical; not to scale)."""
+    ax = fig.add_axes([left / W_IN, bottom / H_IN, w / W_IN, h / H_IN])
+    ax.set_xlim(-2.2, 3.4); ax.set_ylim(-1.0, 3.0); ax.set_aspect("equal"); ax.axis("off")
+    lo, up = 0.0, 1.7
+    ax.fill([-2.2, 0, 0, -2.2], [lo - 1.0, lo - 1.0, lo, lo], color="#e8dcc6")             # lower terrace soil
+    ax.fill([1.2, 3.4, 3.4, 1.2], [lo - 1.0, lo - 1.0, up, up], color="#e8dcc6")            # upper terrace soil
+    ax.plot([-2.2, 0], [lo, lo], color=EARTH, lw=1.4); ax.plot([1.3, 3.4], [up, up], color=EARTH, lw=1.4)
+    ax.fill([-0.15, 1.45, 1.45, -0.15], [lo - 0.6, lo - 0.6, lo - 0.1, lo - 0.1], color="#cfcfcf", hatch="..", ec=INK, lw=0.6)
+    y, xb, xf = lo - 0.1, 1.25, 0.0                                                        # courses, battered
+    for k in range(5):
+        hgt = 0.38
+        ax.add_patch(Rectangle((xf + 0.08 * k, y), xb - xf - 0.12 * k, hgt, fc="#bdbdbd", ec=INK, lw=0.7))
+        y += hgt
+    ax.add_patch(Rectangle((0.3, y), 1.0, 0.18, fc="#9e9e9e", ec=INK, lw=0.8))             # cap: the seat
+    ax.fill([1.25, 1.75, 1.75, 1.6], [lo - 0.1, lo - 0.1, up, up], color="#d6d6d6", hatch="oo", ec=INK, lw=0.5)
+    ax.plot([1.75, 1.75], [lo - 0.1, up], color=GRN, lw=1.2, ls=(0, (4, 2)))
+    t = lambda x, y_, s, **k: ax.text(x, y_, s, **{"fontsize": 6.6, **k})              # noqa: E731
+    t(0.8, 2.25, "CAP: flattest, thickest pieces (old driveway slab)\nor a cast cap; seat about 18-22\"", ha="center")
+    t(-2.1, 0.9, "LOWER\nTERRACE", color=EARTH); t(2.2, 1.9, "UPPER TERRACE", color=EARTH)
+    t(-2.1, -0.55, "6\" compacted gravel base;\nlargest pieces first,\npartly buried", va="center")
+    t(1.9, 0.5, "12\" drain gravel,\nfilter fabric against\nthe soil (dashed)", va="center")
+    t(-2.1, 2.7, "C.  TERRACE WALL (typical, not to scale)", weight="bold", fontsize=8)
+    t(-2.1, -0.95, "Dry-stacked reclaimed concrete, battered about 1\" per foot, joints staggered, pieces\n"
+      "tilted into the slope; about 1'-6\" wide at the base. Exposed height 2' max, under 4' from\n"
+      "the base, no surcharge: a landscape wall. Steps the same, even 6-7\" risers.", fontsize=6.2, va="top")
+
+
 def notes(fig, q):
     X = 23.6
     tx = lambda y, s, **k: fig.text(X / W_IN, y / H_IN, s, va="top", **{"fontsize": 8.6, **k})   # noqa: E731
@@ -166,18 +194,20 @@ def notes(fig, q):
        "Instead of raising the side and rear yards to about 1435.0 behind lot-line\n"
        "walls (C-4: about 180 LF, up to about 6'), they follow the natural fall to\n"
        "the rear west corner:\n"
-       "① COURTYARD EDGE: a low wall about 2' on the house's east wall line, with\n"
-       "   three steps down to the rear yard.\n"
+       "① COURTYARD EDGE: a concrete or CMU retaining wall about 2', in line with the\n"
+       "   house's east face from its rear corner to the rear line (replacing the\n"
+       "   existing wall there, about 1' east of that line), three steps down.\n"
        "② REAR YARD: two terraces, each 2.5% west and 2% from the house to a low\n"
        f"   line 8' off it: upper {G.TER_1:.1f} to {G.terrace(G.TER_X - 7):.1f}, lower {G.TER_2:.1f} to {G.terrace(G.SUMP[0]):.1f}.\n"
-       "③ SEAT WALL about 22\" between them, on the lounge | bedroom-wing line, three\n"
-       "   steps in line with the courtyard's; it stops 3' short of the rear fence,\n"
-       "   and the upper terrace slopes around its end (planted).\n"
+       "③ TERRACE WALL about 22\" between them, on the lounge | bedroom-wing line:\n"
+       "   dry-stacked reclaimed concrete from the site's demolished paving, a\n"
+       "   landscape wall under 4' with no surcharge (detail C); three steps, the\n"
+       "   same material; it stops 3' short of the rear fence, planted around its end.\n"
        "④ NO PROPERTY-LINE WALLS: planted edges about 2' wide (3' by the seat wall)\n"
        "   inside the rear and west lines meet the natural ground (about 1' or less).\n"
        "⑤ WEST SIDE YARD: a 4' landing inside the gate (about 1433.0, 1.5%: the\n"
        "   meter-main's working space and the gate's swing on it), four\n"
-       "   landscape steps (about 2', where the ground already drops), then about\n"
+       "   reclaimed-concrete steps (about 2', where the ground already drops), then about\n"
        "   5% to the rear yard, falling away from the house.\n"
        "⑥ FOUNDATION: the floor stands 3' to 6' above the rear and west yards, so\n"
        "   the foundation there is a raised floor over a sealed crawlspace (west of\n"
@@ -235,10 +265,11 @@ def main():
             1427.0, 1437.5, [((S.S + 48 - EP) / 12, G.fg(xs, S.S + 48), "lower terrace"),
                              ((LD - EP) / 12 - 1, G.fg(xs, LD - 12), "planted edge")])
     ys = G.RS_Y
-    section(fig, z, 17.2, 0.9, 14.5, 5.4, [(L0, ys), (L1, ys)],
-            "B.  REAR YARD along the low line, east to west: courtyard, low wall, upper terrace, seat wall, lower terrace",
-            1427.0, 1437.5, [((S.E + 6 - L0) / 12, G.fg(S.E + 6, ys), "low wall"),
-                             ((G.TER_X + 8 - L0) / 12, G.fg(G.TER_X + 8, ys), "seat wall")])
+    section(fig, z, 17.2, 0.9, 9.6, 5.4, [(L0, ys), (L1, ys)],
+            "B.  REAR YARD along the low line, east to west",
+            1427.0, 1437.5, [((S.E + 6 - L0) / 12, G.fg(S.E + 6, ys), "retaining wall"),
+                             ((G.TER_X + 8 - L0) / 12, G.fg(G.TER_X + 8, ys), "terrace wall")])
+    detail(fig, 27.6, 0.9, 4.9, 5.4)
     Z.save_png(fig, OUT / "grading-changes.png", dpi=110)
     fig.savefig(OUT / "grading-changes.pdf")
     plt.close(fig)

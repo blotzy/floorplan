@@ -38,7 +38,7 @@ import zoning_set as Z  # noqa: E402
 
 OUT = S.RENDERS / "civil"
 W_IN, H_IN, INK, RED = P.W_IN, P.H_IN, P.INK, P.RED
-DATE = "December 2, 2026"
+DATE = "December 6, 2026"
 FFE, PAD = G.FFE, G.FFE - 0.67                    # slab subgrade: about 8" under the floor
 L0, L1, LD, EP = S.LOT_X0, S.LOT_X0 + S.LOT_W, S.LOT_D, S.EDGE_OF_PAVEMENT
 BLUE, GRN, EARTH, ORG = "#1565c0", "#1f6f43", "#9a7b4f", "#e65100"
@@ -170,7 +170,7 @@ def plan(fig, z):
     ax.plot([S.E + 4, S.E + 4], [S.S, LD], color=GRN, lw=3.5, zorder=6)                                            # low wall
     ax.add_patch(Rectangle((S.E + 8, GP.STEP_Y[0]), 33, GP.STEP_Y[1] - GP.STEP_Y[0], fc="white", ec=GRN, lw=0.8, zorder=6))
     label(ax, 150, 640, f"COURTYARD TERRACE\n{G.fg(S.E - 1, GP.CY0):.1f}, 1.5% east + 1% south\nto AD-T in the low corner", size=8, color=GRN, weight="bold")
-    label(ax, S.E + 60, 745, "LOW WALL ≈ 2', 3 STEPS", size=7, color=GRN, ha="left")
+    label(ax, S.E + 60, 745, "RETAINING WALL ≈ 2' (concrete/CMU), 3 STEPS", size=7, color=GRN, ha="left")
     for tx, ty in S.EXIST_TREES:
         ax.add_patch(Circle((tx, ty), 60, fill=False, ec="#2e7d32", lw=0.6, ls=":", zorder=4))
         ax.add_patch(Circle((tx, ty), 4, fc="#2e7d32", ec="none", zorder=4))
@@ -189,7 +189,7 @@ def plan(fig, z):
         ax.add_patch(Rectangle((G.TER_X - 4 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=GRN, lw=0.8, zorder=7))
     label(ax, (S.E + G.TER_X) / 2, 670, f"UPPER REAR TERRACE\n2.5% west, {G.TER_1:.1f} to {G.terrace(G.TER_X - 7):.1f}", size=7.5, color=GRN, weight="bold")
     label(ax, (G.TER_X + G.SUMP[0]) / 2, 670, f"LOWER REAR TERRACE   2.5% west, {G.TER_2:.1f} to {G.terrace(G.SUMP[0]):.1f}", size=7.5, color=GRN, weight="bold")
-    label(ax, G.TER_X + 40, 760, f"SEAT WALL ≈ {(G.ter_wall_top(G.RS_Y) - G.TER_2) * 12:.0f}\" along the {G.terrace(G.TER_X - 7) - G.TER_2:.1f}' step, stopping 3' short of the rear fence (planted slope around its end); 3 steps in line with the courtyard's",
+    label(ax, G.TER_X + 40, 760, f"RECLAIMED-CONCRETE WALL ≈ {(G.ter_wall_top(G.RS_Y) - G.TER_2) * 12:.0f}\" along the {G.terrace(G.TER_X - 7) - G.TER_2:.1f}' step, stopping 3' short of the rear fence (planted slope around its end); 3 steps in line with the courtyard's",
           size=7, color=GRN, ha="left")
     label(ax, 1030, LD - 10, "planted edge inside the rear line meets the natural ground (≤ about 1'; 3' wide by the seat wall); no walls", size=6.5, color=GRN)
     arrows(ax, [(S.W + 60, S.N + 30), G.SUMP], BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))
