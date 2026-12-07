@@ -1170,7 +1170,7 @@ def spot_elevations():
            ("lower terrace at seat wall", G.TER_X + 16, G.RS_Y + 30, None), ("lower terrace", 980, G.RS_Y, None),
            ("sump corner", *G.SUMP, None), ("rear yard at fence", 1000, S.LOT_D - 4, None),
            ("gate landing", S.W + 60, S.N + 24, None),
-           ("side yard below steps", S.W + 60, G.SIDE_STEPS[0] + G.SIDE_STEPS[2] * (G.SIDE_STEPS[1] - 1) + 12, None),
+           ("side yard between flights", S.W + 60, (G.side_layout()[1][2][1] + G.side_layout()[1][3][0]) / 2, None),
            ("bin pad", S.LOT_X0 + 40, cy0 - 60, None)]
     out = []
     for name, x, y, z_ in pts:
@@ -1317,11 +1317,9 @@ def apply_grade(sc, step=24.0):
     for k in range(3):
         top = t - (k + 1) * (t - (GP.BASE - G.FFE) * 12) / 4
         sc.boxes["concrete"].append([S.E + 8, GP.STEP_Y[0], S.E + 8 + 11 * (k + 1), GP.STEP_Y[1], (GP.BASE - G.FFE) * 12 - 2, top])
-    y0, n, tread, rise = G.SIDE_STEPS                                    # west side yard: 4 landscape steps
-    for k in range(n):
-        top = (G.GATE - G.FFE) * 12 - rise * (k + 1)
-        ya = y0 + tread * k
-        sc.boxes["concrete"].append([G.SIDE_PATH[0], ya, G.SIDE_PATH[1], ya + tread, top - 8, top])
+    for ya, yb, top_ in G.side_layout()[1]:                              # west side yard: two flights of 3 steps
+        top = (top_ - G.FFE) * 12
+        sc.boxes["concrete"].append([G.SIDE_PATH[0], ya, G.SIDE_PATH[1], yb, top - 8, top])
     lo = (G.TER_2 - G.FFE) * 12                                          # rear terraces: seat wall along the step,
     segs = [(S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)]       # stopping 3' short of the fence
     for ya, yb in segs:                                                  # and steps through it

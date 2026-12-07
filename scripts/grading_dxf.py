@@ -113,13 +113,12 @@ def main():
             sh.rect(G.TER_X - 4, ya, G.TER_X + 4, yb, "C-WALL-SITE")
     for k in range(3):
         sh.rect(G.TER_X - 4 + 12 * k, G.TER_STEPS[0], G.TER_X + 8 + 12 * k, G.TER_STEPS[1], "C-WALL-SITE")
-    y0, n, tread, rise = G.SIDE_STEPS                                                    # side-yard steps
-    for k in range(n):
-        sh.rect(G.SIDE_PATH[0], y0 + tread * k, G.SIDE_PATH[1], y0 + tread * (k + 1), "C-WALL-SITE")
+    for ya_, yb_, top_ in G.side_layout()[1]:                                         # side-yard steps
+        sh.rect(G.SIDE_PATH[0], ya_, G.SIDE_PATH[1], yb_, "C-WALL-SITE")
     sh.text(f"LOW WALL (top {GP.TERRACE + 2 / 12:.1f}), 3 STEPS", S.E + 60, S.LOT_D - 40, 4.0, "C-WALL-SITE", rot=90)
     sh.text(f"SEAT WALL (top {G.ter_wall_top(G.RS_Y):.1f}), 3 STEPS; STOPS 3' FROM THE FENCE", G.TER_X - 12, (G.RS_Y + G.WALL_END) / 2,
             4.0, "C-WALL-SITE", rot=90)
-    sh.text("4' LANDING, 4 STEPS", G.SIDE_PATH[1] + 14, y0 + 30, 4.0, "C-WALL-SITE", rot=90)
+    sh.text("4' LANDING; 2 FLIGHTS OF 3 STEPS (6\" RISERS), 3' LANDINGS", G.SIDE_PATH[1] + 14, (S.N + S.S) / 2, 4.0, "C-WALL-SITE", rot=90)
     for ent in list(sh.msp)[n_walls:]:
         if ent.dxftype() == "LWPOLYLINE":
             pts = list(ent.get_points("xy"))

@@ -85,10 +85,11 @@ TER_STEPS = GP.STEP_Y                            # three steps through the seat 
                                                  # (3'-6" to 6'-6" off the house)
 WALL_END = S.LOT_D - 36.0                        # the seat wall stops 3' short of the rear fence, where the planted
                                                  # edge begins; the upper terrace slopes around its end
-SIDE_STEPS = (S.N + 48.0, 4, 14.0, 6.5)          # west side yard: a 4' landing inside the gate (the meter-main's
-                                                 # working space and the gate's swing on it), then 4 risers of
-                                                 # about 6 1/2" on 14" treads (where the natural ground already drops),
-                                                 # then about 5% to the rear yard
+SIDE_STEPS = (S.N + 48.0, 4, 14.0, 6.5)          # legacy (the first step's y is the landing's end)
+SIDE_LANDING = S.N + 48.0                        # west side yard: a 4' landing inside the gate (the meter-main's
+                                                 # working space and the gate's swing on it), then two flights of
+SIDE_FLIGHTS = (3, 3)                            # 3 risers (no handrail: under 4), each with a 3' landing at its foot
+SIDE_RISE, SIDE_TREAD, SIDE_LAND = 6.0, 14.0, 36.0   # and the second's head, the walks between about 1-2%
 SIDE_PATH = (S.W + 36.0, S.W + 84.0)             # the steps' width: 4', on the side yard's centre line
 AD_U = (TER_X - 14.0, RS_Y)                      # area drains on the rear drain line: the upper terrace's, at the foot
 AD_L = (980.0, RS_Y)                             # of the seat wall, and the lower terrace's, mid-way
@@ -136,16 +137,37 @@ def rear(x, y):
     return g
 
 
+def side_layout(x=None):
+    """The side yard's walk, gate to rear: [(y, z)] knots (risers as near-vertical jumps) and the step blocks
+    [(y0, y1, top)], at plan x (the rear yard's grade there sets the bottom)."""
+    x = S.W + 60.0 if x is None else x
+    r_, tr, ld = SIDE_RISE / 12, SIDE_TREAD, SIDE_LAND
+    runs = [tr * (n - 1) for n in SIDE_FLIGHTS]
+    walk = (S.S - SIDE_LANDING - sum(runs) - ld * (2 * len(SIDE_FLIGHTS) - 1)) / len(SIDE_FLIGHTS)
+    drop = sum(SIDE_FLIGHTS) * r_ + ld * (2 * len(SIDE_FLIGHTS) - 1) * 0.015 / 12
+    s = max(0.01, (GATE - rear(x, S.S + 1) - drop) / (walk * len(SIDE_FLIGHTS) / 12))
+    y, z = SIDE_LANDING, GATE
+    knots, blocks = [(S.N, GATE), (y, z)], []
+    for k, n in enumerate(SIDE_FLIGHTS):
+        if k:                                                           # the walk, then the landing at its head
+            y += walk; z -= s * walk / 12; knots.append((y, z))
+            y += ld; z -= 0.015 * ld / 12; knots.append((y, z))
+        for i in range(n):                                              # the risers and treads
+            knots.append((y + 0.01, z - r_)); z -= r_
+            blocks.append((y, y + tr, z))
+            if i < n - 1:
+                y += tr; knots.append((y, z))
+        y += ld; z -= 0.015 * ld / 12; knots.append((y, z))             # the landing at its foot
+    knots.append((S.S, rear(x, S.S + 1)))
+    return knots, blocks
+
+
 def side(x, y):
-    """The west side yard's grade along its centre line: level at the gate, the steps, then down to the rear."""
-    y0, n, tread, rise = SIDE_STEPS
-    y1, drop = y0 + tread * (n - 1), n * rise / 12
-    if y <= y0:
-        return GATE
-    if y < y1:
-        return GATE - rise / 12 * (1 + int((y - y0) // tread))
-    r = rear(x, S.S + 1)
-    return GATE - drop + (r - (GATE - drop)) * min(1.0, (y - y1) / (S.S - y1))
+    """The west side yard's grade along its centre line: the landing at the gate, two flights of three steps
+    with their landings, walks of about 1-2% between, down to the rear yard."""
+    knots, _ = side_layout(x)
+    ys, zs = zip(*knots)
+    return float(np.interp(y, ys, zs))
 
 
 def carport(y):
@@ -184,7 +206,7 @@ def fg(x, y):
     if S.W <= x <= L1 and S.N <= y <= S.S:                            # west side yard: steady slope to the rear,
         g = side(x, y)                                                # a landing, 4 steps, then about 5%; 5% away
         sw = S.W + 60                                                 # from the house to a centre swale
-        if y <= SIDE_STEPS[0]:                                        # (on the landing, 1.5%: the meter's pad)
+        if y <= SIDE_LANDING:                                         # (on the landing, 1.5%: the meter's pad)
             return g + (0.015 * (sw - x) / 12 if x < sw else 0.015 * (x - sw) / 12)
         return g + (0.05 * (sw - x) / 12 if x < sw else 0.02 * (x - sw) / 12)
     if L0 <= x < cx0 and 0 <= y < GP.CY0:                             # east strip beside the carport (the bin
