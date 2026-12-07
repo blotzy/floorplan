@@ -256,10 +256,10 @@ def tables(fig, q):
        "   drainage (C-3) are kept as drawn. This proposal covers the rest of the lot.\n"
        "2. THE CARPORT AND REAR DRAIN LINES: the carport's channel drain and the\n"
        "   courtyard's drain (AD-T, in its low corner) run under the courtyard and the\n"
-       "   low wall, then west in one pipe about 9½' off the house, picking up the terraces' area drains\n"
-       "   (AD-U, AD-L), to the sump: a\n"
-       "   steady fall all the way, no sag. (C-3 runs this water around the house to\n"
-       "   its sump; here the route is shorter and the yards stay near natural grade.)\n"
+       "   low wall, then west in one pipe about 9½' off the house, picking up the\n"
+       "   terraces' area drains (AD-U, AD-L), to the sump: a steady fall all the\n"
+       "   way, no sag. (The pipe and sump are the latest C-3's;\n"
+       "   this plan adds the terraces' area drains on it.)\n"
        "   THE DOWNSPOUTS (DS-1 to DS-3) are tight-lined to it in short laterals, each\n"
        "   with a cleanout and an overflow at its base, so a clog shows as a spill.\n"
        "3. THE SUMP at the low corner takes the carport, terrace, roof and rear yard\n"
@@ -268,9 +268,10 @@ def tables(fig, q):
        "4. IF THE PUMPS FAIL (orange arrow): the sump corner ponds about 6' below the\n"
        "   floor and follows the natural (existing) path west. Nothing drains toward\n"
        "   the house.\n"
-       "5. NO PROPERTY-LINE WALLS. The rear yard is two gentle terraces (2.5%) with one\n"
-       "   1.7' step held by a 22\" seat wall (3 steps) on the foundation-option line;\n"
-       "   planted 2:1 edges meet the natural ground at the rear and west lines. The\n"
+       "5. NO LOT-LINE WALLS OR CHANNEL. The rear yard is two gentle terraces (2.5%)\n"
+       "   with one 1.7' step held by a 22\" reclaimed-concrete wall (3 steps) on the\n"
+       "   foundation-option line; planted 2:1 edges meet the natural ground at the rear\n"
+       "   and west lines, so nothing drains toward them. The\n"
        "   floor stands 3' to 6' above the rear and west yards: see the foundation\n"
        "   option on the plan.")
     a_a, q_a, g_a = flow("A"); a_b, q_b, g_b = flow("B")
@@ -290,17 +291,17 @@ def tables(fig, q):
     y -= 0.55
     fig.text(X / W_IN, y / H_IN, "COMPARISON (approximate)", fontsize=10, weight="bold", va="top")
     tot_slab, tot_split = q["fill"] + q["slab"], q["fill"] + q["split"]
-    cmp_ = [("", "Civil set C-3", "This plan"),
-            ("Fill under the house", "≈ 215 CY", f"≈ {q['slab']:.0f} CY slab  /  ≈ {q['split']:.0f} CY split"),
-            ("Fill outside the house", "≈ 306 CY", f"≈ {q['fill']:.0f} CY  (cut ≈ {q['cut']:.0f} CY)"),
-            ("Total fill", "≈ 521 CY", f"≈ {tot_slab:.0f} CY slab  /  ≈ {tot_split:.0f} CY split"),
-            ("Property-line walls", "≈ 180 LF, to ≈ 6'", "none"),
-            ("Other site walls", "east line ≈ 3.5'", "same; low wall ≈ 2'"),
-            ("Area drains", "≈ 12 + linear drain", "3 + linear drain + sump basin"),
-            ("Buried gravity pipe", f"≈ 260 LF", f"≈ {length(CARLINE) + length(REARLINE) + 20:.0f} LF"),
-            ("Pumped line", "≈ 75 LF", f"≈ {length(FORCE):.0f} LF"),
-            ("Runoff that depends on the pump", "all but the front yard", "all but the front yard (same)"),
-            ("Floor above the yards", "≈ 6\" all round", "6\" front/east; 3' to 6' rear/west")]
+    cmp_ = [("", "Latest C-3/C-4", "This plan"),
+            ("Fill under the house", "≈ 191 CY", f"≈ {q['slab']:.0f} CY slab  /  ≈ {q['split']:.0f} CY split"),
+            ("Fill outside the house", "≈ 93 CY (cut ≈ 19)", f"≈ {q['fill']:.0f} CY  (cut ≈ {q['cut']:.0f} CY)"),
+            ("Total fill", "≈ 284 CY", f"≈ {tot_slab:.0f} CY slab  /  ≈ {tot_split:.0f} CY split"),
+            ("Rear / west side yards", "12-13% / 22-27%", "terraces 2.5% / walks 1-2%"),
+            ("At the lot lines", "12\" channel + basin", "planted edges only"),
+            ("Site walls", "east line; courtyard edge", "same + terrace wall ≈ 22\""),
+            ("Drains", "≈ 5 + linear + channel", "3 + linear drain"),
+            ("Rear pipe and sump", "≈ 9½' off; rear west", "same"),
+            ("Downspouts", "not shown", "tight-lined to the rear pipe"),
+            ("Floor above the yards", "6\" front; 2.5-5' rear/west", "same")]
     for i, (a, b, c) in enumerate(cmp_):
         y -= 0.29
         w = "bold" if i == 0 else "normal"
