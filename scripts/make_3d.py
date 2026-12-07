@@ -1286,9 +1286,14 @@ def apply_grade(sc, step=24.0):
         strip("exterior", (a[0] + nx * o, a[1] + ny * o), (b[0] + nx * o, b[1] + ny * o),
               lambda x, y: min(0.0, zin(x, y) - 2), lambda x, y: 0.0)
     fences = sc.quads.pop("fence", [])                                   # fences on the finished grade
+    ct = (G.curb_top() - G.FFE) * 12                                     # the west fence's level curb
     for xa, ya, xb, yb, za, zb in fences:
         h = zb - za
-        strip("fence", (xa, ya), (xb, yb), lambda x, y: zin(x, y) - 1, None, seg=72.0, level=h)   # 6' panels
+        on_curb = abs(ya - S.N) < 1 and abs(yb - S.N) < 1 and S.W - 1 <= min(xa, xb) and max(xa, xb) <= S.WEST_GATE[0] + 1
+        lo = (lambda x, y: ct) if on_curb else (lambda x, y: zin(x, y) - 1)
+        if on_curb:                                                      # its top in line with the rest of the fence:
+            h = (G.GATE - G.FFE) * 12 + h - ct                           # 6' above the landing (the lower side)
+        strip("fence", (xa, ya), (xb, yb), lo, None, seg=72.0, level=h)   # 6' panels
     inside = Polygon(foot)                                               # things standing on the ground outside
     for k, items in sc.boxes.items():                                    # the house drop to the finished grade
         for bx in items:
@@ -1317,17 +1322,8 @@ def apply_grade(sc, step=24.0):
     for k in range(3):
         top = t - (k + 1) * (t - (GP.BASE - G.FFE) * 12) / 4
         sc.boxes["concrete"].append([S.E + 8, GP.STEP_Y[0], S.E + 8 + 11 * (k + 1), GP.STEP_Y[1], (GP.BASE - G.FFE) * 12 - 2, top])
-    cx = [S.W + (S.WEST_GATE[0] - S.W) * k / 12 for k in range(13)]   # the curb under the west fence, house to gate:
-    top = [(G.fg(x, S.N - 6) - G.FFE) * 12 + 2 for x in cx]            # one piece, its top sloping with the front yard,
-    bot = (G.GATE - G.FFE) * 12 - 6                                      # 2" above it
-    y0, y1 = S.N - 4, S.N + 4
-    for k in range(12):
-        xa, xb, ta, tb = cx[k], cx[k + 1], top[k], top[k + 1]
-        sc.mesh["concrete"] += [[[xa, y0, ta], [xb, y0, tb], [xb, y1, tb]], [[xa, y0, ta], [xb, y1, tb], [xa, y1, ta]]]   # top
-        for yy in (y0, y1):                                              # the two faces
-            sc.mesh["concrete"] += [[[xa, yy, bot], [xb, yy, bot], [xb, yy, tb]], [[xa, yy, bot], [xb, yy, tb], [xa, yy, ta]]]
-    xe, te = cx[-1], top[-1]                                             # its end at the gate
-    sc.mesh["concrete"] += [[[xe, y0, bot], [xe, y1, bot], [xe, y1, te]], [[xe, y0, bot], [xe, y1, te], [xe, y0, te]]]
+    sc.boxes["concrete"].append([S.W, S.N - 4, S.WEST_GATE[0], S.N + 4, (G.GATE - G.FFE) * 12 - 6,
+                                 (G.curb_top() - G.FFE) * 12])           # the curb under the west fence: level top
     for ya, yb, top_ in G.side_layout()[1]:                              # west side yard: two flights of 3 steps
         top = (top_ - G.FFE) * 12
         sc.boxes["concrete"].append([G.SIDE_PATH[0], ya, G.SIDE_PATH[1], yb, top - 8, top])

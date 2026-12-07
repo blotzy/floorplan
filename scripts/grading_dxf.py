@@ -114,7 +114,7 @@ def main():
     for k in range(3):
         sh.rect(G.TER_X - 4 + 12 * k, G.TER_STEPS[0], G.TER_X + 8 + 12 * k, G.TER_STEPS[1], "C-WALL-SITE")
     sh.rect(S.W, S.N - 4, S.WEST_GATE[0], S.N + 4, "C-WALL-SITE")                         # curb under the fence
-    sh.text("CONCRETE CURB (RETAINS UP TO ~2')", (S.W + S.WEST_GATE[0]) / 2, S.N - 12, 3.5, "C-WALL-SITE")
+    sh.text(f"CONCRETE CURB, LEVEL TOP {G.curb_top():.1f}", (S.W + S.WEST_GATE[0]) / 2, S.N - 12, 3.5, "C-WALL-SITE")
     for ya_, yb_, top_ in G.side_layout()[1]:                                         # side-yard steps
         sh.rect(G.SIDE_PATH[0], ya_, G.SIDE_PATH[1], yb_, "C-WALL-SITE")
     sh.text(f"LOW WALL (top {GP.TERRACE + 2 / 12:.1f}), 3 STEPS", S.E + 60, S.LOT_D - 40, 4.0, "C-WALL-SITE", rot=90)
@@ -125,7 +125,8 @@ def main():
         if ent.dxftype() == "LWPOLYLINE":
             pts = list(ent.get_points("xy"))
             cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
-            top = GP.TERRACE + 2 / 12 if abs(cx - (S.E + 4)) < 1 else G.ter_wall_top(cy) if abs(cx - G.TER_X) < 1 else G.fg(cx, cy)
+            top = (GP.TERRACE + 2 / 12 if abs(cx - (S.E + 4)) < 1 else G.ter_wall_top(cy) if abs(cx - G.TER_X) < 1
+                   else G.curb_top() if abs(cy - S.N) < 1 else G.fg(cx, cy))
             ent.translate(0, 0, top * 12)
         else:
             p = ent.dxf.insert

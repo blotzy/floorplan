@@ -178,7 +178,7 @@ def plan(fig, z):
     for tx, ty in (S.PRIVACY_TREE, S.FRONT_TREE):
         ax.add_patch(Circle((tx, ty), 26, fill=False, ec="#2e7d32", lw=0.8, zorder=4))
     ax.plot([S.W, S.WEST_GATE[0]], [S.N, S.N], color="#777", lw=4, zorder=8, solid_capstyle="butt")   # curb under the fence
-    label(ax, S.WEST_GATE[0] + 4, S.N - 22, "◄ CURB under the fence (up to 2')", size=6, ha="left")
+    label(ax, S.WEST_GATE[0] + 4, S.N - 22, f"◄ CURB under the fence, level top {G.curb_top():.1f}", size=6, ha="left")
     ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
     label(ax, S.W + 70, S.N + 14, "FENCE, 4' GATE", size=6.5)
     label(ax, 900, G.RS_Y + 14, "REAR DRAIN LINE 4-6\", about 9½' off the house (the latest C-3's pipe): each terrace falls 2% to it", size=7.5, color=BLUE, weight="bold")

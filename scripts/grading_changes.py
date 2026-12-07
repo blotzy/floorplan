@@ -129,7 +129,7 @@ def plan(fig, z):
     ax.plot([G.SIDE_SWALE, G.SIDE_SWALE], [S.N + 30, S.S + 20], color=GRN, lw=1.3, ls=(0, (8, 3, 2, 3)), zorder=6)
     label(ax, G.SIDE_SWALE + 12, 560, "gravel swale beside the walk", size=6, color=GRN, rotation=90)
     ax.plot([S.W, S.WEST_GATE[0]], [S.N, S.N], color="#777", lw=4, zorder=8, solid_capstyle="butt")   # curb under the fence
-    label(ax, S.WEST_GATE[0] + 4, S.N - 22, "◄ CURB under the fence (up to 2')", size=6, ha="left")
+    label(ax, S.WEST_GATE[0] + 4, S.N - 22, f"◄ CURB under the fence, level top {G.curb_top():.1f}", size=6, ha="left")
     ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
     label(ax, S.W + 70, S.N + 14, "FENCE, GATE", size=6.5)
     # the civil set's lot-line walls, not built

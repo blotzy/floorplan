@@ -139,6 +139,13 @@ def rear(x, y):
     return g
 
 
+def curb_top():
+    """The west fence's curb, house to gate: a level top 2" above the front yard's highest point beside it (at
+    the house corner), so the fence on it runs level."""
+    x0, x1 = S.W, S.WEST_GATE[0]
+    return max(fg(x0 + (x1 - x0) * k / 12, S.N - 6) for k in range(13)) + 2 / 12
+
+
 def side_layout(x=None):
     """The side yard's walk, gate to rear: [(y, z)] knots (risers as near-vertical jumps) and the step blocks
     [(y0, y1, top)], at plan x (the rear yard's grade there sets the bottom)."""
