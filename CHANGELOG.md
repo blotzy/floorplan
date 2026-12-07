@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 7, 2026
 
+- **12:03 PM**: L-1: the terrace-wall construction detail is removed (how to build it is left to the builder); W2 is described by its material only.
+
 - **11:59 AM**: Gravel only under the gutterless front eave: the rear terraces and the west side yard are DG right up to the house wall, which serves as the 5' noncombustible zone there (L-1, docs 03).
 
 - **11:58 AM**: The rear fence's planting bed wraps the southwest corner and runs up the west fence beside the side yard's swale as one drip-irrigated bed, instead of a separate groundcover strip in the side yard ending short of the corner (L-1, docs 03).

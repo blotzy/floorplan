@@ -166,7 +166,7 @@ def notes(fig):
     tx(y, "WALLS, STEPS, FENCES", fontsize=11, weight="bold"); y -= 0.35
     rows = [("W1", "Courtyard retaining wall: concrete or CMU, in line with the house's east face,",
              f"house corner to the rear line; top about {GP.TERRACE + 2 / 12:.1f}, about 2' exposed. Civil/structural."),
-            ("W2", "Terrace wall: dry-stacked reclaimed concrete (site's old paving), detail C;",
+            ("W2", "Terrace wall: reclaimed concrete (the site's old paving), dry-stacked;",
              f"top about {G.ter_wall_top(G.RS_Y):.1f}, about 22\" exposed; stops 3' short of the rear fence."),
             ("W3", f"Curb under the west fence, house to gate: concrete, level top {G.curb_top():.1f},",
              "about 2' above the landing; the fence on it about 4', its top level with the rest."),
@@ -208,8 +208,7 @@ def main():
              fontsize=10, weight="bold", va="top")
     plan(fig, z)
     notes(fig)
-    GC.detail(fig, 1.3, 0.9, 5.6, 5.6)
-    fig.text(8.0 / W_IN, 6.6 / H_IN,
+    fig.text(0.9 / W_IN, 6.6 / H_IN,
              "PLANTING: per the fuel modification plan (FM-1): Zone A within 30' of the house; the toyon and western\n"
              "redbud in the front yard; a drip-irrigated bed along the west and rear fences (3', wrapping the corner); the 0-5' zone around\n"
              "the house noncombustible throughout (pavers, DG, and gravel under the gutterless front eave); no woody\n"
