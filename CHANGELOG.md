@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 6, 2026
 
+- **9:13 PM**: GD-1 and GC-1: overlapping labels cleared (the rear strip's drain line, terrace wall, planted edge and sump labels; the curb label at the west gate); GD-1's note b updated for the terrace wall, side-yard steps, swale and curb.
+
 - **9:10 PM**: 3D model: the curb under the west fence is one piece with its top sloping with the front yard (2" above it), instead of stepped blocks.
 
 - **9:09 PM**: GD-1's comparison and notes now set against the civil set's latest C-3/C-4 (fill, the rear and west slopes, the lot-line channel, walls, drains, the shared rear pipe and sump, downspouts) instead of its original version.

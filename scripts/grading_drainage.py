@@ -181,19 +181,18 @@ def plan(fig, z):
     for tx, ty in (S.PRIVACY_TREE, S.FRONT_TREE):
         ax.add_patch(Circle((tx, ty), 26, fill=False, ec="#2e7d32", lw=0.8, zorder=4))
     ax.plot([S.W, S.WEST_GATE[0]], [S.N, S.N], color="#777", lw=4, zorder=8, solid_capstyle="butt")   # curb under the fence
-    label(ax, S.W + 6, S.N - 16, "CONCRETE CURB under the fence, house to gate (retains up to about 2')", size=6, ha="left")
+    label(ax, S.WEST_GATE[0] + 4, S.N - 22, "◄ CURB under the fence (up to 2')", size=6, ha="left")
     ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
     label(ax, S.W + 70, S.N + 14, "FENCE, 4' GATE", size=6.5)
-    label(ax, 1000, G.RS_Y + 18, "REAR DRAIN LINE 4-6\", about 9½' off the house: each terrace falls 2% to it (any surface: lawn, groundcover, pavers)", size=7.5, color=BLUE, weight="bold")
+    label(ax, 900, G.RS_Y + 14, "REAR DRAIN LINE 4-6\", about 9½' off the house (the latest C-3's pipe): each terrace falls 2% to it", size=7.5, color=BLUE, weight="bold")
     for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)):
         ax.add_patch(Rectangle((G.TER_X - 4, ya), 8, yb - ya, fc="#999", ec=INK, lw=0.6, zorder=7))
     for k in range(3):
         ax.add_patch(Rectangle((G.TER_X - 4 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=GRN, lw=0.8, zorder=7))
     label(ax, (S.E + G.TER_X) / 2, 670, f"UPPER REAR TERRACE\n2.5% west, {G.TER_1:.1f} to {G.terrace(G.TER_X - 7):.1f}", size=7.5, color=GRN, weight="bold")
-    label(ax, (G.TER_X + G.SUMP[0]) / 2, 670, f"LOWER REAR TERRACE   2.5% west, {G.TER_2:.1f} to {G.terrace(G.SUMP[0]):.1f}", size=7.5, color=GRN, weight="bold")
-    label(ax, G.TER_X + 40, 760, f"RECLAIMED-CONCRETE WALL ≈ {(G.ter_wall_top(G.RS_Y) - G.TER_2) * 12:.0f}\" along the {G.terrace(G.TER_X - 7) - G.TER_2:.1f}' step, stopping 3' short of the rear fence (planted slope around its end); 3 steps in line with the courtyard's",
-          size=7, color=GRN, ha="left")
-    label(ax, 1030, LD - 10, "planted edge inside the rear line meets the natural ground (≤ about 1'; 3' wide by the seat wall); no walls", size=6.5, color=GRN)
+    label(ax, 900, 670, f"LOWER REAR TERRACE   2.5% west, {G.TER_2:.1f} to {G.terrace(G.SUMP[0]):.1f}", size=7.5, color=GRN, weight="bold")
+    label(ax, G.TER_X + 14, LD - 14, f"TERRACE WALL ≈ {(G.ter_wall_top(G.RS_Y) - G.TER_2) * 12:.0f}\" (reclaimed concrete), 3 steps; stops 3' from the fence", size=6.8, color=GRN, ha="left")
+    label(ax, 1140, LD - 14, "planted edges meet natural grade (≤ about 1')", size=6.5, color=GRN)
     arrows(ax, [(G.SIDE_SWALE, S.N + 30), (G.SIDE_SWALE, S.S + 30), G.SUMP], BLUE, lw=1.6, ls=(0, (8, 3, 2, 3)))
     label(ax, G.SIDE_SWALE + 12, 560, "gravel swale beside the walk\n(steps down with the flights)", size=6, color=BLUE, rotation=90)
     for ya_, yb_, top_ in G.side_layout()[1]:
@@ -217,7 +216,7 @@ def plan(fig, z):
     ax.add_patch(Rectangle((G.AD_T[0] - 8, G.AD_T[1] - 8), 16, 16, fc="white", ec=BLUE, lw=2, zorder=11))
     label(ax, G.AD_T[0] + 12, G.AD_T[1] - 22, f"AD-T rim {G.fg(*G.AD_T):.2f}", size=7.5, color=BLUE, weight="bold", ha="left")
     ax.add_patch(Circle(G.SUMP, 13, fc=RED, ec=INK, lw=1.2, zorder=11))
-    label(ax, G.SUMP[0] - 20, G.SUMP[1] + 30, f"SUMP rim ≈ {G.fg(*G.SUMP) - 0.3:.1f}: two pumps (≈ 150 gpm),\nhigh-water alarm, battery backup", size=7.5, color=RED, weight="bold", ha="right")
+    label(ax, G.SUMP[0] - 24, G.SUMP[1] - 44, f"SUMP rim ≈ {G.fg(*G.SUMP) - 0.3:.1f}: two pumps\n(≈ 150 gpm), alarm, battery backup", size=7.5, color=RED, weight="bold", ha="right")
     ax.add_patch(Circle(G.EMIT, 10, fc="white", ec=BLUE, lw=2.4, zorder=11))
     label(ax, G.EMIT[0] + 4, G.EMIT[1] - 26, "POP-UP EMITTER (C-3)\nfor the sump's pumped line", size=7.5, color=BLUE, weight="bold", ha="center")
     for (dx, dy), nm in ((DS1, "DS-1"), (DS2, "DS-2"), (DS3, "DS-3")):
@@ -313,7 +312,7 @@ def tables(fig, q):
     bx(0.9, 7.25, "FOR THE CIVIL ENGINEER TO VERIFY AND DESIGN", fontsize=11, weight="bold")
     bx(0.9, 6.85,
        "a. The front yard, driveway, carport slab, channel drain and pop-up emitter stay as drawn on C-3.\n"
-       "b. Rear and west yards: two terraces and a 22\" seat wall as drawn; planted edges at the rear and west lines (no walls); the west gate line about 1433.0.\n"
+       "b. Rear and west yards as drawn: two terraces and a 22\" reclaimed-concrete terrace wall; the side yard's landing, two flights of 3 steps and gravel swale; planted edges at the lot lines (no walls); the gate curb.\n"
        "c. Carport and rear drain lines: sleeved through the carport's footing and under the low wall; cleanouts at the bends and every 50'; sediment basket in the channel drain.\n"
        "d. Sump basin with two pumps for the flow shown (≈ 150 gpm), check valves, high-water alarm, battery backup; discharge to C-3's pop-up emitter.\n"
        "e. Low-impact-development measures if required for a fire rebuild: downspouts tight-lined, their base overflows can discharge to planting.\n"
