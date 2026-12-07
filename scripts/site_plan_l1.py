@@ -82,6 +82,8 @@ def plan(fig, z):
     patch(ax, "lawn", *S.LAWN, 2)
     # rear terraces
     patch(ax, "dg", E + 8, Sy, L1, LD)                                 # terraces: DG now, owner's planting later
+    patch(ax, "ground", E + 8, LD - 36, L1, LD, 2)                     # planting bed along the rear fence, drip
+    label(ax, 1000, LD - 18, "3' PLANTING BED along the rear fence, drip irrigation (FM-1 G1 groundcover, low shrubs)", size=6.5, color=GRN)
     patch(ax, "gravel", E + 8, Sy, W + 60, Sy + 60, 2)
     # west side yard
     patch(ax, "ground", W, N, L1, Sy + 60)
@@ -135,8 +137,8 @@ def plan(fig, z):
         label(ax, tx, ty - 34, nm, size=6.5, color="#2e7d32")
     # area labels
     label(ax, 110, 690, "COURTYARD\nlawn, pavers", size=8, weight="bold")
-    label(ax, (E + G.TER_X) / 2, 690, "UPPER TERRACE\nDG (planting later, by owner)", size=8, weight="bold")
-    label(ax, (G.TER_X + L1) / 2, 690, "LOWER TERRACE\nDG (planting later, by owner)", size=8, weight="bold")
+    label(ax, (E + G.TER_X) / 2, 690, "UPPER TERRACE\nDG", size=8, weight="bold")
+    label(ax, (G.TER_X + L1) / 2, 690, "LOWER TERRACE\nDG", size=8, weight="bold")
     label(ax, W + 22, 470, "SIDE YARD: DG walk, gravel swale", size=7, rotation=90, weight="bold")
     # target finished elevations
     for text, x, y, h, k, col in M.spot_elevations():
@@ -209,7 +211,7 @@ def main():
     GC.detail(fig, 1.3, 0.9, 5.6, 5.6)
     fig.text(8.0 / W_IN, 6.6 / H_IN,
              "PLANTING: per the fuel modification plan (FM-1): Zone A within 30' of the house; the toyon and western\n"
-             "redbud in the front yard; low, irrigated groundcover in the side yard; no woody\n"
+             "redbud in the front yard; low, irrigated groundcover in the side yard and a 3' drip-irrigated bed along the rear fence; no woody\n"
              "shrubs over 12\" within 10' of the house; nothing combustible in the 0-5' zone (gravel or pavers).\n\n"
              "SITE FURNISHINGS (for reference): the courtyard patio (pavers from the house wall out to the lawn, at grade); the heat pump's\n"
              "outdoor unit behind the storage room on the lower terrace; bins on the east strip beside the carport.",
