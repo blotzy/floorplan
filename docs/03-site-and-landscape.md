@@ -65,7 +65,7 @@ The owner's [grading and drainage plan](../renders/civil/grading-drainage-plan.p
 
 - Fenced dog yard: the courtyard, the 13' rear yard, and the west side yard.
 - **West side yard: 6' fence + 4' gate** across the side yard in line with the front of the house (on the 20' setback line, so full height is allowed); the gate toward the west line, where the front yard and the side yard's landing are both about 1433.0 (walk straight through on the level), and a concrete curb under the fence between the house and the gate holds the front yard's corner: its top is level (about 2" above the front yard at the house corner), standing about 2' above the landing; the fence on it is shorter (about 4'), so the whole fence top runs level at 6' above the landing (the lower side) through the gate. Keep the electric meter on the street side of this fence, or give the meter reader an unlocked, self-closing gate.
-- Rear and west side yards: DG, pavers, or groundcover rather than lawn; a DG relief corner at the rear west.
+- Rear terraces and the west side yard's walk: stabilized decomposed granite (DG), no lawn; planting on the terraces may come later (owner's choice, outside the fuel modification plan for now). The edge slopes at the lot lines are rock or low groundcover to hold them.
 
 ## Heat pump outdoor unit
 

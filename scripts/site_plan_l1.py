@@ -46,8 +46,8 @@ SURF = {
     "lawn":    ("#b9dca0", "", "Lawn, irrigated and mowed"),
     "ground":  ("#d9e8b8", "", "Low groundcover / planting, irrigated (per FM-1)"),
     "gravel":  ("#e3dcd5", "oo", "Gravel: 0-5' noncombustible zone along the house"),
-    "dg":      ("#f3e2c2", "", "Decomposed granite (DG) walk / landing"),
-    "edge":    ("#d9e8b8", "//", "Planted edge: slope to natural grade at the lot line, 2:1 max"),
+    "dg":      ("#f3e2c2", "", "Decomposed granite (DG), stabilized: walks, landing, rear terraces"),
+    "edge":    ("#e8e2c8", "//", "Edge slope to natural grade at the lot line, 2:1 max: rock or groundcover"),
     "concrete": ("#c8c8c8", "", "Concrete (driveway, carport slab, entry court)"),
     "swale":   ("#cfc9c2", "xx", "Gravel swale (side yard)"),
 }
@@ -82,7 +82,7 @@ def plan(fig, z):
     patch(ax, "pavers", S.LAWN[2], fy + 61, E, LD, 2)                  # patio: house wall out to the lawn (0-5' zone)
     patch(ax, "lawn", *S.LAWN, 2)
     # rear terraces
-    patch(ax, "lawn", E + 8, Sy, L1, LD)
+    patch(ax, "dg", E + 8, Sy, L1, LD)                                 # terraces: DG now, owner's planting later
     patch(ax, "gravel", E + 8, Sy, W + 60, Sy + 60, 2)
     for xa, xb, w in ((E + 8, G.TER_X - 72, G.EDGE), (G.TER_X - 72, G.TER_X, 36.0), (G.TER_X, L1, G.EDGE)):
         patch(ax, "edge", xa, LD - w, xb, LD, 2)                        # planted edge at the rear line
@@ -140,8 +140,8 @@ def plan(fig, z):
         label(ax, tx, ty - 34, nm, size=6.5, color="#2e7d32")
     # area labels
     label(ax, 110, 690, "COURTYARD\nlawn, pavers", size=8, weight="bold")
-    label(ax, (E + G.TER_X) / 2, 690, "UPPER TERRACE\nlawn", size=8, weight="bold")
-    label(ax, (G.TER_X + L1) / 2, 690, "LOWER TERRACE\nlawn", size=8, weight="bold")
+    label(ax, (E + G.TER_X) / 2, 690, "UPPER TERRACE\nDG (planting later, by owner)", size=8, weight="bold")
+    label(ax, (G.TER_X + L1) / 2, 690, "LOWER TERRACE\nDG (planting later, by owner)", size=8, weight="bold")
     label(ax, W + 22, 470, "SIDE YARD: DG walk, gravel swale", size=7, rotation=90, weight="bold")
     # target finished elevations
     for text, x, y, h, k, col in M.spot_elevations():
@@ -176,7 +176,7 @@ def notes(fig):
             ("STEPS", "Courtyard (W1) and terrace (W2): 3 risers each, 3' wide, in line, 3'-6\" off the house.",
              "Side yard: two flights of 3 risers (6\"), 14\" treads, 3' landings; reclaimed concrete."),
             ("FENCES", "6' fence + 4' gate across the west side yard; 14' gate carport to courtyard;",
-             "lot-line fences at natural grade, posts clear of the planted edges.")]
+             "lot-line fences at natural grade, posts clear of the edge slopes.")]
     for a, b, c in rows:
         fig.text(X / W_IN, y / H_IN, a, fontsize=8.4, va="top", weight="bold")
         fig.text((X + 0.85) / W_IN, y / H_IN, b + "\n" + c, fontsize=8.2, va="top")
@@ -188,7 +188,7 @@ def notes(fig):
        "2. No walking surface steeper than 5% (walks, landings, terraces, courtyard).\n"
        "3. Ground and hard surfaces fall away from the house: hard surfaces 2% min. within 10';\n"
        "   drains or swales within 10' where 5% doesn't fit (CRC R401.3).\n"
-       "4. No retaining walls or concrete channels at the property lines; planted edges meet\n"
+       "4. No retaining walls or concrete channels at the property lines; edge slopes meet\n"
        "   natural grade there (2:1 max). Walls only as W1-W3 above and the existing east-line wall.\n"
        "5. Courtyard: one plane (no dished drains in the paving), drain at its low corner.\n"
        "6. Rear terraces: two, about 2.5% west, with W2 between; drains where needed (the rear\n"
@@ -213,7 +213,7 @@ def main():
     GC.detail(fig, 1.3, 0.9, 5.6, 5.6)
     fig.text(8.0 / W_IN, 6.6 / H_IN,
              "PLANTING: per the fuel modification plan (FM-1): Zone A within 30' of the house; the toyon and western\n"
-             "redbud in the front yard; low, irrigated groundcover on the planted edges and the side yard; no woody\n"
+             "redbud in the front yard; low, irrigated groundcover in the side yard; rock or groundcover on the edge slopes; no woody\n"
              "shrubs over 12\" within 10' of the house; nothing combustible in the 0-5' zone (gravel or pavers).\n\n"
              "SITE FURNISHINGS (for reference): the courtyard patio (pavers from the house wall out to the lawn, at grade); the heat pump's\n"
              "outdoor unit behind the storage room on the lower terrace; bins on the east strip beside the carport.",

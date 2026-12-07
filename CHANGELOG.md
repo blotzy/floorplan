@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 7, 2026
 
+- **11:47 AM**: Rear terraces: stabilized decomposed granite (DG), not lawn, with any planting later the owner's choice (outside the fuel modification plan for now); the edge slopes at the lot lines are rock or low groundcover (L-1, GD-1, docs 03).
+
 - **11:44 AM**: Courtyard patio: pavers from the house wall out to the lawn (about 13'), at grade, replacing the gravel strip along the house and the separate landing outside the dining slider; it covers the 5' ember-resistant zone as one paved surface (plan, L-1, A-1, FM-1, 3D, docs 03).
 
 - **11:40 AM**: New sheet L-1, the owner's final site / landscape plan for the civil engineer to design the grading and drainage to: every surface (lawn, pavers, the 0-5' gravel zone, DG walks and landing, gravel swale, planted edges, concrete), walls W1-W3 and the steps with their tops, fences and gates, target finished elevations, the terrace-wall detail, planting per FM-1, and the limits the grading and drainage must keep (no walking surface over 5%, no lot-line walls or channels, 2% away from the house, one-plane courtyard, tight-lined downspouts).

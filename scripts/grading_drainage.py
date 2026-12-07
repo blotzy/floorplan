@@ -181,7 +181,7 @@ def plan(fig, z):
     label(ax, S.WEST_GATE[0] + 4, S.N - 22, f"◄ CURB under the fence, level top {G.curb_top():.1f}", size=6, ha="left")
     ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
     label(ax, S.W + 70, S.N + 14, "FENCE, 4' GATE", size=6.5)
-    label(ax, 900, G.RS_Y + 14, "REAR DRAIN LINE 4-6\", about 9½' off the house (the latest C-3's pipe): each terrace falls 2% to it", size=7.5, color=BLUE, weight="bold")
+    label(ax, 900, G.RS_Y + 14, "REAR DRAIN LINE 4-6\", about 9½' off the house (the latest C-3's pipe): each terrace (DG) falls 2% to it", size=7.5, color=BLUE, weight="bold")
     for ya, yb in ((S.S, G.TER_STEPS[0]), (G.TER_STEPS[1], G.WALL_END)):
         ax.add_patch(Rectangle((G.TER_X - 4, ya), 8, yb - ya, fc="#999", ec=INK, lw=0.6, zorder=7))
     for k in range(3):
