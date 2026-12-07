@@ -59,6 +59,7 @@ The owner's [grading and drainage plan](../renders/civil/grading-drainage-plan.p
 
 - **Bin pad 4' x 10'** (four carts) along the east property line in the strip beside the carport, behind the 20' front setback and >5' from the carport.
 - Open-top **5' noncombustible screen** on the south and carport sides; open/gated toward the street so carts roll down the strip to the curb.
+- **Paver path** about 4' wide from the driveway's edge across to the enclosure's open end, so carts roll on a hard surface to the driveway and down it to the curb.
 - Hose bib for rinsing carts on the nearest carport post (unsoftened).
 
 ## Dog yard and fences

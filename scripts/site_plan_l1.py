@@ -69,6 +69,7 @@ def plan(fig, z):
     patch(ax, "concrete", CX0, CY0, CX1, CY1, 2)
     patch(ax, "ground", L0, 0, CX0, fy, 1)                             # the east strip beside the carport (as C-3)
     patch(ax, "dg", CX0 - 60, CY0 - 60, CX0, fy, 2)                    # 5' noncombustible zone beside the carport
+    patch(ax, "pavers", L0 + 6, 210, CX0, 258, 3)                      # paver path: driveway to the bin enclosure
     py_ = S.PORCH_Y
     patch(ax, "concrete", E, min(py_, N), S.PORCH_X, max(py_, N), 5)     # the porch
     patch(ax, "concrete", L0 + 6, 262, L0 + 54, 382, 3)                 # the bin pad beside the carport

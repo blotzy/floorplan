@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 7, 2026
 
+- **12:06 PM**: Bins: a 4'-wide paver path from the driveway's edge across to the bin enclosure's open end (plan, L-1, 3D, docs 03).
+
 - **12:05 PM**: A-1 brought up to date: the new site walls and steps (W1 retaining wall along the house's east face with its 3 steps, the W2 reclaimed-concrete terrace wall and its steps, the side yard's two flights, the W3 curb at the west gate), a note 14 pointing to L-1, the drainage note per CRC R401.3 (6" in 10', or 2% to drains or swales within 10'), and the set's revision date (Dec 7, 2026). L-1: the planting and site-furnishings note removed, and a 5' DG band along the carport's east side and street end (its noncombustible zone), with the groundcover beyond it.
 
 - **12:03 PM**: L-1: the terrace-wall construction detail is removed (how to build it is left to the builder); W2 is described by its material only.
