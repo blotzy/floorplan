@@ -408,7 +408,7 @@ def site_plan_fig():
         if yb - ya > 1:
             ax.add_patch(Rectangle((G.TER_X - 6, ya), 12, yb - ya, fc="#8d6e63", ec="none", zorder=5))
     for k in range(3):
-        ax.add_patch(Rectangle((G.TER_X + 6 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=WALL_C, lw=0.6, zorder=6))
+        ax.add_patch(Rectangle((G.TER_X - 6 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="white", ec=WALL_C, lw=0.6, zorder=6))
     for ya_, yb_, _ in G.side_layout()[1]:                                                          # side-yard steps
         ax.add_patch(Rectangle((G.SIDE_PATH[0], ya_), G.SIDE_PATH[1] - G.SIDE_PATH[0], yb_ - ya_, fc="white", ec=WALL_C, lw=0.6, zorder=6))
     ax.add_patch(Rectangle((S.W, S.N - 4), S.WEST_GATE[0] - S.W, 8, fc=WALL_C, ec="none", zorder=6))   # W3

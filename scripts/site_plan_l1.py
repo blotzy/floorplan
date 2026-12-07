@@ -115,7 +115,7 @@ def plan(fig, z):
         if yb - ya > 1:
             ax.add_patch(Rectangle((G.TER_X - 6, ya), 12, yb - ya, fc="#a1887f", ec=INK, lw=0.6, zorder=7))
     for k in range(3):
-        ax.add_patch(Rectangle((G.TER_X + 6 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="#d7ccc8", ec=INK, lw=0.6, zorder=8))
+        ax.add_patch(Rectangle((G.TER_X - 6 + 12 * k, G.TER_STEPS[0]), 12, G.TER_STEPS[1] - G.TER_STEPS[0], fc="#d7ccc8", ec=INK, lw=0.6, zorder=8))
     label(ax, G.TER_X + 50, G.TER_STEPS[1] + 14, "W2 + 3 STEPS", size=7, weight="bold", ha="left")
     for ya_, yb_, _ in G.side_layout()[1]:
         ax.add_patch(Rectangle((G.SIDE_PATH[0], ya_), G.SIDE_PATH[1] - G.SIDE_PATH[0], yb_ - ya_, fc="#d7ccc8", ec=INK, lw=0.6, zorder=8))

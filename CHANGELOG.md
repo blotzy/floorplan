@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 7, 2026
 
+- **12:10 PM**: L-1 and A-1: the terrace wall's (W2) steps drawn from the wall line, the first tread filling its opening, instead of starting a foot past it.
+
 - **12:09 PM**: Beside the carport: the 5' band along its east side is DG, running back from the paver apron (the apron, driveway to the bin enclosure, stays pavers) (plan, L-1, 3D, docs 03).
 
 - **12:07 PM**: Beside the carport: pavers instead of DG for its 5' noncombustible band, and the bin apron widened to start on the same line, making one L of pavers from the driveway along the carport and across to the bin enclosure (plan, L-1, 3D, docs 03).
