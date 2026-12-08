@@ -186,6 +186,8 @@ OPENINGS = [
     ("south",       900.75, 948.75, "window", 66.0, 96.0), # primary bath: 4'-0" x 2'-6" over the shower bench, centred on
                                                           # the shower (5'-6" sill; both panes tempered)
                                                           # (the bath's only window; clear of the door opened flat)
+    ("south",       989.0, 1037.0, "window", 72.0, 96.0),   # dressing room: 4'-0" x 2'-0" high awning window over the
+                                                          # drawers, centred (daylight and air; 6' sill: privacy, no sun on the rods)
     ("south",       1101.6, 1173.6, "window"),           # primary bedroom 6' (centred; faces SSW, so kept modest)
     ("west",        289.6, 337.6, "window", 72.0, 96.0),    # office: 4'-0" x 2'-0" high window over the bed head
                                                           # (cross-breeze, privacy from the neighbour's 2nd floor)

@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 8, 2026
 
+- **1:51 PM**: Dressing room: a 4'-0" x 2'-0" high awning window on the rear wall over the drawers, centred, sill 6'-0" (head in line with the other windows): daylight and air, private, and the sun off the hanging clothes (plans, window schedule, elevations, 3D, docs 02).
+
 - **1:45 PM**: Laundry door (3'-0"): it widens toward the freezer instead of toward the pantry, keeping its hinge side clear of the pantry's pocket-door frame; its latch side about 2 1/2" from the freezer.
 
 - **1:42 PM**: Doors: the laundry door widened to 3'-0" (its hinge side moved toward the pantry wall; still opening over the panel, clear of the freezer) and the common bath door to 2'-8" (its latch side moved west, clear of the vanity); door schedule, plans and 3D updated.
