@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 8, 2026
 
+- **1:45 PM**: Laundry door (3'-0"): it widens toward the freezer instead of toward the pantry, keeping its hinge side clear of the pantry's pocket-door frame; its latch side about 2 1/2" from the freezer.
+
 - **1:42 PM**: Doors: the laundry door widened to 3'-0" (its hinge side moved toward the pantry wall; still opening over the panel, clear of the freezer) and the common bath door to 2'-8" (its latch side moved west, clear of the vanity); door schedule, plans and 3D updated.
 
 ## Dec 7, 2026
