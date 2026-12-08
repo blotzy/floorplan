@@ -203,8 +203,8 @@ OPENINGS = [
     ("south hall wall", 696.5, 724.5, "pocket", "b", -1),   # pantry: 28" pocket door centred on its aisle, sliding
                                                             # toward the laundry: its pocket runs past the pantry |
                                                             # laundry wall, which stops at the pocket frame (no tee)
-    ("south hall wall", 760.0, 792.0, "door", "a", +1),     # laundry, 32" (a washer or dryer passes)
-    ("south hall wall", 829.0, 859.0, "door", "a", +1),     # common bath, 30", at its east end (the WC out of view
+    ("south hall wall", 756.0, 792.0, "door", "a", +1),     # laundry, 36" (washer, dryer and freezer pass easily)
+    ("south hall wall", 829.0, 861.0, "door", "a", +1),     # common bath, 32", at its east end (the WC out of view
                                                             # from the lounge), resting flat on the east wall
     ("hall end", 413.45, 449.45, "door", "a", +1),          # the primary suite's door, 36", centred in the hall's end
                                                             # wall: swings into the reading nook, hinged on the office

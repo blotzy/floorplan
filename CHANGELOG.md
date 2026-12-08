@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 8, 2026
+
+- **1:42 PM**: Doors: the laundry door widened to 3'-0" (its hinge side moved toward the pantry wall; still opening over the panel, clear of the freezer) and the common bath door to 2'-8" (its latch side moved west, clear of the vanity); door schedule, plans and 3D updated.
+
 ## Dec 7, 2026
 
 - **12:10 PM**: L-1 and A-1: the terrace wall's (W2) steps drawn from the wall line, the first tread filling its opening, instead of starting a foot past it.
