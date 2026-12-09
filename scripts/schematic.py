@@ -805,6 +805,8 @@ def build() -> Sheet:
     sh.circle((p0 + 36, S_IN - 10), 9.0, eq); sh.circle((p0 + 51, S_IN - 7), 5.0, eq)
     sh.rect(p0, face("pantry|mech", +1), p0 + 22, face("pantry|mech", +1) + 22, eq)
     sh.text("RACK", p0 + 11, face("pantry|mech", +1) + 11, 3.0)
+    fd = (p0 + 61, S_IN - 24)                                                 # floor drain (trap primer): the
+    sh.circle(fd, 2.5, eq); sh.text("FD", fd[0], fd[1] - 7, 2.5)              # T&P, pan, condensate, softener, RO
 
     primary_bath(sh)
 

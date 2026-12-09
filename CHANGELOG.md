@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 8, 2026
 
+- **4:04 PM**: Mechanical closet: a floor drain in the slab with a trap primer, taking the water heater's relief valve and pan, its condensate, and the softener's and RO filter's discharges; no floor drain in the laundry (plans, docs 02 and 04).
+
 - **1:51 PM**: Dressing room: a 4'-0" x 2'-0" high awning window on the rear wall over the drawers, centred, sill 6'-0" (head in line with the other windows): daylight and air, private, and the sun off the hanging clothes (plans, window schedule, elevations, 3D, docs 02).
 
 - **1:45 PM**: Laundry door (3'-0"): it widens toward the freezer instead of toward the pantry, keeping its hinge side clear of the pantry's pocket-door frame; its latch side about 2 1/2" from the freezer.
