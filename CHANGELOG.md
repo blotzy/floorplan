@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 9, 2026
+
+- **7:55 PM**: Kitchen: a 24" microwave drawer under the counter at the peninsula's north end on the kitchen side, across the aisle from the fridge, on its own 20A circuit up through the slab (docs 02, 06, 08, 09).
+
 ## Dec 8, 2026
 
 - **4:04 PM**: Mechanical closet: a floor drain in the slab with a trap primer, taking the water heater's relief valve and pan, its condensate, and the softener's and RO filter's discharges; no floor drain in the laundry (plans, docs 02 and 04).

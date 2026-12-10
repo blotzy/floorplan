@@ -20,6 +20,7 @@
 | Refrigerator | 15–20A | Kitchen west wall, fridge space |
 | Dishwasher | 15–20A, GFCI | Next to the sink |
 | Countertop outlets | 3–4 × 20A (code minimum is 2) | Spread across the U, peninsula, and appliance garage |
+| Microwave drawer, 24" | 20A (confirm with the chosen model); conduit up through the slab before the pour | Peninsula, north end, kitchen side |
 | Drink fridge | 15–20A | Peninsula, south end, stool side |
 | Heat pump outdoor unit | Per manufacturer | Rear yard, south wall behind the storage room (disconnect within sight). Leave panel space for a second small outdoor unit (the fallback) |
 | Heat pump air handlers (main + primary suite) | Per manufacturer | Sealed attic, on the platform near the hatch (disconnect at each unit) |
