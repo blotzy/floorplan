@@ -165,6 +165,7 @@ def main():
                 bad += 1
     if bad:
         print("  not lifted:", bad)
+    S.ascii_text(sh.doc)
     S.fix_text_inserts(sh.doc)                     # justified text: insert points as CAD computes them
     sh.doc.saveas(OUT)
     # preview

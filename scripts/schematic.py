@@ -1138,6 +1138,97 @@ def save_dwg(dxf: Path) -> None:
     shutil.rmtree(tmp, ignore_errors=True)
 
 
+ASCII = {"⅛": " 1/8", "¼": " 1/4", "⅜": " 3/8", "½": " 1/2", "⅝": " 5/8", "¾": " 3/4", "⅞": " 7/8", " ↓": "", "↓": ""}
+
+
+def ascii_ft(s: str) -> str:
+    """12'-3¼" -> 12'-3 1/4": the fractions (and arrows) that SHX fonts and older CAD code pages lack."""
+    for k, v in ASCII.items():
+        s = s.replace(k, v)
+    return s
+
+
+def ascii_text(doc) -> None:
+    """Every TEXT / ATTRIB / ATTDEF in plain characters (see ascii_ft)."""
+    ents = list(doc.modelspace().query("TEXT INSERT"))
+    for b in doc.blocks:
+        ents += list(b.query("TEXT ATTDEF"))
+    for e in [x for e in ents for x in (e.attribs if e.dxftype() == "INSERT" else [e])]:
+        if any(k in e.dxf.text for k in ASCII):
+            e.dxf.text = ascii_ft(e.dxf.text)
+
+
+def _block_sig(blk):
+    """A block's drawing as a comparable value (entity types, layers and rounded geometry)."""
+    def r(v):
+        if hasattr(v, "x"):
+            return tuple(round(c, 3) for c in v)
+        return round(v, 3) if isinstance(v, float) else v
+    out = []
+    for e in blk:
+        a = {k: r(v) for k, v in e.dxf.all_existing_dxf_attribs().items() if k not in ("handle", "owner")}
+        extra = []
+        if e.dxftype() == "LWPOLYLINE":
+            extra = [tuple(round(c, 3) for c in p) for p in e.get_points()]
+        elif e.dxftype() == "HATCH":
+            extra = [str([tuple(round(c, 3) for c in v) for v in getattr(p, "vertices", [])]) for p in e.paths]
+        out.append((e.dxftype(), tuple(sorted(a.items(), key=lambda kv: kv[0])), tuple(extra)))
+    return tuple(out)
+
+
+SHEET_W, SHEET_H, TB_W = 36.0, 24.0, 3.5      # paper space sheets: 24" x 36", title strip at the right
+
+
+def paper_sheets(sh: Sheet) -> None:
+    """Two plot-ready sheets in paper space, each a 1/4" = 1'-0" viewport and a title strip: the floor plan, and
+    the plan notes and schedules. They are the CAD background's sheets, not the permit set (that is the PDF)."""
+    from ezdxf import bbox
+    doc, msp = sh.doc, sh.msp
+    for name, color, plot in (("A-ANNO-TTLB", 7, 1), ("A-ANNO-VPRT", 8, 0)):
+        if name not in doc.layers:
+            lay = doc.layers.add(name, color=color)
+            lay.dxf.plot = plot
+            lay.description = "Title block and sheet border" if plot else "Viewports (not plotted)"
+    side = [e for e in msp if e.dxf.layer in ("A-ANNO-NOTE", "A-ANNO-SCHD") and e.dxftype() != "INSERT"
+            and not (e.dxftype() == "TEXT" and e.dxf.text.startswith("REV "))]
+    notes = bbox.extents(side)
+    plan = bbox.extents([e for e in msp if e not in side])
+    old = [lay.name for lay in doc.layouts if lay.name != "Model"]
+    sheets = [("FLOOR PLAN", plan), ("PLAN NOTES AND SCHEDULES", notes)]
+    for i, (title, ext) in enumerate(sheets, 1):
+        ps = doc.layouts.new(title)
+        ps.page_setup(size=(SHEET_W, SHEET_H), margins=(0, 0, 0, 0), units="inch")
+        att = {"layer": "A-ANNO-TTLB"}
+        b = 0.5
+        ps.add_lwpolyline([(b, b), (SHEET_W - b, b), (SHEET_W - b, SHEET_H - b), (b, SHEET_H - b)], close=True,
+                          dxfattribs={**att, "lineweight": 50})
+        tx = SHEET_W - b - TB_W
+        ps.add_line((tx, b), (tx, SHEET_H - b), dxfattribs={**att, "lineweight": 35})
+        lines = [("ACOSTA RESIDENCE", 0.22), ("220 LAUREL DR, ALTADENA, CA 91001", 0.12), ("APN 5832-003-027", 0.12),
+                 ("", 0.12), (title, 0.14), ("SCALE: 1/4\" = 1'-0\"", 0.12), (f"REV {PLAN_REV}", 0.12), ("", 0.12),
+                 ("PREPARED BY RICHARD ACOSTA", 0.10), ("BACKGROUND DRAWING FOR THE", 0.10),
+                 ("ENGINEERS. BUILD ONLY FROM THE", 0.10), ("STAMPED PERMIT SET.", 0.10), ("", 0.10),
+                 ("\u00a9 2026 RICHARD ACOSTA.", 0.09), ("ALL RIGHTS RESERVED.", 0.09)]
+        y = SHEET_H - b - 0.5
+        for s, h in lines:
+            if s:
+                tt = ps.add_text(s, height=h, dxfattribs={**att, "style": "ARIAL"})
+                tt.set_placement((tx + 0.2, y), align=TextEntityAlignment.LEFT)
+            y -= h * 1.9
+        tt = ps.add_text(f"SHEET {i} OF {len(sheets)}", height=0.2, dxfattribs={**att, "style": "ARIAL"})
+        tt.set_placement((tx + 0.2, b + 0.4), align=TextEntityAlignment.LEFT)
+        aw, ah = tx - b - 0.5, SHEET_H - 2 * b - 0.5                   # the drawing area
+        w, h = ext.size.x / 48 + 0.5, ext.size.y / 48 + 0.5
+        assert w <= aw and h <= ah, f"{title}: {w:.1f}\" x {h:.1f}\" does not fit at 1/4\" = 1'-0\""
+        c = ext.center
+        vp = ps.add_viewport(center=(b + 0.25 + aw / 2, b + 0.25 + ah / 2), size=(w, h),
+                             view_center_point=(c.x, c.y), view_height=h * 48,
+                             dxfattribs={"layer": "A-ANNO-VPRT"})
+        vp.dxf.flags = vp.dxf.flags | 16384                            # display locked at the scale
+    for name in old:                        # the empty default layout
+        doc.layouts.delete(name)
+
+
 def _centre(e):
     from ezdxf import bbox
     c = bbox.extents([e]).center
@@ -1261,7 +1352,7 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
     def add_dim(base, p1, p2, ang):
         meas = abs(p2[1] - p1[1]) if ang == 90 else abs(p2[0] - p1[0])
         assert _on_grid(meas, 1 / 16), f"dimension off the 1/16\" grid: {meas} at {p1}"
-        d = msp.add_linear_dim(base=base, p1=p1, p2=p2, angle=ang, dimstyle="ARCH", text=ftin(meas),
+        d = msp.add_linear_dim(base=base, p1=p1, p2=p2, angle=ang, dimstyle="ARCH", text=ascii_ft(ftin(meas)),
                                dxfattribs={"layer": "A-ANNO-DIMS"})
         d.render()
         d.dimension.dxf.text = ""           # drawn with the measured value; CAD keeps it live when edited
@@ -1376,7 +1467,7 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
             e.dxf.layer = "A-EQPM-IDEN"
 
     if blocks:
-        dmarks, wmarks, used = door_marks(), window_marks(), {}
+        dmarks, wmarks, used, defs = door_marks(), window_marks(), {}, {}
         busy = [tbox(e, e.dxf.height) for e in msp.query("TEXT")]     # labels the tags must stay clear of
 
         def clear(x, y, r=8.5):
@@ -1386,7 +1477,7 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
                 continue
             stem = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in stem.upper())
             used[stem] = used.get(stem, 0) + 1
-            blk = doc.blocks.new(f"{stem}-{used[stem]:02d}", base_point=(0, 0))
+            blk = doc.blocks.new(f"_NEW-{stem}-{used[stem]}", base_point=(0, 0))
             for e in ents:
                 msp.move_to_layout(e, blk)
                 e.translate(-bx, -by, 0)
@@ -1421,7 +1512,16 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
                                         dxfattribs={"layer": iden, "style": "ARIAL"})
                     ad.set_placement((tx, ty), align=TextEntityAlignment.MIDDLE_CENTER)
                     ad.is_invisible = tag != "MARK"
-            ref = msp.add_blockref(blk.name, (bx, by), dxfattribs={"layer": layer})
+            sig = _block_sig(blk)                # one definition per distinct drawing: reuse a match
+            name = defs.get((stem, sig))
+            if name is None:
+                n = sum(1 for k in defs if k[0] == stem)
+                name = stem if n == 0 else f"{stem}-{n + 1}"
+                defs[(stem, sig)] = name
+                doc.blocks.rename_block(blk.name, name)
+            else:
+                doc.blocks.delete_block(blk.name, safe=False)
+            ref = msp.add_blockref(name, (bx, by), dxfattribs={"layer": layer})
             if values:
                 ref.add_auto_attribs(values)
 
@@ -1577,6 +1677,12 @@ def plan_file(sh: Sheet) -> None:
             tx = W + 122.0
         t = msp.add_text(s, height=3.0, rotation=rot, dxfattribs={"layer": "L-SITE", "style": "ARIAL"})
         t.set_placement((tx, ty), align=TextEntityAlignment.MIDDLE_CENTER)
+    for e in msp.query("TEXT"):             # every label at least MIN_TEXT high (they fit at this size)
+        if e.dxf.height < MIN_TEXT:
+            e.dxf.height = MIN_TEXT
+            if e.dxf.text == "COUNTER":     # beside the sink label, not over it
+                p = e.dxf.align_point
+                e.set_placement((p.x, p.y - 6), align=e.get_placement()[0])
     x, y = LOT_X0 + LOT_W + 70, LOT_D - 10
     for i, s in enumerate(PLAN_NOTES):
         t = msp.add_text(s.format(rev=PLAN_REV), height=6.0 if i == 0 else 5.0,
@@ -1624,6 +1730,8 @@ def main():
     render(sh.doc, RENDERS / "schematic.png", -40, -180, LOT_W + 140, LOT_D + 130, dpi=220)
     render(sh.doc, RENDERS / "schematic-zoom.png", E - 20, N - 40, W + 20, S + 30, width_in=24, dpi=250)
     plan_file(sh)
+    paper_sheets(sh)
+    ascii_text(sh.doc)
     fix_text_inserts(sh.doc)
     sh.doc.saveas(OUT)
     print("wrote", OUT.name)

@@ -1,6 +1,6 @@
 # Accosting rebuild: floor plan and design wishlist
 
-220 Laurel Dr, Altadena. All-electric, single-story Eaton Fire rebuild (non-like-for-like). Updated Dec 10, 2026, 5:43 PM PT · @Richard
+220 Laurel Dr, Altadena. All-electric, single-story Eaton Fire rebuild (non-like-for-like). Updated Dec 10, 2026, 5:48 PM PT · @Richard
 
 [CHANGELOG](CHANGELOG.md)
 
@@ -57,7 +57,7 @@ Walls are drawn at realistic thicknesses: exterior 8" (2x6 + sheathing + stucco)
 
 | File | What it is |
 | --- | --- |
-| [`220-laurel-plan.dxf`](220-laurel-plan.dxf), [`.dwg`](220-laurel-plan.dwg) | The floor plan as a DXF and an AutoCAD 2018 DWG (inches, AIA layers, tagged door / window blocks, fixtures as blocks, dimensioned, face of stud, required yards, roof and ceiling lines above, plan notes, door and window schedules, revision stamp; the courtyard paving, site walls and steps that meet the house, no landscape) |
+| [`220-laurel-plan.dxf`](220-laurel-plan.dxf), [`.dwg`](220-laurel-plan.dwg) | The floor plan as a DXF and an AutoCAD 2018 DWG (inches, AIA layers, tagged door / window blocks, fixtures as blocks, dimensioned, face of stud, required yards, roof and ceiling lines above, plan notes, door and window schedules, revision stamp, two 24" x 36" paper-space sheets at 1/4" = 1'-0"; the courtyard paving, site walls and steps that meet the house, no landscape) |
 | [Architectural set, draft (PDF)](renders/permit/architectural-set.pdf) | 24" x 36" permit sheets: [A-0 cover, vicinity map, project data and code analysis](renders/permit/A-0-cover.png) · [A-1 site plan](renders/permit/A-1-site-plan.png) · [A-2 floor plan and schedules](renders/permit/A-2-floor-plan.png) · [A-3 roof plan](renders/permit/A-3-roof-plan.png) · [A-4 elevations](renders/permit/A-4-elevations.png) · [A-5 sections](renders/permit/A-5-sections.png) · [A-6 fire-zone details](renders/permit/A-6-fire-details.png) · [A-7 attic and loads plan](renders/permit/A-7-attic-loads.png) |
 | Experiment: [wider lounge with the gym opened to it](renders/experiments/lounge-gym-open.png) (current vs combined): [from the lounge](renders/experiments/lounge-gym-open/from-lounge.png), [from the gym](renders/experiments/lounge-gym-open/from-gym.png) · [3D model](https://blotzy.github.io/floorplan/renders/experiments/lounge-gym-open/house.html#roof) | The two experiments below together: the lounge | gym wall moves 2' west (lounge 20'-4", gym 10'-2"), and gets the 6'-0" French door pair folding flat into the gym, with the rear speakers and switches in the wall either side, the gym closet 6" off the wall and a sleeper sofa in place of the bed |
 | Experiment: [2' from the gym to the lounge](renders/experiments/lounge-wider.png) (current vs wider): [the lounge](renders/experiments/lounge-wider/lounge.png), [the gym](renders/experiments/lounge-wider/gym.png) · [3D model](https://blotzy.github.io/floorplan/renders/experiments/lounge-wider/house.html#roof) | The lounge | gym wall moves 2'-0" west: the lounge is 20'-4" (a 2' strip along the gym wall, beside the hall mouth, which stays put), the gym 10'-2" wide with its street window re-centred and its closet 2' shorter. The gym's hall door and the rest of the house are unchanged |
