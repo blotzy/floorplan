@@ -569,6 +569,22 @@ def wall_geometry():
     return unary_union(solids).difference(unary_union(cuts))
 
 
+def wall_classes():
+    """The walls of wall_geometry() split by kind, openings cut out: {"A-WALL-EXTR": exterior, "A-WALL-PLMB": the
+    2x6 plumbing walls, "A-WALL-INTR": the other partitions}. Where two kinds meet, the joint goes to the exterior
+    wall, then the plumbing wall."""
+    cuts = unary_union([wall_rect(*(lambda ax, c, t: (ax, c, o[1], o[2], t + 0.2))(*wall_info(o[0])))
+                        for o in OPENINGS])
+    ext = unary_union([ext_rect(ax, f, d, a, b) for ax, f, d, a, b in EXT_WALLS.values()])
+    wet = unary_union([wall_rect(ax, c, a, b, t) for _, ax, c, a, b, t in WALLS if t == WET]).difference(ext)
+    intr = unary_union([wall_rect(ax, c, a, b, t) for _, ax, c, a, b, t in WALLS if t != WET])
+    intr = intr.difference(ext).difference(wet)
+    out = {"A-WALL-EXTR": ext.difference(cuts), "A-WALL-PLMB": wet.difference(cuts), "A-WALL-INTR": intr.difference(cuts)}
+    whole = wall_geometry()
+    assert abs(sum(g.area for g in out.values()) - whole.area) < 1.0, "wall split lost or doubled area"
+    return out
+
+
 def build() -> Sheet:
     sh = Sheet()
 
@@ -984,6 +1000,9 @@ PLAN_REV = "2026-12-10"     # revision stamp on the delivered DXFs: bump wheneve
 # Layers of the delivered DXF: name -> (ACI colour, plot weight in 1/100 mm, linetype, description).
 CAD_LAYERS = {
     "A-WALL": (7, 50, None, "Walls, drawn to their finished faces"),
+    "A-WALL-EXTR": (7, 50, None, "Exterior walls: 2x6, sheathing, stucco; drawn to their finished faces"),
+    "A-WALL-INTR": (7, 35, None, "Interior partitions: 2x4"),
+    "A-WALL-PLMB": (7, 35, None, "Plumbing walls: 2x6"),
     "A-WALL-PATT": (8, 9, None, "Wall fill"),
     "A-WALL-FRAM": (1, 18, "DASHED2", "Exterior face of stud, 1 3/8\" inside the finished face"),
     "A-DOOR": (3, 25, None, "Doors (blocks; nominal sizes)"),
@@ -1099,6 +1118,21 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
                 if kind == "HATCH":         # site walls: a diagonal hatch, so they don't read as house walls
                     e.set_pattern_fill("ANSI31", scale=6.0)
                     e.dxf.color = 256
+
+    # ---- house walls by kind: exterior, interior, plumbing (each with its fill) -------------
+    for e in list(msp):
+        if e.dxf.layer in ("A-WALL", "A-WALL-PATT"):
+            msp.delete_entity(e)
+    for lay, geo in wall_classes().items():
+        for poly in getattr(geo, "geoms", [geo]):
+            if poly.area < 0.5:
+                continue
+            h = msp.add_hatch(color=8, dxfattribs={"layer": "A-WALL-PATT"})
+            h.paths.add_polyline_path(list(poly.exterior.coords), is_closed=True)
+            for ring in poly.interiors:
+                h.paths.add_polyline_path(list(ring.coords), is_closed=True)
+            for ring in [poly.exterior, *poly.interiors]:
+                msp.add_lwpolyline(list(ring.coords)[:-1], close=True, dxfattribs={"layer": lay})
 
     # ---- text: one style, small labels up to MIN_TEXT where they fit ---------------------
     outlines = []                           # equipment outlines, for fitting their labels
@@ -1370,10 +1404,10 @@ PLAN_NOTES = [
     "2. UNITS: INCHES. WALLS AND OPENINGS ARE ON A 1/8\" GRID; DIMENSIONS ARE MEASURED VALUES (NOT FORCED).",
     "3. DIMENSIONS RUN TO THE OUTSIDE FINISHED (STUCCO) FACE OF EXTERIOR WALLS, THE CENTRELINE OF INTERIOR WALLS,",
     "   AND THE NOMINAL EDGES OF OPENINGS. ROOM SIZES ARE CLEAR, FINISH FACE TO FINISH FACE.",
-    "4. EXTERIOR WALLS ARE DRAWN 8\" NOMINAL (ACTUAL ABOUT 7 3/8\": 1/2\" GYP, 2x6, 1/2\" SHEATHING, 7/8\" STUCCO). THE OUTSIDE",
+    "4. EXTERIOR WALLS (A-WALL-EXTR) ARE DRAWN 8\" NOMINAL (ACTUAL ABOUT 7 3/8\": 1/2\" GYP, 2x6, 1/2\" SHEATHING, 7/8\" STUCCO). THE OUTSIDE",
     "   FINISHED FACE IS FIXED: IT CLEARS THE REQUIRED YARDS BY ONLY 2 3/8\" TO 3 1/4\". FACE OF STUD IS 1 3/8\" INSIDE IT",
     "   (LAYER A-WALL-FRAM). SLAB EDGE AND FOUNDATION PER STRUCTURAL.",
-    "5. INTERIOR WALLS: 4 1/2\" = 2x4 + 1/2\" GYP EACH SIDE; 6 1/2\" = 2x6 PLUMBING WALLS.",
+    "5. INTERIOR WALLS: 4 1/2\" = 2x4 + 1/2\" GYP EACH SIDE (A-WALL-INTR); 6 1/2\" = 2x6 PLUMBING WALLS (A-WALL-PLMB).",
     "6. DOORS AND WINDOWS ARE NOMINAL UNIT SIZES, NOT ROUGH OPENINGS (ROUGH OPENINGS PER THE MANUFACTURER). TAGS REFER TO THE",
     "   DOOR AND WINDOW SCHEDULES BELOW (THE SAME AS SHEET A-2); EACH BLOCK CARRIES MARK, WIDTH, HEIGHT, SILL, HEAD AND TYPE.",
     "7. HEIGHTS: FINISHED FLOOR 0'-0\" (ELEVATION PER CIVIL); FLAT CEILINGS 9'-0\" (BEDROOM WING, HALL, BATHS, PANTRY, LAUNDRY,",

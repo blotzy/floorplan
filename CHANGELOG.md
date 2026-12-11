@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 10, 2026
 
+- **5:39 PM**: DXFs: house walls split by kind onto `A-WALL-EXTR` (exterior), `A-WALL-INTR` (2x4 partitions) and `A-WALL-PLMB` (2x6 plumbing walls), each with its fill on `A-WALL-PATT`.
 - **5:25 PM**: DXFs: site walls (courtyard retaining wall, entry seat walls) drawn with a diagonal hatch instead of the house walls' solid fill. Plan DXF legibility: door and window tags moved clear of labels and the roof-edge line, dimension strings moved out past the eave line, the vault note placed in the lounge, shorter roof labels.
 - **5:22 PM**: DXF layers renamed to the National CAD Standard: overhead items and canopies on `A-FLOR-OVHD`, fences on `L-SITE-FENC`, contours on `C-TOPO-MAJR-N` / `C-TOPO-MINR-N` / `C-TOPO-MAJR-E`, grading notes on `C-ANNO-NOTE`. Plan DXF: the vaulted ceiling's heights on its ceiling line, and the flat-ceiling rooms listed in the plan notes.
 - **5:19 PM**: Plan DXF: the hardscape that meets the house is back (courtyard paving and retaining wall, its steps, the rear terrace wall and steps, the west side-yard steps and fence curb), drawn from the grading file's definitions; lawn, planting, fences and paths stay out.
