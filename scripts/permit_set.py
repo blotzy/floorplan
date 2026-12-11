@@ -1401,21 +1401,8 @@ def floor_plan(pdf):
     Z.draw_dxf(ax, sh.doc, x0, y0, x1, y1)
 
     # dimension strings: openings, walls, overall (north and south); walls and overall (west, east)
-    n_walls = [S.E, S.PORCH_X, 674.0, 826.0, 897.5, 1062.0, S.W]
-    s_walls = [S.E, 674.0] + [next(w[2] for w in S.WALLS if w[0] == n) for n in ("pantry|laundry", "laundry|bath")] + \
-              [884.5, 1062.0, S.W]
-    n_open = [v for o in S.OPENINGS if o[0] == "north" for v in o[1:3]]
-    s_open = [v for o in S.OPENINGS if o[0] == "south" for v in o[1:3]]
-    dim_string(ax, [S.PORCH_X, S.W] + n_open, S.N - 50)
-    dim_string(ax, n_walls, S.N - 80)
-    dim_string(ax, [S.E, S.W], S.N - 110)
-    dim_string(ax, [S.E, S.W] + s_open, S.S + 50)
-    dim_string(ax, s_walls, S.S + 80)
-    dim_string(ax, [S.E, S.W], S.S + 110)
-    dim_string(ax, [S.N, S.HALL_N, S.HALL_S, S.S], S.W + 50, horiz=False)
-    dim_string(ax, [S.N, S.S], S.W + 85, horiz=False)
-    ew = [v for o in S.OPENINGS if o[0] == "east" for v in o[1:3]]
-    dim_string(ax, [S.PORCH_Y, S.S] + ew, S.E - 30, horiz=False)
+    for pts, at, horiz, _ in S.plan_dim_strings():
+        dim_string(ax, pts, at, horiz=horiz)
 
     # door tags (circles) on the side the door doesn't swing to; window tags (hexagons) outside
     dsched = []

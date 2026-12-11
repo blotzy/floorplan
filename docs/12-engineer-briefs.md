@@ -9,7 +9,7 @@ Briefs for the structural and civil engineers on the rebuild of 220 Laurel Dr, A
 | File | For |
 | --- | --- |
 | [Architectural set, draft (PDF)](../renders/permit/architectural-set.pdf), sheets A-0 to A-7 | Both |
-| [Plan as a DXF](../accosting-owner-schematic.dxf) (inches): CAD background for the framing and grading plans | Both |
+| [Plan as a DXF](../accosting-owner-schematic.dxf) (AutoCAD 2018, inches, AIA layers with lineweights; doors, windows and fixtures as blocks; dimensioned): CAD background for the framing and grading plans (freeze A-FURN for furniture) | Both |
 | [Plan over the survey as a DXF](../accosting-owner-schematic-survey.dxf) | Civil |
 | [Zoning check set (PDF)](../renders/zoning/zoning-check-set.pdf) | Both |
 | [3D model](../renders/3d/house.html) (open in a browser; Roof menu, walk mode) | Both |

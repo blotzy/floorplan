@@ -84,6 +84,7 @@ def main():
     print(f"survey frontage {frontage:.2f} ft (plan {S.LOT_W / 12:.2f}); plan north azimuth {plan_n:.2f} deg")
 
     sh = S.build()
+    S.cad_export(sh, blocks=False, dims=False)      # units, layer weights, text style (no blocks: plain plan)
     msp = sh.msp
     for name, color, _ in set(LAYERS.values()):
         if not sh.doc.layers.has_entry(name):

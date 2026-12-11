@@ -309,6 +309,8 @@ class Sheet:
         self.msp = self.doc.modelspace()
         self.heads = []                     # shower heads for the 3D model: (wall x, wall y, dir x, dir y)
         self.movable = []                   # loose furniture (beds, sofa, table...): left off permit drawings
+        self.groups = []                    # (block name stem, insert layer, base point, entities): made into
+                                            # blocks by cad_export for the delivered DXF only
         for name, color in [("A-WALL", 7), ("A-WALL-PATT", 8), ("A-DOOR", 3), ("A-GLAZ", 4),
                             ("A-FURN", 9), ("A-EQPM", 6), ("A-AREA-IDEN", 7), ("A-ANNO-DIMS", 1),
                             ("A-ANNO-TEXT", 7), ("C-PROP", 5), ("L-SITE", 94), ("L-PLNT", 3),
@@ -364,10 +366,12 @@ def wet_zone(sh, x0, y0, x1, y1):
 
 
 def tub(sh, x0, y0, x1, y1, label="72x48 JET TUB"):
+    n0 = sh.mark()
     sh.rect(x0, y0, x1, y1, "A-EQPM")
     sh.rect(x0 + 4, y0 + 4, x1 - 4, y1 - 4, "A-EQPM")
     rot = 90 if (y1 - y0) > (x1 - x0) else 0
     sh.text(label, (x0 + x1) / 2, (y0 + y1) / 2, 4.0, rot=rot)
+    sh.groups.append(("A-EQPM-TUB", "A-EQPM", ((x0 + x1) / 2, (y0 + y1) / 2), list(sh.msp)[n0:]))
 
 
 def glass(sh, a, b):
@@ -394,11 +398,15 @@ def shower_head(sh, x, y, d):
 
 
 def wc(sh, x0, y0, x1, y1):
+    n0 = sh.mark()
     sh.rect(x0, y0, x1, y1, "A-EQPM"); sh.text("WC", (x0 + x1) / 2, (y0 + y1) / 2, 3.0)
+    sh.groups.append(("A-EQPM-WC", "A-EQPM", ((x0 + x1) / 2, (y0 + y1) / 2), list(sh.msp)[n0:]))
 
 
 def vanity(sh, x0, y0, x1, y1, label, rot=0):
+    n0 = sh.mark()
     sh.rect(x0, y0, x1, y1, "A-EQPM"); sh.text(label, (x0 + x1) / 2, (y0 + y1) / 2, 3.0, rot=rot)
+    sh.groups.append(("A-EQPM-" + label.split()[0], "A-EQPM", ((x0 + x1) / 2, (y0 + y1) / 2), list(sh.msp)[n0:]))
 
 
 def common_bath(sh):
@@ -567,6 +575,7 @@ def build() -> Sheet:
     for o in OPENINGS:
         name, a, b, kind = o[0], o[1], o[2], o[3]
         axis, c, t = wall_info(name)
+        n0 = sh.mark()
 
         def P(u, v):                       # u along wall, v across (offset from centreline)
             return (u, c + v) if axis == "x" else (c + v, u)
@@ -633,6 +642,11 @@ def build() -> Sheet:
             mx, my = P((a + b) / 2, -t / 2 - 8)
             sh.text(f"HEADER AT {fmt(o[5])}", mx, my, 2.4, "A-CLNG", rot=90 if axis == "y" else 0)
         # other cased openings: just the gap
+        if kind in ("window", "slider", "door", "pair", "bifold", "pocket"):     # one block per opening (cad_export)
+            stem = {"window": "A-GLAZ-WIN", "slider": "A-DOOR-SLIDER", "door": "A-DOOR-SWING",
+                    "pair": "A-DOOR-PAIR", "bifold": "A-DOOR-BIFOLD", "pocket": "A-DOOR-POCKET"}[kind]
+            sh.groups.append((f"{stem}-{round(b - a)}IN", "A-GLAZ" if kind in ("window", "slider") else "A-DOOR",
+                              P((a + b) / 2, 0.0), list(sh.msp)[n0:]))
 
     # ---- rooms: labels with clear sizes ---------------------------------------
     def room(*a, **k):
@@ -920,11 +934,189 @@ def build() -> Sheet:
                      dxfattribs={"layer": "A-ANNO-TEXT"})
     sh.text("TRUE N", tip[0] + ux * 14, tip[1] + uy * 14, 11.0)
     sh.text("PLAN NORTH (STREET) ↓", LOT_W / 2, -70.0, 12.0)
-    sh.text("ACCOSTING REBUILD - OWNER SCHEMATIC (NOT FOR CONSTRUCTION)", LOT_W / 2, LOT_D + 95, 16.0)
+    sh.text("ACOSTA RESIDENCE - 220 LAUREL DR - FLOOR PLAN AND SITE (OWNER-PREPARED)", LOT_W / 2, LOT_D + 95, 16.0)
     sh.text(f"Walls: exterior {EXT:g}\", interior {INT:g}\", plumbing {WET:g}\". "
             "Room sizes are clear (finish face to finish face).", LOT_W / 2, LOT_D + 75, 8.0)
     sh.text(NOTICE, LOT_W / 2, LOT_D + 58, 7.0)
     return sh
+
+
+def ftin(v: float) -> str:
+    """Inches -> 12'-3¼" (to the nearest 1/8")."""
+    neg, v = v < 0, abs(v)
+    ft, inch = divmod(round(v * 8) / 8, 12)
+    whole, frac = int(inch), inch - int(inch)
+    f = {0.125: "⅛", 0.25: "¼", 0.375: "⅜", 0.5: "½", 0.625: "⅝", 0.75: "¾", 0.875: "⅞"}.get(round(frac, 3), "")
+    return f"{'-' if neg else ''}{int(ft)}'-{whole}{f}\""
+
+
+def plan_dim_strings(first=50.0, step=30.0):
+    """The floor plan's dimension strings, as on A-2: [(points, offset line, horizontal?, face measured from)].
+    Openings, walls and overall along the street (north) and rear (south) faces, `first` out from the wall and
+    `step` apart; walls and overall up the west face; openings up the east face."""
+    n_walls = [E, PORCH_X, 674.0, 826.0, 897.5, 1062.0, W]
+    s_walls = [E, 674.0] + [next(w[2] for w in WALLS if w[0] == n) for n in ("pantry|laundry", "laundry|bath")] + \
+              [884.5, 1062.0, W]
+    n_open = [v for o in OPENINGS if o[0] == "north" for v in o[1:3]]
+    s_open = [v for o in OPENINGS if o[0] == "south" for v in o[1:3]]
+    e_open = [v for o in OPENINGS if o[0] == "east" for v in o[1:3]]
+    f, s = first, step
+    return [([PORCH_X, W] + n_open, N - f, True, N), (n_walls, N - f - s, True, N), ([E, W], N - f - 2 * s, True, N),
+            ([E, W] + s_open, S + f, True, S), (s_walls, S + f + s, True, S), ([E, W], S + f + 2 * s, True, S),
+            ([N, HALL_N, HALL_S, S], W + f, False, W), ([N, S], W + f + s + 5, False, W),
+            ([PORCH_Y, S] + e_open, E - 30, False, E)]
+
+
+# Layer plot weights (1/100 mm) and linetypes for the delivered DXF.
+CAD_LAYERS = {"A-WALL": (50, None), "A-WALL-PATT": (9, None), "A-DOOR": (25, None), "A-GLAZ": (25, None),
+              "A-EQPM": (18, None), "A-EQPM-IDEN": (13, None), "A-FURN": (13, None), "A-AREA-IDEN": (25, None),
+              "A-ANNO-TEXT": (18, None), "A-ANNO-DIMS": (13, None), "C-PROP": (35, "PHANTOM"),
+              "L-SITE": (18, None), "L-PLNT": (13, None), "A-FENC": (25, None), "A-CLNG": (13, "DASHED"),
+              "A-CANP": (13, "DASHED")}
+MIN_TEXT = 3.0          # 1/16" plotted at 1/4" = 1'-0"
+
+
+def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
+    """Make the built drawing a clean CAD deliverable (run on the saved file only, never inside build(), which
+    the permit, zoning and 3D scripts read): imperial architectural units and linetype scale, layer weights,
+    one Arial text style, a minimum text height, the A-2 dimension strings, doors / windows / fixtures as
+    blocks, and the unused styles purged."""
+    from ezdxf import bbox
+    doc, msp = sh.doc, sh.msp
+    hd = doc.header
+    hd["$MEASUREMENT"] = 0                  # imperial (acad.lin / acad.pat)
+    hd["$LUNITS"], hd["$LUPREC"] = 4, 4     # architectural, to 1/16"
+    hd["$LTSCALE"], hd["$PSLTSCALE"] = 24.0, 1   # dashes read at 1/4" = 1'-0"
+    hd["$LWDISPLAY"] = 1
+    doc.layers.add("A-EQPM-IDEN", color=6)
+    for name, (lw, lt) in CAD_LAYERS.items():
+        if name in doc.layers:
+            lay = doc.layers.get(name)
+            lay.dxf.lineweight = lw
+            if lt:
+                lay.dxf.linetype = lt
+    st = doc.styles.add("ARIAL", font="arial.ttf")
+    doc.styles.get("Standard").dxf.font = "arial.ttf"
+    outlines = []                           # equipment outlines, for fitting their labels
+    for e in msp.query("LWPOLYLINE CIRCLE"):
+        if e.dxf.layer != "A-EQPM":
+            continue
+        if e.dxftype() == "CIRCLE":
+            (cx, cy, _), r = e.dxf.center, e.dxf.radius
+            outlines.append((e, cx - r, cy - r, cx + r, cy + r))
+        elif e.closed and len(e) == 4:
+            xs, ys = zip(*((p[0], p[1]) for p in e.get_points()))
+            outlines.append((e, min(xs), min(ys), max(xs), max(ys)))
+    def tbox(e, h):                         # approximate extents of a TEXT at height h
+        q, n = e.get_placement()[1], 0.75 * h * max(len(e.dxf.text), 1) + 1.0   # wide caps, 1/2" clear each end
+        w, v = (h + 1.0, n) if round(e.dxf.rotation) % 180 == 90 else (n, h + 1.0)
+        left = e.get_placement()[0] in (TextEntityAlignment.LEFT, TextEntityAlignment.MIDDLE_LEFT)
+        x0 = q.x if left else q.x - w / 2
+        return x0, q.y - v / 2, x0 + w, q.y + v / 2
+
+    texts = list(msp.query("TEXT"))
+    orig = {id(e): e.dxf.height for e in texts}
+    for e in texts:                         # small labels up to MIN_TEXT, as far as their outline allows
+        e.dxf.style = st.dxf.name
+        h = e.dxf.height
+        if h >= MIN_TEXT:
+            continue
+        q = e.get_placement()[1]
+        hits = [r for r in outlines if r[1] <= q.x <= r[3] and r[2] <= q.y <= r[4]]
+        new = MIN_TEXT
+        if hits:
+            r = min(hits, key=lambda r: (r[3] - r[1]) * (r[4] - r[2]))
+            along, across = (r[4] - r[2], r[3] - r[1]) if round(e.dxf.rotation) % 180 == 90 else \
+                            (r[3] - r[1], r[4] - r[2])
+            new = min(MIN_TEXT, (along - 2.0) / (0.6 * max(len(e.dxf.text), 1)), 0.8 * across)
+        e.dxf.height = max(h, new)
+    for e in texts:                         # ...and only where they stay clear of every other label
+        if e.dxf.height == orig[id(e)]:
+            continue
+        x0, y0, x1, y1 = tbox(e, e.dxf.height)
+        for o in texts:
+            if o is e:
+                continue
+            a0, b0, a1, b1 = tbox(o, o.dxf.height)
+            if x0 < a1 and a0 < x1 and y0 < b1 and b0 < y1:
+                e.dxf.height = orig[id(e)]
+                break
+
+    ds = doc.dimstyles.new("ARCH")          # 3/32" text, 1/16" ticks, text above the line, at 1/4" = 1'-0"
+    for k, v in dict(dimtxt=4.5, dimtsz=3.0, dimasz=3.0, dimexo=1.5, dimexe=3.0, dimgap=1.5, dimtad=1,
+                     dimtih=0, dimtoh=0, dimtxsty="ARIAL", dimclrd=1, dimclre=1, dimclrt=7, dimlunit=4,
+                     dimdec=3, dimzin=3).items():
+        ds.dxf.set(k, v)
+    for d in list(msp.query("DIMENSION")):  # the site dimensions, redrawn in ARCH; the lot-depth string moved
+        ang, base = round(d.dxf.get("angle", 0)), d.dxf.defpoint   # out past the house's
+        if dims and ang == 90:
+            base = (W + 105, base[1])
+        p1, p2, txt, blk = d.dxf.defpoint2, d.dxf.defpoint3, d.dxf.text, d.dxf.get("geometry")
+        msp.delete_entity(d)
+        if blk and blk in doc.blocks:
+            doc.blocks.delete_block(blk, safe=False)
+        msp.add_linear_dim(base=base, p1=p1, p2=p2, angle=ang, dimstyle="ARCH", text=txt,
+                           dxfattribs={"layer": "A-ANNO-DIMS"}).render()
+    if dims:
+        for pts, at, horiz, face_ in plan_dim_strings(first=36.0, step=24.0):
+            pts = sorted(set(round(p, 3) for p in pts))
+            for a, b in zip(pts, pts[1:]):
+                if b - a < 1.0:
+                    continue
+                p1, p2, base = ((a, face_), (b, face_), (a, at)) if horiz else ((face_, a), (face_, b), (at, a))
+                msp.add_linear_dim(base=base, p1=p1, p2=p2, angle=0 if horiz else 90, dimstyle="ARCH",
+                                   text=ftin(b - a), dxfattribs={"layer": "A-ANNO-DIMS"}).render()
+
+    if blocks:
+        groups = list(sh.groups)
+        taken = {id(e) for _, _, _, ents in groups for e in ents}
+        # kitchen, laundry and mechanical equipment drawn loose: a label inside its outline (or a circle)
+        rects = []
+        for e in msp.query("LWPOLYLINE CIRCLE"):
+            if e.dxf.layer != "A-EQPM" or id(e) in taken:
+                continue
+            if e.dxftype() == "CIRCLE":
+                (cx, cy, _), r = e.dxf.center, e.dxf.radius
+                rects.append((e, cx - r, cy - r, cx + r, cy + r))
+            elif e.closed and len(e) == 4:
+                xs, ys = zip(*((p[0], p[1]) for p in e.get_points()))
+                if max(max(xs) - min(xs), max(ys) - min(ys)) <= 80:
+                    rects.append((e, min(xs), min(ys), max(xs), max(ys)))
+        owned = {}
+        for tx in msp.query("TEXT"):
+            if id(tx) in taken or tx.dxf.layer not in ("A-ANNO-TEXT", "A-EQPM") or len(tx.dxf.text.strip()) < 2:
+                continue                    # (single letters: the switch marks)
+            q = tx.get_placement()[1]; x, y = q.x, q.y
+            hits = [r for r in rects if r[1] <= x <= r[3] and r[2] <= y <= r[4]]
+            if hits:
+                r = min(hits, key=lambda r: (r[3] - r[1]) * (r[4] - r[2]))
+                owned.setdefault(id(r[0]), (r, []))[1].append(tx)
+        for (r, texts) in owned.values():
+            label = "_".join(texts[0].dxf.text.replace(".", "").split()[:3])
+            groups.append((f"A-EQPM-{label}", "A-EQPM", ((r[1] + r[3]) / 2, (r[2] + r[4]) / 2), [r[0]] + texts))
+        used = {}
+        for stem, layer, (bx, by), ents in groups:
+            if not ents:
+                continue
+            stem = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in stem.upper())
+            used[stem] = used.get(stem, 0) + 1
+            blk = doc.blocks.new(f"{stem}-{used[stem]:02d}", base_point=(0, 0))
+            for e in ents:
+                if e.dxftype() == "TEXT" and e.dxf.layer == "A-ANNO-TEXT":
+                    e.dxf.layer = "A-EQPM-IDEN" if layer == "A-EQPM" else layer
+                msp.move_to_layout(e, blk)
+                e.translate(-bx, -by, 0)
+            msp.add_blockref(blk.name, (bx, by), dxfattribs={"layer": layer})
+    for e in msp.query("TEXT"):             # fixture labels left loose
+        if e.dxf.layer == "A-EQPM":
+            e.dxf.layer = "A-EQPM-IDEN"
+
+    for name in [s.dxf.name for s in doc.dimstyles if s.dxf.name not in ("Standard", "ARCH")]:
+        doc.dimstyles.remove(name)
+    for name in [s.dxf.name for s in doc.styles if s.dxf.name and s.dxf.name not in ("Standard", "ARCH", "ARIAL")]:
+        doc.styles.remove(name)
+    ext = bbox.extents(msp)
+    hd["$EXTMIN"], hd["$EXTMAX"] = ext.extmin, ext.extmax
 
 
 def render(doc, png: Path, x0, y0, x1, y1, width_in=20, dpi=110):
@@ -956,6 +1148,7 @@ def render(doc, png: Path, x0, y0, x1, y1, width_in=20, dpi=110):
 
 def main():
     sh = build()
+    cad_export(sh)
     sh.doc.saveas(OUT)
     print("wrote", OUT.name)
     render(sh.doc, RENDERS / "schematic.png", -40, -180, LOT_W + 140, LOT_D + 130, dpi=220)

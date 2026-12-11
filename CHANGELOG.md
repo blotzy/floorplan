@@ -6,6 +6,8 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 10, 2026
 
+- **4:32 PM**: Plan DXF cleaned up for CAD use: titled "Acosta Residence - 220 Laurel Dr - Floor plan and site (owner-prepared)"; imperial architectural units, linetype scale for 1/4" = 1'-0", plot lineweights on every layer (property line phantom, overhead dashed); one Arial text style, small labels enlarged where they fit; doors, windows and plumbing / kitchen / mechanical fixtures as named blocks; the A-2 dimension strings (openings, walls, overall), measured from the wall faces; unused styles purged. The grading and survey-overlay DXFs get the same units, lineweights and text style.
+
 - **4:20 PM**: Permit set A-0 to A-7: title block and cover name the owner as the plan preparer and drop the "draft / not for construction" stamp; A-4 grading notes match the civil set (engineered-fill pad, about 215 cu yd; site retaining walls W1 and W2 per A-1); the mechanical closet door note tightened; revision date Dec 10, 2026. Grading and survey-overlay DXFs rebuilt against the current plan.
 
 ## Dec 9, 2026

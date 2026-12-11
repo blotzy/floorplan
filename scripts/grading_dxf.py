@@ -79,6 +79,7 @@ def add_contours(sh, cons, layer, label_layer=None, suffix=""):
 
 def main():
     sh = S.build()
+    S.cad_export(sh, blocks=False, dims=False)      # units, layer weights, text style (no blocks: plain plan)
     plan = set(id(e) for e in sh.msp)                                  # the plan: lifted to the floor's elevation below
     for name, color in LAYERS:
         sh.doc.layers.add(name, color=color)
