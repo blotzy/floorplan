@@ -514,11 +514,10 @@ def utility_block(sh):
     y = c1 + 1.0
     for lbl in ("DRYER", "WASHER"):                          # facing the wall, washer on the left: the
                                                              # doors open apart (left-hinged washer)
-        sh.rect(lw - 30, y, lw, y + 27, eq); sh.text(lbl, lw - 17, y + 13.5, 2.6, rot=90)
-        sh.text("ON PEDESTAL", lw - 9, y + 13.5, 1.6, rot=90); y += 28
+        sh.rect(lw - 30, y, lw, y + 27, eq); sh.text(lbl, lw - 15, y + 13.5, 2.6, rot=90); y += 28
     c2 = 574.0 - 3.0                                         # sink counter, short of the storage opening's trim
     sh.rect(lw - 22, y + 1, lw, c2, fu)
-    sh.text("COUNTER", lw - 11, y + 4, 1.4, rot=90)
+    sh.text("COUNTER", lw - 11, y + 4, 1.4, rot=90)           # the 3D model's cue for the counter (not in the DXF)
     vanity(sh, lw - 18, (y + 1 + c2) / 2 - 7, lw, (y + 1 + c2) / 2 + 7, "SINK", rot=90)   # set into the counter
     pc = hall + 17.0                                         # panel on the pantry-side wall behind the door's swing
     sh.rect(l0, pc - 10, l0 + 4, pc + 10, eq); sh.text("PANEL", l0 + 10, pc, 2.5, rot=90)   # (electrician to confirm)
@@ -1280,6 +1279,10 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
                     e.set_pattern_fill("ANSI31", scale=6.0)
                     e.dxf.color = 256
 
+    for e in list(msp.query("TEXT")):       # the laundry counter's label: the sink in it says enough
+        if e.dxf.text == "COUNTER":
+            msp.delete_entity(e)
+
     # ---- house walls by kind: exterior, interior, plumbing (each with its fill) -------------
     for e in list(msp):
         if e.dxf.layer in ("A-WALL", "A-WALL-PATT"):
@@ -1680,9 +1683,6 @@ def plan_file(sh: Sheet) -> None:
     for e in msp.query("TEXT"):             # every label at least MIN_TEXT high (they fit at this size)
         if e.dxf.height < MIN_TEXT:
             e.dxf.height = MIN_TEXT
-            if e.dxf.text == "COUNTER":     # beside the sink label, not over it
-                p = e.dxf.align_point
-                e.set_placement((p.x, p.y - 6), align=e.get_placement()[0])
     x, y = LOT_X0 + LOT_W + 70, LOT_D - 10
     for i, s in enumerate(PLAN_NOTES):
         t = msp.add_text(s.format(rev=PLAN_REV), height=6.0 if i == 0 else 5.0,

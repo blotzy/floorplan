@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 10, 2026
 
+- **5:54 PM**: Laundry labels: "ON PEDESTAL" dropped from the washer and dryer (plan, A-2, zoning set); the sink counter's "COUNTER" label dropped from the DXF/DWG.
 - **5:48 PM**: Plan DXF/DWG: two 24" x 36" paper-space sheets (floor plan; notes and schedules) at 1/4" = 1'-0" with a title strip; all text at least 3" (1/16" plotted); identical doors, windows and fixtures share one block definition; fractions and arrows written in plain characters in all three files.
 - **5:43 PM**: DWG copies of the three DXFs (AutoCAD 2018, via the ODA File Converter), rebuilt with them. Centred and right-justified text now stores its true insert point, so it no longer shifts when converted to DWG; the files' default dimension and text styles point at ARCH and Arial, and dimension colours follow their layer.
 - **5:39 PM**: DXFs: house walls split by kind onto `A-WALL-EXTR` (exterior), `A-WALL-INTR` (2x4 partitions) and `A-WALL-PLMB` (2x6 plumbing walls), each with its fill on `A-WALL-PATT`.
