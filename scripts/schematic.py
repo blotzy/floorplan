@@ -1358,11 +1358,13 @@ PLAN_NOTES = [
     "   8'-0\" UNLESS THE BLOCK'S HEAD ATTRIBUTE SAYS OTHERWISE.",
     "8. ROOF ABOVE (LAYER A-ROOF): 2:12. A SHED EAST OF THE BREAK LINE, HIGH AT THE STREET; A GABLE WEST OF IT.",
     "   EAVES 2'-6\", REAR 2'-0\". ROOF FRAMING PER STRUCTURAL.",
-    "9. SITE, GRADING AND SITE WALLS: SEE 220-laurel-grading.dxf AND THE CIVIL SHEETS. PLAN NORTH (THE STREET) IS AT THE",
-    "   BOTTOM; TRUE NORTH PER THE ARROW.",
+    "9. SITE: THE COURTYARD PAVING, SITE WALLS AND STEPS ARE SHOWN AS THE OWNER'S GRADING HAS THEM (LAYERS L-SITE, L-WALL;",
+    "   TOPS IN FEET ON THE SURVEY'S DATUM). GRADES, DRAINAGE AND THE REST OF THE SITE: 220-laurel-grading.dxf AND THE CIVIL",
+    "   SHEETS. PLAN NORTH (THE STREET) IS AT THE BOTTOM; TRUE NORTH PER THE ARROW.",
 ]
 
 
+HARDSCAPE = RENDERS / "civil" / "hardscape.json"        # site walls and steps of the owner's grading (grading_dxf.py)
 SCHEDULES = RENDERS / "permit" / "schedules.json"       # A-2's door and window schedule rows (permit_set.py)
 
 
@@ -1410,7 +1412,8 @@ def plan_file(sh: Sheet) -> None:
     from ezdxf import bbox
     msp = sh.msp
     keep = unary_union([box(*CARPORT_ROOF).buffer(1), Polygon(driveway_outline()),
-                        box(PORCH_OUT[0], PORCH_OUT[1], PORCH_X, PORCH_Y), box(*ENTRY_COURT).buffer(12)])
+                        box(PORCH_OUT[0], PORCH_OUT[1], PORCH_X, PORCH_Y), box(*ENTRY_COURT).buffer(12),
+                        box(LOT_X0, CARPORT[3] + 1, E + EXT + 1, LOT_D)])     # the courtyard: paving and its wall
     inside = keep.union(box(E, N, W, S).buffer(1))
     stay = ("TRUE N", "PLAN NORTH", "ACOSTA RESIDENCE", "Walls:", "©")
     from shapely.geometry import Point
@@ -1422,7 +1425,8 @@ def plan_file(sh: Sheet) -> None:
             gone = not keep.contains(Point(*_centre(e)))
         elif kind == "TEXT" and lay in ("A-ANNO-TEXT", "A-AREA-IDEN"):
             q = e.get_placement()[1]
-            gone = not inside.contains(Point(q.x, q.y)) and not e.dxf.text.startswith(stay)
+            gone = (not inside.contains(Point(q.x, q.y)) and not e.dxf.text.startswith(stay)) \
+                or e.dxf.text.startswith(("LAWN", "6' FENCE", "14'-0\" GATE"))
         elif kind == "LINE" and lay == "A-ANNO-TEXT":
             gone = (e.dxf.start.y + e.dxf.end.y) / 2 > S        # the steps' arrow
         else:
@@ -1432,6 +1436,19 @@ def plan_file(sh: Sheet) -> None:
     for e in msp.query("TEXT"):
         if e.dxf.text.startswith("ACOSTA RESIDENCE"):
             e.dxf.text = "ACOSTA RESIDENCE - 220 LAUREL DR - FLOOR PLAN"
+    import json                             # the hardscape that meets the house, as the owner's grading has it
+    hard = json.loads(HARDSCAPE.read_text(encoding="utf-8"))
+    for kind, lay in (("walls", "L-WALL"), ("steps", "L-SITE")):
+        for x0, y0, x1, y1 in hard[kind]:
+            if not (kind == "walls" and abs(x0 - E) < 0.01 and abs(y0 - S) < 0.01):     # courtyard wall: drawn already
+                msp.add_lwpolyline([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], close=True, dxfattribs={"layer": lay})
+    for s, tx, ty, h, rot in hard["labels"]:
+        if s.startswith("SEAT WALL"):       # kept short, clear of the title above the rear yard
+            s = s.split(";")[0]
+        if tx > W and rot:                  # the side yard's note: outside the house's dimension strings
+            tx = W + 122.0
+        t = msp.add_text(s, height=3.0, rotation=rot, dxfattribs={"layer": "L-SITE", "style": "ARIAL"})
+        t.set_placement((tx, ty), align=TextEntityAlignment.MIDDLE_CENTER)
     x, y = LOT_X0 + LOT_W + 70, LOT_D - 10
     for i, s in enumerate(PLAN_NOTES):
         t = msp.add_text(s.format(rev=PLAN_REV), height=6.0 if i == 0 else 5.0,

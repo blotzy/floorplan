@@ -123,6 +123,17 @@ def main():
     sh.text(f"SEAT WALL (top {G.ter_wall_top(G.RS_Y):.1f}), 3 STEPS; STOPS 3' FROM THE FENCE", G.TER_X - 12, (G.RS_Y + G.WALL_END) / 2,
             4.0, "C-WALL-SITE", rot=90)
     sh.text("4' LANDING; 2 FLIGHTS OF 3 STEPS (6\" RISERS), 3' LANDINGS", G.SIDE_PATH[1] + 14, (S.N + S.S) / 2, 4.0, "C-WALL-SITE", rot=90)
+    hard = {"walls": [], "steps": [], "labels": []}                      # the same hardscape, for the plan DXF
+    for ent in list(sh.msp)[n_walls:]:
+        if ent.dxftype() == "LWPOLYLINE":
+            xs, ys = zip(*ent.get_points("xy"))
+            b = [min(xs), min(ys), max(xs), max(ys)]
+            hard["walls" if min(b[2] - b[0], b[3] - b[1]) <= 8.01 else "steps"].append([round(v, 3) for v in b])
+        else:
+            q = ent.get_placement()[1]
+            hard["labels"].append([ent.dxf.text, round(q.x, 3), round(q.y, 3), ent.dxf.height, ent.dxf.rotation])
+    import json
+    S.HARDSCAPE.write_text(json.dumps(hard, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for ent in list(sh.msp)[n_walls:]:
         if ent.dxftype() == "LWPOLYLINE":
             pts = list(ent.get_points("xy"))
