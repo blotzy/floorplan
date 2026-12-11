@@ -510,7 +510,6 @@ def utility_block(sh):
     c1 = hall + 30.0
     sh.rect(lw - 22, hall + 0.5, lw, c1, eq)                 # 22" deep: clears the door swing
     sh.text("CHEST FREEZER", lw - 11, (hall + c1) / 2, 2.0, rot=90)
-    sh.text("ON PLINTH; SHELVES AT 5'", lw - 4, (hall + c1) / 2, 1.3, rot=90)
     y = c1 + 1.0
     for lbl in ("DRYER", "WASHER"):                          # facing the wall, washer on the left: the
                                                              # doors open apart (left-hinged washer)
@@ -1092,7 +1091,6 @@ def fix_text_inserts(doc) -> None:
     if m is None:
         print("   (Arial not found: justified text inserts left as the alignment points)")
         return
-    adv, cap, desc, miss = m
     ents = [e for e in doc.modelspace().query("TEXT INSERT")]
     for b in doc.blocks:
         if not b.name.startswith("*Model"):
@@ -1101,14 +1099,85 @@ def fix_text_inserts(doc) -> None:
         ha, va = e.dxf.get("halign", 0), e.dxf.get("valign", 0)
         if (ha == 0 and va == 0) or ha in (3, 5) or not e.dxf.hasattr("align_point"):
             continue
-        h, wf = e.dxf.height, e.dxf.get("width", 1.0)
-        em = h / cap                                     # drawing units per font unit (height = cap height)
-        w = sum(adv.get(ord(ch), miss) for ch in e.dxf.text) * em * wf
-        dx = {0: 0.0, 1: -w / 2, 2: -w, 4: -w / 2}[ha]
-        dy = {0: 0.0, 1: desc * em, 2: -h / 2, 3: -h}[2 if ha == 4 else va]
-        a = math.radians(e.dxf.get("rotation", 0.0))
+        e.dxf.insert = _text_corners(e, m)[0]
+
+
+def _text_corners(e, m):
+    """A TEXT's baseline-left insert and its four corners (cap-height box), from Arial's metrics."""
+    adv, cap, desc, miss = m
+    ha, va = e.dxf.get("halign", 0), e.dxf.get("valign", 0)
+    h, wf = e.dxf.height, e.dxf.get("width", 1.0)
+    em = h / cap                                         # drawing units per font unit (height = cap height)
+    w = sum(adv.get(ord(ch), miss) for ch in e.dxf.text) * em * wf
+    a = math.radians(e.dxf.get("rotation", 0.0))
+    if (ha == 0 and va == 0) or not e.dxf.hasattr("align_point"):
+        p, dx, dy = e.dxf.insert, 0.0, 0.0
+    else:
         p = e.dxf.align_point
-        e.dxf.insert = (p.x + dx * math.cos(a) - dy * math.sin(a), p.y + dx * math.sin(a) + dy * math.cos(a), p.z)
+        dx = {0: 0.0, 1: -w / 2, 2: -w, 3: 0.0, 4: -w / 2, 5: 0.0}[ha]
+        dy = {0: 0.0, 1: desc * em, 2: -h / 2, 3: -h}[2 if ha == 4 else va]
+    c, s = math.cos(a), math.sin(a)
+    at = lambda u, v: (p.x + (dx + u) * c - (dy + v) * s, p.y + (dx + u) * s + (dy + v) * c, p.z)
+    return at(0, 0), [at(0, 0), at(w, 0), at(w, h), at(0, h)]
+
+
+def tidy_labels(sh: Sheet) -> None:
+    """Move plan labels clear of the walls and of each other, using their true sizes: each room's size line set
+    under its name; any label running into a wall or another label shifted the shortest way (up to 12") to a
+    clear spot, kept inside the outline it labels."""
+    from shapely.geometry import Point
+    m = _arial_metrics()
+    if m is None:
+        return
+    msp = sh.msp
+    walls = unary_union(list(wall_classes().values()))
+    texts = [e for e in msp.query("TEXT") if e.dxf.layer not in ("A-ANNO-SCHD", "A-ANNO-NOTE") and e.dxf.text.strip()]
+    poly = lambda e: Polygon([q[:2] for q in _text_corners(e, m)[1]]).buffer(0.4)
+    # room names and their size lines: the size line's top 1" under the name
+    names = [e for e in texts if e.dxf.layer == "A-AREA-IDEN" and " x " not in e.dxf.text]
+    for z in [e for e in texts if e.dxf.layer == "A-AREA-IDEN" and " x " in e.dxf.text]:
+        q = z.dxf.align_point
+        near = [n for n in names if abs(n.dxf.align_point.x - q.x) < 2 and 0 < n.dxf.align_point.y - q.y < 12]
+        if near:
+            n = min(near, key=lambda n: n.dxf.align_point.y - q.y)
+            y = n.dxf.align_point.y - n.dxf.height / 2 - 1.2 - z.dxf.height / 2
+            z.set_placement((q.x, y), align=z.get_placement()[0])
+    outlines = [Polygon(list(e.get_points("xy"))) for e in msp.query("LWPOLYLINE")
+                if e.closed and len(e) == 4 and e.dxf.layer in ("A-EQPM", "P-FIXT", "A-FLOR-CASE")]
+    for b in sh.doc.blocks:                                  # fixtures inside blocks: their outlines in place
+        pass
+    def clashes(e, others):
+        p = poly(e)
+        return p.intersection(walls).area + sum(p.intersection(o).area for o in others)
+    for e in texts:
+        others = [poly(o) for o in texts if o is not e]
+        if clashes(e, others) < 0.3:
+            continue
+        p0 = e.dxf.align_point if e.dxf.hasattr("align_point") and (e.dxf.get("halign", 0) or e.dxf.get("valign", 0)) \
+            else e.dxf.insert
+        al = e.get_placement()[0]
+        home = [o for o in outlines if o.contains(Point(p0.x, p0.y))]
+        home = min(home, key=lambda o: o.area) if home else None
+        best, h0 = None, e.dxf.height
+        for h in (h0, h0 * 0.85, h0 * 0.7, h0 * 0.6, h0 * 0.5):    # full size if it fits anywhere near, else
+            e.dxf.height = h                                         # smaller, down to half
+            for r in [0.0] + [x / 2 for x in range(1, 25)]:
+                for dx, dy in ((r, 0), (-r, 0), (0, r), (0, -r)):
+                    e.set_placement((p0.x + dx, p0.y + dy), align=al)
+                    if home is not None and not home.buffer(0.5).contains(poly(e)):
+                        continue
+                    if clashes(e, others) < 0.3:
+                        best = (p0.x + dx, p0.y + dy)
+                        break
+                if best:
+                    break
+            if best:
+                break
+        if best is None:
+            e.dxf.height = h0
+        e.set_placement(best or (p0.x, p0.y), align=al)
+        if best is None:
+            print(f"   (no clear spot for {e.dxf.text!r})")
 
 
 def save_dwg(dxf: Path) -> None:
@@ -1428,6 +1497,12 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
                             (E_IN, FOYER_WALL_END)], close=True, dxfattribs={"layer": "A-CLNG"})
         note("FLAT 9'-0\" CLG, STORAGE ABOVE", (E_IN + fx1) / 2, FOYER_WALL_END - 8, 3.0, "A-CLNG")
 
+    if dims:                                # the plan file: labels at least MIN_TEXT, then clear of walls and
+        for e in msp.query("TEXT"):         # each other while the fixture labels are still loose
+            e.dxf.height = max(e.dxf.height, MIN_TEXT)
+        ascii_text(doc)
+        tidy_labels(sh)
+
     # ---- fixtures, casework and equipment: layers (and blocks) --------------------------
     groups = [g for g in sh.groups if g[4] is not None]                # openings
     fixtures = [g for g in sh.groups if g[4] is None]                  # the bath fixtures drawn as one
@@ -1730,6 +1805,8 @@ def main():
     render(sh.doc, RENDERS / "schematic.png", -40, -180, LOT_W + 140, LOT_D + 130, dpi=220)
     render(sh.doc, RENDERS / "schematic-zoom.png", E - 20, N - 40, W + 20, S + 30, width_in=24, dpi=250)
     plan_file(sh)
+    ascii_text(sh.doc)
+    tidy_labels(sh)
     paper_sheets(sh)
     ascii_text(sh.doc)
     fix_text_inserts(sh.doc)
