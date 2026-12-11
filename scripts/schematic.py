@@ -1030,6 +1030,7 @@ CAD_LAYERS = {
     "L-PLNT": (3, 13, None, "Planting"),
     "L-SITE-FENC": (8, 25, None, "Fences and gates"),
 }
+CABINET_DETAIL = {"APPL. GARAGE", "END PANEL", "TRASH", "NICHE"}   # labels left out of the plan DXF
 MIN_TEXT = 3.0          # 1/16" plotted at 1/4" = 1'-0"
 STUD_FACE = 0.875 + 0.5     # stucco + sheathing: the exterior face of stud behind the finished face
 FRONT_YARD, SIDE_YARD, REAR_YARD = 240.0, 0.1 * LOT_W, 0.2 * LOT_D   # required yards (docs/11)
@@ -1497,6 +1498,21 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
                             (E_IN, FOYER_WALL_END)], close=True, dxfattribs={"layer": "A-CLNG"})
         note("FLAT 9'-0\" CLG, STORAGE ABOVE", (E_IN + fx1) / 2, FOYER_WALL_END - 8, 3.0, "A-CLNG")
 
+    if dims:                                # the plan file: no cabinetry detail (upper cabinets and their labels,
+        from shapely.geometry import Point  # appliance garage, end panels, trash, niche); base cabinets stay
+        rects = [(e, Polygon(list(e.get_points("xy")))) for e in msp.query("LWPOLYLINE")
+                 if e.closed and len(e) == 4 and e.dxf.layer in ("A-FURN", "A-EQPM")]
+        for e in list(msp.query("TEXT")):
+            s = e.dxf.text.strip()
+            if s in CABINET_DETAIL or s.endswith("CAB. ABOVE") or s == "CAB. ABOVE FRIDGE":
+                if "ABOVE" in s:            # the upper cabinet's outline with it
+                    q = e.dxf.align_point if e.dxf.hasattr("align_point") else e.dxf.insert
+                    hits = [r for r in rects if r[1].contains(Point(q.x, q.y))]
+                    if hits:
+                        r = min(hits, key=lambda r: r[1].area)
+                        rects.remove(r)
+                        msp.delete_entity(r[0])
+                msp.delete_entity(e)
     if dims:                                # the plan file: labels at least MIN_TEXT, then clear of walls and
         for e in msp.query("TEXT"):         # each other while the fixture labels are still loose
             e.dxf.height = max(e.dxf.height, MIN_TEXT)

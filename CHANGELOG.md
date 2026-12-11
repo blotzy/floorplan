@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 10, 2026
 
+- **5:58 PM**: Plan DXF/DWG: cabinetry detail left out (upper cabinets with their labels, the appliance garage, end panel, trash and niche labels); base cabinets, counters and appliances stay.
 - **5:57 PM**: Plan DXF/DWG labels placed by their true size: room size lines set clear under the names, labels moved off walls and each other (the few that can't fit their outline made smaller). The chest freezer's "on plinth; shelves at 5'" note dropped everywhere.
 - **5:54 PM**: Laundry labels: "ON PEDESTAL" dropped from the washer and dryer (plan, A-2, zoning set); the sink counter's "COUNTER" label dropped from the DXF/DWG.
 - **5:48 PM**: Plan DXF/DWG: two 24" x 36" paper-space sheets (floor plan; notes and schedules) at 1/4" = 1'-0" with a title strip; all text at least 3" (1/16" plotted); identical doors, windows and fixtures share one block definition; fractions and arrows written in plain characters in all three files.
