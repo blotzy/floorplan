@@ -1396,8 +1396,8 @@ def floor_plan(pdf):
     fig = sheet("A-2", "FLOOR PLAN,\nDOOR & WINDOW\nSCHEDULES")
     sh = build_doc()
     rms = rooms(sh)
-    x0, y0, x1, y1 = S.CARPORT[0] - 20, S.N - 150, S.W + 125, S.S + 130
-    ax = scaled_axes(fig, 0.9, 9.6, x0, y0, x1, y1)
+    x0, y0, x1, y1 = S.CARPORT[0] - 20, S.N - 150, S.W + 135, S.S + 145
+    ax = scaled_axes(fig, 0.9, 9.4, x0, y0, x1, y1)
     Z.draw_dxf(ax, sh.doc, x0, y0, x1, y1)
 
     # dimension strings: openings, walls, overall (north and south); walls and overall (west, east)
@@ -1505,9 +1505,12 @@ def floor_plan(pdf):
     for x, y in ((560, 360), (430, 560), (610, 470)):
         pass
     for tag, cut, at, _, _ in SECTION_CUTS:                             # section cuts (A-5)
-        ends = [((at, S.N - 45), (at, S.S + 45))] if cut == "x" else [((S.E - 45, at), (S.W + 45, at))]
-        (p0, p1), = ends
-        ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color=INK, lw=0.7, ls=(0, (14, 4, 3, 4)), zorder=4)
+        # bubbles out past the dimension strings; the line through the house only, so it never crosses their text
+        if cut == "x":
+            p0, p1, a0, a1 = (at, S.N - 131), (at, S.S + 131), (at, S.N), (at, S.S)
+        else:
+            p0, p1, a0, a1 = (S.E - 62, at), (S.W + 118, at), (S.E, at), (S.W, at)
+        ax.plot([a0[0], a1[0]], [a0[1], a1[1]], color=INK, lw=0.7, ls=(0, (14, 4, 3, 4)), zorder=4)
         for q in (p0, p1):
             ax.add_patch(Circle(q, 11, fc="white", ec=INK, lw=0.9, zorder=6))
             ax.text(q[0], q[1] + 3, tag, fontsize=6.5, weight="bold", ha="center", va="center", zorder=7)
