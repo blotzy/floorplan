@@ -1096,6 +1096,9 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
                 e.dxf.layer = "S-COLS"
             elif not house.buffer(1).contains(box(min(xs), min(ys), max(xs), max(ys))):
                 e.dxf.layer = "L-WALL"
+                if kind == "HATCH":         # site walls: a diagonal hatch, so they don't read as house walls
+                    e.set_pattern_fill("ANSI31", scale=6.0)
+                    e.dxf.color = 256
 
     # ---- text: one style, small labels up to MIN_TEXT where they fit ---------------------
     outlines = []                           # equipment outlines, for fitting their labels
@@ -1169,7 +1172,7 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
             doc.blocks.delete_block(blk, safe=False)
         add_dim((base[0], base[1]), (p1.x, p1.y), (p2.x, p2.y), ang)
     if dims:
-        for pts, at, horiz, face_ in plan_dim_strings(first=36.0, step=24.0):
+        for pts, at, horiz, face_ in plan_dim_strings(first=42.0, step=24.0):
             pts = sorted(set(round(p, 4) for p in pts))
             for a, b in zip(pts, pts[1:]):
                 if b - a < 1.0:
@@ -1182,6 +1185,9 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
         t.set_placement((x, y), align=align)
 
     if dims:
+        for e in msp.query("TEXT"):
+            if e.dxf.text == "ENTRY COURT":
+                e.set_placement((e.get_placement()[1].x, N - 51.0), align=TextEntityAlignment.MIDDLE_CENTER)
         # ---- exterior face of stud (the finished face is the one fixed to the setbacks) ---
         foot = box(E, N, W, S).difference(box(E - 1, N - 1, PORCH_X, PORCH_Y))
         msp.add_lwpolyline(list(foot.buffer(-STUD_FACE, join_style=2).exterior.coords)[:-1], close=True,
@@ -1201,9 +1207,8 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
         msp.add_lwpolyline([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], close=True, dxfattribs={"layer": "A-ROOF"})
         msp.add_line((wx, y0), (wx, y1), dxfattribs={"layer": "A-ROOF"})
         msp.add_line((wx, ry), (x1, ry), dxfattribs={"layer": "A-ROOF", "linetype": "CENTER"})
-        note("RIDGE", W - 150, ry - 8, 4.0, "A-ROOF-IDEN")
         note("SHED / GABLE BREAK (SHED WALL ABOVE THE GABLE)", wx - 5, N + 70, 3.0, "A-ROOF-IDEN", rot=90)
-        note(f"ROOF EDGE ABOVE: EAVES {ftin(X.EAVE)}, REAR {ftin(X.EAVE_REAR)}", (E + wx) / 2, y1 + 5, 3.0, "A-ROOF-IDEN")
+        note("ROOF EDGE ABOVE", E + 195, y1 + 4, 2.5, "A-ROOF-IDEN")
 
         def slope(x, ya, yb):                # arrow pointing down the slope
             msp.add_line((x, ya), (x, yb), dxfattribs={"layer": "A-ROOF-IDEN"})
@@ -1211,16 +1216,15 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
             msp.add_solid([(x, yb), (x - 4, yb - s * 12), (x + 4, yb - s * 12)], dxfattribs={"layer": "A-ROOF-IDEN"})
             note("2:12 DN", x + 5, (ya + yb) / 2, 4.0, "A-ROOF-IDEN", rot=90)
         slope(E + 60, N + 60, S - 60)                                  # shed: high at the street, down to the rear
-        for x in (wx + 130, W - 40):                                   # gable: down each way from the ridge
-            slope(x, ry - 12, N + 30)
-            slope(x, ry + 12, S - 30)
+        slope(W - 40, ry - 12, N + 30)                                 # gable: down each way from the ridge
+        slope(W - 40, ry + 12, S - 30)
         vx = wall_info("lounge|gym")[1]                                # vaulted great room | flat ceilings
         msp.add_line((vx, N_IN), (vx, S_IN), dxfattribs={"layer": "A-CLNG"})
         under = X.shed_vault_under(2 / 12)                             # the vault: the underside of the roof framing
         lo, hi = (ftin(round(under(y))) for y in (S_IN, N_IN))
-        note(f"VAULTED CEILING (LOUNGE, DINING, KITCHEN) THIS SIDE: FOLLOWS THE ROOF AT 2:12, ABOUT {lo} AT THE REAR WALL "
-             f"TO {hi} AT THE STREET WALL", vx - 8, (N + S) / 2, 3.0, "A-CLNG", rot=90)
-        note("FLAT 9'-0\" CEILING THIS SIDE", vx + 8, HALL_N + 26, 3.0, "A-CLNG", rot=90)
+        lx = (face("foyer wall", +1) + vx) / 2
+        note("VAULTED CEILING, FOLLOWS THE ROOF AT 2:12:", lx, KITCHEN_ROW - 47, 3.0, "A-CLNG")
+        note(f"ABOUT {lo} AT THE REAR WALL TO {hi} AT THE STREET WALL", lx, KITCHEN_ROW - 53, 3.0, "A-CLNG")
         fx1 = face("foyer wall", -1)
         msp.add_lwpolyline([(E_IN, PORCH_Y + EXT), (fx1, PORCH_Y + EXT), (fx1, FOYER_WALL_END),
                             (E_IN, FOYER_WALL_END)], close=True, dxfattribs={"layer": "A-CLNG"})
@@ -1269,6 +1273,10 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
 
     if blocks:
         dmarks, wmarks, used = door_marks(), window_marks(), {}
+        busy = [tbox(e, e.dxf.height) for e in msp.query("TEXT")]     # labels the tags must stay clear of
+
+        def clear(x, y, r=8.5):
+            return not any(x - r < b[2] and b[0] < x + r and y - r < b[3] and b[1] < y + r for b in busy)
         for stem, layer, (bx, by), ents, o in groups:
             if not ents:
                 continue
@@ -1286,8 +1294,12 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
                     d = -EXT_WALLS[o[0]][2]
                 else:
                     d = -(o[5] if len(o) > 5 else 1)
-                off = d * (t / 2 + (22.0 if win else 12.0))
-                tx, ty = (0.0, off) if axis == "x" else (off, 0.0)
+                off, half = d * (t / 2 + (13.0 if win else 12.0)), (o[2] - o[1]) / 2
+                cands = [(0.0, off)] + ([] if win else [(0.0, -off)]) \
+                    + [(s * k, off) for k in (half - 9, half + 12, half + 26) for s in (1, -1)]
+                cands = [c if axis == "x" else (c[1], c[0]) for c in cands]
+                tx, ty = next((c for c in cands if clear(bx + c[0], by + c[1])), cands[0])
+                busy.append((bx + tx - 8, by + ty - 8, bx + tx + 8, by + ty + 8))
                 iden = layer + "-IDEN"
                 if win:
                     mark, w, h, sill, head = wmarks[key]
@@ -1320,7 +1332,7 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
         for k in range(1, X.CLERESTORY_UNITS):
             ux = -hw + k * X.CLERESTORY_UNIT
             blk.add_line((ux, 0), (ux, EXT), dxfattribs={"layer": "A-GLAZ", "linetype": "DASHED"})
-        tx, ty = hw - 14, -22.0
+        tx, ty = hw - 14, -13.0
         blk.add_lwpolyline([(tx + 8 * math.cos(math.radians(a)), ty + 8 * math.sin(math.radians(a)))
                             for a in range(0, 360, 60)], close=True, dxfattribs={"layer": "A-GLAZ-IDEN"})
         mark = chr(ord(max(m[0] for m in window_marks().values())) + 1)
