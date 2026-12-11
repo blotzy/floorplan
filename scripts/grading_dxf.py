@@ -165,6 +165,7 @@ def main():
                 bad += 1
     if bad:
         print("  not lifted:", bad)
+    S.fix_text_inserts(sh.doc)                     # justified text: insert points as CAD computes them
     sh.doc.saveas(OUT)
     # preview
     from ezdxf.addons.drawing import Frontend, RenderContext
@@ -179,6 +180,7 @@ def main():
     fig.savefig(PNG, dpi=110, facecolor="white")
     plt.close(fig)
     print("wrote", OUT, "and", PNG)
+    S.save_dwg(OUT)
     civil_copy(sh)
 
 
@@ -211,6 +213,7 @@ def civil_copy(sh):
                      dxfattribs={"layer": "C-ANNO-NOTE"})
     t.set_placement((ext.extmin.x, ext.extmin.y - 2, 0))
     doc.saveas(CIVIL)
+    S.save_dwg(CIVIL)
     print("wrote", CIVIL.name, "(local only)", f"; {bad} entities dropped" if bad else "")
 
 

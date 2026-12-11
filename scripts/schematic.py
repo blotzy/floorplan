@@ -1068,6 +1068,76 @@ def window_marks():
     return out
 
 
+ARIAL_TTF = [Path("/mnt/c/Windows/Fonts/arial.ttf"), Path("C:/Windows/Fonts/arial.ttf"),
+             Path("/usr/share/fonts/truetype/msttcorefonts/Arial.ttf")]
+
+
+def _arial_metrics():
+    """Arial's advance widths, cap height and descent (font units), for placing justified text."""
+    from fontTools.ttLib import TTFont
+    path = next((p for p in ARIAL_TTF if p.exists()), None)
+    if path is None:
+        return None
+    f = TTFont(str(path), lazy=True)
+    cmap, hmtx, os2 = f.getBestCmap(), f["hmtx"], f["OS/2"]
+    adv = {cp: hmtx[g][0] for cp, g in cmap.items()}
+    return adv, os2.sCapHeight, -os2.sTypoDescender, hmtx[".notdef"][0]
+
+
+def fix_text_inserts(doc) -> None:
+    """Store each justified TEXT / ATTRIB / ATTDEF's insert point (DXF code 10) where CAD would compute it: the
+    left end of the baseline, from Arial's metrics. ezdxf writes it equal to the alignment point and leaves the
+    rest to the CAD program, but converters (ODA) and some viewers use it as is, which throws centred text off by
+    half its width. Run last, on the finished drawing."""
+    m = _arial_metrics()
+    if m is None:
+        print("   (Arial not found: justified text inserts left as the alignment points)")
+        return
+    adv, cap, desc, miss = m
+    ents = [e for e in doc.modelspace().query("TEXT INSERT")]
+    for b in doc.blocks:
+        if not b.name.startswith("*Model"):
+            ents += list(b.query("TEXT ATTDEF"))
+    for e in [x for e in ents for x in (e.attribs if e.dxftype() == "INSERT" else [e])]:
+        ha, va = e.dxf.get("halign", 0), e.dxf.get("valign", 0)
+        if (ha == 0 and va == 0) or ha in (3, 5) or not e.dxf.hasattr("align_point"):
+            continue
+        h, wf = e.dxf.height, e.dxf.get("width", 1.0)
+        em = h / cap                                     # drawing units per font unit (height = cap height)
+        w = sum(adv.get(ord(ch), miss) for ch in e.dxf.text) * em * wf
+        dx = {0: 0.0, 1: -w / 2, 2: -w, 4: -w / 2}[ha]
+        dy = {0: 0.0, 1: desc * em, 2: -h / 2, 3: -h}[2 if ha == 4 else va]
+        a = math.radians(e.dxf.get("rotation", 0.0))
+        p = e.dxf.align_point
+        e.dxf.insert = (p.x + dx * math.cos(a) - dy * math.sin(a), p.y + dx * math.sin(a) + dy * math.cos(a), p.z)
+
+
+def save_dwg(dxf: Path) -> None:
+    """Write an AutoCAD 2018 DWG beside a saved DXF with the ODA File Converter, if it is installed (Windows,
+    reached from WSL); otherwise say so and carry on."""
+    import shutil
+    import subprocess
+    roots = [Path("/mnt/c/Program Files/ODA"), Path("C:/Program Files/ODA")]
+    exe = next((x for r in roots if r.exists() for x in sorted(r.glob("ODAFileConverter*/ODAFileConverter.exe"))), None)
+    if exe is None:
+        print(f"   (ODA File Converter not found: no DWG for {dxf.name})")
+        return
+    tmp = dxf.parent / ".dwg-tmp"
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir()
+    win = (lambda p: subprocess.run(["wslpath", "-w", str(p)], capture_output=True, text=True).stdout.strip()) \
+        if str(exe).startswith("/mnt/") else str
+    subprocess.run([str(exe), win(dxf.parent), win(tmp), "ACAD2018", "DWG", "0", "1", dxf.name],
+                   cwd=exe.parent, capture_output=True, timeout=300)
+    out = tmp / (dxf.stem + ".dwg")
+    if out.exists():
+        shutil.move(str(out), dxf.with_suffix(".dwg"))
+        print("wrote", dxf.with_suffix(".dwg").name)
+    else:
+        print(f"   (ODA File Converter made no DWG for {dxf.name})")
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
 def _centre(e):
     from ezdxf import bbox
     c = bbox.extents([e]).center
@@ -1184,7 +1254,7 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
     # ---- dimensions: measured values (no forced text), architectural style ---------------
     ds = doc.dimstyles.new("ARCH")          # 3/32" text, 1/16" ticks, text above the line, at 1/4" = 1'-0"
     for k, v in dict(dimtxt=4.5, dimtsz=3.0, dimasz=3.0, dimexo=1.5, dimexe=3.0, dimgap=1.5, dimtad=1,
-                     dimtih=0, dimtoh=0, dimtxsty="ARIAL", dimclrd=1, dimclre=1, dimclrt=7, dimlunit=4,
+                     dimtih=0, dimtoh=0, dimtxsty="ARIAL", dimclrd=0, dimclre=0, dimclrt=0, dimlunit=4,
                      dimdec=4, dimzin=3).items():
         ds.dxf.set(k, v)
 
@@ -1394,6 +1464,7 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
                  and not msp.query(f'*[layer=="{l.dxf.name}"]')
                  and not any(e.dxf.layer == l.dxf.name for b in doc.blocks for e in b)]:
         doc.layers.remove(name)
+    hd["$DIMSTYLE"], hd["$TEXTSTYLE"], hd["$CLAYER"] = "ARCH", "ARIAL", "0"
     ext = bbox.extents(msp)
     hd["$EXTMIN"], hd["$EXTMAX"] = ext.extmin, ext.extmax
 
@@ -1553,8 +1624,10 @@ def main():
     render(sh.doc, RENDERS / "schematic.png", -40, -180, LOT_W + 140, LOT_D + 130, dpi=220)
     render(sh.doc, RENDERS / "schematic-zoom.png", E - 20, N - 40, W + 20, S + 30, width_in=24, dpi=250)
     plan_file(sh)
+    fix_text_inserts(sh.doc)
     sh.doc.saveas(OUT)
     print("wrote", OUT.name)
+    save_dwg(OUT)
     print("rendered")
 
 

@@ -183,8 +183,10 @@ def main():
     sh.text("SURVEY OVERLAY: existing conditions (colour) on the plan. "
             "Orange: spot elevations (ft); brown: 1' contours from the ground shots.",
             S.LOT_W / 2, S.LOT_D + 115, 10.0)
+    S.fix_text_inserts(sh.doc)                     # justified text: insert points as CAD computes them
     sh.doc.saveas(OUT)
     print("wrote", OUT.name)
+    S.save_dwg(OUT)
     S.render(sh.doc, PNG, -100, -330, S.LOT_W + 160, S.LOT_D + 135, width_in=22, dpi=220)
 
 

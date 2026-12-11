@@ -97,7 +97,7 @@ $TRACEWID
   9
 $TEXTSTYLE
   7
-OpenSans
+ARIAL
   9
 $CLAYER
   8
@@ -265,7 +265,7 @@ $DIMBLK2
   9
 $DIMSTYLE
   2
-EZDXF
+ARCH
   9
 $DIMCLRD
  70
@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461385.735625
+2461385.7383217593
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461385.735648148
+2461385.7383449073
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{6312ADAD-5FAD-42F3-AD01-62E8D918DBDC}
+{B3F2E47A-A873-4CF2-A28F-08EAF7F7BF5F}
   9
 $VERSIONGUID
   2
-{5D2D4903-96F0-4230-BA74-B27318430414}
+{38693B80-02C5-47A6-B3A4-700D4465FAC6}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -3595,11 +3595,11 @@ ARCH
 175
 0
 176
-1
+0
 177
-1
+0
 178
-7
+0
 179
 2
 271
@@ -6363,7 +6363,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -6389,7 +6389,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -6415,7 +6415,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -6441,7 +6441,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -6467,7 +6467,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -6493,7 +6493,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -6613,7 +6613,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -6639,7 +6639,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -6665,7 +6665,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -6691,7 +6691,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -6717,7 +6717,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -6743,7 +6743,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -6863,7 +6863,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -6889,7 +6889,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -6915,7 +6915,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -6941,7 +6941,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -6967,7 +6967,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -6993,7 +6993,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -7113,7 +7113,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -7139,7 +7139,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -7165,7 +7165,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -7191,7 +7191,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -7217,7 +7217,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -7243,7 +7243,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -7363,7 +7363,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -7389,7 +7389,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -7415,7 +7415,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -7441,7 +7441,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -7467,7 +7467,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -7493,7 +7493,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -7613,7 +7613,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -7639,7 +7639,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -7665,7 +7665,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -7693,7 +7693,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -7721,7 +7721,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -7747,7 +7747,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -7869,7 +7869,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -7895,7 +7895,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -7921,7 +7921,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -7949,7 +7949,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -7977,7 +7977,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -8003,7 +8003,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -8125,7 +8125,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -8151,7 +8151,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -8177,7 +8177,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -8205,7 +8205,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -8233,7 +8233,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -8259,7 +8259,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -8381,7 +8381,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -8407,7 +8407,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -8433,7 +8433,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -8459,7 +8459,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -8485,7 +8485,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -8511,7 +8511,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -8631,7 +8631,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -8657,7 +8657,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -8683,7 +8683,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -8709,7 +8709,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -8735,7 +8735,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -8761,7 +8761,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -8881,7 +8881,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -8907,7 +8907,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -8933,7 +8933,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -8959,7 +8959,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -8985,7 +8985,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -9011,7 +9011,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -9131,7 +9131,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -9157,7 +9157,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -9183,7 +9183,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -9209,7 +9209,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -9235,7 +9235,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -9261,7 +9261,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -9381,7 +9381,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -9407,7 +9407,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -9433,7 +9433,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -9459,7 +9459,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -9485,7 +9485,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -9511,7 +9511,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -9631,7 +9631,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -9657,7 +9657,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -9683,7 +9683,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -9709,7 +9709,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -9735,7 +9735,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -9761,7 +9761,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -9881,7 +9881,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -9907,7 +9907,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -9933,7 +9933,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -9959,7 +9959,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -9985,7 +9985,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -10011,7 +10011,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -10131,7 +10131,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -10157,7 +10157,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -10183,7 +10183,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -10209,7 +10209,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -10235,7 +10235,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -10261,7 +10261,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -10381,7 +10381,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -10407,7 +10407,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -10433,7 +10433,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -10459,7 +10459,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -10485,7 +10485,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -10511,7 +10511,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -10631,7 +10631,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -10657,7 +10657,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -10683,7 +10683,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -10709,7 +10709,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -10735,7 +10735,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -10761,7 +10761,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -10881,7 +10881,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -10907,7 +10907,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -10933,7 +10933,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -10959,7 +10959,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -10985,7 +10985,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -11011,7 +11011,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -11131,7 +11131,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -11157,7 +11157,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -11183,7 +11183,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -11209,7 +11209,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -11235,7 +11235,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -11261,7 +11261,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -11381,7 +11381,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -11407,7 +11407,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -11433,7 +11433,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -11459,7 +11459,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -11485,7 +11485,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -11511,7 +11511,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -11631,7 +11631,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -11657,7 +11657,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -11683,7 +11683,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -11709,7 +11709,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -11735,7 +11735,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -11761,7 +11761,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -11881,7 +11881,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -11907,7 +11907,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -11933,7 +11933,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -11959,7 +11959,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -11985,7 +11985,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -12011,7 +12011,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -12131,7 +12131,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -12157,7 +12157,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -12183,7 +12183,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -12209,7 +12209,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -12235,7 +12235,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -12261,7 +12261,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -12381,7 +12381,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -12407,7 +12407,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -12433,7 +12433,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -12459,7 +12459,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -12485,7 +12485,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -12511,7 +12511,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -12631,7 +12631,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -12657,7 +12657,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -12683,7 +12683,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -12709,7 +12709,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -12735,7 +12735,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -12761,7 +12761,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -12881,7 +12881,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -12907,7 +12907,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -12933,7 +12933,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -12959,7 +12959,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -12985,7 +12985,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -13011,7 +13011,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -13131,7 +13131,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -13157,7 +13157,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -13183,7 +13183,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -13209,7 +13209,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -13235,7 +13235,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -13261,7 +13261,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -13381,7 +13381,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -13407,7 +13407,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -13433,7 +13433,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -13459,7 +13459,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -13485,7 +13485,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -13511,7 +13511,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -13631,7 +13631,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -13657,7 +13657,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -13683,7 +13683,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -13709,7 +13709,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -13735,7 +13735,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -13761,7 +13761,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -13881,7 +13881,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -13907,7 +13907,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -13933,7 +13933,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -13959,7 +13959,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -13985,7 +13985,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -14011,7 +14011,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -14131,7 +14131,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -14157,7 +14157,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -14183,7 +14183,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -14209,7 +14209,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -14235,7 +14235,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -14261,7 +14261,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -14381,7 +14381,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -14407,7 +14407,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -14433,7 +14433,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -14459,7 +14459,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -14485,7 +14485,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -14511,7 +14511,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -14631,7 +14631,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -14657,7 +14657,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -14683,7 +14683,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -14709,7 +14709,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -14735,7 +14735,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -14761,7 +14761,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -14881,7 +14881,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -14907,7 +14907,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -14933,7 +14933,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -14959,7 +14959,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -14985,7 +14985,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -15011,7 +15011,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -15131,7 +15131,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -15157,7 +15157,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -15183,7 +15183,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -15209,7 +15209,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -15235,7 +15235,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -15261,7 +15261,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -15381,7 +15381,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -15407,7 +15407,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -15433,7 +15433,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -15459,7 +15459,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -15485,7 +15485,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -15511,7 +15511,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -15631,7 +15631,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -15657,7 +15657,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -15683,7 +15683,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -15709,7 +15709,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -15735,7 +15735,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -15761,7 +15761,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -15881,7 +15881,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -15907,7 +15907,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -15933,7 +15933,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -15959,7 +15959,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -15985,7 +15985,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -16011,7 +16011,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -16131,7 +16131,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -16157,7 +16157,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -16183,7 +16183,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -16209,7 +16209,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -16235,7 +16235,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -16261,7 +16261,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -16381,7 +16381,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -16407,7 +16407,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -16433,7 +16433,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -16459,7 +16459,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -16485,7 +16485,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -16511,7 +16511,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -16631,7 +16631,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -16657,7 +16657,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -16683,7 +16683,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -16709,7 +16709,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -16735,7 +16735,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -16761,7 +16761,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -16881,7 +16881,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -16907,7 +16907,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -16933,7 +16933,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -16959,7 +16959,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -16985,7 +16985,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -17011,7 +17011,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -17131,7 +17131,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -17157,7 +17157,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -17183,7 +17183,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -17209,7 +17209,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -17235,7 +17235,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -17261,7 +17261,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -17381,7 +17381,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -17407,7 +17407,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -17433,7 +17433,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -17459,7 +17459,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -17485,7 +17485,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -17511,7 +17511,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -17631,7 +17631,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -17657,7 +17657,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -17683,7 +17683,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -17709,7 +17709,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -17735,7 +17735,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -17761,7 +17761,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -17881,7 +17881,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -17907,7 +17907,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -17933,7 +17933,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -17961,7 +17961,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -17989,7 +17989,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -18015,7 +18015,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -18137,7 +18137,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -18163,7 +18163,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -18189,7 +18189,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -18217,7 +18217,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -18245,7 +18245,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -18271,7 +18271,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -18393,7 +18393,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -18419,7 +18419,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -18445,7 +18445,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -18473,7 +18473,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -18501,7 +18501,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -18527,7 +18527,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -18649,7 +18649,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -18675,7 +18675,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -18701,7 +18701,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -18729,7 +18729,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -18757,7 +18757,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -18783,7 +18783,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -18905,7 +18905,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -18931,7 +18931,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -18957,7 +18957,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -18985,7 +18985,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -19013,7 +19013,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -19039,7 +19039,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -19161,7 +19161,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -19187,7 +19187,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -19213,7 +19213,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -19241,7 +19241,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -19269,7 +19269,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -19295,7 +19295,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -19417,7 +19417,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -19443,7 +19443,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -19469,7 +19469,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -19497,7 +19497,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-1
+0
 100
 AcDbBlockReference
   2
@@ -19525,7 +19525,7 @@ AcDbEntity
   8
 0
  62
-1
+0
 100
 AcDbLine
  10
@@ -19551,7 +19551,7 @@ AcDbEntity
   8
 A-ANNO-DIMS
  62
-7
+0
 100
 AcDbMText
  10
@@ -19813,7 +19813,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-19.5
  30
 0.0
  40
@@ -19865,7 +19865,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -19917,7 +19917,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -19969,7 +19969,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -20021,7 +20021,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -20073,7 +20073,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -20299,7 +20299,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-19.5
  30
 0.0
  40
@@ -20351,7 +20351,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -20403,7 +20403,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -20455,7 +20455,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -20507,7 +20507,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -20559,7 +20559,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -20785,7 +20785,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-19.5
  30
 0.0
  40
@@ -20837,7 +20837,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -20889,7 +20889,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -20941,7 +20941,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -20993,7 +20993,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -21045,7 +21045,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -21271,7 +21271,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-19.5
  30
 0.0
  40
@@ -21323,7 +21323,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -21375,7 +21375,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -21427,7 +21427,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -21479,7 +21479,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -21531,7 +21531,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -21757,7 +21757,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-19.5
  30
 0.0
  40
@@ -21809,7 +21809,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -21861,7 +21861,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -21913,7 +21913,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -21965,7 +21965,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -22017,7 +22017,7 @@ AcDbText
  10
 0.0
  20
--17.0
+-18.0
  30
 0.0
  40
@@ -22177,7 +22177,7 @@ AcDbText
  10
 0.0
  20
-16.0
+13.5
  30
 0.0
  40
@@ -22229,7 +22229,7 @@ AcDbText
  10
 0.0
  20
-16.0
+15.0
  30
 0.0
  40
@@ -22281,7 +22281,7 @@ AcDbText
  10
 0.0
  20
-16.0
+15.0
  30
 0.0
  40
@@ -22333,7 +22333,7 @@ AcDbText
  10
 0.0
  20
-16.0
+15.0
  30
 0.0
  40
@@ -22385,7 +22385,7 @@ AcDbText
  10
 0.0
  20
-16.0
+15.0
  30
 0.0
  40
@@ -22437,7 +22437,7 @@ AcDbText
  10
 0.0
  20
-16.0
+15.0
  30
 0.0
  40
@@ -22663,7 +22663,7 @@ AcDbText
  10
 -17.0
  20
-0.0
+-2.5
  30
 0.0
  40
@@ -22715,7 +22715,7 @@ AcDbText
  10
 -17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -22767,7 +22767,7 @@ AcDbText
  10
 -17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -22819,7 +22819,7 @@ AcDbText
  10
 -17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -22871,7 +22871,7 @@ AcDbText
  10
 -17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -22923,7 +22923,7 @@ AcDbText
  10
 -17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -23149,7 +23149,7 @@ AcDbText
  10
 0.0
  20
-17.0
+14.5
  30
 0.0
  40
@@ -23201,7 +23201,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -23253,7 +23253,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -23305,7 +23305,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -23357,7 +23357,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -23409,7 +23409,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -23635,7 +23635,7 @@ AcDbText
  10
 42.0
  20
-17.0
+14.5
  30
 0.0
  40
@@ -23687,7 +23687,7 @@ AcDbText
  10
 42.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -23739,7 +23739,7 @@ AcDbText
  10
 42.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -23791,7 +23791,7 @@ AcDbText
  10
 42.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -23843,7 +23843,7 @@ AcDbText
  10
 42.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -23895,7 +23895,7 @@ AcDbText
  10
 42.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -24121,7 +24121,7 @@ AcDbText
  10
 0.0
  20
-17.0
+14.5
  30
 0.0
  40
@@ -24173,7 +24173,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -24225,7 +24225,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -24277,7 +24277,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -24329,7 +24329,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -24381,7 +24381,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -24607,7 +24607,7 @@ AcDbText
  10
 0.0
  20
-17.0
+14.5
  30
 0.0
  40
@@ -24659,7 +24659,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -24711,7 +24711,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -24763,7 +24763,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -24815,7 +24815,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -24867,7 +24867,7 @@ AcDbText
  10
 0.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -25093,7 +25093,7 @@ AcDbText
  10
 -36.0
  20
-17.0
+14.5
  30
 0.0
  40
@@ -25145,7 +25145,7 @@ AcDbText
  10
 -36.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -25197,7 +25197,7 @@ AcDbText
  10
 -36.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -25249,7 +25249,7 @@ AcDbText
  10
 -36.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -25301,7 +25301,7 @@ AcDbText
  10
 -36.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -25353,7 +25353,7 @@ AcDbText
  10
 -36.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -25579,7 +25579,7 @@ AcDbText
  10
 27.0
  20
-17.0
+14.5
  30
 0.0
  40
@@ -25631,7 +25631,7 @@ AcDbText
  10
 27.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -25683,7 +25683,7 @@ AcDbText
  10
 27.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -25735,7 +25735,7 @@ AcDbText
  10
 27.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -25787,7 +25787,7 @@ AcDbText
  10
 27.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -25839,7 +25839,7 @@ AcDbText
  10
 27.0
  20
-17.0
+16.0
  30
 0.0
  40
@@ -26065,7 +26065,7 @@ AcDbText
  10
 17.0
  20
-0.0
+-2.5
  30
 0.0
  40
@@ -26117,7 +26117,7 @@ AcDbText
  10
 17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -26169,7 +26169,7 @@ AcDbText
  10
 17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -26221,7 +26221,7 @@ AcDbText
  10
 17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -26273,7 +26273,7 @@ AcDbText
  10
 17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -26325,7 +26325,7 @@ AcDbText
  10
 17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -26551,7 +26551,7 @@ AcDbText
  10
 17.0
  20
-0.0
+-2.5
  30
 0.0
  40
@@ -26603,7 +26603,7 @@ AcDbText
  10
 17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -26655,7 +26655,7 @@ AcDbText
  10
 17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -26707,7 +26707,7 @@ AcDbText
  10
 17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -26759,7 +26759,7 @@ AcDbText
  10
 17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -26811,7 +26811,7 @@ AcDbText
  10
 17.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -26985,7 +26985,7 @@ AcDbText
  10
 -16.0
  20
-0.0
+-2.5
  30
 0.0
  40
@@ -27037,7 +27037,7 @@ AcDbText
  10
 -16.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -27089,7 +27089,7 @@ AcDbText
  10
 -16.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -27141,7 +27141,7 @@ AcDbText
  10
 -16.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -27193,7 +27193,7 @@ AcDbText
  10
 -16.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -27245,7 +27245,7 @@ AcDbText
  10
 -16.0
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -27405,7 +27405,7 @@ AcDbText
  10
 0.0
  20
-14.25
+11.75
  30
 0.0
  40
@@ -27457,7 +27457,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -27509,7 +27509,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -27561,7 +27561,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -27613,7 +27613,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -27665,7 +27665,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -27825,7 +27825,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-2.5
  30
 0.0
  40
@@ -27877,7 +27877,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -27929,7 +27929,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -27981,7 +27981,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -28033,7 +28033,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -28085,7 +28085,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -28245,7 +28245,7 @@ AcDbText
  10
 0.0
  20
-14.25
+11.75
  30
 0.0
  40
@@ -28297,7 +28297,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -28349,7 +28349,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -28401,7 +28401,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -28453,7 +28453,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -28505,7 +28505,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -28665,7 +28665,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-16.75
  30
 0.0
  40
@@ -28717,7 +28717,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -28769,7 +28769,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -28821,7 +28821,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -28873,7 +28873,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -28925,7 +28925,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -29085,7 +29085,7 @@ AcDbText
  10
 0.0
  20
-14.25
+11.75
  30
 0.0
  40
@@ -29137,7 +29137,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -29189,7 +29189,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -29241,7 +29241,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -29293,7 +29293,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -29345,7 +29345,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -29505,7 +29505,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-16.75
  30
 0.0
  40
@@ -29557,7 +29557,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -29609,7 +29609,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -29661,7 +29661,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -29713,7 +29713,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -29765,7 +29765,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -29925,7 +29925,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-16.75
  30
 0.0
  40
@@ -29977,7 +29977,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -30029,7 +30029,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -30081,7 +30081,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -30133,7 +30133,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -30185,7 +30185,7 @@ AcDbText
  10
 0.0
  20
--14.25
+-15.25
  30
 0.0
  40
@@ -30345,7 +30345,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-2.5
  30
 0.0
  40
@@ -30397,7 +30397,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -30449,7 +30449,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -30501,7 +30501,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -30553,7 +30553,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -30605,7 +30605,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -30811,7 +30811,7 @@ AcDbText
  10
 0.0
  20
-14.25
+11.75
  30
 0.0
  40
@@ -30863,7 +30863,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -30915,7 +30915,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -30967,7 +30967,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -31019,7 +31019,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -31071,7 +31071,7 @@ AcDbText
  10
 0.0
  20
-14.25
+13.25
  30
 0.0
  40
@@ -31277,7 +31277,7 @@ AcDbText
  10
 -14.25
  20
-9.0
+6.5
  30
 0.0
  40
@@ -31329,7 +31329,7 @@ AcDbText
  10
 -14.25
  20
-9.0
+8.0
  30
 0.0
  40
@@ -31381,7 +31381,7 @@ AcDbText
  10
 -14.25
  20
-9.0
+8.0
  30
 0.0
  40
@@ -31433,7 +31433,7 @@ AcDbText
  10
 -14.25
  20
-9.0
+8.0
  30
 0.0
  40
@@ -31485,7 +31485,7 @@ AcDbText
  10
 -14.25
  20
-9.0
+8.0
  30
 0.0
  40
@@ -31537,7 +31537,7 @@ AcDbText
  10
 -14.25
  20
-9.0
+8.0
  30
 0.0
  40
@@ -31697,7 +31697,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-2.5
  30
 0.0
  40
@@ -31749,7 +31749,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -31801,7 +31801,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -31853,7 +31853,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -31905,7 +31905,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -31957,7 +31957,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -32117,7 +32117,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-2.5
  30
 0.0
  40
@@ -32169,7 +32169,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -32221,7 +32221,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -32273,7 +32273,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -32325,7 +32325,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -32377,7 +32377,7 @@ AcDbText
  10
 14.25
  20
-0.0
+-1.0
  30
 0.0
  40
@@ -32497,9 +32497,9 @@ P-FIXT-IDEN
 100
 AcDbText
  10
-0.0
+1.4999999999999998
  20
-0.0
+-4.887525562372189
  30
 0.0
  40
@@ -32605,9 +32605,9 @@ P-FIXT-IDEN
 100
 AcDbText
  10
-0.0
+-3.4887525562372192
  20
-0.0
+-1.5
  30
 0.0
  40
@@ -32711,9 +32711,9 @@ P-FIXT-IDEN
 100
 AcDbText
  10
-0.0
+1.4999999999999998
  20
-0.0
+-4.887525562372189
  30
 0.0
  40
@@ -32851,9 +32851,9 @@ P-FIXT-IDEN
 100
 AcDbText
  10
-0.0
+-13.967280163599183
  20
-0.0
+-2.0
  30
 0.0
  40
@@ -32957,9 +32957,9 @@ P-FIXT-IDEN
 100
 AcDbText
  10
-0.0
+-3.4887525562372192
  20
-0.0
+-1.5
  30
 0.0
  40
@@ -33063,9 +33063,9 @@ P-FIXT-IDEN
 100
 AcDbText
  10
-0.0
+1.4999999999999993
  20
-0.0
+-10.474437627811861
  30
 0.0
  40
@@ -33171,9 +33171,9 @@ P-FIXT-IDEN
 100
 AcDbText
  10
-0.0
+1.499999999999999
  20
-0.0
+-19.667689161554193
  30
 0.0
  40
@@ -33279,9 +33279,9 @@ P-FIXT-IDEN
 100
 AcDbText
  10
-0.0
+-3.4887525562372192
  20
-0.0
+-1.5
  30
 0.0
  40
@@ -33385,9 +33385,9 @@ P-FIXT-IDEN
 100
 AcDbText
  10
-6.0
+-3.4233128834355835
  20
--9.0
+-10.5
  30
 0.0
  40
@@ -33421,9 +33421,9 @@ P-FIXT-IDEN
 100
 AcDbText
  10
--23.0
+-29.75153374233129
  20
--12.0
+-13.5
  30
 0.0
  40
@@ -33527,9 +33527,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
-0.0
+-10.949329697795957
  20
-0.0
+-1.1666666666666667
  30
 0.0
  40
@@ -33633,9 +33633,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
-0.0
+1.499999999999999
  20
--0.25
+-17.7019427402863
  30
 0.0
  40
@@ -33671,9 +33671,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
-7.0
+7.954861111111111
  20
--0.25
+-17.690697663409832
  30
 0.0
  40
@@ -33779,9 +33779,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
--2.0
+-0.5000000000000004
  20
-0.0
+-7.3302658486707575
  30
 0.0
  40
@@ -33817,9 +33817,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
-6.0
+7.499999999999999
  20
-0.0
+-14.662576687116566
  30
 0.0
  40
@@ -33925,9 +33925,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
--2.0
+-0.5000000000000004
  20
-0.0
+-9.191206543967281
  30
 0.0
  40
@@ -33963,9 +33963,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
-6.0
+6.799999999999999
  20
-0.0
+-7.820040899795502
  30
 0.0
  40
@@ -34071,9 +34071,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
-0.0
+-4.070211315610089
  20
-0.0
+-1.75
  30
 0.0
  40
@@ -34177,9 +34177,9 @@ P-FIXT-IDEN
 100
 AcDbText
  10
-0.0
+1.4999999999999998
  20
-0.0
+-4.887525562372189
  30
 0.0
  40
@@ -34285,9 +34285,9 @@ A-FLOR-CASE-IDEN
 100
 AcDbText
  10
-0.0
+-7.097137014314929
  20
-0.0
+-1.5
  30
 0.0
  40
@@ -34391,9 +34391,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
-0.0
+-4.190184049079755
  20
-0.0
+-1.5
  30
 0.0
  40
@@ -34499,9 +34499,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
--4.5
+-2.750000000000001
  20
-0.0
+-8.687968643490116
  30
 0.0
  40
@@ -34537,9 +34537,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
-3.5
+4.999999999999998
  20
-0.0
+-19.54907975460123
  30
 0.0
  40
@@ -34647,9 +34647,9 @@ A-FLOR-CASE-IDEN
 100
 AcDbText
  10
-0.0
+0.6999999999999994
  20
-0.0
+-8.852351738241309
  30
 0.0
  40
@@ -34757,9 +34757,9 @@ A-FLOR-CASE-IDEN
 100
 AcDbText
  10
-0.0
+0.6999999999999994
  20
--9.0
+-17.85235173824131
  30
 0.0
  40
@@ -34865,9 +34865,9 @@ A-FLOR-CASE-IDEN
 100
 AcDbText
  10
-0.0
+-11.465576005453306
  20
-0.0
+-1.1111111111111112
  30
 0.0
  40
@@ -34971,9 +34971,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
--12.0
+-10.25
  20
-0.0
+-9.229550102249489
  30
 0.0
  40
@@ -35081,9 +35081,9 @@ A-FLOR-CASE-IDEN
 100
 AcDbText
  10
-0.0
+1.4999999999999987
  20
-0.0
+-21.177914110429448
  30
 0.0
  40
@@ -35177,9 +35177,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
-0.0
+-6.397750511247445
  20
-0.0
+-1.5
  30
 0.0
  40
@@ -35283,9 +35283,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
-0.0
+-5.817995910020451
  20
-0.0
+-1.5
  30
 0.0
  40
@@ -35389,9 +35389,9 @@ A-FLOR-CASE-IDEN
 100
 AcDbText
  10
-30.0
+31.0
  20
--6.0
+-10.343558282208589
  30
 0.0
  40
@@ -35427,9 +35427,9 @@ A-FLOR-CASE-IDEN
 100
 AcDbText
  10
-0.0
+-20.662576687116566
  20
-0.0
+-0.9
  30
 0.0
  40
@@ -35533,9 +35533,9 @@ A-EQPM-IDEN
 100
 AcDbText
  10
-0.0
+-15.610429447852761
  20
-0.0
+-1.75
  30
 0.0
  40
@@ -35735,7 +35735,7 @@ AcDbText
  10
 85.0
  20
--13.0
+-15.5
  30
 0.0
  40
@@ -35787,7 +35787,7 @@ AcDbText
  10
 85.0
  20
--13.0
+-14.0
  30
 0.0
  40
@@ -35839,7 +35839,7 @@ AcDbText
  10
 85.0
  20
--13.0
+-14.0
  30
 0.0
  40
@@ -35891,7 +35891,7 @@ AcDbText
  10
 85.0
  20
--13.0
+-14.0
  30
 0.0
  40
@@ -35943,7 +35943,7 @@ AcDbText
  10
 85.0
  20
--13.0
+-14.0
  30
 0.0
  40
@@ -35995,7 +35995,7 @@ AcDbText
  10
 85.0
  20
--13.0
+-14.0
  30
 0.0
  40
@@ -36115,9 +36115,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-887.25
+888.75
  20
-431.25
+414.5138036809816
  30
 0.0
  40
@@ -36205,9 +36205,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-663.75
+665.25
  20
-431.25
+414.5138036809816
  30
 0.0
  40
@@ -36243,9 +36243,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-410.0
+395.5725971370143
  20
-389.2
+386.2
  30
 0.0
  40
@@ -36279,9 +36279,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-410.0
+396.28486707566464
  20
-382.0
+380.05
  30
 0.0
  40
@@ -36315,9 +36315,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-600.0
+576.4171779141104
  20
-433.6
+429.6
  30
 0.0
  40
@@ -36351,9 +36351,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-600.0
+577.6758009543286
  20
-424.0
+421.4
  30
 0.0
  40
@@ -36387,9 +36387,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-455.45
+435.905351056578
  20
-597.6
+593.6
  30
 0.0
  40
@@ -36423,9 +36423,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-455.45
+433.12580095432855
  20
-588.0
+585.4
  30
 0.0
  40
@@ -36459,9 +36459,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-622.0
+600.5538513974096
  20
-549.9
+546.4
  30
 0.0
  40
@@ -36495,9 +36495,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-622.0
+602.4663258350375
  20
-541.5
+539.225
  30
 0.0
  40
@@ -36531,9 +36531,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-749.5
+736.7801635991821
  20
-277.6
+273.6
  30
 0.0
  40
@@ -36567,9 +36567,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-749.5
+725.1571233810498
  20
-268.0
+265.4
  30
 0.0
  40
@@ -36603,9 +36603,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-979.75
+960.5134628493524
  20
-277.6
+273.6
  30
 0.0
  40
@@ -36639,9 +36639,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-979.75
+955.4071233810498
  20
-268.0
+265.4
  30
 0.0
  40
@@ -36675,9 +36675,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-1138.125
+1117.6505623721882
  20
-277.6
+273.6
  30
 0.0
  40
@@ -36711,9 +36711,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-1138.125
+1113.7821233810498
  20
-268.0
+265.4
  30
 0.0
  40
@@ -36747,9 +36747,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-710.5
+694.9279141104295
  20
-509.35
+506.6
  30
 0.0
  40
@@ -36783,9 +36783,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-710.5
+696.5399539877301
  20
-502.75
+500.9625
  30
 0.0
  40
@@ -36819,9 +36819,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-710.5
+700.2239263803681
  20
-578.5
+576.0
  30
 0.0
  40
@@ -36855,9 +36855,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-710.5
+699.0707225630539
  20
-572.5
+570.875
  30
 0.0
  40
@@ -37127,9 +37127,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-839.25
+826.4998977505112
  20
-489.68
+488.48
  30
 0.0
  40
@@ -37163,9 +37163,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-839.25
+833.7639468302658
  20
-486.8
+486.02000000000004
  30
 0.0
  40
@@ -37221,9 +37221,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-847.25
+836.8931492842536
  20
-552.0
+550.5
  30
 0.0
  40
@@ -37289,9 +37289,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-875.25
+876.75
  20
-590.875
+581.2144683026585
  30
 0.0
  40
@@ -37327,9 +37327,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-841.25
+829.6455010224948
  20
-599.255
+597.555
  30
 0.0
  40
@@ -37363,9 +37363,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-841.25
+833.4780913428766
  20
-595.175
+594.0699999999999
  30
 0.0
  40
@@ -37431,9 +37431,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-809.75
+810.45
  20
-549.0
+544.1682344921609
  30
 0.0
  40
@@ -37501,9 +37501,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-759.25
+760.75
  20
-475.0
+468.13292433537833
  30
 0.0
  40
@@ -37571,9 +37571,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-785.0
+769.7034764826176
  20
-605.25
+603.75
  30
 0.0
  40
@@ -37607,9 +37607,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-777.0
+763.6571233810498
  20
-584.8
+582.8
  30
 0.0
  40
@@ -37643,9 +37643,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-777.0
+765.2852760736197
  20
-580.0
+578.5
  30
 0.0
  40
@@ -37735,9 +37735,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-978.25
+979.75
  20
-556.125
+550.0748977505112
  30
 0.0
  40
@@ -37829,9 +37829,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-1047.75
+1049.25
  20
-556.125
+550.0748977505112
  30
 0.0
  40
@@ -37899,9 +37899,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-1013.0
+990.2494887525562
  20
-599.25
+597.75
  30
 0.0
  40
@@ -37967,9 +37967,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-1070.25
+1071.75
  20
-558.625
+552.2947341513293
  30
 0.0
  40
@@ -38005,9 +38005,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-1013.0
+992.8957055214723
  20
-545.645
+543.845
  30
 0.0
  40
@@ -38041,9 +38041,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-1013.0
+1000.120654396728
  20
-541.325
+539.825
  30
 0.0
  40
@@ -38077,9 +38077,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-1098.125
+1072.6826005453306
  20
-540.225
+536.225
  30
 0.0
  40
@@ -38113,9 +38113,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-1098.125
+1075.8008009543285
  20
-530.625
+528.025
  30
 0.0
  40
@@ -38183,9 +38183,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-981.0
+965.8742331288344
  20
-431.5
+430.0
  30
 0.0
  40
@@ -38241,9 +38241,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-1076.25
+1062.2387525562372
  20
-431.5
+430.0
  30
 0.0
  40
@@ -38277,9 +38277,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-1037.625
+1021.3298398091343
  20
-431.5
+428.0
  30
 0.0
  40
@@ -38313,9 +38313,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-400.0
+382.3544648943422
  20
-267.25
+263.75
  30
 0.0
  40
@@ -38535,9 +38535,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-682.25
+683.75
  20
-540.5
+527.8200408997955
  30
 0.0
  40
@@ -38605,9 +38605,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-657.75
+645.8798568507158
  20
-455.5
+454.0
  30
 0.0
  40
@@ -38925,9 +38925,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-468.0
+469.5
  20
-329.5
+312.97852760736197
  30
 0.0
  40
@@ -39035,9 +39035,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-479.0
+480.5
  20
-341.5
+323.2290388548057
  30
 0.0
  40
@@ -39145,9 +39145,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-479.0
+480.5
  20
-297.5
+290.2852760736196
  30
 0.0
  40
@@ -39255,9 +39255,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-479.0
+480.5
  20
-385.5
+378.2852760736196
  30
 0.0
  40
@@ -39325,9 +39325,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-460.0
+462.0
  20
-341.5
+333.05964553510563
  30
 0.0
  40
@@ -39403,9 +39403,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-551.0
+532.8459441036129
  20
-287.0
+285.0
  30
 0.0
  40
@@ -39503,9 +39503,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-438.5
+440.0
  20
-315.0
+306.62167689161555
  30
 0.0
  40
@@ -39573,9 +39573,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-438.5
+440.0
  20
-350.0
+342.66973415132924
  30
 0.0
  40
@@ -39643,9 +39643,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-438.5
+440.0
  20
-385.0
+376.62167689161555
  30
 0.0
  40
@@ -40097,9 +40097,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-905.75
+907.25
  20
-306.125
+299.79473415132924
  30
 0.0
  40
@@ -40551,9 +40551,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-1182.375
+1161.3116053169733
  20
-415.5
+414.0
  30
 0.0
  40
@@ -40587,9 +40587,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-1174.375
+1155.3707396046352
  20
-439.5
+437.75
  30
 0.0
  40
@@ -40679,9 +40679,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-722.875
+719.3058111792774
  20
-387.0
+385.0
  30
 0.0
  40
@@ -40771,9 +40771,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-1007.125
+1003.5558111792774
  20
-387.0
+385.0
  30
 0.0
  40
@@ -40863,9 +40863,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-1163.5
+1159.9308111792775
  20
-387.0
+385.0
  30
 0.0
  40
@@ -40899,9 +40899,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-425.0
+423.60327198364007
  20
-303.25
+301.75
  30
 0.0
  40
@@ -40935,9 +40935,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-667.75
+666.3532719836401
  20
-395.25
+393.75
  30
 0.0
  40
@@ -40971,9 +40971,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-680.0
+678.6032719836401
  20
-413.5
+412.0
  30
 0.0
  40
@@ -41007,9 +41007,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-1092.0
+1090.60327198364
  20
-449.5
+448.0
  30
 0.0
  40
@@ -41043,9 +41043,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-604.0
+602.6032719836401
  20
-607.25
+605.75
  30
 0.0
  40
@@ -41079,9 +41079,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-368.0
+366.60327198364007
  20
-508.0
+506.5
  30
 0.0
  40
@@ -41115,9 +41115,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-686.0
+684.6032719836401
  20
-449.5
+448.0
  30
 0.0
  40
@@ -41151,9 +41151,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-800.0
+798.6032719836401
  20
-462.0
+460.5
  30
 0.0
  40
@@ -41187,9 +41187,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-753.25
+751.8532719836401
  20
-534.0
+532.5
  30
 0.0
  40
@@ -41223,9 +41223,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-872.0
+870.6032719836401
  20
-462.0
+460.5
  30
 0.0
  40
@@ -41259,9 +41259,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-891.25
+889.8532719836401
  20
-327.0
+325.5
  30
 0.0
  40
@@ -41295,9 +41295,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-957.75
+956.3532719836401
  20
-500.0
+498.5
  30
 0.0
  40
@@ -41331,9 +41331,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-1102.0
+1100.60327198364
  20
-462.0
+460.5
  30
 0.0
  40
@@ -41367,9 +41367,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-1116.75
+1115.35327198364
  20
-455.0
+453.5
  30
 0.0
  40
@@ -41403,9 +41403,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-775.5
+774.1032719836401
  20
-401.0
+399.5
  30
 0.0
  40
@@ -41439,9 +41439,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-948.5
+947.1032719836401
  20
-401.0
+399.5
  30
 0.0
  40
@@ -41475,9 +41475,9 @@ E-LITE-SWCH
 100
 AcDbText
  10
-1109.0
+1107.60327198364
  20
-401.0
+399.5
  30
 0.0
  40
@@ -41587,9 +41587,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-862.25
+847.1221881390593
  20
-386.0
+384.5
  30
 0.0
  40
@@ -41623,9 +41623,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-873.75
+854.629345603272
  20
-344.63
+342.93
  30
 0.0
  40
@@ -41659,9 +41659,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-873.75
+865.1201533742332
  20
-340.55
+339.445
  30
 0.0
  40
@@ -41851,9 +41851,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-737.25
+734.4585889570552
  20
-580.25
+578.75
  30
 0.0
  40
@@ -42007,9 +42007,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-956.75
+958.25
  20
-557.25
+550.4984662576687
  30
 0.0
  40
@@ -42045,9 +42045,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-953.75
+948.5148261758691
  20
-581.25
+579.75
  30
 0.0
  40
@@ -42133,9 +42133,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-892.75
+894.25
  20
-557.25
+550.4984662576687
  30
 0.0
  40
@@ -42171,9 +42171,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-895.75
+891.5608384458078
  20
-581.25
+579.75
  30
 0.0
  40
@@ -42239,9 +42239,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-924.75
+903.4565439672801
  20
-573.25
+571.75
  30
 0.0
  40
@@ -42351,9 +42351,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-935.75
+923.1839468302659
  20
-514.305
+513.1049999999999
  30
 0.0
  40
@@ -42387,9 +42387,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-935.75
+929.6583435582822
  20
-511.425
+510.64500000000004
  30
 0.0
  40
@@ -42579,9 +42579,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-248.0
+159.22597137014316
  20
-267.25
+263.75
  30
 0.0
  40
@@ -42679,9 +42679,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-248.0
+213.87252897068848
  20
-413.25
+408.25
  30
 0.0
  40
@@ -42715,9 +42715,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-248.0
+231.3844580777096
  20
-399.25
+396.0
  30
 0.0
  40
@@ -42751,9 +42751,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-248.0
+209.4655760054533
  20
-385.25
+382.75
  30
 0.0
  40
@@ -42819,9 +42819,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-248.0
+214.49079754601226
  20
-120.0
+115.5
  30
 0.0
  40
@@ -42889,9 +42889,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-603.25
+586.6088957055215
  20
-637.25
+635.75
  30
 0.0
  40
@@ -42959,9 +42959,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-1137.625
+1120.9838957055215
  20
-637.25
+635.75
  30
 0.0
  40
@@ -43125,9 +43125,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-396.0
+375.81799591002044
  20
-236.25
+234.75
  30
 0.0
  40
@@ -43195,9 +43195,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-245.0
+216.79243353783232
  20
-236.25
+234.75
  30
 0.0
  40
@@ -43231,9 +43231,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-396.0
+385.44989775051124
  20
-255.25
+253.75
  30
 0.0
  40
@@ -43331,9 +43331,9 @@ A-AREA-IDEN
 100
 AcDbText
  10
-416.59375
+386.3463062372188
  20
-192.25
+189.25
  30
 0.0
  40
@@ -43431,9 +43431,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-434.59375
+408.9137908997955
  20
-146.0
+143.5
  30
 0.0
  40
@@ -43467,9 +43467,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-400.0
+370.09815950920245
  20
-285.25
+283.75
  30
 0.0
  40
@@ -43535,9 +43535,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-108.0
+91.0081799591002
  20
-541.25
+538.25
  30
 0.0
  40
@@ -43603,9 +43603,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-278.0
+280.0
  20
-660.0
+637.6591683708248
  30
 0.0
  40
@@ -43817,9 +43817,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-1103.4420229039313
+1074.8622683027043
  20
-104.60175216819631
+99.10175216819631
  30
 0.0
  40
@@ -43853,9 +43853,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-678.0
+576.5480572597137
  20
--70.0
+-76.0
  30
 0.0
  40
@@ -43889,9 +43889,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-678.0
+388.7893660531697
  20
-872.25
+864.25
  30
 0.0
  40
@@ -43925,9 +43925,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-678.0
+447.04158145875937
  20
-852.25
+848.25
  30
 0.0
  40
@@ -43961,9 +43961,9 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-678.0
+415.2948193592365
  20
-835.25
+831.75
  30
 0.0
  40
@@ -51109,9 +51109,9 @@ C-PROP-SBCK
 100
 AcDbText
  10
-820.0
+800.4723926380368
  20
-235.0
+233.5
  30
 0.0
  40
@@ -51145,9 +51145,9 @@ C-PROP-SBCK
 100
 AcDbText
  10
-1038.0
+994.9642126789366
  20
-626.8
+625.3
  30
 0.0
  40
@@ -51181,9 +51181,9 @@ C-PROP-SBCK
 100
 AcDbText
  10
-1227.4
+1228.9
  20
-551.25
+510.54447852760734
  30
 0.0
  40
@@ -51219,9 +51219,9 @@ C-PROP-SBCK
 100
 AcDbText
  10
-132.6
+134.1
  20
-679.25
+660.3001022494888
  30
 0.0
  40
@@ -51339,9 +51339,9 @@ A-ROOF-IDEN
 100
 AcDbText
  10
-821.0
+822.5
  20
-313.25
+256.810327198364
  30
 0.0
  40
@@ -51377,9 +51377,9 @@ A-ROOF-IDEN
 100
 AcDbText
  10
-551.0
+534.0308452624404
  20
-647.25
+646.0
  30
 0.0
  40
@@ -51473,9 +51473,9 @@ A-ROOF-IDEN
 100
 AcDbText
  10
-421.0
+423.0
  20
-431.25
+421.0073278800273
  30
 0.0
  40
@@ -51571,9 +51571,9 @@ A-ROOF-IDEN
 100
 AcDbText
  10
-1185.0
+1187.0
  20
-346.25
+336.0073278800273
  30
 0.0
  40
@@ -51669,9 +51669,9 @@ A-ROOF-IDEN
 100
 AcDbText
  10
-1185.0
+1187.0
  20
-516.25
+506.0073278800273
  30
 0.0
  40
@@ -51731,9 +51731,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-563.0
+513.0807770961145
  20
-414.5
+413.0
  30
 0.0
  40
@@ -51767,9 +51767,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-563.0
+496.59815950920245
  20
-408.5
+407.0
  30
 0.0
  40
@@ -51835,9 +51835,9 @@ A-FLOR-OVHD
 100
 AcDbText
  10
-405.75
+371.790899795501
  20
-399.25
+397.75
  30
 0.0
  40
@@ -51893,9 +51893,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-562.375
+560.0471199727335
  20
-230.25
+227.75
  30
 0.0
  40
@@ -51943,9 +51943,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-562.375
+558.8187627811861
  20
-230.25
+229.25
  30
 0.0
  40
@@ -51993,9 +51993,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-562.375
+559.5951772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52043,9 +52043,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-562.375
+559.5951772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52093,9 +52093,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-562.375
+559.5951772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52143,9 +52143,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-562.375
+556.2495739604635
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52225,9 +52225,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-750.0
+747.6721199727335
  20
-230.25
+227.75
  30
 0.0
  40
@@ -52275,9 +52275,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-750.0
+747.2201772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52325,9 +52325,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-750.0
+747.2201772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52375,9 +52375,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-750.0
+747.2201772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52425,9 +52425,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-750.0
+747.2201772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52475,9 +52475,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-750.0
+743.8745739604635
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52557,9 +52557,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-862.25
+859.7295501022495
  20
-230.25
+227.75
  30
 0.0
  40
@@ -52607,9 +52607,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-862.25
+859.4701772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52657,9 +52657,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-862.25
+859.4701772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52707,9 +52707,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-862.25
+859.4701772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52757,9 +52757,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-862.25
+859.4701772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52807,9 +52807,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-862.25
+856.1245739604635
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52889,9 +52889,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-979.75
+977.4221199727335
  20
-230.25
+227.75
  30
 0.0
  40
@@ -52939,9 +52939,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-979.75
+976.9701772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -52989,9 +52989,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-979.75
+976.9701772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -53039,9 +53039,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-979.75
+976.9701772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -53089,9 +53089,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-979.75
+976.9701772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -53139,9 +53139,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-979.75
+973.6245739604635
  20
-230.25
+229.25
  30
 0.0
  40
@@ -53221,9 +53221,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1137.625
+1135.2971199727335
  20
-230.25
+227.75
  30
 0.0
  40
@@ -53271,9 +53271,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1137.625
+1134.8451772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -53321,9 +53321,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1137.625
+1134.8451772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -53371,9 +53371,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1137.625
+1134.8451772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -53421,9 +53421,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1137.625
+1134.8451772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -53471,9 +53471,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1137.625
+1131.4995739604635
  20
-230.25
+229.25
  30
 0.0
  40
@@ -53553,9 +53553,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-400.0
+398.0589638718473
  20
-311.25
+308.75
  30
 0.0
  40
@@ -53603,9 +53603,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-400.0
+397.22017723244716
  20
-311.25
+310.25
  30
 0.0
  40
@@ -53653,9 +53653,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-400.0
+397.22017723244716
  20
-311.25
+310.25
  30
 0.0
  40
@@ -53703,9 +53703,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-400.0
+397.22017723244716
  20
-311.25
+310.25
  30
 0.0
  40
@@ -53753,9 +53753,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-400.0
+397.22017723244716
  20
-311.25
+310.25
  30
 0.0
  40
@@ -53803,9 +53803,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-400.0
+394.57055214723925
  20
-311.25
+310.25
  30
 0.0
  40
@@ -53885,9 +53885,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-431.0
+428.4795501022495
  20
-267.0
+264.5
  30
 0.0
  40
@@ -53935,9 +53935,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-431.0
+428.22017723244716
  20
-267.0
+266.0
  30
 0.0
  40
@@ -53985,9 +53985,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-431.0
+428.22017723244716
  20
-267.0
+266.0
  30
 0.0
  40
@@ -54035,9 +54035,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-431.0
+428.22017723244716
  20
-267.0
+266.0
  30
 0.0
  40
@@ -54085,9 +54085,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-431.0
+428.22017723244716
  20
-267.0
+266.0
  30
 0.0
  40
@@ -54135,9 +54135,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-431.0
+424.8745739604635
  20
-267.0
+266.0
  30
 0.0
  40
@@ -54217,9 +54217,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-456.0
+453.67211997273347
  20
-632.25
+629.75
  30
 0.0
  40
@@ -54267,9 +54267,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-456.0
+452.4437627811861
  20
-632.25
+631.25
  30
 0.0
  40
@@ -54317,9 +54317,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-456.0
+453.22017723244716
  20
-632.25
+631.25
  30
 0.0
  40
@@ -54367,9 +54367,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-456.0
+453.22017723244716
  20
-632.25
+631.25
  30
 0.0
  40
@@ -54417,9 +54417,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-456.0
+453.22017723244716
  20
-632.25
+631.25
  30
 0.0
  40
@@ -54467,9 +54467,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-456.0
+449.8745739604635
  20
-632.25
+631.25
  30
 0.0
  40
@@ -54549,9 +54549,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-645.25
+643.1180981595093
  20
-632.25
+629.75
  30
 0.0
  40
@@ -54599,9 +54599,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-645.25
+642.4701772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -54649,9 +54649,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-645.25
+642.4701772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -54699,9 +54699,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-645.25
+642.4701772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -54749,9 +54749,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-645.25
+642.4701772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -54799,9 +54799,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-645.25
+639.1245739604635
  20
-632.25
+631.25
  30
 0.0
  40
@@ -54881,9 +54881,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-787.5
+784.7852760736197
  20
-632.25
+629.75
  30
 0.0
  40
@@ -54931,9 +54931,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-787.5
+784.7201772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -54981,9 +54981,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-787.5
+784.7201772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55031,9 +55031,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-787.5
+784.7201772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55081,9 +55081,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-787.5
+784.7201772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55131,9 +55131,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-787.5
+781.3745739604635
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55213,9 +55213,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-924.75
+922.2295501022495
  20
-632.25
+629.75
  30
 0.0
  40
@@ -55263,9 +55263,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-924.75
+921.9701772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55313,9 +55313,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-924.75
+921.9701772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55363,9 +55363,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-924.75
+921.9701772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55413,9 +55413,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-924.75
+921.9701772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55463,9 +55463,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-924.75
+918.6245739604635
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55545,9 +55545,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-977.0
+975.254942058623
  20
-632.25
+629.75
  30
 0.0
  40
@@ -55595,9 +55595,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-977.0
+974.2201772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55645,9 +55645,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-977.0
+974.2201772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55695,9 +55695,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-977.0
+974.2201772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55745,9 +55745,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-977.0
+974.2201772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55795,9 +55795,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-977.0
+970.8745739604635
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55877,9 +55877,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1164.625
+1162.2971199727335
  20
-632.25
+629.75
  30
 0.0
  40
@@ -55927,9 +55927,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1164.625
+1161.8451772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -55977,9 +55977,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1164.625
+1161.8451772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -56027,9 +56027,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1164.625
+1161.8451772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -56077,9 +56077,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1164.625
+1161.8451772324472
  20
-632.25
+631.25
  30
 0.0
  40
@@ -56127,9 +56127,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1164.625
+1158.4995739604635
  20
-632.25
+631.25
  30
 0.0
  40
@@ -56209,9 +56209,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1233.0
+1231.254942058623
  20
-313.625
+311.125
  30
 0.0
  40
@@ -56259,9 +56259,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1233.0
+1230.2201772324472
  20
-313.625
+312.625
  30
 0.0
  40
@@ -56309,9 +56309,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1233.0
+1230.2201772324472
  20
-313.625
+312.625
  30
 0.0
  40
@@ -56359,9 +56359,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1233.0
+1230.2201772324472
  20
-313.625
+312.625
  30
 0.0
  40
@@ -56409,9 +56409,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1233.0
+1230.2201772324472
  20
-313.625
+312.625
  30
 0.0
  40
@@ -56459,9 +56459,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1233.0
+1226.8745739604635
  20
-313.625
+312.625
  30
 0.0
  40
@@ -56541,9 +56541,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1233.0
+1230.6721199727335
  20
-431.5
+429.0
  30
 0.0
  40
@@ -56591,9 +56591,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1233.0
+1230.2201772324472
  20
-431.5
+430.5
  30
 0.0
  40
@@ -56641,9 +56641,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1233.0
+1230.2201772324472
  20
-431.5
+430.5
  30
 0.0
  40
@@ -56691,9 +56691,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1233.0
+1230.2201772324472
  20
-431.5
+430.5
  30
 0.0
  40
@@ -56741,9 +56741,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1233.0
+1230.2201772324472
  20
-431.5
+430.5
  30
 0.0
  40
@@ -56791,9 +56791,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-1233.0
+1226.8745739604635
  20
-431.5
+430.5
  30
 0.0
  40
@@ -56873,9 +56873,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-344.0
+342.0589638718473
  20
-552.0
+549.5
  30
 0.0
  40
@@ -56923,9 +56923,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-344.0
+341.22017723244716
  20
-552.0
+551.0
  30
 0.0
  40
@@ -56973,9 +56973,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-344.0
+341.22017723244716
  20
-552.0
+551.0
  30
 0.0
  40
@@ -57023,9 +57023,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-344.0
+341.22017723244716
  20
-552.0
+551.0
  30
 0.0
  40
@@ -57073,9 +57073,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-344.0
+341.22017723244716
  20
-552.0
+551.0
  30
 0.0
  40
@@ -57123,9 +57123,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-344.0
+333.3708248125426
  20
-552.0
+551.0
  30
 0.0
  40
@@ -57205,9 +57205,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-799.5
+797.5589638718473
  20
-421.5
+419.0
  30
 0.0
  40
@@ -57255,9 +57255,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-799.5
+796.7201772324472
  20
-421.5
+420.5
  30
 0.0
  40
@@ -57305,9 +57305,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-799.5
+796.7201772324472
  20
-421.5
+420.5
  30
 0.0
  40
@@ -57355,9 +57355,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-799.5
+796.7201772324472
  20
-421.5
+420.5
  30
 0.0
  40
@@ -57405,9 +57405,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-799.5
+796.7201772324472
  20
-421.5
+420.5
  30
 0.0
  40
@@ -57455,9 +57455,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-799.5
+794.0705521472393
  20
-421.5
+420.5
  30
 0.0
  40
@@ -57537,9 +57537,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-911.75
+909.8089638718473
  20
-350.0
+347.5
  30
 0.0
  40
@@ -57587,9 +57587,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-911.75
+908.9701772324472
  20
-350.0
+349.0
  30
 0.0
  40
@@ -57637,9 +57637,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-911.75
+908.9701772324472
  20
-350.0
+349.0
  30
 0.0
  40
@@ -57687,9 +57687,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-911.75
+908.9701772324472
  20
-350.0
+349.0
  30
 0.0
  40
@@ -57737,9 +57737,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-911.75
+908.9701772324472
  20
-350.0
+349.0
  30
 0.0
  40
@@ -57787,9 +57787,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-911.75
+906.3205521472393
  20
-350.0
+349.0
  30
 0.0
  40
@@ -57869,9 +57869,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-924.5
+922.5589638718473
  20
-421.5
+419.0
  30
 0.0
  40
@@ -57919,9 +57919,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-924.5
+921.7201772324472
  20
-421.5
+420.5
  30
 0.0
  40
@@ -57969,9 +57969,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-924.5
+921.7201772324472
  20
-421.5
+420.5
  30
 0.0
  40
@@ -58019,9 +58019,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-924.5
+921.7201772324472
  20
-421.5
+420.5
  30
 0.0
  40
@@ -58069,9 +58069,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-924.5
+921.7201772324472
  20
-421.5
+420.5
  30
 0.0
  40
@@ -58119,9 +58119,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-924.5
+919.0705521472393
  20
-421.5
+420.5
  30
 0.0
  40
@@ -58201,9 +58201,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1085.0
+1083.0589638718473
  20
-393.0
+390.5
  30
 0.0
  40
@@ -58251,9 +58251,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1085.0
+1082.2201772324472
  20
-393.0
+392.0
  30
 0.0
  40
@@ -58301,9 +58301,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1085.0
+1082.2201772324472
  20
-393.0
+392.0
  30
 0.0
  40
@@ -58351,9 +58351,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1085.0
+1082.2201772324472
  20
-393.0
+392.0
  30
 0.0
  40
@@ -58401,9 +58401,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1085.0
+1082.2201772324472
  20
-393.0
+392.0
  30
 0.0
  40
@@ -58451,9 +58451,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1085.0
+1079.5705521472394
  20
-393.0
+392.0
  30
 0.0
  40
@@ -58533,9 +58533,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-710.5
+708.5589638718473
  20
-470.0
+467.5
  30
 0.0
  40
@@ -58583,9 +58583,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-710.5
+707.7201772324472
  20
-470.0
+469.0
  30
 0.0
  40
@@ -58633,9 +58633,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-710.5
+707.7201772324472
  20
-470.0
+469.0
  30
 0.0
  40
@@ -58683,9 +58683,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-710.5
+707.7201772324472
  20
-470.0
+469.0
  30
 0.0
  40
@@ -58733,9 +58733,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-710.5
+707.7201772324472
  20
-470.0
+469.0
  30
 0.0
  40
@@ -58783,9 +58783,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-710.5
+704.7597137014315
  20
-470.0
+469.0
  30
 0.0
  40
@@ -58865,9 +58865,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-778.0
+776.0589638718473
  20
-441.5
+439.0
  30
 0.0
  40
@@ -58915,9 +58915,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-778.0
+775.2201772324472
  20
-441.5
+440.5
  30
 0.0
  40
@@ -58965,9 +58965,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-778.0
+775.2201772324472
  20
-441.5
+440.5
  30
 0.0
  40
@@ -59015,9 +59015,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-778.0
+775.2201772324472
  20
-441.5
+440.5
  30
 0.0
  40
@@ -59065,9 +59065,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-778.0
+775.2201772324472
  20
-441.5
+440.5
  30
 0.0
  40
@@ -59115,9 +59115,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-778.0
+772.5705521472393
  20
-441.5
+440.5
  30
 0.0
  40
@@ -59197,9 +59197,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-845.0
+843.0589638718473
  20
-441.5
+439.0
  30
 0.0
  40
@@ -59247,9 +59247,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-845.0
+842.2201772324472
  20
-441.5
+440.5
  30
 0.0
  40
@@ -59297,9 +59297,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-845.0
+842.2201772324472
  20
-441.5
+440.5
  30
 0.0
  40
@@ -59347,9 +59347,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-845.0
+842.2201772324472
  20
-441.5
+440.5
  30
 0.0
  40
@@ -59397,9 +59397,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-845.0
+842.2201772324472
  20
-441.5
+440.5
  30
 0.0
  40
@@ -59447,9 +59447,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-845.0
+839.5705521472393
  20
-441.5
+440.5
  30
 0.0
  40
@@ -59529,9 +59529,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1124.75
+1120.8679277436945
  20
-431.5
+429.0
  30
 0.0
  40
@@ -59579,9 +59579,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1124.75
+1121.9701772324472
  20
-431.5
+430.5
  30
 0.0
  40
@@ -59629,9 +59629,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1124.75
+1121.9701772324472
  20
-431.5
+430.5
  30
 0.0
  40
@@ -59679,9 +59679,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1124.75
+1121.9701772324472
  20
-431.5
+430.5
  30
 0.0
  40
@@ -59729,9 +59729,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1124.75
+1121.9701772324472
  20
-431.5
+430.5
  30
 0.0
  40
@@ -59779,9 +59779,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1124.75
+1119.3205521472394
  20
-431.5
+430.5
  30
 0.0
  40
@@ -59861,9 +59861,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-860.25
+856.3679277436946
  20
-421.5
+419.0
  30
 0.0
  40
@@ -59911,9 +59911,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-860.25
+857.4701772324472
  20
-421.5
+420.5
  30
 0.0
  40
@@ -59961,9 +59961,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-860.25
+857.4701772324472
  20
-421.5
+420.5
  30
 0.0
  40
@@ -60011,9 +60011,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-860.25
+857.4701772324472
  20
-421.5
+420.5
  30
 0.0
  40
@@ -60061,9 +60061,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-860.25
+857.4701772324472
  20
-421.5
+420.5
  30
 0.0
  40
@@ -60111,9 +60111,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-860.25
+855.2077368779823
  20
-421.5
+420.5
  30
 0.0
  40
@@ -60193,9 +60193,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-732.75
+728.8679277436946
  20
-592.75
+590.25
  30
 0.0
  40
@@ -60243,9 +60243,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-732.75
+729.9701772324472
  20
-592.75
+591.75
  30
 0.0
  40
@@ -60293,9 +60293,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-732.75
+729.9701772324472
  20
-592.75
+591.75
  30
 0.0
  40
@@ -60343,9 +60343,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-732.75
+729.9701772324472
  20
-592.75
+591.75
  30
 0.0
  40
@@ -60393,9 +60393,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-732.75
+729.9701772324472
  20
-592.75
+591.75
  30
 0.0
  40
@@ -60443,9 +60443,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-732.75
+727.7077368779823
  20
-592.75
+591.75
  30
 0.0
  40
@@ -60525,9 +60525,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1076.25
+1072.3679277436945
  20
-479.0
+476.5
  30
 0.0
  40
@@ -60575,9 +60575,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1076.25
+1073.4701772324472
  20
-479.0
+478.0
  30
 0.0
  40
@@ -60625,9 +60625,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1076.25
+1073.4701772324472
  20
-479.0
+478.0
  30
 0.0
  40
@@ -60675,9 +60675,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1076.25
+1073.4701772324472
  20
-479.0
+478.0
  30
 0.0
  40
@@ -60725,9 +60725,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1076.25
+1073.4701772324472
  20
-479.0
+478.0
  30
 0.0
  40
@@ -60775,9 +60775,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-1076.25
+1070.8205521472394
  20
-479.0
+478.0
  30
 0.0
  40
@@ -60857,9 +60857,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-978.25
+974.3679277436946
  20
-478.0
+475.5
  30
 0.0
  40
@@ -60907,9 +60907,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-978.25
+975.4701772324472
  20
-478.0
+477.0
  30
 0.0
  40
@@ -60957,9 +60957,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-978.25
+975.4701772324472
  20
-478.0
+477.0
  30
 0.0
  40
@@ -61007,9 +61007,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-978.25
+975.4701772324472
  20
-478.0
+477.0
  30
 0.0
  40
@@ -61057,9 +61057,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-978.25
+975.4701772324472
  20
-478.0
+477.0
  30
 0.0
  40
@@ -61107,9 +61107,9 @@ A-DOOR-IDEN
 100
 AcDbText
  10
-978.25
+972.8205521472393
  20
-478.0
+477.0
  30
 0.0
  40
@@ -61729,9 +61729,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-646.875
+644.9339638718473
  20
-230.25
+227.75
  30
 0.0
  40
@@ -61779,9 +61779,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-646.875
+643.3187627811861
  20
-230.25
+229.25
  30
 0.0
  40
@@ -61829,9 +61829,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-646.875
+644.0951772324472
  20
-230.25
+229.25
  30
 0.0
  40
@@ -61879,9 +61879,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-646.875
+642.1544819359236
  20
-230.25
+229.25
  30
 0.0
  40
@@ -61929,9 +61929,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-646.875
+642.1544819359236
  20
-230.25
+229.25
  30
 0.0
  40
@@ -61979,9 +61979,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-646.875
+637.4107873210634
  20
-230.25
+229.25
  30
 0.0
  40
@@ -62039,9 +62039,9 @@ A-GLAZ-IDEN
 100
 AcDbText
  10
-492.875
+474.5467791411043
  20
-237.25
+236.0
  30
 0.0
  40
@@ -62075,9 +62075,9 @@ A-ANNO-NOTE
 100
 AcDbText
  10
-678.0
+641.6019086571234
  20
-821.25
+817.75
  30
 0.0
  40
@@ -62591,9 +62591,9 @@ L-SITE
 100
 AcDbText
  10
-1254.0
+1216.1779141104294
  20
-231.25
+229.75
  30
 0.0
  40
@@ -62627,9 +62627,9 @@ L-SITE
 100
 AcDbText
  10
-416.0
+417.5
  20
-737.25
+704.5455010224949
  30
 0.0
  40
@@ -62665,9 +62665,9 @@ L-SITE
 100
 AcDbText
  10
-678.0
+679.5
  20
-737.25
+703.8461145194274
  30
 0.0
  40
@@ -62703,9 +62703,9 @@ L-SITE
 100
 AcDbText
  10
-1342.0
+1343.5
  20
-431.25
+369.08026584867076
  30
 0.0
  40
@@ -63383,7 +63383,7 @@ AcDbText
  10
 1431.0
  20
-523.25
+521.25
  30
 0.0
  40
@@ -63417,7 +63417,7 @@ AcDbText
  10
 1453.0
  20
-523.25
+521.25
  30
 0.0
  40
@@ -63451,7 +63451,7 @@ AcDbText
  10
 1603.0
  20
-523.25
+521.25
  30
 0.0
  40
@@ -63485,7 +63485,7 @@ AcDbText
  10
 1665.0
  20
-523.25
+521.25
  30
 0.0
  40
@@ -63519,7 +63519,7 @@ AcDbText
  10
 1755.0
  20
-523.25
+521.25
  30
 0.0
  40
@@ -63553,7 +63553,7 @@ AcDbText
  10
 1431.0
  20
-513.25
+511.25
  30
 0.0
  40
@@ -63587,7 +63587,7 @@ AcDbText
  10
 1453.0
  20
-513.25
+511.25
  30
 0.0
  40
@@ -63621,7 +63621,7 @@ AcDbText
  10
 1603.0
  20
-513.25
+511.25
  30
 0.0
  40
@@ -63655,7 +63655,7 @@ AcDbText
  10
 1665.0
  20
-513.25
+511.25
  30
 0.0
  40
@@ -63689,7 +63689,7 @@ AcDbText
  10
 1755.0
  20
-513.25
+511.25
  30
 0.0
  40
@@ -63723,7 +63723,7 @@ AcDbText
  10
 1431.0
  20
-503.25
+501.25
  30
 0.0
  40
@@ -63757,7 +63757,7 @@ AcDbText
  10
 1453.0
  20
-503.25
+501.25
  30
 0.0
  40
@@ -63791,7 +63791,7 @@ AcDbText
  10
 1603.0
  20
-503.25
+501.25
  30
 0.0
  40
@@ -63825,7 +63825,7 @@ AcDbText
  10
 1665.0
  20
-503.25
+501.25
  30
 0.0
  40
@@ -63859,7 +63859,7 @@ AcDbText
  10
 1755.0
  20
-503.25
+501.25
  30
 0.0
  40
@@ -63893,7 +63893,7 @@ AcDbText
  10
 1431.0
  20
-493.25
+491.25
  30
 0.0
  40
@@ -63927,7 +63927,7 @@ AcDbText
  10
 1453.0
  20
-493.25
+491.25
  30
 0.0
  40
@@ -63961,7 +63961,7 @@ AcDbText
  10
 1603.0
  20
-493.25
+491.25
  30
 0.0
  40
@@ -63995,7 +63995,7 @@ AcDbText
  10
 1665.0
  20
-493.25
+491.25
  30
 0.0
  40
@@ -64029,7 +64029,7 @@ AcDbText
  10
 1755.0
  20
-493.25
+491.25
  30
 0.0
  40
@@ -64063,7 +64063,7 @@ AcDbText
  10
 1431.0
  20
-483.25
+481.25
  30
 0.0
  40
@@ -64097,7 +64097,7 @@ AcDbText
  10
 1453.0
  20
-483.25
+481.25
  30
 0.0
  40
@@ -64131,7 +64131,7 @@ AcDbText
  10
 1603.0
  20
-483.25
+481.25
  30
 0.0
  40
@@ -64165,7 +64165,7 @@ AcDbText
  10
 1665.0
  20
-483.25
+481.25
  30
 0.0
  40
@@ -64199,7 +64199,7 @@ AcDbText
  10
 1755.0
  20
-483.25
+481.25
  30
 0.0
  40
@@ -64233,7 +64233,7 @@ AcDbText
  10
 1431.0
  20
-473.25
+471.25
  30
 0.0
  40
@@ -64267,7 +64267,7 @@ AcDbText
  10
 1453.0
  20
-473.25
+471.25
  30
 0.0
  40
@@ -64301,7 +64301,7 @@ AcDbText
  10
 1603.0
  20
-473.25
+471.25
  30
 0.0
  40
@@ -64335,7 +64335,7 @@ AcDbText
  10
 1665.0
  20
-473.25
+471.25
  30
 0.0
  40
@@ -64369,7 +64369,7 @@ AcDbText
  10
 1755.0
  20
-473.25
+471.25
  30
 0.0
  40
@@ -64403,7 +64403,7 @@ AcDbText
  10
 1431.0
  20
-463.25
+461.25
  30
 0.0
  40
@@ -64437,7 +64437,7 @@ AcDbText
  10
 1453.0
  20
-463.25
+461.25
  30
 0.0
  40
@@ -64471,7 +64471,7 @@ AcDbText
  10
 1603.0
  20
-463.25
+461.25
  30
 0.0
  40
@@ -64505,7 +64505,7 @@ AcDbText
  10
 1665.0
  20
-463.25
+461.25
  30
 0.0
  40
@@ -64539,7 +64539,7 @@ AcDbText
  10
 1755.0
  20
-463.25
+461.25
  30
 0.0
  40
@@ -64573,7 +64573,7 @@ AcDbText
  10
 1431.0
  20
-453.25
+451.25
  30
 0.0
  40
@@ -64607,7 +64607,7 @@ AcDbText
  10
 1453.0
  20
-453.25
+451.25
  30
 0.0
  40
@@ -64641,7 +64641,7 @@ AcDbText
  10
 1603.0
  20
-453.25
+451.25
  30
 0.0
  40
@@ -64675,7 +64675,7 @@ AcDbText
  10
 1665.0
  20
-453.25
+451.25
  30
 0.0
  40
@@ -64709,7 +64709,7 @@ AcDbText
  10
 1755.0
  20
-453.25
+451.25
  30
 0.0
  40
@@ -64743,7 +64743,7 @@ AcDbText
  10
 1431.0
  20
-443.25
+441.25
  30
 0.0
  40
@@ -64777,7 +64777,7 @@ AcDbText
  10
 1453.0
  20
-443.25
+441.25
  30
 0.0
  40
@@ -64811,7 +64811,7 @@ AcDbText
  10
 1603.0
  20
-443.25
+441.25
  30
 0.0
  40
@@ -64845,7 +64845,7 @@ AcDbText
  10
 1665.0
  20
-443.25
+441.25
  30
 0.0
  40
@@ -64879,7 +64879,7 @@ AcDbText
  10
 1755.0
  20
-443.25
+441.25
  30
 0.0
  40
@@ -64913,7 +64913,7 @@ AcDbText
  10
 1431.0
  20
-433.25
+431.25
  30
 0.0
  40
@@ -64947,7 +64947,7 @@ AcDbText
  10
 1453.0
  20
-433.25
+431.25
  30
 0.0
  40
@@ -64981,7 +64981,7 @@ AcDbText
  10
 1603.0
  20
-433.25
+431.25
  30
 0.0
  40
@@ -65015,7 +65015,7 @@ AcDbText
  10
 1665.0
  20
-433.25
+431.25
  30
 0.0
  40
@@ -65049,7 +65049,7 @@ AcDbText
  10
 1755.0
  20
-433.25
+431.25
  30
 0.0
  40
@@ -65083,7 +65083,7 @@ AcDbText
  10
 1431.0
  20
-423.25
+421.25
  30
 0.0
  40
@@ -65117,7 +65117,7 @@ AcDbText
  10
 1453.0
  20
-423.25
+421.25
  30
 0.0
  40
@@ -65151,7 +65151,7 @@ AcDbText
  10
 1603.0
  20
-423.25
+421.25
  30
 0.0
  40
@@ -65185,7 +65185,7 @@ AcDbText
  10
 1665.0
  20
-423.25
+421.25
  30
 0.0
  40
@@ -65219,7 +65219,7 @@ AcDbText
  10
 1755.0
  20
-423.25
+421.25
  30
 0.0
  40
@@ -65253,7 +65253,7 @@ AcDbText
  10
 1431.0
  20
-413.25
+411.25
  30
 0.0
  40
@@ -65287,7 +65287,7 @@ AcDbText
  10
 1453.0
  20
-413.25
+411.25
  30
 0.0
  40
@@ -65321,7 +65321,7 @@ AcDbText
  10
 1603.0
  20
-413.25
+411.25
  30
 0.0
  40
@@ -65355,7 +65355,7 @@ AcDbText
  10
 1665.0
  20
-413.25
+411.25
  30
 0.0
  40
@@ -65389,7 +65389,7 @@ AcDbText
  10
 1755.0
  20
-413.25
+411.25
  30
 0.0
  40
@@ -65423,7 +65423,7 @@ AcDbText
  10
 1431.0
  20
-403.25
+401.25
  30
 0.0
  40
@@ -65457,7 +65457,7 @@ AcDbText
  10
 1453.0
  20
-403.25
+401.25
  30
 0.0
  40
@@ -65491,7 +65491,7 @@ AcDbText
  10
 1603.0
  20
-403.25
+401.25
  30
 0.0
  40
@@ -65525,7 +65525,7 @@ AcDbText
  10
 1665.0
  20
-403.25
+401.25
  30
 0.0
  40
@@ -65559,7 +65559,7 @@ AcDbText
  10
 1755.0
  20
-403.25
+401.25
  30
 0.0
  40
@@ -65593,7 +65593,7 @@ AcDbText
  10
 1431.0
  20
-393.25
+391.25
  30
 0.0
  40
@@ -65627,7 +65627,7 @@ AcDbText
  10
 1453.0
  20
-393.25
+391.25
  30
 0.0
  40
@@ -65661,7 +65661,7 @@ AcDbText
  10
 1603.0
  20
-393.25
+391.25
  30
 0.0
  40
@@ -65695,7 +65695,7 @@ AcDbText
  10
 1665.0
  20
-393.25
+391.25
  30
 0.0
  40
@@ -65729,7 +65729,7 @@ AcDbText
  10
 1755.0
  20
-393.25
+391.25
  30
 0.0
  40
@@ -65763,7 +65763,7 @@ AcDbText
  10
 1431.0
  20
-383.25
+381.25
  30
 0.0
  40
@@ -65797,7 +65797,7 @@ AcDbText
  10
 1453.0
  20
-383.25
+381.25
  30
 0.0
  40
@@ -65831,7 +65831,7 @@ AcDbText
  10
 1603.0
  20
-383.25
+381.25
  30
 0.0
  40
@@ -65865,7 +65865,7 @@ AcDbText
  10
 1665.0
  20
-383.25
+381.25
  30
 0.0
  40
@@ -65899,7 +65899,7 @@ AcDbText
  10
 1755.0
  20
-383.25
+381.25
  30
 0.0
  40
@@ -66493,7 +66493,7 @@ AcDbText
  10
 1431.0
  20
-343.25
+341.25
  30
 0.0
  40
@@ -66527,7 +66527,7 @@ AcDbText
  10
 1453.0
  20
-343.25
+341.25
  30
 0.0
  40
@@ -66561,7 +66561,7 @@ AcDbText
  10
 1475.0
  20
-343.25
+341.25
  30
 0.0
  40
@@ -66595,7 +66595,7 @@ AcDbText
  10
 1625.0
  20
-343.25
+341.25
  30
 0.0
  40
@@ -66629,7 +66629,7 @@ AcDbText
  10
 1687.0
  20
-343.25
+341.25
  30
 0.0
  40
@@ -66663,7 +66663,7 @@ AcDbText
  10
 1727.0
  20
-343.25
+341.25
  30
 0.0
  40
@@ -66697,7 +66697,7 @@ AcDbText
  10
 1857.0
  20
-343.25
+341.25
  30
 0.0
  40
@@ -66731,7 +66731,7 @@ AcDbText
  10
 1431.0
  20
-333.25
+331.25
  30
 0.0
  40
@@ -66765,7 +66765,7 @@ AcDbText
  10
 1453.0
  20
-333.25
+331.25
  30
 0.0
  40
@@ -66799,7 +66799,7 @@ AcDbText
  10
 1475.0
  20
-333.25
+331.25
  30
 0.0
  40
@@ -66833,7 +66833,7 @@ AcDbText
  10
 1625.0
  20
-333.25
+331.25
  30
 0.0
  40
@@ -66867,7 +66867,7 @@ AcDbText
  10
 1687.0
  20
-333.25
+331.25
  30
 0.0
  40
@@ -66901,7 +66901,7 @@ AcDbText
  10
 1727.0
  20
-333.25
+331.25
  30
 0.0
  40
@@ -66935,7 +66935,7 @@ AcDbText
  10
 1857.0
  20
-333.25
+331.25
  30
 0.0
  40
@@ -66969,7 +66969,7 @@ AcDbText
  10
 1431.0
  20
-323.25
+321.25
  30
 0.0
  40
@@ -67003,7 +67003,7 @@ AcDbText
  10
 1453.0
  20
-323.25
+321.25
  30
 0.0
  40
@@ -67037,7 +67037,7 @@ AcDbText
  10
 1475.0
  20
-323.25
+321.25
  30
 0.0
  40
@@ -67071,7 +67071,7 @@ AcDbText
  10
 1625.0
  20
-323.25
+321.25
  30
 0.0
  40
@@ -67105,7 +67105,7 @@ AcDbText
  10
 1687.0
  20
-323.25
+321.25
  30
 0.0
  40
@@ -67139,7 +67139,7 @@ AcDbText
  10
 1727.0
  20
-323.25
+321.25
  30
 0.0
  40
@@ -67173,7 +67173,7 @@ AcDbText
  10
 1857.0
  20
-323.25
+321.25
  30
 0.0
  40
@@ -67207,7 +67207,7 @@ AcDbText
  10
 1431.0
  20
-313.25
+311.25
  30
 0.0
  40
@@ -67241,7 +67241,7 @@ AcDbText
  10
 1453.0
  20
-313.25
+311.25
  30
 0.0
  40
@@ -67275,7 +67275,7 @@ AcDbText
  10
 1475.0
  20
-313.25
+311.25
  30
 0.0
  40
@@ -67309,7 +67309,7 @@ AcDbText
  10
 1625.0
  20
-313.25
+311.25
  30
 0.0
  40
@@ -67343,7 +67343,7 @@ AcDbText
  10
 1687.0
  20
-313.25
+311.25
  30
 0.0
  40
@@ -67377,7 +67377,7 @@ AcDbText
  10
 1727.0
  20
-313.25
+311.25
  30
 0.0
  40
@@ -67411,7 +67411,7 @@ AcDbText
  10
 1857.0
  20
-313.25
+311.25
  30
 0.0
  40
@@ -67445,7 +67445,7 @@ AcDbText
  10
 1431.0
  20
-303.25
+301.25
  30
 0.0
  40
@@ -67479,7 +67479,7 @@ AcDbText
  10
 1453.0
  20
-303.25
+301.25
  30
 0.0
  40
@@ -67513,7 +67513,7 @@ AcDbText
  10
 1475.0
  20
-303.25
+301.25
  30
 0.0
  40
@@ -67547,7 +67547,7 @@ AcDbText
  10
 1625.0
  20
-303.25
+301.25
  30
 0.0
  40
@@ -67581,7 +67581,7 @@ AcDbText
  10
 1687.0
  20
-303.25
+301.25
  30
 0.0
  40
@@ -67615,7 +67615,7 @@ AcDbText
  10
 1727.0
  20
-303.25
+301.25
  30
 0.0
  40
@@ -67649,7 +67649,7 @@ AcDbText
  10
 1857.0
  20
-303.25
+301.25
  30
 0.0
  40
@@ -67683,7 +67683,7 @@ AcDbText
  10
 1431.0
  20
-293.25
+291.25
  30
 0.0
  40
@@ -67717,7 +67717,7 @@ AcDbText
  10
 1453.0
  20
-293.25
+291.25
  30
 0.0
  40
@@ -67751,7 +67751,7 @@ AcDbText
  10
 1475.0
  20
-293.25
+291.25
  30
 0.0
  40
@@ -67785,7 +67785,7 @@ AcDbText
  10
 1625.0
  20
-293.25
+291.25
  30
 0.0
  40
@@ -67819,7 +67819,7 @@ AcDbText
  10
 1687.0
  20
-293.25
+291.25
  30
 0.0
  40
@@ -67853,7 +67853,7 @@ AcDbText
  10
 1727.0
  20
-293.25
+291.25
  30
 0.0
  40
@@ -67887,7 +67887,7 @@ AcDbText
  10
 1857.0
  20
-293.25
+291.25
  30
 0.0
  40
@@ -67921,7 +67921,7 @@ AcDbText
  10
 1431.0
  20
-283.25
+281.25
  30
 0.0
  40
@@ -67955,7 +67955,7 @@ AcDbText
  10
 1453.0
  20
-283.25
+281.25
  30
 0.0
  40
@@ -67989,7 +67989,7 @@ AcDbText
  10
 1475.0
  20
-283.25
+281.25
  30
 0.0
  40
@@ -68023,7 +68023,7 @@ AcDbText
  10
 1625.0
  20
-283.25
+281.25
  30
 0.0
  40
@@ -68057,7 +68057,7 @@ AcDbText
  10
 1687.0
  20
-283.25
+281.25
  30
 0.0
  40
@@ -68091,7 +68091,7 @@ AcDbText
  10
 1727.0
  20
-283.25
+281.25
  30
 0.0
  40
@@ -68125,7 +68125,7 @@ AcDbText
  10
 1857.0
  20
-283.25
+281.25
  30
 0.0
  40
@@ -68159,7 +68159,7 @@ AcDbText
  10
 1431.0
  20
-273.25
+271.25
  30
 0.0
  40
@@ -68193,7 +68193,7 @@ AcDbText
  10
 1453.0
  20
-273.25
+271.25
  30
 0.0
  40
@@ -68227,7 +68227,7 @@ AcDbText
  10
 1475.0
  20
-273.25
+271.25
  30
 0.0
  40
@@ -68261,7 +68261,7 @@ AcDbText
  10
 1625.0
  20
-273.25
+271.25
  30
 0.0
  40
@@ -68295,7 +68295,7 @@ AcDbText
  10
 1687.0
  20
-273.25
+271.25
  30
 0.0
  40
@@ -68329,7 +68329,7 @@ AcDbText
  10
 1727.0
  20
-273.25
+271.25
  30
 0.0
  40
@@ -68363,7 +68363,7 @@ AcDbText
  10
 1857.0
  20
-273.25
+271.25
  30
 0.0
  40
@@ -68397,7 +68397,7 @@ AcDbText
  10
 1431.0
  20
-263.25
+261.25
  30
 0.0
  40
@@ -68431,7 +68431,7 @@ AcDbText
  10
 1453.0
  20
-263.25
+261.25
  30
 0.0
  40
@@ -68465,7 +68465,7 @@ AcDbText
  10
 1475.0
  20
-263.25
+261.25
  30
 0.0
  40
@@ -68499,7 +68499,7 @@ AcDbText
  10
 1625.0
  20
-263.25
+261.25
  30
 0.0
  40
@@ -68533,7 +68533,7 @@ AcDbText
  10
 1687.0
  20
-263.25
+261.25
  30
 0.0
  40
@@ -68567,7 +68567,7 @@ AcDbText
  10
 1727.0
  20
-263.25
+261.25
  30
 0.0
  40
@@ -68601,7 +68601,7 @@ AcDbText
  10
 1857.0
  20
-263.25
+261.25
  30
 0.0
  40
@@ -68635,7 +68635,7 @@ AcDbText
  10
 1431.0
  20
-253.25
+251.25
  30
 0.0
  40
@@ -68669,7 +68669,7 @@ AcDbText
  10
 1453.0
  20
-253.25
+251.25
  30
 0.0
  40
@@ -68703,7 +68703,7 @@ AcDbText
  10
 1475.0
  20
-253.25
+251.25
  30
 0.0
  40
@@ -68737,7 +68737,7 @@ AcDbText
  10
 1625.0
  20
-253.25
+251.25
  30
 0.0
  40
@@ -68771,7 +68771,7 @@ AcDbText
  10
 1687.0
  20
-253.25
+251.25
  30
 0.0
  40
@@ -68805,7 +68805,7 @@ AcDbText
  10
 1727.0
  20
-253.25
+251.25
  30
 0.0
  40
@@ -68839,7 +68839,7 @@ AcDbText
  10
 1857.0
  20
-253.25
+251.25
  30
 0.0
  40
@@ -68873,7 +68873,7 @@ AcDbText
  10
 1431.0
  20
-243.25
+241.25
  30
 0.0
  40
@@ -68907,7 +68907,7 @@ AcDbText
  10
 1453.0
  20
-243.25
+241.25
  30
 0.0
  40
@@ -68941,7 +68941,7 @@ AcDbText
  10
 1475.0
  20
-243.25
+241.25
  30
 0.0
  40
@@ -68975,7 +68975,7 @@ AcDbText
  10
 1625.0
  20
-243.25
+241.25
  30
 0.0
  40
@@ -69009,7 +69009,7 @@ AcDbText
  10
 1687.0
  20
-243.25
+241.25
  30
 0.0
  40
@@ -69043,7 +69043,7 @@ AcDbText
  10
 1727.0
  20
-243.25
+241.25
  30
 0.0
  40
@@ -69077,7 +69077,7 @@ AcDbText
  10
 1857.0
  20
-243.25
+241.25
  30
 0.0
  40
@@ -69111,7 +69111,7 @@ AcDbText
  10
 1431.0
  20
-233.25
+231.25
  30
 0.0
  40
@@ -69145,7 +69145,7 @@ AcDbText
  10
 1453.0
  20
-233.25
+231.25
  30
 0.0
  40
@@ -69179,7 +69179,7 @@ AcDbText
  10
 1475.0
  20
-233.25
+231.25
  30
 0.0
  40
@@ -69213,7 +69213,7 @@ AcDbText
  10
 1625.0
  20
-233.25
+231.25
  30
 0.0
  40
@@ -69247,7 +69247,7 @@ AcDbText
  10
 1687.0
  20
-233.25
+231.25
  30
 0.0
  40
@@ -69281,7 +69281,7 @@ AcDbText
  10
 1727.0
  20
-233.25
+231.25
  30
 0.0
  40
@@ -69315,7 +69315,7 @@ AcDbText
  10
 1857.0
  20
-233.25
+231.25
  30
 0.0
  40
@@ -70941,7 +70941,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-11T01:39:18.203241+00:00
+1.4.4 @ 2026-12-11T01:43:11.481660+00:00
   0
 VISUALSTYLE
   5
@@ -77503,7 +77503,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-11T01:39:20.629567+00:00
+1.4.4 @ 2026-12-11T01:43:13.846280+00:00
   0
 ENDSEC
   0
