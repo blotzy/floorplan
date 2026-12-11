@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 10, 2026
+
+- **4:20 PM**: Permit set A-0 to A-7: title block and cover name the owner as the plan preparer and drop the "draft / not for construction" stamp; A-4 grading notes match the civil set (engineered-fill pad, about 215 cu yd; site retaining walls W1 and W2 per A-1); the mechanical closet door note tightened; revision date Dec 10, 2026. Grading and survey-overlay DXFs rebuilt against the current plan.
+
 ## Dec 9, 2026
 
 - **7:55 PM**: Kitchen: a 24" microwave drawer under the counter at the peninsula's north end on the kitchen side, across the aisle from the fridge, on its own 20A circuit up through the slab (docs 02, 06, 08, 09).

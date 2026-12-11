@@ -35,7 +35,7 @@ from shapely.ops import unary_union  # noqa: E402
 OUT = S.RENDERS / "permit"
 W_IN, H_IN = 36.0, 24.0                         # ARCH D sheet, landscape
 INK, RED = "#111", "#b03a2e"
-REV_DATE = "December 7, 2026"                         # the set's revision date (title block); bump with each issue
+REV_DATE = "December 10, 2026"                         # the set's revision date (title block); bump with each issue
 SETBACK = "#7b2fbe"                                    # A-1 setback lines and required yards (purple)
 ftin = Z.ftin
 DOOR_H = 96.0                                   # interior and front doors: 8' (headers at 8')
@@ -54,9 +54,8 @@ def sheet(num, title):
     t(22.0, "220 Laurel Dr\nAltadena, CA 91001\nAPN 5832-003-027", fontsize=10)
     t(20.9, "Zone R-1 · Altadena CSD\nVery High Fire Hazard\nSeverity Zone", fontsize=9)
     t(19.6, "Owner: Richard Acosta", fontsize=9)
-    t(19.15, "Prepared by: ______________", fontsize=9)
+    t(19.15, "Prepared by: Richard Acosta, owner", fontsize=9)
     t(18.7, "Structural: by engineer\n(separate sheets)", fontsize=9)
-    t(17.6, "DRAFT FOR REVIEW\nnot for construction", fontsize=10, color=RED, weight="bold")
     t(16.6, f"Date: {Z.DATE}\nRevision date: {REV_DATE}", fontsize=9)
     t(6.2, "\u00a9 2026 Richard Acosta.\nAll rights reserved.\nThese drawings are for\n220 Laurel Dr only. Not to\nbe copied, adapted, sold\nor built from on any\nother site.", fontsize=8.5)
     t(3.4, title, fontsize=13, weight="bold", wrap=True)
@@ -871,13 +870,12 @@ def elevations(pdf):
              "Flat ceilings 9'-0\" (bedroom wing, baths, hall,\nlaundry, pantry, reading nook, foyer); porch 9'-0\".\n"
              f"Great room (lounge, dining, kitchen) vaulted\nunder the roof, from about {ftin(under(S.S_IN))} at the rear\n"
              f"wall to about {ftin(under(S.N_IN))} at the street wall (A-5).\n\n"
-             "GRADING (preliminary; per civil)\n"
-             "Finished floor set just above the high (street /\ncarport) side; finished grade about 6\" below the floor\n"
-             "at the walls all around, sloping away (CRC R401.3).\n"
-             "The lot falls about 5' from there to the rear west\ncorner (existing grade about 6' below the floor), so\n"
-             "the pad is mostly fill: roughly 120 cu yd, little cut,\nat the assumed floor level; the low corner may need\n"
-             "a stepped foundation or a low wall (per civil). No new retaining walls;\nthe burned house's retaining wall and chimney are\n"
-             "removed; the east-line retaining wall remains.", fontsize=8.5, va="top")
+             "GRADING (PER CIVIL)\n"
+             "1. Finished floor, pad and site grading per the civil\n   sheets (C-3) and the soils report.\n"
+             "2. Finished grade 6\" min. below the floor at the walls,\n   sloping away 6\" in 10' (CRC R401.3).\n"
+             "3. Pad: engineered fill (approx. 215 cu yd per civil);\n   compaction observed by the soils engineer.\n"
+             "4. Site retaining walls W1 and W2 per A-1 and civil.\n"
+             "5. Burned house's retaining wall and chimney removed;\n   east-line retaining wall to remain.", fontsize=8.5, va="top")
     pdf.savefig(fig); Z.save_png(fig, OUT / "A-4-elevations.png", dpi=80); plt.close(fig)
 
 
@@ -1286,7 +1284,7 @@ def cover(pdf):
     fig.text(8.1 / W_IN, 8.3 / H_IN, scope, fontsize=9, va="top", linespacing=1.4)
     team = ("PROJECT TEAM\n"
             "Owner: Richard Acosta\n"
-            "Plans prepared by: ____________________\n"
+            "Plans prepared by: Richard Acosta, owner\n"
             "Structural engineer: ____________________\n"
             "Civil engineer: ____________________\n"
             "Energy consultant: ____________________\n"
@@ -1467,8 +1465,7 @@ def floor_plan(pdf):
             notes.append("Pocket frame; its pocket runs past the pantry | laundry wall, which stops at the frame (no tee)")
         if "MECH" in names:
             typ += ", louvered"
-            notes.append("louvered (water heater air: check the model's free-area requirement); stock 6'-8\" height, "
-                         "drywall above")
+            notes.append("Free area per the water heater maker; 6'-8\" leaf, drywall above")
         dsched.append((str(i), names, f"{ftin(w)} x {ftin(h)}", typ, textwrap.fill("; ".join(notes), 95)))
 
     groups = {}
