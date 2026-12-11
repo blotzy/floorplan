@@ -7,7 +7,7 @@
 Reproduces the current owner-edits layout (through step 21) with real wall
 thicknesses and writes a clean DXF + PNG:
 
-    accosting-owner-schematic.dxf
+    220-laurel-plan.dxf
     renders/schematic.png, renders/schematic-zoom.png
 
     uv run scripts/schematic.py
@@ -31,7 +31,7 @@ from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "accosting-owner-schematic.dxf"
+OUT = ROOT / "220-laurel-plan.dxf"
 RENDERS = ROOT / "renders"
 
 # =============================================================================
@@ -43,11 +43,11 @@ WET = 6.5      # plumbing walls: 2x6 + 1/2" gyp each side
 
 LOT_W, LOT_D = 1356.0, 777.25        # 113.00' x 64.77' per the topographic survey (private/survey)
 LOT_X0 = 2.0                         # x of the east property line (side setbacks: 10% of LOT_W each)
-E, W, N, S = 356.1, 1220.0, 243.2, 619.2   # house outer faces (72' x 31'-4")
+E, W, N, S = 356.0, 1220.0, 243.25, 619.25   # house outer faces (72'-0" x 31'-4"), on the 1/8" grid
 E_IN, W_IN, N_IN, S_IN = E + EXT, W - EXT, N + EXT, S - EXT
 
 # Corner porch notch (outer faces) at the north-east corner.
-PORCH_X, PORCH_Y = 444.1, 291.2      # notch is E..PORCH_X by N..PORCH_Y
+PORCH_X, PORCH_Y = 444.0, 291.25     # notch is E..PORCH_X by N..PORCH_Y
 FOYER_WALL_END = PORCH_Y + EXT + 108.0   # foyer/TV wall: 9' of foyer inside the front wall
 # Hearth bench: a built-in bench on the lounge's TV wall, centred on the TV: from just past the reeded porch-side
 # window to just short of the foyer-to-hall walkway. Framed and drywalled on a recessed base (it reads as
@@ -70,7 +70,7 @@ PORCH_OUT = (E - PORCH_EAST, N - PORCH_FWD)    # the porch's outer corner (x, y)
 # 4' (to the front door's line) is a covered walkway, not parking: with the qualifying porch, the parking
 # needs only to sit no closer to the street than the front door (§22.140.520 b.i).
 CARPORT_WALK, STALL_W, STALL_D = PORCH_Y - N, 102.0, 216.0
-CARPORT = (140.1, N, E, N + CARPORT_WALK + STALL_D)   # x0, y0, x1, y1: 18' x 22'
+CARPORT = (140.0, N, E, N + CARPORT_WALK + STALL_D)   # x0, y0, x1, y1: 18' x 22'
 CARPORT_ROOF = (CARPORT[0] - 6, PORCH_OUT[1], E, CARPORT[3] + 6)   # 6" past the posts; its front edge in line
                                                                    # with the porch canopy's
 # Driveway: straight and the carport's full 18' width from the edge of pavement (no curb on Laurel
@@ -96,9 +96,9 @@ LAWN = (LOT_X0 + 18.0, CARPORT[3] + 64.0, E - 156.0, LOT_D - 6.0)   # courtyard 
 STEPS_Y = (680.0, 716.0)             # courtyard -> rear yard steps (y0, y1): 3' wide, past the rear eave
 EDGE_OF_PAVEMENT = -160.0           # y of the street's edge of pavement (survey)
 # Entry court in front of the porch, edged on the street side by a 24" seat wall (8" block) that
-# returns to the house centred on the wall between the porch notch and the lounge window (502.4);
+# returns to the house centred on the wall between the porch notch and the lounge window (502.375);
 # you walk in from the driveway side.
-ENTRY_X1 = (PORCH_X + 502.4) / 2 + 4.0                  # the return's west face
+ENTRY_X1 = (PORCH_X + 502.375) / 2 + 4.0                  # the return's west face
 ENTRY_COURT = (E, 156.0, ENTRY_X1, N)   # x0, y0, x1, y1
 ENTRY_WALLS = [(E + 36.0, 156.0, ENTRY_X1, 164.0), (ENTRY_X1 - 8.0, 164.0, ENTRY_X1, N)]
 ENTRY_WALL_H = 24.0
@@ -111,9 +111,9 @@ NOTICE = ("\u00a9 2026 Richard Acosta. All rights reserved. For 220 Laurel Dr on
 # stretch is the primary bedroom's reading nook. Halfway down, just past the common bath, a cased opening
 # with a dropped header marks the bedroom end (no door).
 HALL_END = 1110.5                    # centreline of the hall's end wall: the primary suite's door is in it
-HALL_N = 407.2                       # centreline of the hall's north (bedroom) wall
+HALL_N = 407.25                      # centreline of the hall's north (bedroom) wall
 HALL_S = HALL_N + INT + 44.0         # centreline of the hall's south wall: a 3'-8" clear hall
-KITCHEN_ROW = 461.45                 # front line of the kitchen peninsula and fridge (the lounge's south edge)
+KITCHEN_ROW = 461.5                  # front line of the kitchen peninsula and fridge (the lounge's south edge)
 SUITE_SPLIT = 964.0                  # primary suite: bath | dressing room wall (centreline), side by side from the
                                      # hall to the rear wall: a 6'-2" bath on the plumbing wall, an 8' dressing room
 SHOWER_D = 60.0                      # primary shower: across the rear wall, 5'-0" deep
@@ -148,7 +148,7 @@ WALLS = [
     ("hall mouth",        "y", 674.0, HALL_N, HALL_S, INT),         # the same where the hall meets the great room
     ("kitchen|pantry",    "y", 674.0,  HALL_S - INT / 2, S_IN, INT),
     ("pantry|laundry",    "y", 747.0,  HALL_S - INT / 2, S_IN, INT),   # 3" east of the old line: the pantry and mech
-    ("pantry|mech",       "x", 555.2,  674.0, 747.0, INT),              # closet give 3" so the common bath gains 3"
+    ("pantry|mech",       "x", 555.25, 674.0, 747.0, INT),              # closet give 3" so the common bath gains 3"
     ("laundry|bath",      "y", 823.0,  HALL_S - INT / 2, S_IN, INT),   # 2x4: the laundry's washer box and sink
                                                                        # only (vertical runs to the slab and attic)
     ("bath|storage",      "x", 566.0 + INT / 2, 823.0, 883.5, INT),  # storage behind the bath
@@ -169,17 +169,17 @@ WALLS = [
 #   (normal = +y for "x" walls, +x for "y" walls).
 OPENINGS = [
     # exterior
-    ("north",       502.4, 622.4, "window"),             # lounge 10' (centred)
+    ("north",       502.375, 622.375, "window"),             # lounge 10' (centred)
     ("north",       714.0, 786.0, "window"),             # gym 6' (centred)
     ("north",       847.25, 877.25, "window", 78.0, 96.0),  # guest ensuite: high window above the shower spray
     ("north",       943.75, 1015.75, "window"),          # guest 6'
-    ("north",       1101.6, 1173.6, "window"),           # office 6'
+    ("north",       1101.625, 1173.625, "window"),           # office 6'
     ("porch front", 381.0, 419.0, "door", "a", +1),      # front door 36", centred in the notch, opens flat against
                                                           # the east wall; the latch side takes a 3-gang switch box
     ("porch side",  255.0, 279.0, "window"),             # reeded glass
     ("south",       384.0, 528.0, "window", 24.0, 96.0),  # dining: one 12' window (two 6' x 6' units, a common
                                                           # size), sill below the table top; centred on the wall and table
-    ("south",       573.3, 633.3, "window", 48.0, 96.0),  # kitchen: 5'-0" x 4'-0", over the inside corner and the
+    ("south",       573.25, 633.25, "window", 48.0, 96.0),  # kitchen: 5'-0" x 4'-0", over the inside corner and the
                                                           # peninsula's corner counter, about 15" from the tall corner unit;
                                                           # 4' sill: a 12" backsplash below it for outlets and appliances
     ("south",       766.5, 808.5, "window", 72.0, 96.0),  # laundry: 3'-6" x 2'-0" high window, matching the tub's
@@ -188,10 +188,10 @@ OPENINGS = [
                                                           # (the bath's only window; clear of the door opened flat)
     ("south",       989.0, 1037.0, "window", 72.0, 96.0),   # dressing room: 4'-0" x 2'-0" high awning window over the
                                                           # drawers, centred (daylight and air; 6' sill: privacy, no sun on the rods)
-    ("south",       1101.6, 1173.6, "window"),           # primary bedroom 6' (centred; faces SSW, so kept modest)
-    ("west",        289.6, 337.6, "window", 72.0, 96.0),    # office: 4'-0" x 2'-0" high window over the bed head
+    ("south",       1101.625, 1173.625, "window"),           # primary bedroom 6' (centred; faces SSW, so kept modest)
+    ("west",        289.625, 337.625, "window", 72.0, 96.0),    # office: 4'-0" x 2'-0" high window over the bed head
                                                           # (cross-breeze, privacy from the neighbour's 2nd floor)
-    ("west",        413.45, 449.45, "window", 42.0, 96.0),  # reading nook: 3'-0" x 4'-6", centred on the hall and its
+    ("west",        413.5, 449.5, "window", 42.0, 96.0),  # reading nook: 3'-0" x 4'-6", centred on the hall and its
                                                           # door (the view down the hall), head in line with the others
     ("east",        516.0, 588.0, "slider"),             # dining 6' slider: ~4" past the courtyard fence's post,
                                                           # leaving ~2'-7" of solid wall at the dining corner
@@ -209,14 +209,14 @@ OPENINGS = [
                                                             # frame; its latch side about 2 1/2" from the freezer
     ("south hall wall", 829.0, 861.0, "door", "a", +1),     # common bath, 32", at its east end (the WC out of view
                                                             # from the lounge), resting flat on the east wall
-    ("hall end", 413.45, 449.45, "door", "a", +1),          # the primary suite's door, 36", centred in the hall's end
+    ("hall end", 413.5, 449.5, "door", "a", +1),          # the primary suite's door, 36", centred in the hall's end
                                                             # wall: swings into the reading nook, hinged on the office
                                                             # side, folding back against the nook's north wall
     ("bedroom hall wall", 830.25, 890.25, "bifold", "a", +1),  # hall linen closet: 5' bifold, nearly its full width;
                                                             # 2" east of centre so its casing clears the header's stub
-    ("hall threshold", 413.2, 449.2, "cased", 0.0, ARCH_HEAD),
-    ("hall mouth", 413.2, 449.2, "cased", 0.0, 96.0),       # 3'-0" opening, its header at 8'-0", in line with the door heads
-    ("pantry|laundry", 565.8, 601.8, "bifold", "a", +1, 80.0),  # mech closet: a 36" louvered bifold, centred, 6'-8"
+    ("hall threshold", 413.25, 449.25, "cased", 0.0, ARCH_HEAD),
+    ("hall mouth", 413.25, 449.25, "cased", 0.0, 96.0),       # 3'-0" opening, its header at 8'-0", in line with the door heads
+    ("pantry|laundry", 565.75, 601.75, "bifold", "a", +1, 80.0),  # mech closet: a 36" louvered bifold, centred, 6'-8"
                                                             # (stock), drywall above; ~30" clear passes the HPWH
     ("laundry|bath", 574.0, 606.0, "cased"),                # storage room, open to the laundry
     ("suite|primary", *SUITE_ENTRY, "door", "a", -1),       # bedroom -> dressing room: 2'-8", swinging into the
@@ -224,6 +224,18 @@ OPENINGS = [
     ("bath|wic", 463.0, 493.0, "door", "a", -1),            # dressing room -> primary bath, 30", in line with the
                                                             # opening along the hall wall; swings in, flat on the hall wall
 ]
+
+def _on_grid(v, g=0.125):
+    return abs(v / g - round(v / g)) < 1e-9
+
+
+# Layout rule: every wall centreline, wall end and opening edge sits on a 1/8" grid, so the dimensions on the
+# drawings are exact and their chains close (no rounding).
+for _w in WALLS:
+    assert all(_on_grid(v) for v in _w[2:5]), f"wall off the 1/8\" grid: {_w}"
+for _o in OPENINGS:
+    assert _on_grid(_o[1]) and _on_grid(_o[2]), f"opening off the 1/8\" grid: {_o}"
+assert all(_on_grid(v) for v in (E, W, N, S, PORCH_X, PORCH_Y, LOT_X0, LOT_W, LOT_D, *CARPORT)), "house / lot off the grid"
 
 # Street-facade articulation (County building articulation, Table 22.140.520-C): the punched street windows
 # (lounge, gym, guest, office, guest ensuite) are recessed into the wall, over 50% of the facade's window area;
@@ -309,7 +321,7 @@ class Sheet:
         self.msp = self.doc.modelspace()
         self.heads = []                     # shower heads for the 3D model: (wall x, wall y, dir x, dir y)
         self.movable = []                   # loose furniture (beds, sofa, table...): left off permit drawings
-        self.groups = []                    # (block name stem, insert layer, base point, entities): made into
+        self.groups = []                    # (block name stem, insert layer, base point, entities, opening): made into
                                             # blocks by cad_export for the delivered DXF only
         for name, color in [("A-WALL", 7), ("A-WALL-PATT", 8), ("A-DOOR", 3), ("A-GLAZ", 4),
                             ("A-FURN", 9), ("A-EQPM", 6), ("A-AREA-IDEN", 7), ("A-ANNO-DIMS", 1),
@@ -371,7 +383,7 @@ def tub(sh, x0, y0, x1, y1, label="72x48 JET TUB"):
     sh.rect(x0 + 4, y0 + 4, x1 - 4, y1 - 4, "A-EQPM")
     rot = 90 if (y1 - y0) > (x1 - x0) else 0
     sh.text(label, (x0 + x1) / 2, (y0 + y1) / 2, 4.0, rot=rot)
-    sh.groups.append(("A-EQPM-TUB", "A-EQPM", ((x0 + x1) / 2, (y0 + y1) / 2), list(sh.msp)[n0:]))
+    sh.groups.append(("A-EQPM-TUB", "A-EQPM", ((x0 + x1) / 2, (y0 + y1) / 2), list(sh.msp)[n0:], None))
 
 
 def glass(sh, a, b):
@@ -400,13 +412,13 @@ def shower_head(sh, x, y, d):
 def wc(sh, x0, y0, x1, y1):
     n0 = sh.mark()
     sh.rect(x0, y0, x1, y1, "A-EQPM"); sh.text("WC", (x0 + x1) / 2, (y0 + y1) / 2, 3.0)
-    sh.groups.append(("A-EQPM-WC", "A-EQPM", ((x0 + x1) / 2, (y0 + y1) / 2), list(sh.msp)[n0:]))
+    sh.groups.append(("A-EQPM-WC", "A-EQPM", ((x0 + x1) / 2, (y0 + y1) / 2), list(sh.msp)[n0:], None))
 
 
 def vanity(sh, x0, y0, x1, y1, label, rot=0):
     n0 = sh.mark()
     sh.rect(x0, y0, x1, y1, "A-EQPM"); sh.text(label, (x0 + x1) / 2, (y0 + y1) / 2, 3.0, rot=rot)
-    sh.groups.append(("A-EQPM-" + label.split()[0], "A-EQPM", ((x0 + x1) / 2, (y0 + y1) / 2), list(sh.msp)[n0:]))
+    sh.groups.append(("A-EQPM-" + label.split()[0], "A-EQPM", ((x0 + x1) / 2, (y0 + y1) / 2), list(sh.msp)[n0:], None))
 
 
 def common_bath(sh):
@@ -646,7 +658,7 @@ def build() -> Sheet:
             stem = {"window": "A-GLAZ-WIN", "slider": "A-DOOR-SLIDER", "door": "A-DOOR-SWING",
                     "pair": "A-DOOR-PAIR", "bifold": "A-DOOR-BIFOLD", "pocket": "A-DOOR-POCKET"}[kind]
             sh.groups.append((f"{stem}-{round(b - a)}IN", "A-GLAZ" if kind in ("window", "slider") else "A-DOOR",
-                              P((a + b) / 2, 0.0), list(sh.msp)[n0:]))
+                              P((a + b) / 2, 0.0), list(sh.msp)[n0:], o))
 
     # ---- rooms: labels with clear sizes ---------------------------------------
     def room(*a, **k):
@@ -885,7 +897,7 @@ def build() -> Sheet:
     sh.text("DN", E + EXT + 48, (y0 + y1) / 2, 4.0)
     sh.text("3 STEPS", E + EXT + 12, y0 - 6, 3.0)
     sh.text("LOW RETAINING WALL", E + EXT + 6, (y1 + LOT_D) / 2, 2.6, rot=90)
-    sh.text("REAR YARD (LOWER, NEAR NATURAL GRADE)", (E + W) / 2 - 120, (S + LOT_D) / 2 + 40, 5.0)
+    sh.text("REAR YARD: TERRACES AND SITE WALLS PER THE GRADING PLAN", (E + W) / 2 - 120, (S + LOT_D) / 2 + 40, 5.0)
     gx = E - GATE_L                                                                     # carport gate: hinged at the
     sh.line((LOT_X0, fy), (gx, fy), "A-FENC"); sh.line((gx, fy), (E, fy), "A-FENC")   # house corner, swings into
     sh.msp.add_arc((E, fy), GATE_L, 180.0, 270.0,                                      # the carport and opens flat
@@ -967,20 +979,88 @@ def plan_dim_strings(first=50.0, step=30.0):
             ([PORCH_Y, S] + e_open, E - 30, False, E)]
 
 
-# Layer plot weights (1/100 mm) and linetypes for the delivered DXF.
-CAD_LAYERS = {"A-WALL": (50, None), "A-WALL-PATT": (9, None), "A-DOOR": (25, None), "A-GLAZ": (25, None),
-              "A-EQPM": (18, None), "A-EQPM-IDEN": (13, None), "A-FURN": (13, None), "A-AREA-IDEN": (25, None),
-              "A-ANNO-TEXT": (18, None), "A-ANNO-DIMS": (13, None), "C-PROP": (35, "PHANTOM"),
-              "L-SITE": (18, None), "L-PLNT": (13, None), "A-FENC": (25, None), "A-CLNG": (13, "DASHED"),
-              "A-CANP": (13, "DASHED")}
+PLAN_REV = "2026-12-10"     # revision stamp on the delivered DXFs: bump whenever the plan changes
+
+# Layers of the delivered DXF: name -> (ACI colour, plot weight in 1/100 mm, linetype, description).
+CAD_LAYERS = {
+    "A-WALL": (7, 50, None, "Walls, drawn to their finished faces"),
+    "A-WALL-PATT": (8, 9, None, "Wall fill"),
+    "A-WALL-FRAM": (1, 18, "DASHED2", "Exterior face of stud, 1 3/8\" inside the finished face"),
+    "A-DOOR": (3, 25, None, "Doors (blocks; nominal sizes)"),
+    "A-DOOR-IDEN": (3, 13, None, "Door tags, as the A-2 door schedule"),
+    "A-GLAZ": (4, 25, None, "Windows and glass (blocks; nominal sizes)"),
+    "A-GLAZ-IDEN": (4, 13, None, "Window tags, as the A-2 window schedule"),
+    "A-FLOR-CASE": (30, 18, None, "Built-in casework: cabinets, counters, closets, shelves, benches"),
+    "A-FLOR-CASE-IDEN": (30, 13, None, "Casework labels"),
+    "A-FURN": (9, 13, None, "Loose furniture (reference only)"),
+    "A-EQPM": (6, 18, None, "Appliances and mechanical equipment"),
+    "A-EQPM-IDEN": (6, 13, None, "Equipment labels"),
+    "P-FIXT": (140, 18, None, "Plumbing fixtures"),
+    "P-FIXT-IDEN": (140, 13, None, "Plumbing fixture labels"),
+    "E-LITE-SWCH": (40, 13, None, "Light switch locations (S)"),
+    "S-COLS": (2, 35, None, "Carport and porch posts"),
+    "A-CLNG": (8, 13, "DASHED", "Overhead: headers, attic hatch, skylights, ceiling changes"),
+    "A-CANP": (8, 13, "DASHED", "Canopies and the carport roof above"),
+    "A-ROOF": (5, 25, "DASHED", "Roof above: eaves, ridge, shed / gable break"),
+    "A-ROOF-IDEN": (5, 13, None, "Roof labels and slopes"),
+    "A-AREA-IDEN": (7, 25, None, "Room names and clear sizes"),
+    "A-ANNO-DIMS": (1, 13, None, "Dimensions"),
+    "A-ANNO-TEXT": (7, 18, None, "Notes on the plan"),
+    "A-ANNO-NOTE": (7, 18, None, "General notes and the revision stamp"),
+    "C-PROP": (5, 35, "PHANTOM", "Property line"),
+    "C-PROP-SBCK": (200, 18, "DASHED", "Required yards (setback lines)"),
+    "L-SITE": (94, 18, None, "Paving and site surfaces"),
+    "L-WALL": (94, 35, None, "Site walls"),
+    "L-PLNT": (3, 13, None, "Planting"),
+    "A-FENC": (8, 25, None, "Fences and gates"),
+}
 MIN_TEXT = 3.0          # 1/16" plotted at 1/4" = 1'-0"
+STUD_FACE = 0.875 + 0.5     # stucco + sheathing: the exterior face of stud behind the finished face
+FRONT_YARD, SIDE_YARD, REAR_YARD = 240.0, 0.1 * LOT_W, 0.2 * LOT_D   # required yards (docs/11)
+PLUMBING = {"WC", "SINK", "TUB", "VANITY", "DOUBLE", "SHOWER"}
+CASEWORK = {"WALL", "APPL", "CAB", "TRASH", "NICHE", "HOOD"}
+DOOR_KINDS = ("door", "pair", "slider", "bifold", "pocket")
+
+
+def door_marks():
+    """The door numbers of A-2's schedule: {(wall, from, to): (mark, width, height, type)}."""
+    out = {}
+    for i, o in enumerate((o for o in OPENINGS if o[3] in DOOR_KINDS), 1):
+        w = 36.0 if o[0] == "porch front" else o[2] - o[1]
+        h = (o[6] if len(o) > 6 else 96.0) if o[3] in ("bifold", "pair") else 96.0
+        typ = {"slider": "SLIDING GLASS", "bifold": "BIFOLD", "pocket": "POCKET", "pair": "PAIR"}.get(o[3], "HINGED")
+        out[(o[0], o[1], o[2])] = (str(i), w, h, typ)
+    return out
+
+
+def window_marks():
+    """The window letters of A-2's schedule (one per size and sill): {(wall, from, to): (mark, width, height,
+    sill, head)}."""
+    letters, seen, out = iter("ABCDEFGHJKLMNP"), {}, {}
+    for o in OPENINGS:
+        if o[3] not in ("window", "transom"):
+            continue
+        sill, head = (o[4], o[5]) if len(o) > 4 else (30.0, 96.0)
+        key = (round(o[2] - o[1], 1), round(head - sill, 1), round(sill, 1), o[0] in EXT_WALLS)
+        if key not in seen:
+            seen[key] = next(letters)
+        out[(o[0], o[1], o[2])] = (seen[key], o[2] - o[1], head - sill, sill, head)
+    return out
+
+
+def _centre(e):
+    from ezdxf import bbox
+    c = bbox.extents([e]).center
+    return c.x, c.y
 
 
 def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
     """Make the built drawing a clean CAD deliverable (run on the saved file only, never inside build(), which
-    the permit, zoning and 3D scripts read): imperial architectural units and linetype scale, layer weights,
-    one Arial text style, a minimum text height, the A-2 dimension strings, doors / windows / fixtures as
-    blocks, and the unused styles purged."""
+    the permit, zoning and 3D scripts read): imperial architectural units and linetype scale; discipline layers
+    with plot weights (casework, plumbing fixtures, posts, site walls and switches off the wall, furniture and
+    equipment layers); one Arial text style and a minimum text height; exact, unforced dimensions; and, for the
+    floor plan file (`dims`), the A-2 dimension strings, the face-of-stud line, the required yards, the roof
+    and ceiling lines above, and doors / windows / fixtures as blocks carrying their schedule tags."""
     from ezdxf import bbox
     doc, msp = sh.doc, sh.msp
     hd = doc.header
@@ -988,15 +1068,35 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
     hd["$LUNITS"], hd["$LUPREC"] = 4, 4     # architectural, to 1/16"
     hd["$LTSCALE"], hd["$PSLTSCALE"] = 24.0, 1   # dashes read at 1/4" = 1'-0"
     hd["$LWDISPLAY"] = 1
-    doc.layers.add("A-EQPM-IDEN", color=6)
-    for name, (lw, lt) in CAD_LAYERS.items():
-        if name in doc.layers:
-            lay = doc.layers.get(name)
-            lay.dxf.lineweight = lw
-            if lt:
-                lay.dxf.linetype = lt
+    for name, (color, lw, lt, desc) in CAD_LAYERS.items():
+        lay = doc.layers.get(name) if name in doc.layers else doc.layers.add(name)
+        lay.dxf.color, lay.dxf.lineweight, lay.description = color, lw, desc
+        if lt:
+            lay.dxf.linetype = lt
     st = doc.styles.add("ARIAL", font="arial.ttf")
     doc.styles.get("Standard").dxf.font = "arial.ttf"
+
+    # ---- discipline layers ---------------------------------------------------------------
+    house = box(E, N, W, S)
+    loose = {id(e) for e in sh.movable}
+    for e in list(msp):
+        lay, kind = e.dxf.layer, e.dxftype()
+        if kind == "TEXT" and e.dxf.text.strip() == "S":
+            e.dxf.layer = "E-LITE-SWCH"
+        elif lay == "A-FURN" and id(e) not in loose:
+            e.dxf.layer = "A-FLOR-CASE"
+        elif lay in ("A-WALL", "A-WALL-PATT"):
+            if kind == "HATCH":
+                xs, ys = zip(*((v[0], v[1]) for v in e.paths[0].vertices))
+            else:
+                xs, ys = zip(*((p[0], p[1]) for p in e.get_points()))
+            w, h = max(xs) - min(xs), max(ys) - min(ys)
+            if kind != "HATCH" and abs(w - 6) < 1e-6 and abs(h - 6) < 1e-6:
+                e.dxf.layer = "S-COLS"
+            elif not house.buffer(1).contains(box(min(xs), min(ys), max(xs), max(ys))):
+                e.dxf.layer = "L-WALL"
+
+    # ---- text: one style, small labels up to MIN_TEXT where they fit ---------------------
     outlines = []                           # equipment outlines, for fitting their labels
     for e in msp.query("LWPOLYLINE CIRCLE"):
         if e.dxf.layer != "A-EQPM":
@@ -1007,6 +1107,7 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
         elif e.closed and len(e) == 4:
             xs, ys = zip(*((p[0], p[1]) for p in e.get_points()))
             outlines.append((e, min(xs), min(ys), max(xs), max(ys)))
+
     def tbox(e, h):                         # approximate extents of a TEXT at height h
         q, n = e.get_placement()[1], 0.75 * h * max(len(e.dxf.text), 1) + 1.0   # wide caps, 1/2" clear each end
         w, v = (h + 1.0, n) if round(e.dxf.rotation) % 180 == 90 else (n, h + 1.0)
@@ -1016,7 +1117,7 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
 
     texts = list(msp.query("TEXT"))
     orig = {id(e): e.dxf.height for e in texts}
-    for e in texts:                         # small labels up to MIN_TEXT, as far as their outline allows
+    for e in texts:                         # as far as their outline allows...
         e.dxf.style = st.dxf.name
         h = e.dxf.height
         if h >= MIN_TEXT:
@@ -1042,81 +1143,241 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
                 e.dxf.height = orig[id(e)]
                 break
 
+    # ---- dimensions: measured values (no forced text), architectural style ---------------
     ds = doc.dimstyles.new("ARCH")          # 3/32" text, 1/16" ticks, text above the line, at 1/4" = 1'-0"
     for k, v in dict(dimtxt=4.5, dimtsz=3.0, dimasz=3.0, dimexo=1.5, dimexe=3.0, dimgap=1.5, dimtad=1,
                      dimtih=0, dimtoh=0, dimtxsty="ARIAL", dimclrd=1, dimclre=1, dimclrt=7, dimlunit=4,
-                     dimdec=3, dimzin=3).items():
+                     dimdec=4, dimzin=3).items():
         ds.dxf.set(k, v)
+
+    def add_dim(base, p1, p2, ang):
+        meas = abs(p2[1] - p1[1]) if ang == 90 else abs(p2[0] - p1[0])
+        assert _on_grid(meas, 1 / 16), f"dimension off the 1/16\" grid: {meas} at {p1}"
+        d = msp.add_linear_dim(base=base, p1=p1, p2=p2, angle=ang, dimstyle="ARCH", text=ftin(meas),
+                               dxfattribs={"layer": "A-ANNO-DIMS"})
+        d.render()
+        d.dimension.dxf.text = ""           # drawn with the measured value; CAD keeps it live when edited
+
     for d in list(msp.query("DIMENSION")):  # the site dimensions, redrawn in ARCH; the lot-depth string moved
         ang, base = round(d.dxf.get("angle", 0)), d.dxf.defpoint   # out past the house's
         if dims and ang == 90:
             base = (W + 105, base[1])
-        p1, p2, txt, blk = d.dxf.defpoint2, d.dxf.defpoint3, d.dxf.text, d.dxf.get("geometry")
+        p1, p2, blk = d.dxf.defpoint2, d.dxf.defpoint3, d.dxf.get("geometry")
         msp.delete_entity(d)
         if blk and blk in doc.blocks:
             doc.blocks.delete_block(blk, safe=False)
-        msp.add_linear_dim(base=base, p1=p1, p2=p2, angle=ang, dimstyle="ARCH", text=txt,
-                           dxfattribs={"layer": "A-ANNO-DIMS"}).render()
+        add_dim((base[0], base[1]), (p1.x, p1.y), (p2.x, p2.y), ang)
     if dims:
         for pts, at, horiz, face_ in plan_dim_strings(first=36.0, step=24.0):
-            pts = sorted(set(round(p, 3) for p in pts))
+            pts = sorted(set(round(p, 4) for p in pts))
             for a, b in zip(pts, pts[1:]):
                 if b - a < 1.0:
                     continue
                 p1, p2, base = ((a, face_), (b, face_), (a, at)) if horiz else ((face_, a), (face_, b), (at, a))
-                msp.add_linear_dim(base=base, p1=p1, p2=p2, angle=0 if horiz else 90, dimstyle="ARCH",
-                                   text=ftin(b - a), dxfattribs={"layer": "A-ANNO-DIMS"}).render()
+                add_dim(base, p1, p2, 0 if horiz else 90)
+
+    def note(s, x, y, h, layer, rot=0.0, align=TextEntityAlignment.MIDDLE_CENTER):
+        t = msp.add_text(s, height=h, rotation=rot, dxfattribs={"layer": layer, "style": "ARIAL"})
+        t.set_placement((x, y), align=align)
+
+    if dims:
+        # ---- exterior face of stud (the finished face is the one fixed to the setbacks) ---
+        foot = box(E, N, W, S).difference(box(E - 1, N - 1, PORCH_X, PORCH_Y))
+        msp.add_lwpolyline(list(foot.buffer(-STUD_FACE, join_style=2).exterior.coords)[:-1], close=True,
+                           dxfattribs={"layer": "A-WALL-FRAM"})
+        # ---- required yards -----------------------------------------------------------
+        sx0, sx1, sy0, sy1 = LOT_X0 + SIDE_YARD, LOT_X0 + LOT_W - SIDE_YARD, FRONT_YARD, LOT_D - REAR_YARD
+        msp.add_lwpolyline([(sx0, sy0), (sx1, sy0), (sx1, sy1), (sx0, sy1)], close=True,
+                           dxfattribs={"layer": "C-PROP-SBCK"})
+        note(f"FRONT YARD {ftin(FRONT_YARD)}", (E + PORCH_X) / 2 + 420, sy0 - 5, 3.0, "C-PROP-SBCK")
+        note(f"REAR YARD {ftin(REAR_YARD)} (20% OF LOT DEPTH)", (E + W) / 2 + 250, sy1 + 5, 3.0, "C-PROP-SBCK")
+        note(f"SIDE YARD {ftin(SIDE_YARD)} (10% OF LOT WIDTH)", sx1 + 5, (N + S) / 2 + 120, 3.0, "C-PROP-SBCK", rot=90)
+        note(f"SIDE YARD {ftin(SIDE_YARD)}", sx0 - 5, S + 60, 3.0, "C-PROP-SBCK", rot=90)
+        # ---- roof and ceiling above ---------------------------------------------------
+        import exterior as X
+        x0, x1, y0, y1 = E - X.EAVE, W + X.EAVE, N - X.EAVE, S + X.EAVE_REAR
+        wx, ry = X.WING_X, X.RIDGE_Y
+        msp.add_lwpolyline([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], close=True, dxfattribs={"layer": "A-ROOF"})
+        msp.add_line((wx, y0), (wx, y1), dxfattribs={"layer": "A-ROOF"})
+        msp.add_line((wx, ry), (x1, ry), dxfattribs={"layer": "A-ROOF", "linetype": "CENTER"})
+        note("RIDGE", W - 150, ry - 8, 4.0, "A-ROOF-IDEN")
+        note("SHED / GABLE BREAK (SHED WALL ABOVE THE GABLE)", wx - 5, N + 70, 3.0, "A-ROOF-IDEN", rot=90)
+        note(f"ROOF EDGE ABOVE: EAVES {ftin(X.EAVE)}, REAR {ftin(X.EAVE_REAR)}", (E + wx) / 2, y1 + 5, 3.0, "A-ROOF-IDEN")
+
+        def slope(x, ya, yb):                # arrow pointing down the slope
+            msp.add_line((x, ya), (x, yb), dxfattribs={"layer": "A-ROOF-IDEN"})
+            s = 1 if yb > ya else -1
+            msp.add_solid([(x, yb), (x - 4, yb - s * 12), (x + 4, yb - s * 12)], dxfattribs={"layer": "A-ROOF-IDEN"})
+            note("2:12 DN", x + 5, (ya + yb) / 2, 4.0, "A-ROOF-IDEN", rot=90)
+        slope(E + 60, N + 60, S - 60)                                  # shed: high at the street, down to the rear
+        for x in (wx + 130, W - 40):                                   # gable: down each way from the ridge
+            slope(x, ry - 12, N + 30)
+            slope(x, ry + 12, S - 30)
+        vx = wall_info("lounge|gym")[1]                                # vaulted great room | flat ceilings
+        msp.add_line((vx, N_IN), (vx, S_IN), dxfattribs={"layer": "A-CLNG"})
+        note("VAULTED CEILING (LOUNGE, DINING, KITCHEN) THIS SIDE", vx - 8, (N + HALL_N) / 2 + 20, 3.0, "A-CLNG", rot=90)
+        note("FLAT 9'-0\" CEILING THIS SIDE", vx + 8, HALL_N + 26, 3.0, "A-CLNG", rot=90)
+        fx1 = face("foyer wall", -1)
+        msp.add_lwpolyline([(E_IN, PORCH_Y + EXT), (fx1, PORCH_Y + EXT), (fx1, FOYER_WALL_END),
+                            (E_IN, FOYER_WALL_END)], close=True, dxfattribs={"layer": "A-CLNG"})
+        note("FLAT 9'-0\" CLG, STORAGE ABOVE", (E_IN + fx1) / 2, FOYER_WALL_END - 8, 3.0, "A-CLNG")
+
+    # ---- fixtures, casework and equipment: layers (and blocks) --------------------------
+    groups = [g for g in sh.groups if g[4] is not None]                # openings
+    fixtures = [g for g in sh.groups if g[4] is None]                  # the bath fixtures drawn as one
+    taken = {id(e) for g in sh.groups for e in g[3]}
+    rects = []
+    for e in msp.query("LWPOLYLINE CIRCLE"):
+        if e.dxf.layer != "A-EQPM" or id(e) in taken:
+            continue
+        if e.dxftype() == "CIRCLE":
+            (cx, cy, _), r = e.dxf.center, e.dxf.radius
+            rects.append((e, cx - r, cy - r, cx + r, cy + r))
+        elif e.closed and len(e) == 4:
+            xs, ys = zip(*((p[0], p[1]) for p in e.get_points()))
+            if max(max(xs) - min(xs), max(ys) - min(ys)) <= 80:
+                rects.append((e, min(xs), min(ys), max(xs), max(ys)))
+    owned = {}
+    for tx in msp.query("TEXT"):
+        if id(tx) in taken or tx.dxf.layer not in ("A-ANNO-TEXT", "A-EQPM") or len(tx.dxf.text.strip()) < 2:
+            continue
+        q = tx.get_placement()[1]
+        hits = [r for r in rects if r[1] <= q.x <= r[3] and r[2] <= q.y <= r[4]]
+        if hits:
+            r = min(hits, key=lambda r: (r[3] - r[1]) * (r[4] - r[2]))
+            owned.setdefault(id(r[0]), (r, []))[1].append(tx)
+    for r, txs in owned.values():
+        label = "_".join(txs[0].dxf.text.replace(".", "").split()[:3])
+        fixtures.append((f"A-EQPM-{label}", "A-EQPM", ((r[1] + r[3]) / 2, (r[2] + r[4]) / 2), [r[0]] + txs, None))
+    taken |= {id(e) for g in fixtures for e in g[3]}
+    for stem, _, base, ents, _ in fixtures:
+        word = stem[len("A-EQPM-"):].split("_")[0]
+        layer = "P-FIXT" if word in PLUMBING else "A-FLOR-CASE" if word in CASEWORK else "A-EQPM"
+        for e in ents:
+            e.dxf.layer = f"{layer}-IDEN" if e.dxftype() == "TEXT" else layer
+        groups.append((layer + stem[len("A-EQPM"):], layer, base, ents, None))
+    for e in msp.query("LWPOLYLINE"):       # unlabelled equipment outlines: counters, shelves, panels
+        if e.dxf.layer == "A-EQPM" and id(e) not in taken and e.closed:
+            e.dxf.layer = "A-FLOR-CASE"
+    for e in msp.query("TEXT"):             # fixture labels left loose
+        if e.dxf.layer == "A-EQPM":
+            e.dxf.layer = "A-EQPM-IDEN"
 
     if blocks:
-        groups = list(sh.groups)
-        taken = {id(e) for _, _, _, ents in groups for e in ents}
-        # kitchen, laundry and mechanical equipment drawn loose: a label inside its outline (or a circle)
-        rects = []
-        for e in msp.query("LWPOLYLINE CIRCLE"):
-            if e.dxf.layer != "A-EQPM" or id(e) in taken:
-                continue
-            if e.dxftype() == "CIRCLE":
-                (cx, cy, _), r = e.dxf.center, e.dxf.radius
-                rects.append((e, cx - r, cy - r, cx + r, cy + r))
-            elif e.closed and len(e) == 4:
-                xs, ys = zip(*((p[0], p[1]) for p in e.get_points()))
-                if max(max(xs) - min(xs), max(ys) - min(ys)) <= 80:
-                    rects.append((e, min(xs), min(ys), max(xs), max(ys)))
-        owned = {}
-        for tx in msp.query("TEXT"):
-            if id(tx) in taken or tx.dxf.layer not in ("A-ANNO-TEXT", "A-EQPM") or len(tx.dxf.text.strip()) < 2:
-                continue                    # (single letters: the switch marks)
-            q = tx.get_placement()[1]; x, y = q.x, q.y
-            hits = [r for r in rects if r[1] <= x <= r[3] and r[2] <= y <= r[4]]
-            if hits:
-                r = min(hits, key=lambda r: (r[3] - r[1]) * (r[4] - r[2]))
-                owned.setdefault(id(r[0]), (r, []))[1].append(tx)
-        for (r, texts) in owned.values():
-            label = "_".join(texts[0].dxf.text.replace(".", "").split()[:3])
-            groups.append((f"A-EQPM-{label}", "A-EQPM", ((r[1] + r[3]) / 2, (r[2] + r[4]) / 2), [r[0]] + texts))
-        used = {}
-        for stem, layer, (bx, by), ents in groups:
+        dmarks, wmarks, used = door_marks(), window_marks(), {}
+        for stem, layer, (bx, by), ents, o in groups:
             if not ents:
                 continue
             stem = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in stem.upper())
             used[stem] = used.get(stem, 0) + 1
             blk = doc.blocks.new(f"{stem}-{used[stem]:02d}", base_point=(0, 0))
             for e in ents:
-                if e.dxftype() == "TEXT" and e.dxf.layer == "A-ANNO-TEXT":
-                    e.dxf.layer = "A-EQPM-IDEN" if layer == "A-EQPM" else layer
                 msp.move_to_layout(e, blk)
                 e.translate(-bx, -by, 0)
-            msp.add_blockref(blk.name, (bx, by), dxfattribs={"layer": layer})
-    for e in msp.query("TEXT"):             # fixture labels left loose
-        if e.dxf.layer == "A-EQPM":
-            e.dxf.layer = "A-EQPM-IDEN"
+            values = {}
+            if o is not None:               # the schedule tag, on the side the door doesn't swing to / outside
+                key, win = (o[0], o[1], o[2]), o[3] == "window"
+                axis, _, t = wall_info(o[0])
+                if o[0] in EXT_WALLS:
+                    d = -EXT_WALLS[o[0]][2]
+                else:
+                    d = -(o[5] if len(o) > 5 else 1)
+                off = d * (t / 2 + (22.0 if win else 12.0))
+                tx, ty = (0.0, off) if axis == "x" else (off, 0.0)
+                iden = layer + "-IDEN"
+                if win:
+                    mark, w, h, sill, head = wmarks[key]
+                    values = {"MARK": mark, "WIDTH": ftin(w), "HEIGHT": ftin(h), "SILL": ftin(sill),
+                              "HEAD": ftin(head), "TYPE": "WINDOW"}
+                    blk.add_lwpolyline([(tx + 8 * math.cos(math.radians(a)), ty + 8 * math.sin(math.radians(a)))
+                                        for a in range(0, 360, 60)], close=True, dxfattribs={"layer": iden})
+                else:
+                    mark, w, h, typ = dmarks[key]
+                    values = {"MARK": mark, "WIDTH": ftin(w), "HEIGHT": ftin(h), "SILL": ftin(0),
+                              "HEAD": ftin(h), "TYPE": typ}
+                    blk.add_circle((tx, ty), 7.0, dxfattribs={"layer": iden})
+                for tag in values:
+                    ad = blk.add_attdef(tag, height=5.0 if tag == "MARK" else 2.0,
+                                        dxfattribs={"layer": iden, "style": "ARIAL"})
+                    ad.set_placement((tx, ty), align=TextEntityAlignment.MIDDLE_CENTER)
+                    ad.is_invisible = tag != "MARK"
+            ref = msp.add_blockref(blk.name, (bx, by), dxfattribs={"layer": layer})
+            if values:
+                ref.add_auto_attribs(values)
 
+    note(f"REV {PLAN_REV}", LOT_W / 2, LOT_D + 44, 7.0, "A-ANNO-NOTE")
     for name in [s.dxf.name for s in doc.dimstyles if s.dxf.name not in ("Standard", "ARCH")]:
         doc.dimstyles.remove(name)
     for name in [s.dxf.name for s in doc.styles if s.dxf.name and s.dxf.name not in ("Standard", "ARCH", "ARIAL")]:
         doc.styles.remove(name)
+    for name in [l.dxf.name for l in doc.layers if l.dxf.name in CAD_LAYERS     # no empty layers in the file
+                 and not msp.query(f'*[layer=="{l.dxf.name}"]')
+                 and not any(e.dxf.layer == l.dxf.name for b in doc.blocks for e in b)]:
+        doc.layers.remove(name)
     ext = bbox.extents(msp)
     hd["$EXTMIN"], hd["$EXTMAX"] = ext.extmin, ext.extmax
+
+
+PLAN_NOTES = [
+    "PLAN NOTES",
+    "1. REV {rev}. OWNER-PREPARED BASE PLAN: A BACKGROUND FOR THE ENGINEERS' DRAWINGS. BUILD ONLY FROM THE STAMPED PERMIT SET.",
+    "2. UNITS: INCHES. WALLS AND OPENINGS ARE ON A 1/8\" GRID; DIMENSIONS ARE MEASURED VALUES (NOT FORCED).",
+    "3. DIMENSIONS RUN TO THE OUTSIDE FINISHED (STUCCO) FACE OF EXTERIOR WALLS, THE CENTRELINE OF INTERIOR WALLS,",
+    "   AND THE NOMINAL EDGES OF OPENINGS. ROOM SIZES ARE CLEAR, FINISH FACE TO FINISH FACE.",
+    "4. EXTERIOR WALLS ARE DRAWN 8\" NOMINAL (ACTUAL ABOUT 7 3/8\": 1/2\" GYP, 2x6, 1/2\" SHEATHING, 7/8\" STUCCO). THE OUTSIDE",
+    "   FINISHED FACE IS FIXED: IT CLEARS THE REQUIRED YARDS BY ONLY 2 3/8\" TO 3 1/4\". FACE OF STUD IS 1 3/8\" INSIDE IT",
+    "   (LAYER A-WALL-FRAM). SLAB EDGE AND FOUNDATION PER STRUCTURAL.",
+    "5. INTERIOR WALLS: 4 1/2\" = 2x4 + 1/2\" GYP EACH SIDE; 6 1/2\" = 2x6 PLUMBING WALLS.",
+    "6. DOORS AND WINDOWS ARE NOMINAL UNIT SIZES, NOT ROUGH OPENINGS (ROUGH OPENINGS PER THE MANUFACTURER). TAGS MATCH THE",
+    "   SCHEDULES ON A-2; EACH BLOCK CARRIES MARK, WIDTH, HEIGHT, SILL, HEAD AND TYPE AS ATTRIBUTES.",
+    "7. HEIGHTS: FINISHED FLOOR 0'-0\" (ELEVATION PER CIVIL); FLAT CEILINGS 9'-0\"; TOP PLATE 11'-0\"; DOOR AND WINDOW HEADS",
+    "   8'-0\" UNLESS THE BLOCK'S HEAD ATTRIBUTE SAYS OTHERWISE.",
+    "8. ROOF ABOVE (LAYER A-ROOF): 2:12. A SHED EAST OF THE BREAK LINE, HIGH AT THE STREET; A GABLE WEST OF IT.",
+    "   EAVES 2'-6\", REAR 2'-0\". ROOF FRAMING PER STRUCTURAL.",
+    "9. SITE, GRADING AND SITE WALLS: SEE 220-laurel-grading.dxf AND THE CIVIL SHEETS. PLAN NORTH (THE STREET) IS AT THE",
+    "   BOTTOM; TRUE NORTH PER THE ARROW.",
+]
+
+
+def plan_file(sh: Sheet) -> None:
+    """The floor plan file's last steps, after the README renders: the landscape taken off (the grading file and
+    the civil sheets carry the site) and the plan notes added."""
+    from ezdxf import bbox
+    msp = sh.msp
+    keep = unary_union([box(*CARPORT_ROOF).buffer(1), Polygon(driveway_outline()),
+                        box(PORCH_OUT[0], PORCH_OUT[1], PORCH_X, PORCH_Y), box(*ENTRY_COURT).buffer(12)])
+    inside = keep.union(box(E, N, W, S).buffer(1))
+    stay = ("TRUE N", "PLAN NORTH", "ACOSTA RESIDENCE", "Walls:", "©")
+    from shapely.geometry import Point
+    for e in list(msp):
+        lay, kind = e.dxf.layer, e.dxftype()
+        if lay in ("L-PLNT", "A-FENC"):
+            gone = True
+        elif lay in ("L-SITE", "L-WALL"):
+            gone = not keep.contains(Point(*_centre(e)))
+        elif kind == "TEXT" and lay in ("A-ANNO-TEXT", "A-AREA-IDEN"):
+            q = e.get_placement()[1]
+            gone = not inside.contains(Point(q.x, q.y)) and not e.dxf.text.startswith(stay)
+        elif kind == "LINE" and lay == "A-ANNO-TEXT":
+            gone = (e.dxf.start.y + e.dxf.end.y) / 2 > S        # the steps' arrow
+        else:
+            gone = False
+        if gone:
+            msp.delete_entity(e)
+    for e in msp.query("TEXT"):
+        if e.dxf.text.startswith("ACOSTA RESIDENCE"):
+            e.dxf.text = "ACOSTA RESIDENCE - 220 LAUREL DR - FLOOR PLAN (OWNER-PREPARED)"
+    x, y = LOT_X0 + LOT_W + 70, LOT_D - 10
+    for i, s in enumerate(PLAN_NOTES):
+        t = msp.add_text(s.format(rev=PLAN_REV), height=6.0 if i == 0 else 5.0,
+                         dxfattribs={"layer": "A-ANNO-NOTE", "style": "ARIAL"})
+        t.set_placement((x, y - 11 * i), align=TextEntityAlignment.LEFT)
+    for name in [l.dxf.name for l in sh.doc.layers if l.dxf.name in CAD_LAYERS and l.dxf.name != "A-ANNO-NOTE"
+                 and not msp.query(f'*[layer=="{l.dxf.name}"]')
+                 and not any(e.dxf.layer == l.dxf.name for b in sh.doc.blocks for e in b)]:
+        sh.doc.layers.remove(name)
+    ext = bbox.extents(msp)
+    sh.doc.header["$EXTMIN"], sh.doc.header["$EXTMAX"] = ext.extmin, ext.extmax
 
 
 def render(doc, png: Path, x0, y0, x1, y1, width_in=20, dpi=110):
@@ -1149,10 +1410,11 @@ def render(doc, png: Path, x0, y0, x1, y1, width_in=20, dpi=110):
 def main():
     sh = build()
     cad_export(sh)
-    sh.doc.saveas(OUT)
-    print("wrote", OUT.name)
     render(sh.doc, RENDERS / "schematic.png", -40, -180, LOT_W + 140, LOT_D + 130, dpi=220)
     render(sh.doc, RENDERS / "schematic-zoom.png", E - 20, N - 40, W + 20, S + 30, width_in=24, dpi=250)
+    plan_file(sh)
+    sh.doc.saveas(OUT)
+    print("wrote", OUT.name)
     print("rendered")
 
 

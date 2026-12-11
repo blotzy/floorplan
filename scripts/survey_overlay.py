@@ -10,7 +10,7 @@ using the survey's own lot lines, so the fit is exact. Draws the survey's
 existing conditions (walls, chimney, concrete, fences, edge of pavement, trees,
 utilities), spot elevations, and 1' contours computed from the ground shots.
 
-Writes "accosting-owner-schematic-survey.dxf" and renders/survey-overlay.png.
+Writes "220-laurel-plan-survey.dxf" and renders/survey-overlay.png.
 
     uv run scripts/survey_overlay.py
 """
@@ -28,7 +28,7 @@ import schematic as S  # noqa: E402
 
 SURVEY = max((S.ROOT / "private" / "survey").glob("*.dxf"), key=lambda p: p.name)   # the surveyor's latest
                                                                                    # revision: kept private
-OUT = S.ROOT / "accosting-owner-schematic-survey.dxf"
+OUT = S.ROOT / "220-laurel-plan-survey.dxf"
 PNG = S.RENDERS / "survey-overlay.png"
 
 LAYERS = {   # survey layer keyword -> (our layer, ACI colour, line weight in 1/100 mm)
@@ -75,6 +75,19 @@ def lot_transform(ents):
         return (S.LOT_X0 + 12 * (dx * ux[0] + dy * ux[1]), 12 * (dx * uy[0] + dy * uy[1]))
     az = math.degrees(math.atan2(-uy[0], -uy[1])) % 360  # azimuth of plan north (toward the street)
     return to_lot, L, az
+
+
+def plan_to_survey():
+    """Plan inches -> the survey's coordinates in feet (a rotation, a 1/12 scale and a shift; Z inches -> feet),
+    as an ezdxf Matrix44: the inverse of lot_transform()."""
+    from ezdxf.math import Matrix44
+    to_lot, _, _ = lot_transform(flatten(ezdxf.readfile(SURVEY).modelspace()))
+    # to_lot is p = A (X - e0): recover A's rows and e0 from three probes
+    o, i, j = to_lot(0.0, 0.0), to_lot(1.0, 0.0), to_lot(0.0, 1.0)
+    a, b, c, d = (i[0] - o[0]) / 144, (i[1] - o[1]) / 144, (j[0] - o[0]) / 144, (j[1] - o[1]) / 144   # A^-1 = A^T / 144
+    assert a * d - b * c > 0, "plan -> survey is a mirror, not a rotation"
+    tx, ty = -(a * o[0] + b * o[1]), -(c * o[0] + d * o[1])
+    return Matrix44([a, c, 0, 0, b, d, 0, 0, 0, 0, 1 / 12, 0, tx, ty, 0, 1])
 
 
 def main():

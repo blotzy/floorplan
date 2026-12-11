@@ -2,10 +2,10 @@
 # requires-python = ">=3.10"
 # dependencies = ["ezdxf>=1.4", "matplotlib", "shapely>=2", "numpy"]
 # ///
-"""The owner's grading as a DXF for the civil engineer: accosting-owner-grading.dxf.
+"""The owner's grading as a DXF for the civil engineer: 220-laurel-grading.dxf.
 
 The plan (scripts/schematic.py) with the grading on its own layers, in the same coordinates as
-accosting-owner-schematic.dxf (inches; +x west, +y south: the street at the bottom), so it overlays:
+220-laurel-plan.dxf (inches; +x west, +y south: the street at the bottom), so it overlays:
 
   C-TOPO-PROP       finished grade, 1' contours (labelled), from scripts/site_grade.py
   C-TOPO-PROP-MINR  finished grade, 6" contours
@@ -38,7 +38,8 @@ import make_3d as M  # noqa: E402
 import schematic as S  # noqa: E402
 import site_grade as G  # noqa: E402
 
-OUT = S.ROOT / "accosting-owner-grading.dxf"
+OUT = S.ROOT / "220-laurel-grading.dxf"
+CIVIL = S.ROOT / "220-laurel-grading-survey-ft.dxf"       # gitignored: carries the survey's coordinates
 PNG = S.RENDERS / "civil" / "grading-dxf-preview.png"
 LAYERS = [("C-TOPO-PROP", 3), ("C-TOPO-PROP-MINR", 83), ("C-TOPO-EXST", 33), ("C-TOPO-SPOT", 5),
           ("C-WALL-SITE", 8), ("C-TOPO-NOTE", 7)]
@@ -167,6 +168,39 @@ def main():
     fig.savefig(PNG, dpi=110, facecolor="white")
     plt.close(fig)
     print("wrote", OUT, "and", PNG)
+    civil_copy(sh)
+
+
+def civil_copy(sh):
+    """The same drawing for the civil engineer's base: in feet, on the survey's coordinates and datum (true
+    elevations in Z), so it drops onto the survey with no scaling or rotating. Needs the survey, which is kept
+    privately, and is written beside it in the working folder but not published."""
+    import survey_overlay as SV
+    if not SV.SURVEY.exists():
+        return
+    m, doc, msp = SV.plan_to_survey(), sh.doc, sh.msp
+    for d in list(msp.query("DIMENSION")):
+        blk = d.dxf.get("geometry")
+        msp.delete_entity(d)
+        if blk and blk in doc.blocks:
+            doc.blocks.delete_block(blk, safe=False)
+    bad = 0
+    for e in list(msp):
+        try:
+            e.transform(m)
+        except Exception:                                              # noqa: BLE001
+            msp.delete_entity(e)
+            bad += 1
+    hd = doc.header
+    hd["$INSUNITS"], hd["$LUNITS"], hd["$LUPREC"], hd["$LTSCALE"] = 2, 2, 2, 2.0      # feet, decimal
+    from ezdxf import bbox
+    ext = bbox.extents(msp)
+    hd["$EXTMIN"], hd["$EXTMAX"] = ext.extmin, ext.extmax
+    t = msp.add_text("UNITS: FEET, ON THE SURVEY'S COORDINATES AND DATUM (Z = ELEVATION).", height=0.5,
+                     dxfattribs={"layer": "C-TOPO-NOTE"})
+    t.set_placement((ext.extmin.x, ext.extmin.y - 2, 0))
+    doc.saveas(CIVIL)
+    print("wrote", CIVIL.name, "(local only)", f"; {bad} entities dropped" if bad else "")
 
 
 if __name__ == "__main__":

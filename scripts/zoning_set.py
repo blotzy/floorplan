@@ -71,12 +71,13 @@ def poly_area(pts):
     return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))) / 2
 
 
-HOUSE = poly_area(FOOT) / 144
+HOUSE = math.floor(poly_area(FOOT) / 144)       # whole sq ft, rounded down (2,226.67): the figure on the
+                                                 # submitted Title 24 and structural sets
 PORCH = ((S.PORCH_X - S.E) * (S.PORCH_Y - S.N) + (S.PORCH_X - S.PORCH_OUT[0]) * S.PORCH_FWD) / 144   # the strip in
                                                  # the carport's walkway is counted with the carport
 cx0, cy0, cx1, cy1 = S.CARPORT
 CARPORT = (cx1 - cx0) * (cy1 - cy0) / 144
-COVER = HOUSE + PORCH + CARPORT
+COVER = poly_area(FOOT) / 144 + PORCH + CARPORT
 LIMIT = LOT_AREA / 4 + 1000                      # Altadena CSD: 1/4 net lot area + 1,000 sq ft
 SIDE_REQ = 0.10 * LOT_W_FT * 12
 REAR_REQ = 0.20 * S.LOT_D                         # shallow lot (< 75' deep): 20% of depth, §22.110.080.D
@@ -333,7 +334,7 @@ def elevation(ax, side):
         for _, x0, x1 in S.canopies(side):                         # window canopies
             ax.add_patch(Rectangle((min(h(x0), h(x1)), S.CANOPY_Z), x1 - x0, 3, fc=INK))
         if side == "north":
-            xm = (1101.6 + 1173.6) / 2                             # the office window
+            xm = (1101.625 + 1173.625) / 2                             # the office window
             ax.annotate(f"windows recessed {S.WINDOW_RECESS:.0f}\" (typ.)", (h(xm), 96.0), (h(xm) + 70, 110.0),
                         fontsize=6.5, ha="center", arrowprops=dict(arrowstyle="-", lw=0.6))
         lo, hi = min(h(a - OV), h(b + OV)), max(h(a - OV), h(b + OV))

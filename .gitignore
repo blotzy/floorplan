@@ -3,3 +3,5 @@ __pycache__/
 *.swp
 # designer's drawing and everything derived from it: never commit
 private/
+# the grading on the survey's coordinates, for the civil engineer: sent directly, not published
+220-laurel-grading-survey-ft.dxf
