@@ -1,0 +1,203 @@
+{
+ "doors": [
+  [
+   "1",
+   "PORCH / FOYER (exterior)",
+   "3'-0\" x 8'-0\"",
+   "Hinged",
+   "Solid core 1-3/8\"+ or noncombustible (CRC R337.8.3); weatherstripped; glass lite, if any, dual-\npane tempered"
+  ],
+  [
+   "2",
+   "DINING (exterior)",
+   "6'-0\" x 8'-0\"",
+   "Sliding glass door",
+   "Dual-pane tempered glazing (CRC R308.4.1, R337.8.2); weatherstripped"
+  ],
+  [
+   "3",
+   "GYM / LOBBY",
+   "3'-0\" x 8'-0\"",
+   "Hinged",
+   ""
+  ],
+  [
+   "4",
+   "GUEST ENSUITE / GUEST",
+   "2'-6\" x 8'-0\"",
+   "Hinged",
+   ""
+  ],
+  [
+   "5",
+   "GUEST / LOBBY",
+   "3'-0\" x 8'-0\"",
+   "Hinged",
+   ""
+  ],
+  [
+   "6",
+   "OFFICE / LOBBY",
+   "3'-0\" x 8'-0\"",
+   "Hinged",
+   ""
+  ],
+  [
+   "7",
+   "LOBBY / PANTRY",
+   "2'-4\" x 8'-0\"",
+   "Pocket",
+   "Pocket frame; its pocket runs past the pantry | laundry wall, which stops at the frame (no tee)"
+  ],
+  [
+   "8",
+   "LOBBY / LAUNDRY",
+   "3'-0\" x 8'-0\"",
+   "Hinged",
+   ""
+  ],
+  [
+   "9",
+   "LOBBY / COMMON BATH",
+   "2'-8\" x 8'-0\"",
+   "Hinged",
+   ""
+  ],
+  [
+   "10",
+   "LOBBY / READING NOOK",
+   "3'-0\" x 8'-0\"",
+   "Hinged",
+   ""
+  ],
+  [
+   "11",
+   "LOBBY / LINEN CLOSET",
+   "5'-0\" x 8'-0\"",
+   "Bifold",
+   ""
+  ],
+  [
+   "12",
+   "MECH / LAUNDRY",
+   "3'-0\" x 6'-8\"",
+   "Bifold, louvered",
+   "Free area per the water heater maker; 6'-8\" leaf, drywall above"
+  ],
+  [
+   "13",
+   "WIC / DRESSING / PRIMARY",
+   "2'-8\" x 8'-0\"",
+   "Hinged",
+   ""
+  ],
+  [
+   "14",
+   "PRIMARY BATH / WIC / DRESSING",
+   "2'-6\" x 8'-0\"",
+   "Hinged",
+   ""
+  ]
+ ],
+ "windows": [
+  [
+   "A",
+   "1",
+   "Lounge",
+   "10'-0\" x 5'-6\"",
+   "2'-6\"",
+   "Fixed center, slider each end",
+   ""
+  ],
+  [
+   "B",
+   "4",
+   "Gym, Guest, Office, Primary",
+   "6'-0\" x 5'-6\"",
+   "2'-6\"",
+   "Horizontal slider",
+   "Emergency escape (note 6)"
+  ],
+  [
+   "C",
+   "1",
+   "Guest Ensuite",
+   "2'-6\" x 1'-6\"",
+   "6'-6\"",
+   "Awning",
+   "Obscure glass"
+  ],
+  [
+   "D",
+   "1",
+   "Foyer",
+   "2'-0\" x 5'-6\"",
+   "2'-6\"",
+   "Fixed, reeded glass",
+   "Tempered (CRC R308.4.2)"
+  ],
+  [
+   "E",
+   "1",
+   "Dining",
+   "12'-0\" x 6'-0\"",
+   "2'-0\"",
+   "Fixed, two units mulled",
+   ""
+  ],
+  [
+   "F",
+   "1",
+   "Kitchen",
+   "5'-0\" x 4'-0\"",
+   "4'-0\"",
+   "Casement pair, crank",
+   "Operated over the counter"
+  ],
+  [
+   "G",
+   "1",
+   "Laundry",
+   "3'-6\" x 2'-0\"",
+   "6'-0\"",
+   "Awning",
+   ""
+  ],
+  [
+   "H",
+   "1",
+   "Primary Bath",
+   "4'-0\" x 2'-6\"",
+   "5'-6\"",
+   "Awning",
+   ""
+  ],
+  [
+   "J",
+   "2",
+   "Wic / Dressing, Office",
+   "4'-0\" x 2'-0\"",
+   "6'-0\"",
+   "Awning",
+   ""
+  ],
+  [
+   "K",
+   "1",
+   "Reading Nook",
+   "3'-0\" x 4'-6\"",
+   "3'-6\"",
+   "Casement, crank",
+   ""
+  ],
+  [
+   "L",
+   "1",
+   "Lounge",
+   "16'-6\" x 3'-0\"",
+   "12'-1¼\"",
+   "Fixed, 3 units mulled",
+   "Clerestory"
+  ]
+ ]
+}

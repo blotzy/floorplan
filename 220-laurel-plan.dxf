@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461385.713761574
+2461385.7161458335
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461385.713796296
+2461385.7161689815
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-8CE
+99B
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{11D3FD1C-8544-46B5-AA5B-119969FA8454}
+{42E9E339-AF70-41AB-A13C-47C5AE9810A2}
   9
 $VERSIONGUID
   2
-{0E079C3D-0AD6-4947-8D7A-9038091BBB7F}
+{D23A9608-300D-4E93-BCC2-369E5DF5745A}
   9
 $EXTNAMES
 290
@@ -2237,7 +2237,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-30
+31
   0
 LAYER
   5
@@ -3129,6 +3129,36 @@ AcAecLayerStandard
 1000
 Site walls
   0
+LAYER
+  5
+8CB
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+A-ANNO-SCHD
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+18
+390
+13
+347
+21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Door and window schedules
+  0
 ENDTAB
   0
 TABLE
@@ -3271,7 +3301,7 @@ AcAecLayerStandard
   0
 APPID
   5
-8CB
+998
 330
 3
 100
@@ -3285,7 +3315,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-8CC
+999
 330
 3
 100
@@ -60229,7 +60259,7 @@ AcDbText
  40
 5.0
   1
-6. DOORS AND WINDOWS ARE NOMINAL UNIT SIZES, NOT ROUGH OPENINGS (ROUGH OPENINGS PER THE MANUFACTURER). TAGS MATCH THE
+6. DOORS AND WINDOWS ARE NOMINAL UNIT SIZES, NOT ROUGH OPENINGS (ROUGH OPENINGS PER THE MANUFACTURER). TAGS REFER TO THE
   7
 ARIAL
  11
@@ -60261,7 +60291,7 @@ AcDbText
  40
 5.0
   1
-   SCHEDULES ON A-2; EACH BLOCK CARRIES MARK, WIDTH, HEIGHT, SILL, HEAD AND TYPE AS ATTRIBUTES.
+   DOOR AND WINDOW SCHEDULES BELOW (THE SAME AS SHEET A-2); EACH BLOCK CARRIES MARK, WIDTH, HEIGHT, SILL, HEAD AND TYPE.
   7
 ARIAL
  11
@@ -60464,6 +60494,6508 @@ ARIAL
 0.0
 100
 AcDbText
+  0
+TEXT
+  5
+8CC
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1428.0
+ 20
+556.25
+ 30
+0.0
+ 40
+6.0
+  1
+DOOR SCHEDULE (AS SHEET A-2)
+  7
+ARIAL
+ 11
+1428.0
+ 21
+556.25
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+8CD
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+545.25
+ 30
+0.0
+ 40
+4.0
+  1
+TAG
+  7
+ARIAL
+ 11
+1431.0
+ 21
+545.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8CE
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+545.25
+ 30
+0.0
+ 40
+4.0
+  1
+LOCATION
+  7
+ARIAL
+ 11
+1453.0
+ 21
+545.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8CF
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+545.25
+ 30
+0.0
+ 40
+4.0
+  1
+SIZE (W x H)
+  7
+ARIAL
+ 11
+1603.0
+ 21
+545.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8D0
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+545.25
+ 30
+0.0
+ 40
+4.0
+  1
+TYPE
+  7
+ARIAL
+ 11
+1665.0
+ 21
+545.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8D1
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+545.25
+ 30
+0.0
+ 40
+4.0
+  1
+NOTES
+  7
+ARIAL
+ 11
+1755.0
+ 21
+545.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8D2
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+535.25
+ 30
+0.0
+ 40
+4.0
+  1
+1
+  7
+ARIAL
+ 11
+1431.0
+ 21
+535.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8D3
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+535.25
+ 30
+0.0
+ 40
+4.0
+  1
+PORCH / FOYER (exterior)
+  7
+ARIAL
+ 11
+1453.0
+ 21
+535.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8D4
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+535.25
+ 30
+0.0
+ 40
+4.0
+  1
+3'-0" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+535.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8D5
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+535.25
+ 30
+0.0
+ 40
+4.0
+  1
+Hinged
+  7
+ARIAL
+ 11
+1665.0
+ 21
+535.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8D6
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+535.25
+ 30
+0.0
+ 40
+4.0
+  1
+Solid core 1-3/8"+ or noncombustible (CRC R337.8.3); weatherstripped; glass lite, if any, dual- pane tempered
+  7
+ARIAL
+ 11
+1755.0
+ 21
+535.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8D7
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+525.25
+ 30
+0.0
+ 40
+4.0
+  1
+2
+  7
+ARIAL
+ 11
+1431.0
+ 21
+525.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8D8
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+525.25
+ 30
+0.0
+ 40
+4.0
+  1
+DINING (exterior)
+  7
+ARIAL
+ 11
+1453.0
+ 21
+525.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8D9
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+525.25
+ 30
+0.0
+ 40
+4.0
+  1
+6'-0" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+525.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8DA
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+525.25
+ 30
+0.0
+ 40
+4.0
+  1
+Sliding glass door
+  7
+ARIAL
+ 11
+1665.0
+ 21
+525.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8DB
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+525.25
+ 30
+0.0
+ 40
+4.0
+  1
+Dual-pane tempered glazing (CRC R308.4.1, R337.8.2); weatherstripped
+  7
+ARIAL
+ 11
+1755.0
+ 21
+525.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8DC
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+515.25
+ 30
+0.0
+ 40
+4.0
+  1
+3
+  7
+ARIAL
+ 11
+1431.0
+ 21
+515.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8DD
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+515.25
+ 30
+0.0
+ 40
+4.0
+  1
+GYM / LOBBY
+  7
+ARIAL
+ 11
+1453.0
+ 21
+515.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8DE
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+515.25
+ 30
+0.0
+ 40
+4.0
+  1
+3'-0" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+515.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8DF
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+515.25
+ 30
+0.0
+ 40
+4.0
+  1
+Hinged
+  7
+ARIAL
+ 11
+1665.0
+ 21
+515.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8E0
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+515.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1755.0
+ 21
+515.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8E1
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+505.25
+ 30
+0.0
+ 40
+4.0
+  1
+4
+  7
+ARIAL
+ 11
+1431.0
+ 21
+505.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8E2
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+505.25
+ 30
+0.0
+ 40
+4.0
+  1
+GUEST ENSUITE / GUEST
+  7
+ARIAL
+ 11
+1453.0
+ 21
+505.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8E3
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+505.25
+ 30
+0.0
+ 40
+4.0
+  1
+2'-6" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+505.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8E4
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+505.25
+ 30
+0.0
+ 40
+4.0
+  1
+Hinged
+  7
+ARIAL
+ 11
+1665.0
+ 21
+505.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8E5
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+505.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1755.0
+ 21
+505.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8E6
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+495.25
+ 30
+0.0
+ 40
+4.0
+  1
+5
+  7
+ARIAL
+ 11
+1431.0
+ 21
+495.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8E7
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+495.25
+ 30
+0.0
+ 40
+4.0
+  1
+GUEST / LOBBY
+  7
+ARIAL
+ 11
+1453.0
+ 21
+495.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8E8
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+495.25
+ 30
+0.0
+ 40
+4.0
+  1
+3'-0" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+495.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8E9
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+495.25
+ 30
+0.0
+ 40
+4.0
+  1
+Hinged
+  7
+ARIAL
+ 11
+1665.0
+ 21
+495.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8EA
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+495.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1755.0
+ 21
+495.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8EB
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+485.25
+ 30
+0.0
+ 40
+4.0
+  1
+6
+  7
+ARIAL
+ 11
+1431.0
+ 21
+485.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8EC
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+485.25
+ 30
+0.0
+ 40
+4.0
+  1
+OFFICE / LOBBY
+  7
+ARIAL
+ 11
+1453.0
+ 21
+485.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8ED
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+485.25
+ 30
+0.0
+ 40
+4.0
+  1
+3'-0" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+485.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8EE
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+485.25
+ 30
+0.0
+ 40
+4.0
+  1
+Hinged
+  7
+ARIAL
+ 11
+1665.0
+ 21
+485.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8EF
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+485.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1755.0
+ 21
+485.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8F0
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+475.25
+ 30
+0.0
+ 40
+4.0
+  1
+7
+  7
+ARIAL
+ 11
+1431.0
+ 21
+475.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8F1
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+475.25
+ 30
+0.0
+ 40
+4.0
+  1
+LOBBY / PANTRY
+  7
+ARIAL
+ 11
+1453.0
+ 21
+475.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8F2
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+475.25
+ 30
+0.0
+ 40
+4.0
+  1
+2'-4" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+475.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8F3
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+475.25
+ 30
+0.0
+ 40
+4.0
+  1
+Pocket
+  7
+ARIAL
+ 11
+1665.0
+ 21
+475.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8F4
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+475.25
+ 30
+0.0
+ 40
+4.0
+  1
+Pocket frame; its pocket runs past the pantry | laundry wall, which stops at the frame (no tee)
+  7
+ARIAL
+ 11
+1755.0
+ 21
+475.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8F5
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+465.25
+ 30
+0.0
+ 40
+4.0
+  1
+8
+  7
+ARIAL
+ 11
+1431.0
+ 21
+465.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8F6
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+465.25
+ 30
+0.0
+ 40
+4.0
+  1
+LOBBY / LAUNDRY
+  7
+ARIAL
+ 11
+1453.0
+ 21
+465.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8F7
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+465.25
+ 30
+0.0
+ 40
+4.0
+  1
+3'-0" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+465.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8F8
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+465.25
+ 30
+0.0
+ 40
+4.0
+  1
+Hinged
+  7
+ARIAL
+ 11
+1665.0
+ 21
+465.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8F9
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+465.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1755.0
+ 21
+465.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8FA
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+455.25
+ 30
+0.0
+ 40
+4.0
+  1
+9
+  7
+ARIAL
+ 11
+1431.0
+ 21
+455.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8FB
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+455.25
+ 30
+0.0
+ 40
+4.0
+  1
+LOBBY / COMMON BATH
+  7
+ARIAL
+ 11
+1453.0
+ 21
+455.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8FC
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+455.25
+ 30
+0.0
+ 40
+4.0
+  1
+2'-8" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+455.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8FD
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+455.25
+ 30
+0.0
+ 40
+4.0
+  1
+Hinged
+  7
+ARIAL
+ 11
+1665.0
+ 21
+455.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8FE
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+455.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1755.0
+ 21
+455.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+8FF
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+445.25
+ 30
+0.0
+ 40
+4.0
+  1
+10
+  7
+ARIAL
+ 11
+1431.0
+ 21
+445.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+900
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+445.25
+ 30
+0.0
+ 40
+4.0
+  1
+LOBBY / READING NOOK
+  7
+ARIAL
+ 11
+1453.0
+ 21
+445.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+901
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+445.25
+ 30
+0.0
+ 40
+4.0
+  1
+3'-0" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+445.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+902
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+445.25
+ 30
+0.0
+ 40
+4.0
+  1
+Hinged
+  7
+ARIAL
+ 11
+1665.0
+ 21
+445.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+903
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+445.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1755.0
+ 21
+445.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+904
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+435.25
+ 30
+0.0
+ 40
+4.0
+  1
+11
+  7
+ARIAL
+ 11
+1431.0
+ 21
+435.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+905
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+435.25
+ 30
+0.0
+ 40
+4.0
+  1
+LOBBY / LINEN CLOSET
+  7
+ARIAL
+ 11
+1453.0
+ 21
+435.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+906
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+435.25
+ 30
+0.0
+ 40
+4.0
+  1
+5'-0" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+435.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+907
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+435.25
+ 30
+0.0
+ 40
+4.0
+  1
+Bifold
+  7
+ARIAL
+ 11
+1665.0
+ 21
+435.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+908
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+435.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1755.0
+ 21
+435.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+909
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+425.25
+ 30
+0.0
+ 40
+4.0
+  1
+12
+  7
+ARIAL
+ 11
+1431.0
+ 21
+425.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+90A
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+425.25
+ 30
+0.0
+ 40
+4.0
+  1
+MECH / LAUNDRY
+  7
+ARIAL
+ 11
+1453.0
+ 21
+425.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+90B
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+425.25
+ 30
+0.0
+ 40
+4.0
+  1
+3'-0" x 6'-8"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+425.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+90C
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+425.25
+ 30
+0.0
+ 40
+4.0
+  1
+Bifold, louvered
+  7
+ARIAL
+ 11
+1665.0
+ 21
+425.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+90D
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+425.25
+ 30
+0.0
+ 40
+4.0
+  1
+Free area per the water heater maker; 6'-8" leaf, drywall above
+  7
+ARIAL
+ 11
+1755.0
+ 21
+425.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+90E
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+415.25
+ 30
+0.0
+ 40
+4.0
+  1
+13
+  7
+ARIAL
+ 11
+1431.0
+ 21
+415.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+90F
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+415.25
+ 30
+0.0
+ 40
+4.0
+  1
+WIC / DRESSING / PRIMARY
+  7
+ARIAL
+ 11
+1453.0
+ 21
+415.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+910
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+415.25
+ 30
+0.0
+ 40
+4.0
+  1
+2'-8" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+415.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+911
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+415.25
+ 30
+0.0
+ 40
+4.0
+  1
+Hinged
+  7
+ARIAL
+ 11
+1665.0
+ 21
+415.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+912
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+415.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1755.0
+ 21
+415.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+913
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+405.25
+ 30
+0.0
+ 40
+4.0
+  1
+14
+  7
+ARIAL
+ 11
+1431.0
+ 21
+405.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+914
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+405.25
+ 30
+0.0
+ 40
+4.0
+  1
+PRIMARY BATH / WIC / DRESSING
+  7
+ARIAL
+ 11
+1453.0
+ 21
+405.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+915
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1603.0
+ 20
+405.25
+ 30
+0.0
+ 40
+4.0
+  1
+2'-6" x 8'-0"
+  7
+ARIAL
+ 11
+1603.0
+ 21
+405.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+916
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1665.0
+ 20
+405.25
+ 30
+0.0
+ 40
+4.0
+  1
+Hinged
+  7
+ARIAL
+ 11
+1665.0
+ 21
+405.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+917
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1755.0
+ 20
+405.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1755.0
+ 21
+405.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LINE
+  5
+918
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+550.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+550.25
+ 31
+0.0
+  0
+LINE
+  5
+919
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+540.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+540.25
+ 31
+0.0
+  0
+LINE
+  5
+91A
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+530.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+530.25
+ 31
+0.0
+  0
+LINE
+  5
+91B
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+520.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+520.25
+ 31
+0.0
+  0
+LINE
+  5
+91C
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+510.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+510.25
+ 31
+0.0
+  0
+LINE
+  5
+91D
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+500.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+500.25
+ 31
+0.0
+  0
+LINE
+  5
+91E
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+490.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+490.25
+ 31
+0.0
+  0
+LINE
+  5
+91F
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+480.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+480.25
+ 31
+0.0
+  0
+LINE
+  5
+920
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+470.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+470.25
+ 31
+0.0
+  0
+LINE
+  5
+921
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+460.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+460.25
+ 31
+0.0
+  0
+LINE
+  5
+922
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+450.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+450.25
+ 31
+0.0
+  0
+LINE
+  5
+923
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+440.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+440.25
+ 31
+0.0
+  0
+LINE
+  5
+924
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+430.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+430.25
+ 31
+0.0
+  0
+LINE
+  5
+925
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+420.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+420.25
+ 31
+0.0
+  0
+LINE
+  5
+926
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+410.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+410.25
+ 31
+0.0
+  0
+LINE
+  5
+927
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+400.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+400.25
+ 31
+0.0
+  0
+LINE
+  5
+928
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+550.25
+ 30
+0.0
+ 11
+1428.0
+ 21
+400.25
+ 31
+0.0
+  0
+LINE
+  5
+929
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1450.0
+ 20
+550.25
+ 30
+0.0
+ 11
+1450.0
+ 21
+400.25
+ 31
+0.0
+  0
+LINE
+  5
+92A
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1600.0
+ 20
+550.25
+ 30
+0.0
+ 11
+1600.0
+ 21
+400.25
+ 31
+0.0
+  0
+LINE
+  5
+92B
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1662.0
+ 20
+550.25
+ 30
+0.0
+ 11
+1662.0
+ 21
+400.25
+ 31
+0.0
+  0
+LINE
+  5
+92C
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1752.0
+ 20
+550.25
+ 30
+0.0
+ 11
+1752.0
+ 21
+400.25
+ 31
+0.0
+  0
+LINE
+  5
+92D
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+2272.0
+ 20
+550.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+400.25
+ 31
+0.0
+  0
+TEXT
+  5
+92E
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1428.0
+ 20
+376.25
+ 30
+0.0
+ 40
+6.0
+  1
+WINDOW SCHEDULE (AS SHEET A-2)
+  7
+ARIAL
+ 11
+1428.0
+ 21
+376.25
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+92F
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+365.25
+ 30
+0.0
+ 40
+4.0
+  1
+TAG
+  7
+ARIAL
+ 11
+1431.0
+ 21
+365.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+930
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+365.25
+ 30
+0.0
+ 40
+4.0
+  1
+QTY
+  7
+ARIAL
+ 11
+1453.0
+ 21
+365.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+931
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1475.0
+ 20
+365.25
+ 30
+0.0
+ 40
+4.0
+  1
+LOCATION
+  7
+ARIAL
+ 11
+1475.0
+ 21
+365.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+932
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1625.0
+ 20
+365.25
+ 30
+0.0
+ 40
+4.0
+  1
+SIZE (W x H)
+  7
+ARIAL
+ 11
+1625.0
+ 21
+365.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+933
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1687.0
+ 20
+365.25
+ 30
+0.0
+ 40
+4.0
+  1
+SILL
+  7
+ARIAL
+ 11
+1687.0
+ 21
+365.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+934
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1727.0
+ 20
+365.25
+ 30
+0.0
+ 40
+4.0
+  1
+OPERATION
+  7
+ARIAL
+ 11
+1727.0
+ 21
+365.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+935
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1857.0
+ 20
+365.25
+ 30
+0.0
+ 40
+4.0
+  1
+NOTES
+  7
+ARIAL
+ 11
+1857.0
+ 21
+365.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+936
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+355.25
+ 30
+0.0
+ 40
+4.0
+  1
+A
+  7
+ARIAL
+ 11
+1431.0
+ 21
+355.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+937
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+355.25
+ 30
+0.0
+ 40
+4.0
+  1
+1
+  7
+ARIAL
+ 11
+1453.0
+ 21
+355.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+938
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1475.0
+ 20
+355.25
+ 30
+0.0
+ 40
+4.0
+  1
+Lounge
+  7
+ARIAL
+ 11
+1475.0
+ 21
+355.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+939
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1625.0
+ 20
+355.25
+ 30
+0.0
+ 40
+4.0
+  1
+10'-0" x 5'-6"
+  7
+ARIAL
+ 11
+1625.0
+ 21
+355.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+93A
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1687.0
+ 20
+355.25
+ 30
+0.0
+ 40
+4.0
+  1
+2'-6"
+  7
+ARIAL
+ 11
+1687.0
+ 21
+355.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+93B
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1727.0
+ 20
+355.25
+ 30
+0.0
+ 40
+4.0
+  1
+Fixed center, slider each end
+  7
+ARIAL
+ 11
+1727.0
+ 21
+355.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+93C
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1857.0
+ 20
+355.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1857.0
+ 21
+355.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+93D
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+345.25
+ 30
+0.0
+ 40
+4.0
+  1
+B
+  7
+ARIAL
+ 11
+1431.0
+ 21
+345.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+93E
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+345.25
+ 30
+0.0
+ 40
+4.0
+  1
+4
+  7
+ARIAL
+ 11
+1453.0
+ 21
+345.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+93F
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1475.0
+ 20
+345.25
+ 30
+0.0
+ 40
+4.0
+  1
+Gym, Guest, Office, Primary
+  7
+ARIAL
+ 11
+1475.0
+ 21
+345.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+940
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1625.0
+ 20
+345.25
+ 30
+0.0
+ 40
+4.0
+  1
+6'-0" x 5'-6"
+  7
+ARIAL
+ 11
+1625.0
+ 21
+345.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+941
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1687.0
+ 20
+345.25
+ 30
+0.0
+ 40
+4.0
+  1
+2'-6"
+  7
+ARIAL
+ 11
+1687.0
+ 21
+345.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+942
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1727.0
+ 20
+345.25
+ 30
+0.0
+ 40
+4.0
+  1
+Horizontal slider
+  7
+ARIAL
+ 11
+1727.0
+ 21
+345.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+943
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1857.0
+ 20
+345.25
+ 30
+0.0
+ 40
+4.0
+  1
+Emergency escape (A-2 note 6)
+  7
+ARIAL
+ 11
+1857.0
+ 21
+345.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+944
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+335.25
+ 30
+0.0
+ 40
+4.0
+  1
+C
+  7
+ARIAL
+ 11
+1431.0
+ 21
+335.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+945
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+335.25
+ 30
+0.0
+ 40
+4.0
+  1
+1
+  7
+ARIAL
+ 11
+1453.0
+ 21
+335.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+946
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1475.0
+ 20
+335.25
+ 30
+0.0
+ 40
+4.0
+  1
+Guest Ensuite
+  7
+ARIAL
+ 11
+1475.0
+ 21
+335.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+947
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1625.0
+ 20
+335.25
+ 30
+0.0
+ 40
+4.0
+  1
+2'-6" x 1'-6"
+  7
+ARIAL
+ 11
+1625.0
+ 21
+335.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+948
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1687.0
+ 20
+335.25
+ 30
+0.0
+ 40
+4.0
+  1
+6'-6"
+  7
+ARIAL
+ 11
+1687.0
+ 21
+335.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+949
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1727.0
+ 20
+335.25
+ 30
+0.0
+ 40
+4.0
+  1
+Awning
+  7
+ARIAL
+ 11
+1727.0
+ 21
+335.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+94A
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1857.0
+ 20
+335.25
+ 30
+0.0
+ 40
+4.0
+  1
+Obscure glass
+  7
+ARIAL
+ 11
+1857.0
+ 21
+335.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+94B
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+325.25
+ 30
+0.0
+ 40
+4.0
+  1
+D
+  7
+ARIAL
+ 11
+1431.0
+ 21
+325.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+94C
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+325.25
+ 30
+0.0
+ 40
+4.0
+  1
+1
+  7
+ARIAL
+ 11
+1453.0
+ 21
+325.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+94D
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1475.0
+ 20
+325.25
+ 30
+0.0
+ 40
+4.0
+  1
+Foyer
+  7
+ARIAL
+ 11
+1475.0
+ 21
+325.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+94E
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1625.0
+ 20
+325.25
+ 30
+0.0
+ 40
+4.0
+  1
+2'-0" x 5'-6"
+  7
+ARIAL
+ 11
+1625.0
+ 21
+325.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+94F
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1687.0
+ 20
+325.25
+ 30
+0.0
+ 40
+4.0
+  1
+2'-6"
+  7
+ARIAL
+ 11
+1687.0
+ 21
+325.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+950
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1727.0
+ 20
+325.25
+ 30
+0.0
+ 40
+4.0
+  1
+Fixed, reeded glass
+  7
+ARIAL
+ 11
+1727.0
+ 21
+325.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+951
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1857.0
+ 20
+325.25
+ 30
+0.0
+ 40
+4.0
+  1
+Tempered (CRC R308.4.2)
+  7
+ARIAL
+ 11
+1857.0
+ 21
+325.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+952
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+315.25
+ 30
+0.0
+ 40
+4.0
+  1
+E
+  7
+ARIAL
+ 11
+1431.0
+ 21
+315.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+953
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+315.25
+ 30
+0.0
+ 40
+4.0
+  1
+1
+  7
+ARIAL
+ 11
+1453.0
+ 21
+315.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+954
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1475.0
+ 20
+315.25
+ 30
+0.0
+ 40
+4.0
+  1
+Dining
+  7
+ARIAL
+ 11
+1475.0
+ 21
+315.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+955
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1625.0
+ 20
+315.25
+ 30
+0.0
+ 40
+4.0
+  1
+12'-0" x 6'-0"
+  7
+ARIAL
+ 11
+1625.0
+ 21
+315.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+956
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1687.0
+ 20
+315.25
+ 30
+0.0
+ 40
+4.0
+  1
+2'-0"
+  7
+ARIAL
+ 11
+1687.0
+ 21
+315.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+957
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1727.0
+ 20
+315.25
+ 30
+0.0
+ 40
+4.0
+  1
+Fixed, two units mulled
+  7
+ARIAL
+ 11
+1727.0
+ 21
+315.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+958
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1857.0
+ 20
+315.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1857.0
+ 21
+315.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+959
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+305.25
+ 30
+0.0
+ 40
+4.0
+  1
+F
+  7
+ARIAL
+ 11
+1431.0
+ 21
+305.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+95A
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+305.25
+ 30
+0.0
+ 40
+4.0
+  1
+1
+  7
+ARIAL
+ 11
+1453.0
+ 21
+305.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+95B
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1475.0
+ 20
+305.25
+ 30
+0.0
+ 40
+4.0
+  1
+Kitchen
+  7
+ARIAL
+ 11
+1475.0
+ 21
+305.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+95C
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1625.0
+ 20
+305.25
+ 30
+0.0
+ 40
+4.0
+  1
+5'-0" x 4'-0"
+  7
+ARIAL
+ 11
+1625.0
+ 21
+305.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+95D
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1687.0
+ 20
+305.25
+ 30
+0.0
+ 40
+4.0
+  1
+4'-0"
+  7
+ARIAL
+ 11
+1687.0
+ 21
+305.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+95E
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1727.0
+ 20
+305.25
+ 30
+0.0
+ 40
+4.0
+  1
+Casement pair, crank
+  7
+ARIAL
+ 11
+1727.0
+ 21
+305.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+95F
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1857.0
+ 20
+305.25
+ 30
+0.0
+ 40
+4.0
+  1
+Operated over the counter
+  7
+ARIAL
+ 11
+1857.0
+ 21
+305.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+960
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+295.25
+ 30
+0.0
+ 40
+4.0
+  1
+G
+  7
+ARIAL
+ 11
+1431.0
+ 21
+295.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+961
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+295.25
+ 30
+0.0
+ 40
+4.0
+  1
+1
+  7
+ARIAL
+ 11
+1453.0
+ 21
+295.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+962
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1475.0
+ 20
+295.25
+ 30
+0.0
+ 40
+4.0
+  1
+Laundry
+  7
+ARIAL
+ 11
+1475.0
+ 21
+295.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+963
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1625.0
+ 20
+295.25
+ 30
+0.0
+ 40
+4.0
+  1
+3'-6" x 2'-0"
+  7
+ARIAL
+ 11
+1625.0
+ 21
+295.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+964
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1687.0
+ 20
+295.25
+ 30
+0.0
+ 40
+4.0
+  1
+6'-0"
+  7
+ARIAL
+ 11
+1687.0
+ 21
+295.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+965
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1727.0
+ 20
+295.25
+ 30
+0.0
+ 40
+4.0
+  1
+Awning
+  7
+ARIAL
+ 11
+1727.0
+ 21
+295.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+966
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1857.0
+ 20
+295.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1857.0
+ 21
+295.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+967
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+285.25
+ 30
+0.0
+ 40
+4.0
+  1
+H
+  7
+ARIAL
+ 11
+1431.0
+ 21
+285.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+968
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+285.25
+ 30
+0.0
+ 40
+4.0
+  1
+1
+  7
+ARIAL
+ 11
+1453.0
+ 21
+285.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+969
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1475.0
+ 20
+285.25
+ 30
+0.0
+ 40
+4.0
+  1
+Primary Bath
+  7
+ARIAL
+ 11
+1475.0
+ 21
+285.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+96A
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1625.0
+ 20
+285.25
+ 30
+0.0
+ 40
+4.0
+  1
+4'-0" x 2'-6"
+  7
+ARIAL
+ 11
+1625.0
+ 21
+285.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+96B
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1687.0
+ 20
+285.25
+ 30
+0.0
+ 40
+4.0
+  1
+5'-6"
+  7
+ARIAL
+ 11
+1687.0
+ 21
+285.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+96C
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1727.0
+ 20
+285.25
+ 30
+0.0
+ 40
+4.0
+  1
+Awning
+  7
+ARIAL
+ 11
+1727.0
+ 21
+285.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+96D
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1857.0
+ 20
+285.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1857.0
+ 21
+285.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+96E
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+275.25
+ 30
+0.0
+ 40
+4.0
+  1
+J
+  7
+ARIAL
+ 11
+1431.0
+ 21
+275.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+96F
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+275.25
+ 30
+0.0
+ 40
+4.0
+  1
+2
+  7
+ARIAL
+ 11
+1453.0
+ 21
+275.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+970
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1475.0
+ 20
+275.25
+ 30
+0.0
+ 40
+4.0
+  1
+Wic / Dressing, Office
+  7
+ARIAL
+ 11
+1475.0
+ 21
+275.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+971
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1625.0
+ 20
+275.25
+ 30
+0.0
+ 40
+4.0
+  1
+4'-0" x 2'-0"
+  7
+ARIAL
+ 11
+1625.0
+ 21
+275.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+972
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1687.0
+ 20
+275.25
+ 30
+0.0
+ 40
+4.0
+  1
+6'-0"
+  7
+ARIAL
+ 11
+1687.0
+ 21
+275.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+973
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1727.0
+ 20
+275.25
+ 30
+0.0
+ 40
+4.0
+  1
+Awning
+  7
+ARIAL
+ 11
+1727.0
+ 21
+275.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+974
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1857.0
+ 20
+275.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1857.0
+ 21
+275.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+975
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+265.25
+ 30
+0.0
+ 40
+4.0
+  1
+K
+  7
+ARIAL
+ 11
+1431.0
+ 21
+265.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+976
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+265.25
+ 30
+0.0
+ 40
+4.0
+  1
+1
+  7
+ARIAL
+ 11
+1453.0
+ 21
+265.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+977
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1475.0
+ 20
+265.25
+ 30
+0.0
+ 40
+4.0
+  1
+Reading Nook
+  7
+ARIAL
+ 11
+1475.0
+ 21
+265.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+978
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1625.0
+ 20
+265.25
+ 30
+0.0
+ 40
+4.0
+  1
+3'-0" x 4'-6"
+  7
+ARIAL
+ 11
+1625.0
+ 21
+265.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+979
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1687.0
+ 20
+265.25
+ 30
+0.0
+ 40
+4.0
+  1
+3'-6"
+  7
+ARIAL
+ 11
+1687.0
+ 21
+265.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+97A
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1727.0
+ 20
+265.25
+ 30
+0.0
+ 40
+4.0
+  1
+Casement, crank
+  7
+ARIAL
+ 11
+1727.0
+ 21
+265.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+97B
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1857.0
+ 20
+265.25
+ 30
+0.0
+ 40
+4.0
+  1
+
+  7
+ARIAL
+ 11
+1857.0
+ 21
+265.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+97C
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1431.0
+ 20
+255.25
+ 30
+0.0
+ 40
+4.0
+  1
+L
+  7
+ARIAL
+ 11
+1431.0
+ 21
+255.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+97D
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1453.0
+ 20
+255.25
+ 30
+0.0
+ 40
+4.0
+  1
+1
+  7
+ARIAL
+ 11
+1453.0
+ 21
+255.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+97E
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1475.0
+ 20
+255.25
+ 30
+0.0
+ 40
+4.0
+  1
+Lounge
+  7
+ARIAL
+ 11
+1475.0
+ 21
+255.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+97F
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1625.0
+ 20
+255.25
+ 30
+0.0
+ 40
+4.0
+  1
+16'-6" x 3'-0"
+  7
+ARIAL
+ 11
+1625.0
+ 21
+255.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+980
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1687.0
+ 20
+255.25
+ 30
+0.0
+ 40
+4.0
+  1
+12'-1¼"
+  7
+ARIAL
+ 11
+1687.0
+ 21
+255.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+981
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1727.0
+ 20
+255.25
+ 30
+0.0
+ 40
+4.0
+  1
+Fixed, 3 units mulled
+  7
+ARIAL
+ 11
+1727.0
+ 21
+255.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+982
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbText
+ 10
+1857.0
+ 20
+255.25
+ 30
+0.0
+ 40
+4.0
+  1
+Clerestory
+  7
+ARIAL
+ 11
+1857.0
+ 21
+255.25
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LINE
+  5
+983
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+370.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+370.25
+ 31
+0.0
+  0
+LINE
+  5
+984
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+360.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+360.25
+ 31
+0.0
+  0
+LINE
+  5
+985
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+350.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+350.25
+ 31
+0.0
+  0
+LINE
+  5
+986
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+340.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+340.25
+ 31
+0.0
+  0
+LINE
+  5
+987
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+330.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+330.25
+ 31
+0.0
+  0
+LINE
+  5
+988
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+320.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+320.25
+ 31
+0.0
+  0
+LINE
+  5
+989
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+310.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+310.25
+ 31
+0.0
+  0
+LINE
+  5
+98A
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+300.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+300.25
+ 31
+0.0
+  0
+LINE
+  5
+98B
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+290.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+290.25
+ 31
+0.0
+  0
+LINE
+  5
+98C
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+280.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+280.25
+ 31
+0.0
+  0
+LINE
+  5
+98D
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+270.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+270.25
+ 31
+0.0
+  0
+LINE
+  5
+98E
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+260.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+260.25
+ 31
+0.0
+  0
+LINE
+  5
+98F
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+250.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+250.25
+ 31
+0.0
+  0
+LINE
+  5
+990
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1428.0
+ 20
+370.25
+ 30
+0.0
+ 11
+1428.0
+ 21
+250.25
+ 31
+0.0
+  0
+LINE
+  5
+991
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1450.0
+ 20
+370.25
+ 30
+0.0
+ 11
+1450.0
+ 21
+250.25
+ 31
+0.0
+  0
+LINE
+  5
+992
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1472.0
+ 20
+370.25
+ 30
+0.0
+ 11
+1472.0
+ 21
+250.25
+ 31
+0.0
+  0
+LINE
+  5
+993
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1622.0
+ 20
+370.25
+ 30
+0.0
+ 11
+1622.0
+ 21
+250.25
+ 31
+0.0
+  0
+LINE
+  5
+994
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1684.0
+ 20
+370.25
+ 30
+0.0
+ 11
+1684.0
+ 21
+250.25
+ 31
+0.0
+  0
+LINE
+  5
+995
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1724.0
+ 20
+370.25
+ 30
+0.0
+ 11
+1724.0
+ 21
+250.25
+ 31
+0.0
+  0
+LINE
+  5
+996
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+1854.0
+ 20
+370.25
+ 30
+0.0
+ 11
+1854.0
+ 21
+250.25
+ 31
+0.0
+  0
+LINE
+  5
+997
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO-SCHD
+100
+AcDbLine
+ 10
+2272.0
+ 20
+370.25
+ 30
+0.0
+ 11
+2272.0
+ 21
+250.25
+ 31
+0.0
   0
 ENDSEC
   0
@@ -61555,7 +68087,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-8CD
+99A
   0
 DICTIONARYVAR
   5
@@ -61567,7 +68099,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-11T01:07:49.721562+00:00
+1.4.4 @ 2026-12-11T01:11:15.450555+00:00
   0
 VISUALSTYLE
   5
@@ -68121,7 +74653,7 @@ strokes_ogs.tif
   0
 DICTIONARYVAR
   5
-8CD
+99A
 330
 2D
 100
@@ -68129,7 +74661,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-11T01:07:52.073640+00:00
+1.4.4 @ 2026-12-11T01:11:17.766914+00:00
   0
 ENDSEC
   0

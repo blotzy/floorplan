@@ -1552,6 +1552,9 @@ def floor_plan(pdf):
     lg.text(9, -3.5, "Section cut (sections on A-5)", fontsize=8, va="center")
 
     # schedules (below the plan)
+    import json                                                          # the same rows, for the plan DXF's schedules
+    (OUT / "schedules.json").write_text(json.dumps({"doors": dsched, "windows": wsched}, indent=1, ensure_ascii=False)
+                                        + "\n", encoding="utf-8")
     table(fig, 0.9, 9.0, "DOOR SCHEDULE", ("TAG", "LOCATION", "SIZE (W x H)", "TYPE", "NOTES"),
           (0.45, 2.6, 1.15, 1.6, 6.2), dsched, fs=7)
     table(fig, 13.4, 9.0, "WINDOW SCHEDULE", ("TAG", "QTY", "LOCATION", "SIZE (W x H)", "SILL", "OPERATION", "NOTES"),

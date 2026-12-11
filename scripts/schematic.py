@@ -1328,8 +1328,8 @@ PLAN_NOTES = [
     "   FINISHED FACE IS FIXED: IT CLEARS THE REQUIRED YARDS BY ONLY 2 3/8\" TO 3 1/4\". FACE OF STUD IS 1 3/8\" INSIDE IT",
     "   (LAYER A-WALL-FRAM). SLAB EDGE AND FOUNDATION PER STRUCTURAL.",
     "5. INTERIOR WALLS: 4 1/2\" = 2x4 + 1/2\" GYP EACH SIDE; 6 1/2\" = 2x6 PLUMBING WALLS.",
-    "6. DOORS AND WINDOWS ARE NOMINAL UNIT SIZES, NOT ROUGH OPENINGS (ROUGH OPENINGS PER THE MANUFACTURER). TAGS MATCH THE",
-    "   SCHEDULES ON A-2; EACH BLOCK CARRIES MARK, WIDTH, HEIGHT, SILL, HEAD AND TYPE AS ATTRIBUTES.",
+    "6. DOORS AND WINDOWS ARE NOMINAL UNIT SIZES, NOT ROUGH OPENINGS (ROUGH OPENINGS PER THE MANUFACTURER). TAGS REFER TO THE",
+    "   DOOR AND WINDOW SCHEDULES BELOW (THE SAME AS SHEET A-2); EACH BLOCK CARRIES MARK, WIDTH, HEIGHT, SILL, HEAD AND TYPE.",
     "7. HEIGHTS: FINISHED FLOOR 0'-0\" (ELEVATION PER CIVIL); FLAT CEILINGS 9'-0\"; TOP PLATE 11'-0\"; DOOR AND WINDOW HEADS",
     "   8'-0\" UNLESS THE BLOCK'S HEAD ATTRIBUTE SAYS OTHERWISE.",
     "8. ROOF ABOVE (LAYER A-ROOF): 2:12. A SHED EAST OF THE BREAK LINE, HIGH AT THE STREET; A GABLE WEST OF IT.",
@@ -1337,6 +1337,47 @@ PLAN_NOTES = [
     "9. SITE, GRADING AND SITE WALLS: SEE 220-laurel-grading.dxf AND THE CIVIL SHEETS. PLAN NORTH (THE STREET) IS AT THE",
     "   BOTTOM; TRUE NORTH PER THE ARROW.",
 ]
+
+
+SCHEDULES = RENDERS / "permit" / "schedules.json"       # A-2's door and window schedule rows (permit_set.py)
+
+
+def schedule_tables(sh: Sheet, x: float, y: float) -> None:
+    """A-2's door and window schedules as tables in the drawing, so the tags on the plan resolve in the file."""
+    import json
+    data = json.loads(SCHEDULES.read_text(encoding="utf-8"))
+    marks = {m[0]: m for m in door_marks().values()}
+    for r in data["doors"]:                 # the tags on the plan and the rows must be the same schedule
+        m = marks.get(r[0])
+        assert m and r[2] == f"{ftin(m[1])} x {ftin(m[2])}", f"door {r[0]}: schedules.json is stale, run permit_set.py"
+    wm = {m[0]: m for m in window_marks().values()}
+    for r in data["windows"][:len(wm)]:
+        m = wm.get(r[0])
+        assert m and r[3] == f"{ftin(m[1])} x {ftin(m[2])}", f"window {r[0]}: schedules.json is stale, run permit_set.py"
+    lay, h, rh, msp = "A-ANNO-SCHD", 4.0, 10.0, sh.msp
+    if lay not in sh.doc.layers:
+        sh.doc.layers.add(lay, color=7, lineweight=18).description = "Door and window schedules"
+
+    def table(title, cols, widths, rows, y):
+        xs = [x + sum(widths[:i]) for i in range(len(widths) + 1)]
+        t = msp.add_text(title, height=6.0, dxfattribs={"layer": lay, "style": "ARIAL"})
+        t.set_placement((x, y + 6), align=TextEntityAlignment.LEFT)
+        for k, row in enumerate([cols] + [list(r) for r in rows]):
+            yy = y - rh * (k + 1)
+            for cx, cell in zip(xs, row):
+                c = msp.add_text(" ".join(str(cell).split()).replace("(note ", "(A-2 note "), height=h, dxfattribs={"layer": lay, "style": "ARIAL"})
+                c.set_placement((cx + 3, yy + rh / 2), align=TextEntityAlignment.MIDDLE_LEFT)
+        y1 = y - rh * (len(rows) + 1)
+        for k in range(len(rows) + 2):
+            msp.add_line((xs[0], y - rh * k), (xs[-1], y - rh * k), dxfattribs={"layer": lay})
+        for cx in xs:
+            msp.add_line((cx, y), (cx, y1), dxfattribs={"layer": lay})
+        return y1
+
+    y = table("DOOR SCHEDULE (AS SHEET A-2)", ("TAG", "LOCATION", "SIZE (W x H)", "TYPE", "NOTES"),
+              (22, 150, 62, 90, 520), data["doors"], y)
+    table("WINDOW SCHEDULE (AS SHEET A-2)", ("TAG", "QTY", "LOCATION", "SIZE (W x H)", "SILL", "OPERATION", "NOTES"),
+          (22, 22, 150, 62, 40, 130, 418), data["windows"], y - 30)
 
 
 def plan_file(sh: Sheet) -> None:
@@ -1372,6 +1413,7 @@ def plan_file(sh: Sheet) -> None:
         t = msp.add_text(s.format(rev=PLAN_REV), height=6.0 if i == 0 else 5.0,
                          dxfattribs={"layer": "A-ANNO-NOTE", "style": "ARIAL"})
         t.set_placement((x, y - 11 * i), align=TextEntityAlignment.LEFT)
+    schedule_tables(sh, x, y - 11 * len(PLAN_NOTES) - 30)
     for name in [l.dxf.name for l in sh.doc.layers if l.dxf.name in CAD_LAYERS and l.dxf.name != "A-ANNO-NOTE"
                  and not msp.query(f'*[layer=="{l.dxf.name}"]')
                  and not any(e.dxf.layer == l.dxf.name for b in sh.doc.blocks for e in b)]:
