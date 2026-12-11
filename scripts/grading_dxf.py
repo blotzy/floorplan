@@ -7,12 +7,12 @@
 The plan (scripts/schematic.py) with the grading on its own layers, in the same coordinates as
 220-laurel-plan.dxf (inches; +x west, +y south: the street at the bottom), so it overlays:
 
-  C-TOPO-PROP       finished grade, 1' contours (labelled), from scripts/site_grade.py
-  C-TOPO-PROP-MINR  finished grade, 6" contours
-  C-TOPO-EXST       existing grade, 1' contours (labelled), from the survey's surface
+  C-TOPO-MAJR-N       finished grade, 1' contours (labelled), from scripts/site_grade.py
+  C-TOPO-MINR-N  finished grade, 6" contours
+  C-TOPO-MAJR-E       existing grade, 1' contours (labelled), from the survey's surface
   C-TOPO-SPOT       finished spot elevations at the key places (a POINT at its elevation, and text)
   C-WALL-SITE       site walls and steps: the courtyard's low wall, the seat wall, the steps
-  C-TOPO-NOTE       the low line about 9½' off the house, notes
+  C-ANNO-NOTE       the low line about 9½' off the house, notes
 
 Everything carries its true elevation as Z, in inches (elevation in feet x 12): contours and spots at theirs, site
 walls at their tops, the plan at the floor (1435.50), so a 3D view (Autodesk Viewer, FreeCAD, AutoCAD) is to scale.
@@ -41,8 +41,8 @@ import site_grade as G  # noqa: E402
 OUT = S.ROOT / "220-laurel-grading.dxf"
 CIVIL = S.ROOT / "220-laurel-grading-survey-ft.dxf"       # gitignored: carries the survey's coordinates
 PNG = S.RENDERS / "civil" / "grading-dxf-preview.png"
-LAYERS = [("C-TOPO-PROP", 3), ("C-TOPO-PROP-MINR", 83), ("C-TOPO-EXST", 33), ("C-TOPO-SPOT", 5),
-          ("C-WALL-SITE", 8), ("C-TOPO-NOTE", 7)]
+LAYERS = [("C-TOPO-MAJR-N", 3), ("C-TOPO-MINR-N", 83), ("C-TOPO-MAJR-E", 33), ("C-TOPO-SPOT", 5),
+          ("C-WALL-SITE", 8), ("C-ANNO-NOTE", 7)]
 
 
 def contours(f, levels, step=6.0, mask_house=True):
@@ -84,16 +84,16 @@ def main():
     plan = set(id(e) for e in sh.msp)                                  # the plan: lifted to the floor's elevation below
     for name, color in LAYERS:
         sh.doc.layers.add(name, color=color)
-    sh.doc.layers.get("C-TOPO-EXST").dxf.linetype = "DASHED"
+    sh.doc.layers.get("C-TOPO-MAJR-E").dxf.linetype = "DASHED"
     G.fg(0.0, 0.0)
     z = G._C["z"]
     # finished grade
     fin = contours(G.fg, np.arange(1427.0, 1439.01, 0.5))
-    add_contours(sh, [c for c in fin if c[0] % 1 == 0], "C-TOPO-PROP", "C-TOPO-PROP")
-    add_contours(sh, [c for c in fin if c[0] % 1 != 0], "C-TOPO-PROP-MINR")
+    add_contours(sh, [c for c in fin if c[0] % 1 == 0], "C-TOPO-MAJR-N", "C-TOPO-MAJR-N")
+    add_contours(sh, [c for c in fin if c[0] % 1 != 0], "C-TOPO-MINR-N")
     # existing grade (the survey's surface)
     ex = contours(lambda x, y: z(x, y), np.arange(1427.0, 1440.01, 1.0), mask_house=False)
-    add_contours(sh, ex, "C-TOPO-EXST", "C-TOPO-EXST", " EX")
+    add_contours(sh, ex, "C-TOPO-MAJR-E", "C-TOPO-MAJR-E", " EX")
     # spot elevations
     for text, x, y, h, k, col in M.spot_elevations():
         name, el = text.rsplit(" ", 1)
@@ -145,20 +145,20 @@ def main():
             p = ent.dxf.insert
             ent.translate(0, 0, G.fg(p.x, p.y) * 12)
     # notes
-    sh.line((S.E, G.RS_Y), (S.LOT_X0 + S.LOT_W - 24, G.RS_Y), "C-TOPO-NOTE")
+    sh.line((S.E, G.RS_Y), (S.LOT_X0 + S.LOT_W - 24, G.RS_Y), "C-ANNO-NOTE")
     sh.text("LOW LINE 9½' OFF THE HOUSE: EACH TERRACE FALLS 2% FROM THE HOUSE TO IT (DRAINS OR SWALE PER CIVIL)",
-            1000, G.RS_Y - 8, 4.0, "C-TOPO-NOTE")
+            1000, G.RS_Y - 8, 4.0, "C-ANNO-NOTE")
     notes = ["OWNER'S PROPOSED GRADING (approximate), for the civil engineer's reference: not for construction.",
              "Elevations in feet on the survey's assumed datum. Z in inches (ft x 12): contours and spots at theirs, walls at their tops, the plan at the floor.",
              "Front yard, entry court, driveway and carport as the civil set (C-3); changes behind the house and in the west side yard.",
-             "C-TOPO-PROP finished 1' / -MINR 6\"; C-TOPO-EXST existing 1' (survey surface); C-TOPO-SPOT finished spots."]
+             "C-TOPO-MAJR-N finished 1' / C-TOPO-MINR-N 6\"; C-TOPO-MAJR-E existing 1' (survey surface); C-TOPO-SPOT finished spots."]
     for i, s in enumerate(notes):
-        t = sh.msp.add_text(s, height=6.0, dxfattribs={"layer": "C-TOPO-NOTE"})
+        t = sh.msp.add_text(s, height=6.0, dxfattribs={"layer": "C-ANNO-NOTE"})
         t.set_placement((S.LOT_X0 + S.LOT_W + 60, 560 - 12 * i), align=TextEntityAlignment.LEFT)
     dz = G.FFE * 12                                                    # the plan and notes at the floor's true
     bad = 0                                                            # elevation, so the grading wraps the house in 3D
     for ent in sh.msp:
-        if id(ent) in plan or ent.dxf.layer == "C-TOPO-NOTE":
+        if id(ent) in plan or ent.dxf.layer == "C-ANNO-NOTE":
             try:
                 ent.translate(0, 0, dz)
             except Exception:                                          # noqa: BLE001
@@ -208,7 +208,7 @@ def civil_copy(sh):
     ext = bbox.extents(msp)
     hd["$EXTMIN"], hd["$EXTMAX"] = ext.extmin, ext.extmax
     t = msp.add_text("UNITS: FEET, ON THE SURVEY'S COORDINATES AND DATUM (Z = ELEVATION).", height=0.5,
-                     dxfattribs={"layer": "C-TOPO-NOTE"})
+                     dxfattribs={"layer": "C-ANNO-NOTE"})
     t.set_placement((ext.extmin.x, ext.extmin.y - 2, 0))
     doc.saveas(CIVIL)
     print("wrote", CIVIL.name, "(local only)", f"; {bad} entities dropped" if bad else "")

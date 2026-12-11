@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 10, 2026
 
+- **5:22 PM**: DXF layers renamed to the National CAD Standard: overhead items and canopies on `A-FLOR-OVHD`, fences on `L-SITE-FENC`, contours on `C-TOPO-MAJR-N` / `C-TOPO-MINR-N` / `C-TOPO-MAJR-E`, grading notes on `C-ANNO-NOTE`. Plan DXF: the vaulted ceiling's heights on its ceiling line, and the flat-ceiling rooms listed in the plan notes.
 - **5:19 PM**: Plan DXF: the hardscape that meets the house is back (courtyard paving and retaining wall, its steps, the rear terrace wall and steps, the west side-yard steps and fence curb), drawn from the grading file's definitions; lawn, planting, fences and paths stay out.
 - **5:12 PM**: Plan DXF: the lounge clerestory drawn (dashed, above the lounge window) with its schedule tag L.
 - **5:11 PM**: Plan DXF: the door and window schedules (the same rows as A-2) are drawn in the file, so the tags on the plan resolve without the PDF set.

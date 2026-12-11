@@ -999,8 +999,7 @@ CAD_LAYERS = {
     "P-FIXT-IDEN": (140, 13, None, "Plumbing fixture labels"),
     "E-LITE-SWCH": (40, 13, None, "Light switch locations (S)"),
     "S-COLS": (2, 35, None, "Carport and porch posts"),
-    "A-CLNG": (8, 13, "DASHED", "Overhead: headers, attic hatch, skylights, ceiling changes"),
-    "A-CANP": (8, 13, "DASHED", "Canopies and the carport roof above"),
+    "A-FLOR-OVHD": (8, 13, "DASHED", "Overhead: headers, attic hatch, skylights, ceiling changes, canopies, carport roof"),
     "A-ROOF": (5, 25, "DASHED", "Roof above: eaves, ridge, shed / gable break"),
     "A-ROOF-IDEN": (5, 13, None, "Roof labels and slopes"),
     "A-AREA-IDEN": (7, 25, None, "Room names and clear sizes"),
@@ -1012,11 +1011,13 @@ CAD_LAYERS = {
     "L-SITE": (94, 18, None, "Paving and site surfaces"),
     "L-WALL": (94, 35, None, "Site walls"),
     "L-PLNT": (3, 13, None, "Planting"),
-    "A-FENC": (8, 25, None, "Fences and gates"),
+    "L-SITE-FENC": (8, 25, None, "Fences and gates"),
 }
 MIN_TEXT = 3.0          # 1/16" plotted at 1/4" = 1'-0"
 STUD_FACE = 0.875 + 0.5     # stucco + sheathing: the exterior face of stud behind the finished face
 FRONT_YARD, SIDE_YARD, REAR_YARD = 240.0, 0.1 * LOT_W, 0.2 * LOT_D   # required yards (docs/11)
+# build()'s working layer names -> the National CAD Standard's, in the delivered files
+STD_LAYERS = {"A-CLNG": "A-FLOR-OVHD", "A-CANP": "A-FLOR-OVHD", "A-FENC": "L-SITE-FENC"}
 PLUMBING = {"WC", "SINK", "TUB", "VANITY", "DOUBLE", "SHOWER"}
 CASEWORK = {"WALL", "APPL", "CAB", "TRASH", "NICHE", "HOOD"}
 DOOR_KINDS = ("door", "pair", "slider", "bifold", "pocket")
@@ -1215,7 +1216,10 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
             slope(x, ry + 12, S - 30)
         vx = wall_info("lounge|gym")[1]                                # vaulted great room | flat ceilings
         msp.add_line((vx, N_IN), (vx, S_IN), dxfattribs={"layer": "A-CLNG"})
-        note("VAULTED CEILING (LOUNGE, DINING, KITCHEN) THIS SIDE", vx - 8, (N + HALL_N) / 2 + 20, 3.0, "A-CLNG", rot=90)
+        under = X.shed_vault_under(2 / 12)                             # the vault: the underside of the roof framing
+        lo, hi = (ftin(round(under(y))) for y in (S_IN, N_IN))
+        note(f"VAULTED CEILING (LOUNGE, DINING, KITCHEN) THIS SIDE: FOLLOWS THE ROOF AT 2:12, ABOUT {lo} AT THE REAR WALL "
+             f"TO {hi} AT THE STREET WALL", vx - 8, (N + S) / 2, 3.0, "A-CLNG", rot=90)
         note("FLAT 9'-0\" CEILING THIS SIDE", vx + 8, HALL_N + 26, 3.0, "A-CLNG", rot=90)
         fx1 = face("foyer wall", -1)
         msp.add_lwpolyline([(E_IN, PORCH_Y + EXT), (fx1, PORCH_Y + EXT), (fx1, FOYER_WALL_END),
@@ -1330,6 +1334,12 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
         msp.add_blockref(blk.name, (cx, N), dxfattribs={"layer": "A-GLAZ"}).add_auto_attribs(values)
         note("CLERESTORY ABOVE", lx0 + 30, N - 6, 2.5, "A-GLAZ-IDEN")
     note(f"REV {PLAN_REV}", LOT_W / 2, LOT_D + 44, 7.0, "A-ANNO-NOTE")
+    for e in [e for e in msp] + [e for b in doc.blocks for e in b]:     # standard layer names
+        if e.dxf.layer in STD_LAYERS:
+            e.dxf.layer = STD_LAYERS[e.dxf.layer]
+    for name in STD_LAYERS:
+        if name in doc.layers:
+            doc.layers.remove(name)
     for name in [s.dxf.name for s in doc.dimstyles if s.dxf.name not in ("Standard", "ARCH")]:
         doc.dimstyles.remove(name)
     for name in [s.dxf.name for s in doc.styles if s.dxf.name and s.dxf.name not in ("Standard", "ARCH", "ARIAL")]:
@@ -1354,8 +1364,9 @@ PLAN_NOTES = [
     "5. INTERIOR WALLS: 4 1/2\" = 2x4 + 1/2\" GYP EACH SIDE; 6 1/2\" = 2x6 PLUMBING WALLS.",
     "6. DOORS AND WINDOWS ARE NOMINAL UNIT SIZES, NOT ROUGH OPENINGS (ROUGH OPENINGS PER THE MANUFACTURER). TAGS REFER TO THE",
     "   DOOR AND WINDOW SCHEDULES BELOW (THE SAME AS SHEET A-2); EACH BLOCK CARRIES MARK, WIDTH, HEIGHT, SILL, HEAD AND TYPE.",
-    "7. HEIGHTS: FINISHED FLOOR 0'-0\" (ELEVATION PER CIVIL); FLAT CEILINGS 9'-0\"; TOP PLATE 11'-0\"; DOOR AND WINDOW HEADS",
-    "   8'-0\" UNLESS THE BLOCK'S HEAD ATTRIBUTE SAYS OTHERWISE.",
+    "7. HEIGHTS: FINISHED FLOOR 0'-0\" (ELEVATION PER CIVIL); FLAT CEILINGS 9'-0\" (BEDROOM WING, HALL, BATHS, PANTRY, LAUNDRY,",
+    "   FOYER); THE LOUNGE, DINING AND KITCHEN ARE VAULTED UNDER THE ROOF (HEIGHTS ON THE CEILING LINE, LAYER A-FLOR-OVHD);",
+    "   TOP PLATE 11'-0\"; DOOR AND WINDOW HEADS 8'-0\" UNLESS THE BLOCK'S HEAD ATTRIBUTE SAYS OTHERWISE.",
     "8. ROOF ABOVE (LAYER A-ROOF): 2:12. A SHED EAST OF THE BREAK LINE, HIGH AT THE STREET; A GABLE WEST OF IT.",
     "   EAVES 2'-6\", REAR 2'-0\". ROOF FRAMING PER STRUCTURAL.",
     "9. SITE: THE COURTYARD PAVING, SITE WALLS AND STEPS ARE SHOWN AS THE OWNER'S GRADING HAS THEM (LAYERS L-SITE, L-WALL;",
@@ -1419,7 +1430,7 @@ def plan_file(sh: Sheet) -> None:
     from shapely.geometry import Point
     for e in list(msp):
         lay, kind = e.dxf.layer, e.dxftype()
-        if lay in ("L-PLNT", "A-FENC"):
+        if lay in ("L-PLNT", "L-SITE-FENC"):
             gone = True
         elif lay in ("L-SITE", "L-WALL"):
             gone = not keep.contains(Point(*_centre(e)))
