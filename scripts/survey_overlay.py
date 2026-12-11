@@ -180,7 +180,7 @@ def main():
                 mx, my = seg[len(seg) // 2]
                 sh.text(f"{level:.0f}'", mx, my, 8, "V-TOPO")
 
-    sh.text("SURVEY OVERLAY: existing conditions (colour) on the owner schematic. "
+    sh.text("SURVEY OVERLAY: existing conditions (colour) on the plan. "
             "Orange: spot elevations (ft); brown: 1' contours from the ground shots.",
             S.LOT_W / 2, S.LOT_D + 115, 10.0)
     sh.doc.saveas(OUT)

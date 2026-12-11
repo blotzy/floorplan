@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461385.7009606482
+2461385.713796296
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461385.7009606482
+2461385.71380787
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{E291BA7F-15D8-49E8-BAA2-8B78D9E70AB4}
+{3CD7F7A4-C177-4951-9B2E-DF96510DB1A0}
   9
 $VERSIONGUID
   2
-{93DA8C01-D7E8-4B41-9A38-116C2117591F}
+{1D167700-B864-4CEE-81CC-FC9268C2041B}
   9
 $EXTNAMES
 290
@@ -3019,11 +3019,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-V-SURV-LOT
+V-SURV-WALL
  70
 0
  62
-5
+1
   6
 Continuous
 370
@@ -3043,11 +3043,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-V-SURV-PAVE
+V-SURV-LOT
  70
 0
  62
-8
+5
   6
 Continuous
 370
@@ -3060,30 +3060,6 @@ Continuous
 LAYER
   5
 37A
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-V-SURV-MISC
- 70
-0
- 62
-4
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-37B
 330
 1
 100
@@ -3107,6 +3083,30 @@ Continuous
   0
 LAYER
   5
+37B
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+V-SURV-PAVE
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
 37C
 330
 1
@@ -3115,11 +3115,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-V-SURV-WALL
+V-SURV-MISC
  70
 0
  62
-1
+4
   6
 Continuous
 370
@@ -22655,7 +22655,7 @@ AcDbText
  40
 16.0
   1
-ACOSTA RESIDENCE - 220 LAUREL DR - FLOOR PLAN AND SITE (OWNER-PREPARED)
+ACOSTA RESIDENCE - 220 LAUREL DR - FLOOR PLAN AND SITE
   7
 ARIAL
  72
@@ -35369,7 +35369,7 @@ AcDbText
  40
 10.0
   1
-SURVEY OVERLAY: existing conditions (colour) on the owner schematic. Orange: spot elevations (ft); brown: 1' contours from the ground shots.
+SURVEY OVERLAY: existing conditions (colour) on the plan. Orange: spot elevations (ft); brown: 1' contours from the ground shots.
  72
 1
  11
@@ -36485,7 +36485,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-11T00:49:23.397444+00:00
+1.4.4 @ 2026-12-11T01:07:52.984571+00:00
   0
 VISUALSTYLE
   5
@@ -43047,7 +43047,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-11T00:49:23.749685+00:00
+1.4.4 @ 2026-12-11T01:07:53.299797+00:00
   0
 ENDSEC
   0

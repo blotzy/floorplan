@@ -946,7 +946,7 @@ def build() -> Sheet:
                      dxfattribs={"layer": "A-ANNO-TEXT"})
     sh.text("TRUE N", tip[0] + ux * 14, tip[1] + uy * 14, 11.0)
     sh.text("PLAN NORTH (STREET) ↓", LOT_W / 2, -70.0, 12.0)
-    sh.text("ACOSTA RESIDENCE - 220 LAUREL DR - FLOOR PLAN AND SITE (OWNER-PREPARED)", LOT_W / 2, LOT_D + 95, 16.0)
+    sh.text("ACOSTA RESIDENCE - 220 LAUREL DR - FLOOR PLAN AND SITE", LOT_W / 2, LOT_D + 95, 16.0)
     sh.text(f"Walls: exterior {EXT:g}\", interior {INT:g}\", plumbing {WET:g}\". "
             "Room sizes are clear (finish face to finish face).", LOT_W / 2, LOT_D + 75, 8.0)
     sh.text(NOTICE, LOT_W / 2, LOT_D + 58, 7.0)
@@ -1320,7 +1320,7 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
 
 PLAN_NOTES = [
     "PLAN NOTES",
-    "1. REV {rev}. OWNER-PREPARED BASE PLAN: A BACKGROUND FOR THE ENGINEERS' DRAWINGS. BUILD ONLY FROM THE STAMPED PERMIT SET.",
+    "1. REV {rev}. PREPARED BY RICHARD ACOSTA. BASE PLAN: A BACKGROUND FOR THE ENGINEERS' DRAWINGS. BUILD ONLY FROM THE STAMPED PERMIT SET.",
     "2. UNITS: INCHES. WALLS AND OPENINGS ARE ON A 1/8\" GRID; DIMENSIONS ARE MEASURED VALUES (NOT FORCED).",
     "3. DIMENSIONS RUN TO THE OUTSIDE FINISHED (STUCCO) FACE OF EXTERIOR WALLS, THE CENTRELINE OF INTERIOR WALLS,",
     "   AND THE NOMINAL EDGES OF OPENINGS. ROOM SIZES ARE CLEAR, FINISH FACE TO FINISH FACE.",
@@ -1366,7 +1366,7 @@ def plan_file(sh: Sheet) -> None:
             msp.delete_entity(e)
     for e in msp.query("TEXT"):
         if e.dxf.text.startswith("ACOSTA RESIDENCE"):
-            e.dxf.text = "ACOSTA RESIDENCE - 220 LAUREL DR - FLOOR PLAN (OWNER-PREPARED)"
+            e.dxf.text = "ACOSTA RESIDENCE - 220 LAUREL DR - FLOOR PLAN"
     x, y = LOT_X0 + LOT_W + 70, LOT_D - 10
     for i, s in enumerate(PLAN_NOTES):
         t = msp.add_text(s.format(rev=PLAN_REV), height=6.0 if i == 0 else 5.0,

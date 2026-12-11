@@ -1,6 +1,6 @@
 # Accosting rebuild: floor plan and design wishlist
 
-220 Laurel Dr, Altadena. All-electric, single-story Eaton Fire rebuild (non-like-for-like). Updated Dec 10, 2026, 4:52 PM PT · @Richard
+220 Laurel Dr, Altadena. All-electric, single-story Eaton Fire rebuild (non-like-for-like). Updated Dec 10, 2026, 5:08 PM PT · @Richard
 
 [CHANGELOG](CHANGELOG.md)
 
@@ -8,7 +8,7 @@
 
 ![Site plan](renders/schematic.png)
 
-*Owner-prepared floor plan and site: the full lot with the house, carport, courtyard, fences and a true-north arrow (about 22° off plan north). Street (plan north) at the bottom, carport (plan east) on the left.*
+*Floor plan and site: the full lot with the house, carport, courtyard, fences and a true-north arrow (about 22° off plan north). Street (plan north) at the bottom, carport (plan east) on the left.*
 
 ![Floor plan, house only](renders/schematic-zoom.png)
 
