@@ -1305,6 +1305,30 @@ def cad_export(sh: Sheet, blocks: bool = True, dims: bool = True) -> None:
             if values:
                 ref.add_auto_attribs(values)
 
+    if blocks and dims:                     # the clerestory over the lounge window: above the cut, so dashed
+        import exterior as X
+        lx0, lx1 = X.CLERESTORY_X
+        sill, cx = round(X.CLERESTORY_SILL * 4) / 4, (lx0 + lx1) / 2   # to 1/4", as A-2's schedule gives it
+        blk = doc.blocks.new(f"A-GLAZ-CLERESTORY-{round(lx1 - lx0)}IN-01", base_point=(0, 0))
+        hw = (lx1 - lx0) / 2
+        blk.add_lwpolyline([(-hw, 0), (hw, 0), (hw, EXT), (-hw, EXT)], close=True,
+                           dxfattribs={"layer": "A-GLAZ", "linetype": "DASHED"})
+        for k in range(1, X.CLERESTORY_UNITS):
+            ux = -hw + k * X.CLERESTORY_UNIT
+            blk.add_line((ux, 0), (ux, EXT), dxfattribs={"layer": "A-GLAZ", "linetype": "DASHED"})
+        tx, ty = hw - 14, -22.0
+        blk.add_lwpolyline([(tx + 8 * math.cos(math.radians(a)), ty + 8 * math.sin(math.radians(a)))
+                            for a in range(0, 360, 60)], close=True, dxfattribs={"layer": "A-GLAZ-IDEN"})
+        mark = chr(ord(max(m[0] for m in window_marks().values())) + 1)
+        values = {"MARK": mark, "WIDTH": ftin(lx1 - lx0), "HEIGHT": ftin(36.0), "SILL": ftin(sill),
+                  "HEAD": ftin(sill + 36.0), "TYPE": "CLERESTORY"}
+        for tag in values:
+            ad = blk.add_attdef(tag, height=5.0 if tag == "MARK" else 2.0,
+                                dxfattribs={"layer": "A-GLAZ-IDEN", "style": "ARIAL"})
+            ad.set_placement((tx, ty), align=TextEntityAlignment.MIDDLE_CENTER)
+            ad.is_invisible = tag != "MARK"
+        msp.add_blockref(blk.name, (cx, N), dxfattribs={"layer": "A-GLAZ"}).add_auto_attribs(values)
+        note("CLERESTORY ABOVE", lx0 + 30, N - 6, 2.5, "A-GLAZ-IDEN")
     note(f"REV {PLAN_REV}", LOT_W / 2, LOT_D + 44, 7.0, "A-ANNO-NOTE")
     for name in [s.dxf.name for s in doc.dimstyles if s.dxf.name not in ("Standard", "ARCH")]:
         doc.dimstyles.remove(name)

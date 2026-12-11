@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 10, 2026
 
+- **5:12 PM**: Plan DXF: the lounge clerestory drawn (dashed, above the lounge window) with its schedule tag L.
 - **5:11 PM**: Plan DXF: the door and window schedules (the same rows as A-2) are drawn in the file, so the tags on the plan resolve without the PDF set.
 - **5:08 PM**: DXF titles no longer say "owner-prepared"; the plan notes name the preparer (the permit set's title block is unchanged).
 - **4:52 PM**: Plan put on a 1/8" grid: the house is a true 72'-0" x 31'-4" (it was drawn 1/10" narrow) and every wall and opening edge is on the grid, so dimension chains close; all sets rebuilt. DXFs renamed `220-laurel-plan.dxf`, `220-laurel-plan-survey.dxf`, `220-laurel-grading.dxf`. Plan DXF: measured (unforced) dimensions; door and window blocks tagged as the A-2 schedules with size / sill / head attributes; exterior face of stud; required yards; roof edge, ridge, shed / gable break and ceiling lines above; casework, plumbing fixtures, posts, site walls and switches on their own layers; landscape taken off (the grading file carries the site); plan notes and a revision stamp. Stated floor area kept at 2,226 sq ft (2,226.67, rounded down).
