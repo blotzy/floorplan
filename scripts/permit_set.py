@@ -593,12 +593,13 @@ def roof_plan(pdf):
     ax.plot([X0, X1], [Y1 + 4, Y1 + 4], color=INK, lw=2.5)                 # rear gutter
     for gx in (X0 + 14, (X0 + X1) / 2, X1 - 14):
         ax.add_patch(Circle((gx, Y1 + 4), 6, fc="white", ec=INK, lw=1.0))
-    ax.text(X1 - 14, Y1 + 18, "GUTTER ALONG THE REAR EAVE, 3 DOWNSPOUTS (O) TO SITE DRAINAGE (CIVIL)",
+    ax.text(X1 - 14, Y1 + 18, "GUTTER ALONG THE REAR EAVE; DOWNSPOUTS (O) APPROX.: NUMBER, LOCATIONS AND DISCHARGE PER CIVIL",
             fontsize=6.5, ha="right", va="bottom")
     ax.text(X1 - 14, Y0 - 16, "WING'S STREET EAVE: NO GUTTER (drip edge to a gravel drip trench with a drain, per civil)",
             fontsize=6.5, ha="right")
     ax.plot([cx0 - 8, cx0 - 8], [S.CARPORT_ROOF[1], S.CARPORT_ROOF[3]], color=INK, lw=2.0)
     ax.text(cx0 - 14, (cy0 + cy1) / 2, "GUTTER", fontsize=5.5, rotation=90, ha="right", va="center")
+    ax.add_patch(Circle((cx0 - 8, S.CARPORT_ROOF[3] - 6), 6, fc="white", ec=INK, lw=1.0))   # its downspout (approx.)
     sh = S.build()
     sk = text_at(sh, "SKYLIGHT")                                        # the common bath's skylight: its dome in the
     sk = sk and (868.0, sk[1])                                          # rear-slope row, the tube angling a little
@@ -688,7 +689,7 @@ def roof_plan(pdf):
              "3. Eaves 2'-6\" (the rear 2'-0\"), enclosed; dark metal fascia, drip edge.\n"
              "   See A-6 for fire-zone details (CRC R337).\n"
              "4. Rear gutter with noncombustible gutter guards (CRC R337.5.4);\n"
-             "   downspouts to the site drainage system per civil. No gutter\n"
+             "   downspouts: number, locations and discharge per civil. No gutter\n"
              "   on the wing's street eave: drip edge over a gravel drip trench.\n"
              "5. Roof framing, sheathing and connections per structural.\n"
              "6. Roof penetrations flashed per the panel maker (curbs or boots\n"
@@ -707,7 +708,7 @@ def roof_plan(pdf):
              "   rake overhang above the gable.\n"
              "7. Carport: attached open carport, its own roof at 1/2\":12 in\n"
              "   double-lock standing seam (Class A assembly, uplift-rated),\n"
-             "   gutter on its east edge.\n"
+             "   gutter on its east edge, downspout per civil.\n"
              "8. Solar: first array (about 10 kW) on the shed, footprint shown;\n"
              "   layout by the solar provider, separate permit. Mounted with\n"
              "   clamps on the standing seams (no roof penetrations).\n"

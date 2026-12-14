@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 14, 2026
 
+- **3:53 PM**: Downspouts left to the civil engineer: L-1 limit 8, A-3 and the plan DXF/DWG now say gutters at the rear eave and the carport's east edge (front eave gutterless), with the downspouts' number, locations and discharge per civil and the locations shown approximate; the carport's gutter and a downspout at its back corner added to A-3 and the DWG. Tight-lining is the owner's stated preference in the docs, not a requirement.
 - **3:30 PM**: Plan DXF/DWG site hatches: simple, widely spaced patterns (concrete diagonal lines, pavers a 12" grid, DG sparse dots, gravel crosshatch, lawn dashes, sparse planting tufts) in place of the dense architectural ones, about 15 times fewer pattern lines for the viewer to draw on opening.
 - **3:05 PM**: Plan DXF/DWG contours: traced on a 3" grid and stopped at the faces of the house, site walls, steps and stairs (where the grade jumps) instead of smearing across them, so they sit where the grading model puts them.
 - **3:00 PM**: Plan DXF/DWG site sheet: the roof outline, the rear downspouts DS-1 to DS-3, the dead maple, parkway olive and ficus marked for removal, the utility points of connection (meter-main, water entry with backflow and sprinkler tee, building sewer out, the heat pump's outdoor unit; routing per civil / MEP), a north arrow, and the lot and setback dimensions.

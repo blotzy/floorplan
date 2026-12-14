@@ -215,8 +215,8 @@ LIMITS = ("1. Target elevations (blue) are approximate; adjust as the drainage n
           "   pipe and sump of the latest C-3 can stay).\n"
           "7. West side yard: level-ish 4' landing at the gate (2%; the meter-main's 36\" working\n"
           "   space), the two flights of steps, walks 1-2%; water beside the walk, not on it.\n"
-          "8. Downspouts tight-lined (cleanout and overflow at each), unless the soils report or\n"
-          "   County LID rules require otherwise.\n"
+          "8. Gutters at the rear eave and the carport's east edge; the front eave is gutterless (gravel\n"
+          "   below). Downspout number, locations and discharge per civil (locations shown approximate).\n"
           "9. Front yard, driveway, carport, east strip and front drainage: as the latest C-3.")
 
 
