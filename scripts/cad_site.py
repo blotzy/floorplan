@@ -62,9 +62,9 @@ LAYERS = {
 }
 SURF_LAYER = {"pavers": "L-SITE-PAVR", "concrete": "L-SITE-CONC", "dg": "L-SITE-DG", "gravel": "L-SITE-GRVL",
               "swale": "L-SITE-SWAL", "lawn": "L-PLNT-TURF", "ground": "L-PLNT-BEDS"}
-HATCH = {"pavers": ("BRICK", 16.0, 0), "concrete": ("AR-CONC", 2.5, 0), "dg": ("DOTS", 120.0, 0),
-         "gravel": ("GRAVEL", 18.0, 0), "swale": ("GRAVEL", 10.0, 0), "lawn": ("GRASS", 16.0, 0),
-         "ground": ("SWAMP", 30.0, 0)}
+HATCH = {"pavers": ("NET", 96.0, 0), "concrete": ("ANSI31", 64.0, 0), "dg": ("DOTS", 288.0, 0),   # simple,
+         "gravel": ("ANSI37", 48.0, 0), "swale": ("ANSI37", 24.0, 0), "lawn": ("DASH", 64.0, 0),    # widely spaced
+         "ground": ("SWAMP", 96.0, 0)}                                                              # patterns: quick to load
 SITE_ONLY = [*LAYERS, "V-SURV-WALL", "V-SURV-MISC", "V-SURV-PAVE", "V-SURV-FENC", "V-SURV-LOT", "V-SURV-TREE",
              "V-SURV-UTIL", "V-SURV-ELEV", "V-SURV-TEXT"]
 
