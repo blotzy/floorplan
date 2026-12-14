@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 14, 2026
+
+- **2:56 PM**: One CAD file: 220-laurel-plan.dxf/.dwg now carries the site plan from L-1 (each surface on its own L- layer with its hatch, walls W1-W3, steps, fences and gates, trees, target elevations, the site notes), the proposed and existing grade as contours (C-TOPO, elevations as Z) and the survey (V-SURV), with floor plan, site plan, grading and survey, and notes sheets in paper space. The separate grading and plan-over-survey DXF/DWGs are retired.
+
 ## Dec 10, 2026
 
 - **6:05 PM**: A-2: section bubbles moved out past the dimension strings, and the cut lines drawn through the house only, so neither covers dimension text.

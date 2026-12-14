@@ -10,7 +10,8 @@ using the survey's own lot lines, so the fit is exact. Draws the survey's
 existing conditions (walls, chimney, concrete, fences, edge of pavement, trees,
 utilities), spot elevations, and 1' contours computed from the ground shots.
 
-Writes "220-laurel-plan-survey.dxf" and renders/survey-overlay.png.
+survey_layers() adds them to a sheet: the plan DXF (220-laurel-plan.dxf) carries them. This script renders
+renders/survey-overlay.png.
 
     uv run scripts/survey_overlay.py
 """
@@ -28,7 +29,6 @@ import schematic as S  # noqa: E402
 
 SURVEY = max((S.ROOT / "private" / "survey").glob("*.dxf"), key=lambda p: p.name)   # the surveyor's latest
                                                                                    # revision: kept private
-OUT = S.ROOT / "220-laurel-plan-survey.dxf"
 PNG = S.RENDERS / "survey-overlay.png"
 
 LAYERS = {   # survey layer keyword -> (our layer, ACI colour, line weight in 1/100 mm)
@@ -90,21 +90,21 @@ def plan_to_survey():
     return Matrix44([a, c, 0, 0, b, d, 0, 0, 0, 0, 1 / 12, 0, tx, ty, 0, 1])
 
 
-def main():
+def survey_layers(sh, topo=True):
+    """The survey's existing conditions (V-SURV-*) and spot elevations, and (topo) 1' contours from its ground
+    shots (V-TOPO), on the sheet in plan inches."""
     sv = ezdxf.readfile(SURVEY)
     smsp = flatten(sv.modelspace())
     to_lot, frontage, plan_n = lot_transform(smsp)
     print(f"survey frontage {frontage:.2f} ft (plan {S.LOT_W / 12:.2f}); plan north azimuth {plan_n:.2f} deg")
-
-    sh = S.build()
-    S.cad_export(sh, blocks=False, dims=False)      # units, layer weights, text style (no blocks: plain plan)
     msp = sh.msp
     for name, color, _ in set(LAYERS.values()):
         if not sh.doc.layers.has_entry(name):
             sh.doc.layers.add(name, color=color)
     for name, color in (("V-SURV-TREE", 3), ("V-SURV-UTIL", 6), ("V-SURV-ELEV", 30), ("V-TOPO", 34),
                         ("V-SURV-TEXT", 1)):
-        sh.doc.layers.add(name, color=color)
+        if not sh.doc.layers.has_entry(name):
+            sh.doc.layers.add(name, color=color)
 
     # ---- existing conditions ----------------------------------------------------------
     for e in smsp:
@@ -154,6 +154,8 @@ def main():
             sh.text(f"{z:.1f}", x, y, 6, "V-SURV-ELEV")
         if hit.group(1) in GROUND and -200 < y < S.LOT_D + 60 and -80 < x < S.LOT_W + 100:
             shots.append((x, y, z))                      # our lot and the parkway only
+    if not topo:
+        return
 
     import matplotlib
     matplotlib.use("Agg")
@@ -180,14 +182,15 @@ def main():
                 mx, my = seg[len(seg) // 2]
                 sh.text(f"{level:.0f}'", mx, my, 8, "V-TOPO")
 
+
+
+def main():
+    sh = S.build()
+    S.cad_export(sh, blocks=False, dims=False)      # units, layer weights, text style (no blocks: plain plan)
+    survey_layers(sh)
     sh.text("SURVEY OVERLAY: existing conditions (colour) on the plan. "
             "Orange: spot elevations (ft); brown: 1' contours from the ground shots.",
             S.LOT_W / 2, S.LOT_D + 115, 10.0)
-    S.ascii_text(sh.doc)
-    S.fix_text_inserts(sh.doc)                     # justified text: insert points as CAD computes them
-    sh.doc.saveas(OUT)
-    print("wrote", OUT.name)
-    S.save_dwg(OUT)
     S.render(sh.doc, PNG, -100, -330, S.LOT_W + 160, S.LOT_D + 135, width_in=22, dpi=220)
 
 

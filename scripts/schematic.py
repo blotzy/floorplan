@@ -993,7 +993,7 @@ def plan_dim_strings(first=50.0, step=30.0):
             ([PORCH_Y, S] + e_open, E - 30, False, E)]
 
 
-PLAN_REV = "2026-12-10"     # revision stamp on the delivered DXFs: bump whenever the plan changes
+PLAN_REV = "2026-12-14"     # revision stamp on the delivered DXFs: bump whenever the plan changes
 
 # Layers of the delivered DXF: name -> (ACI colour, plot weight in 1/100 mm, linetype, description).
 CAD_LAYERS = {
@@ -1248,9 +1248,18 @@ def _block_sig(blk):
 SHEET_W, SHEET_H, TB_W = 36.0, 24.0, 3.5      # paper space sheets: 24" x 36", title strip at the right
 
 
-def paper_sheets(sh: Sheet) -> None:
-    """Two plot-ready sheets in paper space, each a 1/4" = 1'-0" viewport and a title strip: the floor plan, and
-    the plan notes and schedules. They are the CAD background's sheets, not the permit set (that is the PDF)."""
+INTERIOR_LAYERS = ["A-FURN", "A-EQPM", "A-EQPM-IDEN", "A-FLOR-CASE", "A-FLOR-CASE-IDEN", "P-FIXT", "P-FIXT-IDEN",
+                   "E-LITE-SWCH", "A-ANNO-DIMS", "A-FLOR-OVHD", "A-AREA-IDEN", "A-DOOR-IDEN", "A-GLAZ-IDEN",
+                   "A-WALL-FRAM", "A-ANNO-TEXT", "A-ROOF", "A-ROOF-IDEN"]
+NOTES_AT = (LOT_X0 + LOT_W + 70, LOT_D - 10)            # the plan notes and schedules (top left)
+SITE_NOTES_AT = (NOTES_AT[0] + 900, NOTES_AT[1])          # the site plan notes, beside them
+
+
+def paper_sheets(sh: Sheet, plan_ids: set | None = None, site: bool = False) -> None:
+    """Plot-ready sheets in paper space, each a viewport at its scale and a title strip: the floor plan (1/4"),
+    and with the site layers (`site`) the site plan and the grading and survey (1/8"), then the notes and
+    schedules (1/4"). Each viewport freezes the layers that aren't its drawing. They are the CAD background's
+    sheets, not the permit set (that is the PDF)."""
     from ezdxf import bbox
     doc, msp = sh.doc, sh.msp
     for name, color, plot in (("A-ANNO-TTLB", 7, 1), ("A-ANNO-VPRT", 8, 0)):
@@ -1258,13 +1267,28 @@ def paper_sheets(sh: Sheet) -> None:
             lay = doc.layers.add(name, color=color)
             lay.dxf.plot = plot
             lay.description = "Title block and sheet border" if plot else "Viewports (not plotted)"
-    side = [e for e in msp if e.dxf.layer in ("A-ANNO-NOTE", "A-ANNO-SCHD") and e.dxftype() != "INSERT"
+    side = [e for e in msp if e.dxf.layer in ("A-ANNO-NOTE", "A-ANNO-SCHD", "L-ANNO-NOTE") and e.dxftype() != "INSERT"
             and not (e.dxftype() == "TEXT" and e.dxf.text.startswith("REV "))]
-    notes = bbox.extents(side)
-    plan = bbox.extents([e for e in msp if e not in side])
+    sid = {id(e) for e in side}
+    box_of = lambda ext: (ext.extmin.x, ext.extmin.y, ext.extmax.x, ext.extmax.y)   # noqa: E731
+    notes = box_of(bbox.extents(side))
+    plan = box_of(bbox.extents([e for e in msp if id(e) not in sid and (plan_ids is None or id(e) in plan_ids)]))
+    present = {lay.dxf.name for lay in doc.layers}
+    site_layers = [n for n in present if n.startswith(("L-SITE-", "L-PLNT-", "L-ANNO-", "C-TOPO", "V-"))
+                   and n not in ("L-SITE-STEP", "L-SITE-FENC")] + ["L-PLNT"]
+    lot = (LOT_X0 - 60, EDGE_OF_PAVEMENT - 60, LOT_X0 + LOT_W + 60, LOT_D + 40)
+    sheets = [("FLOOR PLAN", plan, 48, site_layers if site else [])]
+    if site:
+        topo = [n for n in present if n.startswith(("C-TOPO-MAJR", "C-TOPO-MINR", "V-"))]
+        surfaces = [n for n in present if n.startswith(("L-SITE-PAVR", "L-SITE-CONC", "L-SITE-DG", "L-SITE-GRVL",
+                                                         "L-SITE-SWAL", "L-PLNT-", "L-SITE-PATT", "L-ANNO-TEXT"))]
+        sheets += [("SITE PLAN", lot, 96, INTERIOR_LAYERS + topo),
+                   ("GRADING AND SURVEY (REFERENCE)", lot, 96, INTERIOR_LAYERS + surfaces)]
+    sheets.append(("NOTES AND SCHEDULES", notes, 48, []))
     old = [lay.name for lay in doc.layouts if lay.name != "Model"]
-    sheets = [("FLOOR PLAN", plan), ("PLAN NOTES AND SCHEDULES", notes)]
-    for i, (title, ext) in enumerate(sheets, 1):
+    views = {}
+    for i, (title, (x0, y0, x1, y1), k, frozen) in enumerate(sheets, 1):
+        views[title] = ((x0, y0, x1, y1), sorted(set(frozen) & present))
         ps = doc.layouts.new(title)
         ps.page_setup(size=(SHEET_W, SHEET_H), margins=(0, 0, 0, 0), units="inch")
         att = {"layer": "A-ANNO-TTLB"}
@@ -1273,8 +1297,9 @@ def paper_sheets(sh: Sheet) -> None:
                           dxfattribs={**att, "lineweight": 50})
         tx = SHEET_W - b - TB_W
         ps.add_line((tx, b), (tx, SHEET_H - b), dxfattribs={**att, "lineweight": 35})
+        scale = {48: "1/4\" = 1'-0\"", 96: "1/8\" = 1'-0\""}[k]
         lines = [("ACOSTA RESIDENCE", 0.22), ("220 LAUREL DR, ALTADENA, CA 91001", 0.12), ("APN 5832-003-027", 0.12),
-                 ("", 0.12), (title, 0.14), ("SCALE: 1/4\" = 1'-0\"", 0.12), (f"REV {PLAN_REV}", 0.12), ("", 0.12),
+                 ("", 0.12), (title, 0.14), (f"SCALE: {scale}", 0.12), (f"REV {PLAN_REV}", 0.12), ("", 0.12),
                  ("PREPARED BY RICHARD ACOSTA", 0.10), ("BACKGROUND DRAWING FOR THE", 0.10),
                  ("ENGINEERS. BUILD ONLY FROM THE", 0.10), ("STAMPED PERMIT SET.", 0.10), ("", 0.10),
                  ("\u00a9 2026 RICHARD ACOSTA.", 0.09), ("ALL RIGHTS RESERVED.", 0.09)]
@@ -1287,15 +1312,17 @@ def paper_sheets(sh: Sheet) -> None:
         tt = ps.add_text(f"SHEET {i} OF {len(sheets)}", height=0.2, dxfattribs={**att, "style": "ARIAL"})
         tt.set_placement((tx + 0.2, b + 0.4), align=TextEntityAlignment.LEFT)
         aw, ah = tx - b - 0.5, SHEET_H - 2 * b - 0.5                   # the drawing area
-        w, h = ext.size.x / 48 + 0.5, ext.size.y / 48 + 0.5
-        assert w <= aw and h <= ah, f"{title}: {w:.1f}\" x {h:.1f}\" does not fit at 1/4\" = 1'-0\""
-        c = ext.center
+        w, h = (x1 - x0) / k + 0.5, (y1 - y0) / k + 0.5
+        assert w <= aw and h <= ah, f"{title}: {w:.1f}\" x {h:.1f}\" does not fit at {scale}"
         vp = ps.add_viewport(center=(b + 0.25 + aw / 2, b + 0.25 + ah / 2), size=(w, h),
-                             view_center_point=(c.x, c.y), view_height=h * 48,
+                             view_center_point=((x0 + x1) / 2, (y0 + y1) / 2), view_height=h * k,
                              dxfattribs={"layer": "A-ANNO-VPRT"})
         vp.dxf.flags = vp.dxf.flags | 16384                            # display locked at the scale
+        if frozen:
+            vp.frozen_layers = sorted(set(frozen) & present)
     for name in old:                        # the empty default layout
         doc.layouts.delete(name)
+    return views
 
 
 def _centre(e):
@@ -1680,13 +1707,12 @@ PLAN_NOTES = [
     "   TOP PLATE 11'-0\"; DOOR AND WINDOW HEADS 8'-0\" UNLESS THE BLOCK'S HEAD ATTRIBUTE SAYS OTHERWISE.",
     "8. ROOF ABOVE (LAYER A-ROOF): 2:12. A SHED EAST OF THE BREAK LINE, HIGH AT THE STREET; A GABLE WEST OF IT.",
     "   EAVES 2'-6\", REAR 2'-0\". ROOF FRAMING PER STRUCTURAL.",
-    "9. SITE: THE COURTYARD PAVING, SITE WALLS AND STEPS ARE SHOWN AS THE OWNER'S GRADING HAS THEM (LAYERS L-SITE, L-WALL;",
-    "   TOPS IN FEET ON THE SURVEY'S DATUM). GRADES, DRAINAGE AND THE REST OF THE SITE: 220-laurel-grading.dxf AND THE CIVIL",
-    "   SHEETS. PLAN NORTH (THE STREET) IS AT THE BOTTOM; TRUE NORTH PER THE ARROW.",
+    "9. SITE: SURFACES, SITE WALLS, STEPS, FENCES, TREES AND TARGET ELEVATIONS AS SHEET L-1 (LAYERS L-*; SEE THE SITE PLAN NOTES);",
+    "   THE OWNER'S PROPOSED GRADING AND THE EXISTING GRADE (C-TOPO-*) AND THE SURVEY (V-SURV-*) FOR REFERENCE. GRADING AND",
+    "   DRAINAGE PER CIVIL. PLAN NORTH (THE STREET) IS AT THE BOTTOM; TRUE NORTH PER THE ARROW.",
 ]
 
 
-HARDSCAPE = RENDERS / "civil" / "hardscape.json"        # site walls and steps of the owner's grading (grading_dxf.py)
 SCHEDULES = RENDERS / "permit" / "schedules.json"       # A-2's door and window schedule rows (permit_set.py)
 
 
@@ -1729,22 +1755,24 @@ def schedule_tables(sh: Sheet, x: float, y: float) -> None:
 
 
 def plan_file(sh: Sheet) -> None:
-    """The floor plan file's last steps, after the README renders: the landscape taken off (the grading file and
-    the civil sheets carry the site) and the plan notes added."""
+    """The plan file's floor-plan steps, after the README renders: build()'s own site drawing taken off (the
+    file's site layers come from L-1, cad_site.py), all but the carport's stalls and the courtyard gate's swing,
+    and the plan notes and schedules added."""
     from ezdxf import bbox
     msp = sh.msp
-    keep = unary_union([box(*CARPORT_ROOF).buffer(1), Polygon(driveway_outline()),
-                        box(PORCH_OUT[0], PORCH_OUT[1], PORCH_X, PORCH_Y), box(*ENTRY_COURT).buffer(12),
-                        box(LOT_X0, CARPORT[3] + 1, E + EXT + 1, LOT_D)])     # the courtyard: paving and its wall
-    inside = keep.union(box(E, N, W, S).buffer(1))
+    carport = box(*CARPORT_ROOF).buffer(1)
+    inside = unary_union([carport, box(PORCH_OUT[0], PORCH_OUT[1], PORCH_X, PORCH_Y), box(*ENTRY_COURT).buffer(12),
+                          box(E, N, W, S).buffer(1)])
     stay = ("TRUE N", "PLAN NORTH", "ACOSTA RESIDENCE", "Walls:", "©")
     from shapely.geometry import Point
     for e in list(msp):
         lay, kind = e.dxf.layer, e.dxftype()
-        if lay in ("L-PLNT", "L-SITE-FENC"):
+        if lay in ("L-PLNT", "L-WALL"):
             gone = True
-        elif lay in ("L-SITE", "L-WALL"):
-            gone = not keep.contains(Point(*_centre(e)))
+        elif lay == "L-SITE-FENC":
+            gone = kind != "ARC"                        # the courtyard gate's swing
+        elif lay == "L-SITE":
+            gone = not carport.contains(Point(*_centre(e)))
         elif kind == "TEXT" and lay in ("A-ANNO-TEXT", "A-AREA-IDEN"):
             q = e.get_placement()[1]
             gone = (not inside.contains(Point(q.x, q.y)) and not e.dxf.text.startswith(stay)) \
@@ -1757,24 +1785,11 @@ def plan_file(sh: Sheet) -> None:
             msp.delete_entity(e)
     for e in msp.query("TEXT"):
         if e.dxf.text.startswith("ACOSTA RESIDENCE"):
-            e.dxf.text = "ACOSTA RESIDENCE - 220 LAUREL DR - FLOOR PLAN"
-    import json                             # the hardscape that meets the house, as the owner's grading has it
-    hard = json.loads(HARDSCAPE.read_text(encoding="utf-8"))
-    for kind, lay in (("walls", "L-WALL"), ("steps", "L-SITE")):
-        for x0, y0, x1, y1 in hard[kind]:
-            if not (kind == "walls" and abs(x0 - E) < 0.01 and abs(y0 - S) < 0.01):     # courtyard wall: drawn already
-                msp.add_lwpolyline([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], close=True, dxfattribs={"layer": lay})
-    for s, tx, ty, h, rot in hard["labels"]:
-        if s.startswith("SEAT WALL"):       # kept short, clear of the title above the rear yard
-            s = s.split(";")[0]
-        if tx > W and rot:                  # the side yard's note: outside the house's dimension strings
-            tx = W + 122.0
-        t = msp.add_text(s, height=3.0, rotation=rot, dxfattribs={"layer": "L-SITE", "style": "ARIAL"})
-        t.set_placement((tx, ty), align=TextEntityAlignment.MIDDLE_CENTER)
+            e.dxf.text = "ACOSTA RESIDENCE - 220 LAUREL DR - FLOOR PLAN AND SITE"
     for e in msp.query("TEXT"):             # every label at least MIN_TEXT high (they fit at this size)
         if e.dxf.height < MIN_TEXT:
             e.dxf.height = MIN_TEXT
-    x, y = LOT_X0 + LOT_W + 70, LOT_D - 10
+    x, y = NOTES_AT
     for i, s in enumerate(PLAN_NOTES):
         t = msp.add_text(s.format(rev=PLAN_REV), height=6.0 if i == 0 else 5.0,
                          dxfattribs={"layer": "A-ANNO-NOTE", "style": "ARIAL"})
@@ -1816,6 +1831,7 @@ def render(doc, png: Path, x0, y0, x1, y1, width_in=20, dpi=110):
 
 
 def main():
+    from ezdxf import bbox
     sh = build()
     cad_export(sh)
     render(sh.doc, RENDERS / "schematic.png", -40, -180, LOT_W + 140, LOT_D + 130, dpi=220)
@@ -1823,12 +1839,30 @@ def main():
     plan_file(sh)
     ascii_text(sh.doc)
     tidy_labels(sh)
-    paper_sheets(sh)
+    plan_ids = {id(e) for e in sh.msp}
+    import cad_site
+    site = cad_site.available()
+    if site:                                # the site, grading and survey layers (they need the private survey)
+        cad_site.add_all(sh, SITE_NOTES_AT)
+    else:
+        print("   (no survey: the plan DXF without its site layers)")
+    views = paper_sheets(sh, plan_ids, site)
     ascii_text(sh.doc)
     fix_text_inserts(sh.doc)
+    ext = bbox.extents(sh.msp)
+    sh.doc.header["$EXTMIN"], sh.doc.header["$EXTMAX"] = ext.extmin, ext.extmax
     sh.doc.saveas(OUT)
     print("wrote", OUT.name)
     save_dwg(OUT)
+    if site:
+        cad_site.civil_copy(OUT)
+        for title, png in (("SITE PLAN", "plan-dxf-site.png"), ("GRADING AND SURVEY (REFERENCE)", "plan-dxf-grading.png")):
+            ext, frozen = views[title]          # each sheet's view, with its frozen layers off
+            for n in frozen:
+                sh.doc.layers.get(n).off()
+            render(sh.doc, RENDERS / png, *ext, width_in=22, dpi=180)
+            for n in frozen:
+                sh.doc.layers.get(n).on()
     print("rendered")
 
 
