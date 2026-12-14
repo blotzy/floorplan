@@ -88,14 +88,17 @@ def _text(msp, s, x, y, h, layer, rot=0.0, align=TextEntityAlignment.MIDDLE_CENT
     return t
 
 
-def contours(f, levels, step=6.0, mask_house=True):
-    """[(level, [(x, y), ...]), ...] over the lot and parkway."""
+def contours(f, levels, step=3.0, mask_house=True):
+    """[(level, [(x, y), ...]), ...] over the lot and parkway. With mask_house, the house, site walls, steps and
+    stairs are masked: the grade jumps at their faces, so the contours stop there instead of smearing across."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import make_3d as M
     from shapely.geometry import Point
-    house = Polygon(M.Z_FOOT()).buffer(1)
+    import site_plan_l1 as L1
+    house = unary_union([Polygon(M.Z_FOOT()).buffer(1)] + [Polygon(it["pts"]).buffer(1) for it in L1.site_items()
+                                                            if it["t"] in ("wall", "step")])
     xs = np.arange(S.LOT_X0, S.LOT_X0 + S.LOT_W + 0.1, step)
     ys = np.arange(S.EDGE_OF_PAVEMENT, S.LOT_D + 0.1, step)
     Z = np.array([[np.nan if mask_house and house.contains(Point(x, y)) else f(x, y) for x in xs] for y in ys])

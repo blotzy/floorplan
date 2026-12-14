@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 14, 2026
 
+- **3:05 PM**: Plan DXF/DWG contours: traced on a 3" grid and stopped at the faces of the house, site walls, steps and stairs (where the grade jumps) instead of smearing across them, so they sit where the grading model puts them.
 - **3:00 PM**: Plan DXF/DWG site sheet: the roof outline, the rear downspouts DS-1 to DS-3, the dead maple, parkway olive and ficus marked for removal, the utility points of connection (meter-main, water entry with backflow and sprinkler tee, building sewer out, the heat pump's outdoor unit; routing per civil / MEP), a north arrow, and the lot and setback dimensions.
 - **2:56 PM**: One CAD file: 220-laurel-plan.dxf/.dwg now carries the site plan from L-1 (each surface on its own L- layer with its hatch, walls W1-W3, steps, fences and gates, trees, target elevations, the site notes), the proposed and existing grade as contours (C-TOPO, elevations as Z) and the survey (V-SURV), with floor plan, site plan, grading and survey, and notes sheets in paper space. The separate grading and plan-over-survey DXF/DWGs are retired.
 
