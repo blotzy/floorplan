@@ -50,6 +50,11 @@ LAYERS = {
     "L-PLNT": (3, 18, None, "Trees"),
     "L-ANNO-TEXT": (7, 13, None, "Site labels"),
     "L-ANNO-NOTE": (7, 18, None, "Site plan notes: surfaces, walls, limits for the grading and drainage"),
+    "L-PLNT-DEMO": (1, 25, None, "Existing trees to be removed"),
+    "L-ANNO-SYMB": (7, 25, None, "North arrow"),
+    "L-ANNO-DIMS": (1, 13, None, "Site dimensions: the lot, and the house to the property lines"),
+    "C-UTIL-POC": (150, 25, None, "Utility points of connection and equipment (routing per civil / MEP)"),
+    "C-STRM-DSPT": (5, 25, None, "Roof downspouts (DS-1 to DS-3, tight-lined per civil)"),
     "C-TOPO-SPOT": (5, 18, None, "Target finished elevations (ft), a point at each elevation"),
     "C-TOPO-MAJR-N": (3, 25, None, "Owner's proposed finished grade, 1' contours (civil to design)"),
     "C-TOPO-MINR-N": (83, 9, None, "Owner's proposed finished grade, 6\" contours"),
@@ -57,7 +62,7 @@ LAYERS = {
 }
 SURF_LAYER = {"pavers": "L-SITE-PAVR", "concrete": "L-SITE-CONC", "dg": "L-SITE-DG", "gravel": "L-SITE-GRVL",
               "swale": "L-SITE-SWAL", "lawn": "L-PLNT-TURF", "ground": "L-PLNT-BEDS"}
-HATCH = {"pavers": ("BRICK", 16.0, 0), "concrete": ("AR-CONC", 2.5, 0), "dg": ("DOTS", 10.0, 0),
+HATCH = {"pavers": ("BRICK", 16.0, 0), "concrete": ("AR-CONC", 2.5, 0), "dg": ("DOTS", 120.0, 0),
          "gravel": ("GRAVEL", 18.0, 0), "swale": ("GRAVEL", 10.0, 0), "lawn": ("GRASS", 16.0, 0),
          "ground": ("SWAMP", 30.0, 0)}
 SITE_ONLY = [*LAYERS, "V-SURV-WALL", "V-SURV-MISC", "V-SURV-PAVE", "V-SURV-FENC", "V-SURV-LOT", "V-SURV-TREE",
@@ -215,11 +220,89 @@ def grading(sh):
                  "C-TOPO-MAJR-E", suffix=" EX")
 
 
+def extras(sh):
+    """What the civil engineer designs around: downspouts, existing trees to be removed, the utility points of
+    connection and the outdoor unit, a north arrow, and the house's distances to the property lines."""
+    import math
+    import grading_drainage as GD
+    import permit_set as P
+    msp, doc = sh.msp, sh.doc
+    L = TextEntityAlignment.MIDDLE_LEFT
+    for (x, y), nm in ((GD.DS1, "DS-1"), (GD.DS2, "DS-2"), (GD.DS3, "DS-3")):
+        msp.add_circle((x, y), 3.0, dxfattribs={"layer": "C-STRM-DSPT"})
+        _text(msp, nm, x, y + 10, 6.0, "C-STRM-DSPT")
+    _text(msp, "REAR GUTTER: DS-1 TO DS-3 TIGHT-LINED (PER CIVIL); FRONT EAVE GUTTERLESS (GRAVEL BELOW)",
+          (S.E + S.W) / 2, S.S + 70, 6.0, "C-STRM-DSPT")
+    for x, y, nm in S.REMOVED_TREES:
+        msp.add_circle((x, y), 18.0, dxfattribs={"layer": "L-PLNT-DEMO"})
+        for a, b in (((x - 13, y - 13), (x + 13, y + 13)), ((x - 13, y + 13), (x + 13, y - 13))):
+            msp.add_line(a, b, dxfattribs={"layer": "L-PLNT-DEMO"})
+        _text(msp, f"{nm}: REMOVE", x + 24, y, 6.0, "L-PLNT-DEMO", align=L)
+    R = TextEntityAlignment.MIDDLE_RIGHT                               # their notes stacked in the front yard,
+    nx = S.LOT_X0 + S.LOT_W - 12                                        # each with a leader to its point
+
+    def note(lines, y, pt):
+        for i, ln in enumerate(lines):
+            _text(msp, ln, nx, y - 9 * i, 6.0, "C-UTIL-POC", align=R)
+        msp.add_line(pt, (nx + 4, y + 6), dxfattribs={"layer": "C-UTIL-POC"})
+    mx, my = S.W, S.METER_Y                                            # electric: the meter-main on the west wall
+    msp.add_lwpolyline([(mx, my - 10), (mx + 6, my - 10), (mx + 6, my + 10), (mx, my + 10)], close=True,
+                       dxfattribs={"layer": "C-UTIL-POC"})
+    note(["PROPOSED METER-MAIN, 200A (WEST WALL);", "UNDERGROUND SERVICE TO SCE PER SCE"], 175, (mx + 6, my))
+    wx, wy = S.W, S.N + 60                                             # water: enters at the northwest corner
+    msp.add_circle((wx + 4, wy), 4.0, dxfattribs={"layer": "C-UTIL-POC"})
+    note(["WATER SERVICE ENTRY (APPROX.), FROM THE EXIST. METER, 1\" MIN.;",
+          "BACKFLOW PREVENTER AND FIRE SPRINKLER TEE AHEAD OF THE HOUSE",
+          "SHUTOFF (PER WATER CO. AND SPRINKLER DESIGNER)"], 145, (wx + 8, wy))
+    _, _, utils = P.survey()
+    cx, cy = utils["SEWER CLEANOUT"]                                   # sewer: out the front wall toward the cleanout
+    sx = min(max(cx, S.PORCH_X + 12), S.W - 12)
+    msp.add_circle((sx, S.N - 4), 4.0, dxfattribs={"layer": "C-UTIL-POC"})
+    for i, ln in enumerate(["BUILDING SEWER OUT (APPROX.), TO THE EXIST.", "CLEANOUT; LATERAL LOCATION OPEN (PER CIVIL)"]):
+        _text(msp, ln, sx + 6, S.N - 72 - 9 * i, 6.0, "C-UTIL-POC", align=L)
+    msp.add_line((sx, S.N - 8), (sx, S.N - 66), dxfattribs={"layer": "C-UTIL-POC"})
+    _text(msp, "UTILITY ROUTING PER CIVIL / MEP. ALL-ELECTRIC: NO GAS SERVICE.", nx, 110, 6.0, "C-UTIL-POC", align=R)
+    hx = sum(next(w[3:5] for w in S.WALLS if w[0] == "bath|storage")) / 2   # the heat pump's outdoor unit
+    msp.add_lwpolyline([(hx - 21, S.S + 10), (hx + 21, S.S + 10), (hx + 21, S.S + 30), (hx - 21, S.S + 30)],
+                       close=True, dxfattribs={"layer": "C-UTIL-POC"})
+    _text(msp, "HEAT PUMP OUTDOOR UNIT ON PAD", hx, S.S + 38, 6.0, "C-UTIL-POC")
+    t = math.radians(S.PLAN_NORTH_AZ)                                  # true north
+    ux, uy = math.sin(t), -math.cos(t)
+    bx, by, ln = S.LOT_X0 + S.LOT_W - 60, -80.0, 60.0
+    tip = (bx + ux * ln, by + uy * ln)
+    msp.add_line((bx, by), tip, dxfattribs={"layer": "L-ANNO-SYMB"})
+    hx_, hy_ = -uy, ux
+    base = (tip[0] - ux * 14, tip[1] - uy * 14)
+    msp.add_solid([tip, (base[0] + hx_ * 6, base[1] + hy_ * 6), (base[0] - hx_ * 6, base[1] - hy_ * 6)],
+                  dxfattribs={"layer": "L-ANNO-SYMB"})
+    _text(msp, "TRUE N", tip[0] + ux * 12, tip[1] + uy * 12, 9.0, "L-ANNO-SYMB")
+    if "ARCH-SITE" not in doc.dimstyles:                               # the plan's dimension style at 1/8" = 1'-0"
+        ds = doc.dimstyles.duplicate_entry("ARCH", "ARCH-SITE")
+        ds.dxf.dimscale = 2.0
+
+    def dim(p1, p2, base, ang):
+        meas = abs(p2[1] - p1[1]) if ang == 90 else abs(p2[0] - p1[0])
+        d = msp.add_linear_dim(base=base, p1=p1, p2=p2, angle=ang, dimstyle="ARCH-SITE",
+                               text=S.ascii_ft(S.ftin(meas)), dxfattribs={"layer": "L-ANNO-DIMS"})
+        d.render()
+        d.dimension.dxf.text = ""
+    x0, x1 = S.LOT_X0, S.LOT_X0 + S.LOT_W
+    dim((x0, S.LOT_D), (x1, S.LOT_D), (0, S.LOT_D + 24), 0)          # the lot
+    dim((x1, 0), (x1, S.LOT_D), (x1 + 30, 0), 90)
+    ym = (S.N + S.S) / 2                                               # the house to each property line
+    dim((x0, ym), (S.E, ym), (0, ym), 0)
+    dim((S.W, S.N + 140), (x1, S.N + 140), (0, S.N + 140), 0)
+    xm = (S.E + S.W) / 2 + 120
+    dim((xm, 0), (xm, S.N), (xm, 0), 90)
+    dim((xm, S.S), (xm, S.LOT_D), (xm, 0), 90)
+
+
 def add_all(sh, notes_at):
     """Everything above, onto the plan's sheet (after its labels are tidied)."""
     import survey_overlay as SV
     _layers(sh.doc)
     site(sh)
+    extras(sh)
     grading(sh)
     SV.survey_layers(sh, topo=False)
     site_notes(sh, *notes_at)

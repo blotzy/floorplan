@@ -1275,14 +1275,14 @@ def paper_sheets(sh: Sheet, plan_ids: set | None = None, site: bool = False) -> 
     plan = box_of(bbox.extents([e for e in msp if id(e) not in sid and (plan_ids is None or id(e) in plan_ids)]))
     present = {lay.dxf.name for lay in doc.layers}
     site_layers = [n for n in present if n.startswith(("L-SITE-", "L-PLNT-", "L-ANNO-", "C-TOPO", "V-"))
-                   and n not in ("L-SITE-STEP", "L-SITE-FENC")] + ["L-PLNT"]
+                   and n not in ("L-SITE-STEP", "L-SITE-FENC")] + ["L-PLNT", "C-UTIL-POC", "C-STRM-DSPT"]
     lot = (LOT_X0 - 60, EDGE_OF_PAVEMENT - 60, LOT_X0 + LOT_W + 60, LOT_D + 40)
     sheets = [("FLOOR PLAN", plan, 48, site_layers if site else [])]
     if site:
         topo = [n for n in present if n.startswith(("C-TOPO-MAJR", "C-TOPO-MINR", "V-"))]
         surfaces = [n for n in present if n.startswith(("L-SITE-PAVR", "L-SITE-CONC", "L-SITE-DG", "L-SITE-GRVL",
                                                          "L-SITE-SWAL", "L-PLNT-", "L-SITE-PATT", "L-ANNO-TEXT"))]
-        sheets += [("SITE PLAN", lot, 96, INTERIOR_LAYERS + topo),
+        sheets += [("SITE PLAN", lot, 96, [n for n in INTERIOR_LAYERS if n not in ("A-ROOF", "A-ROOF-IDEN")] + topo),
                    ("GRADING AND SURVEY (REFERENCE)", lot, 96, INTERIOR_LAYERS + surfaces)]
     sheets.append(("NOTES AND SCHEDULES", notes, 48, []))
     old = [lay.name for lay in doc.layouts if lay.name != "Model"]
