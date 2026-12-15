@@ -1284,7 +1284,7 @@ def paper_sheets(sh: Sheet, plan_ids: set | None = None, site: bool = False) -> 
                                                          "L-SITE-SWAL", "L-PLNT-", "L-SITE-PATT", "L-ANNO-TEXT"))]
         sheets += [("SITE PLAN", lot, 96, [n for n in INTERIOR_LAYERS if n not in ("A-ROOF", "A-ROOF-IDEN")] + topo),
                    ("GRADING AND SURVEY (REFERENCE)", lot, 96, INTERIOR_LAYERS + surfaces)]
-    sheets.append(("NOTES AND SCHEDULES", notes, 48, []))
+    sheets.append(("NOTES AND SCHEDULES", notes, 48, [n for n in site_layers if n != "L-ANNO-NOTE"] if site else []))
     old = [lay.name for lay in doc.layouts if lay.name != "Model"]
     views = {}
     for i, (title, (x0, y0, x1, y1), k, frozen) in enumerate(sheets, 1):

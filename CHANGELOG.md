@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 15, 2026
+
+- **1:55 PM**: Plan DXF/DWG notes sheet: site and survey layers frozen in its viewport (survey spot elevations on the neighbouring lot showed through among the notes).
+
 ## Dec 14, 2026
 
 - **3:53 PM**: Downspouts left to the civil engineer: L-1 limit 8, A-3 and the plan DXF/DWG now say gutters at the rear eave and the carport's east edge (front eave gutterless), with the downspouts' number, locations and discharge per civil and the locations shown approximate; the carport's gutter and a downspout at its back corner added to A-3 and the DWG. Tight-lining is the owner's stated preference in the docs, not a requirement.
