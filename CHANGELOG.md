@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 15, 2026
 
+- **2:03 PM**: Plan DXF/DWG site plan sheet shows the existing contours (dashed), as is usual for an architect's site plan; the owner's proposed contours stay on the grading and survey sheet, reference only, for the civil engineer's grading design.
 - **1:55 PM**: Plan DXF/DWG notes sheet: site and survey layers frozen in its viewport (survey spot elevations on the neighbouring lot showed through among the notes).
 
 ## Dec 14, 2026

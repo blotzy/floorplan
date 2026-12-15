@@ -1279,7 +1279,7 @@ def paper_sheets(sh: Sheet, plan_ids: set | None = None, site: bool = False) -> 
     lot = (LOT_X0 - 60, EDGE_OF_PAVEMENT - 60, LOT_X0 + LOT_W + 60, LOT_D + 40)
     sheets = [("FLOOR PLAN", plan, 48, site_layers if site else [])]
     if site:
-        topo = [n for n in present if n.startswith(("C-TOPO-MAJR", "C-TOPO-MINR", "V-"))]
+        topo = [n for n in present if n.startswith(("C-TOPO-MAJR-N", "C-TOPO-MINR-N", "V-"))]   # existing contours shown
         surfaces = [n for n in present if n.startswith(("L-SITE-PAVR", "L-SITE-CONC", "L-SITE-DG", "L-SITE-GRVL",
                                                          "L-SITE-SWAL", "L-PLNT-", "L-SITE-PATT", "L-ANNO-TEXT"))]
         sheets += [("SITE PLAN", lot, 96, [n for n in INTERIOR_LAYERS if n not in ("A-ROOF", "A-ROOF-IDEN")] + topo),
