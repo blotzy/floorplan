@@ -202,9 +202,18 @@ def site_notes(sh, x, y):
         rows += [f"  {a:<7} {b}", f"          {c}"]
     rows += ["", "LIMITS FOR THE GRADING AND DRAINAGE (CIVIL TO DESIGN WITHIN THESE)"]
     rows += ["  " + r for r in L1.LIMITS.replace("(blue)", "(layer C-TOPO-SPOT)").split("\n")]
-    rows += ["", "GRADING LAYERS: C-TOPO-MAJR-N / -MINR-N ARE THE OWNER'S PROPOSED FINISHED GRADE (REFERENCE ONLY; CIVIL",
-             "TO DESIGN); C-TOPO-MAJR-E IS THE EXISTING GRADE FROM THE SURVEY'S SURFACE; V-SURV-* IS THE SURVEY.",
-             "Z: CONTOURS AND SPOT POINTS AT THEIR ELEVATIONS (FT x 12); EVERYTHING ELSE AT 0."]
+    rows += ["", "CAD NOTES",
+             "1. ONE MODEL, FULL SIZE, IN INCHES (1 UNIT = 1\"), ON LOCAL PLAN COORDINATES (NOT THE SURVEY'S). PLAN NORTH",
+             "   (THE STREET, LAUREL DR) IS AT THE BOTTOM; TRUE NORTH IS ABOUT 22 DEG OFF, PER THE ARROW. TO ALIGN WITH",
+             "   THE SURVEY BASE: SCALE BY 1/12 (FEET) AND MATCH THE PROPERTY CORNERS (SURVEY LINEWORK ON V-SURV-*).",
+             "2. EACH LAYOUT IS A VIEWPORT INTO THIS MODEL WITH LAYERS FROZEN: FLOOR PLAN (1/4\"); SITE PLAN (1/8\", OVER",
+             "   THE EXISTING CONTOURS); GRADING AND SURVEY (1/8\", REFERENCE); NOTES AND SCHEDULES. THAW LAYERS IN A",
+             "   VIEWPORT TO SEE MORE.",
+             "3. ELEVATIONS: CONTOURS, SPOT POINTS AND CONTOUR LABELS SIT AT THEIR ELEVATION AS Z (FT x 12), SO A SURFACE",
+             "   CAN BE BUILT FROM THEM; EVERYTHING ELSE IS AT Z = 0. HOUSE FF 1435.50.",
+             "4. LAYERS: AIA/NCS NAMES, EACH DESCRIBED IN THE LAYER PROPERTIES MANAGER. C-TOPO-MAJR-N / -MINR-N ARE THE",
+             "   OWNER'S PROPOSED FINISHED GRADE (REFERENCE ONLY; GRADING PER CIVIL); C-TOPO-MAJR-E IS THE EXISTING GRADE",
+             "   (SURVEY SURFACE); V-SURV-* IS THE SURVEY; C-STRM-DSPT AND C-UTIL-POC ARE APPROXIMATE."]
     for i, s in enumerate(rows):
         if s:
             _text(msp, s, x, y - 11 * i, 6.0 if i in (0, 1) else 5.0, "L-ANNO-NOTE", align=TextEntityAlignment.LEFT)
@@ -313,6 +322,11 @@ def add_all(sh, notes_at):
     extras(sh)
     grading(sh)
     SV.survey_layers(sh, topo=False)
+    for name, what in (("ELEV", "spot elevations"), ("FENC", "fences"), ("LOT", "lot lines"), ("MISC", "other features"),
+                       ("PAVE", "paving and driveways"), ("TEXT", "labels"), ("TREE", "trees"), ("UTIL", "utilities"),
+                       ("WALL", "walls")):
+        if f"V-SURV-{name}" in sh.doc.layers:
+            sh.doc.layers.get(f"V-SURV-{name}").description = f"Topographic survey (existing): {what}"
     site_notes(sh, *notes_at)
 
 

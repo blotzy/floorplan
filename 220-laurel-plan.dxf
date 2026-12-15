@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461390.589375
+2461390.597048611
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461390.5896527776
+2461390.597326389
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-CB2
+CBB
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{7F2D2686-075B-468F-8452-63EB475E2536}
+{0B1032FE-E25E-459D-B406-B327BC12B0B2}
   9
 $VERSIONGUID
   2
-{0829A05F-E386-426A-B85C-AD7069BD2AD0}
+{E3F1164B-861B-47D0-AAEC-E81D800F0924}
   9
 $EXTNAMES
 290
@@ -3829,6 +3829,36 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
+V-SURV-PAVE
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): paving and driveways
+  0
+LAYER
+  5
+B65
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
 V-SURV-MISC
  70
 0
@@ -3842,30 +3872,12 @@ Continuous
 13
 347
 21
-  0
-LAYER
-  5
-B65
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-V-SURV-WALL
- 70
-0
- 62
-1
-  6
-Continuous
-370
--3
-390
-13
-347
-21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): other features
   0
 LAYER
   5
@@ -3890,34 +3902,16 @@ Continuous
 13
 347
 21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): lot lines
   0
 LAYER
   5
 B67
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-V-SURV-PAVE
- 70
-0
- 62
-8
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-B68
 330
 1
 100
@@ -3938,6 +3932,42 @@ Continuous
 13
 347
 21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): fences
+  0
+LAYER
+  5
+B68
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+V-SURV-WALL
+ 70
+0
+ 62
+1
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): walls
   0
 LAYER
   5
@@ -3962,6 +3992,12 @@ Continuous
 13
 347
 21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): trees
   0
 LAYER
   5
@@ -3986,6 +4022,12 @@ Continuous
 13
 347
 21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): utilities
   0
 LAYER
   5
@@ -4010,6 +4052,12 @@ Continuous
 13
 347
 21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): spot elevations
   0
 LAYER
   5
@@ -4058,10 +4106,16 @@ Continuous
 13
 347
 21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): labels
   0
 LAYER
   5
-C59
+C62
 330
 1
 100
@@ -4091,7 +4145,7 @@ Title block and sheet border
   0
 LAYER
   5
-C5A
+C63
 330
 1
 100
@@ -4263,7 +4317,7 @@ AcAecLayerStandard
   0
 APPID
   5
-CAF
+CB8
 330
 3
 100
@@ -4277,7 +4331,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-CB0
+CB9
 330
 3
 100
@@ -6953,7 +7007,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-C70
+C79
 330
 9
 100
@@ -6963,7 +7017,7 @@ AcDbBlockTableRecord
   2
 *Paper_Space1
 340
-C73
+C7C
  70
 0
 280
@@ -6973,7 +7027,7 @@ C73
   0
 BLOCK_RECORD
   5
-C85
+C8E
 330
 9
 100
@@ -6983,7 +7037,7 @@ AcDbBlockTableRecord
   2
 *Paper_Space2
 340
-C88
+C91
  70
 0
 280
@@ -6993,7 +7047,7 @@ C88
   0
 BLOCK_RECORD
   5
-C9A
+CA3
 330
 9
 100
@@ -7003,7 +7057,7 @@ AcDbBlockTableRecord
   2
 *Paper_Space3
 340
-C9D
+CA6
  70
 0
 280
@@ -7013,7 +7067,7 @@ C9D
   0
 BLOCK_RECORD
   5
-C5B
+C64
 330
 9
 100
@@ -7023,7 +7077,7 @@ AcDbBlockTableRecord
   2
 *Paper_Space
 340
-C5E
+C67
  70
 0
 280
@@ -36679,9 +36733,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-C71
+C7A
 330
-C70
+C79
 100
 AcDbEntity
   8
@@ -36705,9 +36759,9 @@ AcDbBlockBegin
   0
 VIEWPORT
   5
-C74
+C7D
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -36809,9 +36863,9 @@ AcDbViewport
   0
 LWPOLYLINE
   5
-C75
+C7E
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -36845,9 +36899,9 @@ AcDbPolyline
   0
 LINE
   5
-C76
+C7F
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -36873,9 +36927,9 @@ AcDbLine
   0
 TEXT
   5
-C77
+C80
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -36907,9 +36961,9 @@ AcDbText
   0
 TEXT
   5
-C78
+C81
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -36941,9 +36995,9 @@ AcDbText
   0
 TEXT
   5
-C79
+C82
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -36975,9 +37029,9 @@ AcDbText
   0
 TEXT
   5
-C7A
+C83
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -37009,9 +37063,9 @@ AcDbText
   0
 TEXT
   5
-C7B
+C84
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -37043,9 +37097,9 @@ AcDbText
   0
 TEXT
   5
-C7C
+C85
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -37077,9 +37131,9 @@ AcDbText
   0
 TEXT
   5
-C7D
+C86
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -37111,9 +37165,9 @@ AcDbText
   0
 TEXT
   5
-C7E
+C87
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -37145,9 +37199,9 @@ AcDbText
   0
 TEXT
   5
-C7F
+C88
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -37179,9 +37233,9 @@ AcDbText
   0
 TEXT
   5
-C80
+C89
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -37213,9 +37267,9 @@ AcDbText
   0
 TEXT
   5
-C81
+C8A
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -37247,9 +37301,9 @@ AcDbText
   0
 TEXT
   5
-C82
+C8B
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -37281,9 +37335,9 @@ AcDbText
   0
 TEXT
   5
-C83
+C8C
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -37315,9 +37369,9 @@ AcDbText
   0
 VIEWPORT
   5
-C84
+C8D
 330
-C70
+C79
 100
 AcDbEntity
  67
@@ -37421,13 +37475,13 @@ AcDbViewport
 331
 B6B
 331
-B68
+B67
 331
 B66
 331
-B64
+B65
 331
-B67
+B64
 331
 B6D
 331
@@ -37435,7 +37489,7 @@ B69
 331
 B6A
 331
-B65
+B68
 331
 B6C
  90
@@ -37475,9 +37529,9 @@ B6C
   0
 ENDBLK
   5
-C72
+C7B
 330
-C70
+C79
 100
 AcDbEntity
   8
@@ -37487,9 +37541,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-C86
+C8F
 330
-C85
+C8E
 100
 AcDbEntity
   8
@@ -37513,9 +37567,9 @@ AcDbBlockBegin
   0
 VIEWPORT
   5
-C89
+C92
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -37617,9 +37671,9 @@ AcDbViewport
   0
 LWPOLYLINE
   5
-C8A
+C93
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -37653,9 +37707,9 @@ AcDbPolyline
   0
 LINE
   5
-C8B
+C94
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -37681,9 +37735,9 @@ AcDbLine
   0
 TEXT
   5
-C8C
+C95
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -37715,9 +37769,9 @@ AcDbText
   0
 TEXT
   5
-C8D
+C96
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -37749,9 +37803,9 @@ AcDbText
   0
 TEXT
   5
-C8E
+C97
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -37783,9 +37837,9 @@ AcDbText
   0
 TEXT
   5
-C8F
+C98
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -37817,9 +37871,9 @@ AcDbText
   0
 TEXT
   5
-C90
+C99
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -37851,9 +37905,9 @@ AcDbText
   0
 TEXT
   5
-C91
+C9A
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -37885,9 +37939,9 @@ AcDbText
   0
 TEXT
   5
-C92
+C9B
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -37919,9 +37973,9 @@ AcDbText
   0
 TEXT
   5
-C93
+C9C
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -37953,9 +38007,9 @@ AcDbText
   0
 TEXT
   5
-C94
+C9D
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -37987,9 +38041,9 @@ AcDbText
   0
 TEXT
   5
-C95
+C9E
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -38021,9 +38075,9 @@ AcDbText
   0
 TEXT
   5
-C96
+C9F
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -38055,9 +38109,9 @@ AcDbText
   0
 TEXT
   5
-C97
+CA0
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -38089,9 +38143,9 @@ AcDbText
   0
 TEXT
   5
-C98
+CA1
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -38123,9 +38177,9 @@ AcDbText
   0
 VIEWPORT
   5
-C99
+CA2
 330
-C85
+C8E
 100
 AcDbEntity
  67
@@ -38283,9 +38337,9 @@ AcDbViewport
   0
 ENDBLK
   5
-C87
+C90
 330
-C85
+C8E
 100
 AcDbEntity
   8
@@ -38295,9 +38349,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-C9B
+CA4
 330
-C9A
+CA3
 100
 AcDbEntity
   8
@@ -38321,9 +38375,9 @@ AcDbBlockBegin
   0
 VIEWPORT
   5
-C9E
+CA7
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38425,9 +38479,9 @@ AcDbViewport
   0
 LWPOLYLINE
   5
-C9F
+CA8
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38461,9 +38515,9 @@ AcDbPolyline
   0
 LINE
   5
-CA0
+CA9
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38489,9 +38543,9 @@ AcDbLine
   0
 TEXT
   5
-CA1
+CAA
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38523,9 +38577,9 @@ AcDbText
   0
 TEXT
   5
-CA2
+CAB
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38557,9 +38611,9 @@ AcDbText
   0
 TEXT
   5
-CA3
+CAC
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38591,9 +38645,9 @@ AcDbText
   0
 TEXT
   5
-CA4
+CAD
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38625,9 +38679,9 @@ AcDbText
   0
 TEXT
   5
-CA5
+CAE
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38659,9 +38713,9 @@ AcDbText
   0
 TEXT
   5
-CA6
+CAF
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38693,9 +38747,9 @@ AcDbText
   0
 TEXT
   5
-CA7
+CB0
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38727,9 +38781,9 @@ AcDbText
   0
 TEXT
   5
-CA8
+CB1
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38761,9 +38815,9 @@ AcDbText
   0
 TEXT
   5
-CA9
+CB2
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38795,9 +38849,9 @@ AcDbText
   0
 TEXT
   5
-CAA
+CB3
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38829,9 +38883,9 @@ AcDbText
   0
 TEXT
   5
-CAB
+CB4
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38863,9 +38917,9 @@ AcDbText
   0
 TEXT
   5
-CAC
+CB5
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38897,9 +38951,9 @@ AcDbText
   0
 TEXT
   5
-CAD
+CB6
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38931,9 +38985,9 @@ AcDbText
   0
 VIEWPORT
   5
-CAE
+CB7
 330
-C9A
+CA3
 100
 AcDbEntity
  67
@@ -38951,7 +39005,7 @@ AcDbViewport
  40
 28.33531480241125
  41
-11.854166666666666
+12.571388702835455
  68
 2
  69
@@ -38959,7 +39013,7 @@ AcDbViewport
  12
 2096.04755525787
  22
-500.75
+483.5366711319491
  13
 0.0
  23
@@ -38991,7 +39045,7 @@ AcDbViewport
  44
 0.0
  45
-569.0
+603.4266577361018
  50
 0.0
  51
@@ -39039,13 +39093,13 @@ AcDbViewport
 331
 B6B
 331
-B68
+B67
 331
 B66
 331
-B64
+B65
 331
-B67
+B64
 331
 B6D
 331
@@ -39053,7 +39107,7 @@ B69
 331
 B6A
 331
-B65
+B68
 331
 B6C
  90
@@ -39093,9 +39147,9 @@ B6C
   0
 ENDBLK
   5
-C9C
+CA5
 330
-C9A
+CA3
 100
 AcDbEntity
   8
@@ -39105,9 +39159,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-C5C
+C65
 330
-C5B
+C64
 100
 AcDbEntity
   8
@@ -39131,9 +39185,9 @@ AcDbBlockBegin
   0
 ENDBLK
   5
-C5D
+C66
 330
-C5B
+C64
 100
 AcDbEntity
   8
@@ -133203,7 +133257,7 @@ AcDbText
  40
 5.0
   1
-GRADING LAYERS: C-TOPO-MAJR-N / -MINR-N ARE THE OWNER'S PROPOSED FINISHED GRADE (REFERENCE ONLY; CIVIL
+CAD NOTES
   7
 ARIAL
  11
@@ -133235,7 +133289,7 @@ AcDbText
  40
 5.0
   1
-TO DESIGN); C-TOPO-MAJR-E IS THE EXISTING GRADE FROM THE SURVEY'S SURFACE; V-SURV-* IS THE SURVEY.
+1. ONE MODEL, FULL SIZE, IN INCHES (1 UNIT = 1"), ON LOCAL PLAN COORDINATES (NOT THE SURVEY'S). PLAN NORTH
   7
 ARIAL
  11
@@ -133267,7 +133321,7 @@ AcDbText
  40
 5.0
   1
-Z: CONTOURS AND SPOT POINTS AT THEIR ELEVATIONS (FT x 12); EVERYTHING ELSE AT 0.
+   (THE STREET, LAUREL DR) IS AT THE BOTTOM; TRUE NORTH IS ABOUT 22 DEG OFF, PER THE ARROW. TO ALIGN WITH
   7
 ARIAL
  11
@@ -133279,11 +133333,299 @@ ARIAL
 100
 AcDbText
   0
-VIEWPORT
+TEXT
+  5
+C59
+330
+17
+100
+AcDbEntity
+  8
+L-ANNO-NOTE
+100
+AcDbText
+ 10
+2328.0
+ 20
+283.25
+ 30
+0.0
+ 40
+5.0
+  1
+   THE SURVEY BASE: SCALE BY 1/12 (FEET) AND MATCH THE PROPERTY CORNERS (SURVEY LINEWORK ON V-SURV-*).
+  7
+ARIAL
+ 11
+2328.0
+ 21
+283.25
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+C5A
+330
+17
+100
+AcDbEntity
+  8
+L-ANNO-NOTE
+100
+AcDbText
+ 10
+2328.0
+ 20
+272.25
+ 30
+0.0
+ 40
+5.0
+  1
+2. EACH LAYOUT IS A VIEWPORT INTO THIS MODEL WITH LAYERS FROZEN: FLOOR PLAN (1/4"); SITE PLAN (1/8", OVER
+  7
+ARIAL
+ 11
+2328.0
+ 21
+272.25
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+C5B
+330
+17
+100
+AcDbEntity
+  8
+L-ANNO-NOTE
+100
+AcDbText
+ 10
+2328.0
+ 20
+261.25
+ 30
+0.0
+ 40
+5.0
+  1
+   THE EXISTING CONTOURS); GRADING AND SURVEY (1/8", REFERENCE); NOTES AND SCHEDULES. THAW LAYERS IN A
+  7
+ARIAL
+ 11
+2328.0
+ 21
+261.25
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+C5C
+330
+17
+100
+AcDbEntity
+  8
+L-ANNO-NOTE
+100
+AcDbText
+ 10
+2328.0
+ 20
+250.25
+ 30
+0.0
+ 40
+5.0
+  1
+   VIEWPORT TO SEE MORE.
+  7
+ARIAL
+ 11
+2328.0
+ 21
+250.25
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+C5D
+330
+17
+100
+AcDbEntity
+  8
+L-ANNO-NOTE
+100
+AcDbText
+ 10
+2328.0
+ 20
+239.25
+ 30
+0.0
+ 40
+5.0
+  1
+3. ELEVATIONS: CONTOURS, SPOT POINTS AND CONTOUR LABELS SIT AT THEIR ELEVATION AS Z (FT x 12), SO A SURFACE
+  7
+ARIAL
+ 11
+2328.0
+ 21
+239.25
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+C5E
+330
+17
+100
+AcDbEntity
+  8
+L-ANNO-NOTE
+100
+AcDbText
+ 10
+2328.0
+ 20
+228.25
+ 30
+0.0
+ 40
+5.0
+  1
+   CAN BE BUILT FROM THEM; EVERYTHING ELSE IS AT Z = 0. HOUSE FF 1435.50.
+  7
+ARIAL
+ 11
+2328.0
+ 21
+228.25
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
   5
 C5F
 330
-C5B
+17
+100
+AcDbEntity
+  8
+L-ANNO-NOTE
+100
+AcDbText
+ 10
+2328.0
+ 20
+217.25
+ 30
+0.0
+ 40
+5.0
+  1
+4. LAYERS: AIA/NCS NAMES, EACH DESCRIBED IN THE LAYER PROPERTIES MANAGER. C-TOPO-MAJR-N / -MINR-N ARE THE
+  7
+ARIAL
+ 11
+2328.0
+ 21
+217.25
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+C60
+330
+17
+100
+AcDbEntity
+  8
+L-ANNO-NOTE
+100
+AcDbText
+ 10
+2328.0
+ 20
+206.25
+ 30
+0.0
+ 40
+5.0
+  1
+   OWNER'S PROPOSED FINISHED GRADE (REFERENCE ONLY; GRADING PER CIVIL); C-TOPO-MAJR-E IS THE EXISTING GRADE
+  7
+ARIAL
+ 11
+2328.0
+ 21
+206.25
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+C61
+330
+17
+100
+AcDbEntity
+  8
+L-ANNO-NOTE
+100
+AcDbText
+ 10
+2328.0
+ 20
+195.25
+ 30
+0.0
+ 40
+5.0
+  1
+   (SURVEY SURFACE); V-SURV-* IS THE SURVEY; C-STRM-DSPT AND C-UTIL-POC ARE APPROXIMATE.
+  7
+ARIAL
+ 11
+2328.0
+ 21
+195.25
+ 31
+0.0
+100
+AcDbText
+  0
+VIEWPORT
+  5
+C68
+330
+C64
 100
 AcDbEntity
  67
@@ -133385,9 +133727,9 @@ AcDbViewport
   0
 LWPOLYLINE
   5
-C60
+C69
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133421,9 +133763,9 @@ AcDbPolyline
   0
 LINE
   5
-C61
+C6A
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133449,9 +133791,9 @@ AcDbLine
   0
 TEXT
   5
-C62
+C6B
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133483,9 +133825,9 @@ AcDbText
   0
 TEXT
   5
-C63
+C6C
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133517,9 +133859,9 @@ AcDbText
   0
 TEXT
   5
-C64
+C6D
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133551,9 +133893,9 @@ AcDbText
   0
 TEXT
   5
-C65
+C6E
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133585,9 +133927,9 @@ AcDbText
   0
 TEXT
   5
-C66
+C6F
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133619,9 +133961,9 @@ AcDbText
   0
 TEXT
   5
-C67
+C70
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133653,9 +133995,9 @@ AcDbText
   0
 TEXT
   5
-C68
+C71
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133687,9 +134029,9 @@ AcDbText
   0
 TEXT
   5
-C69
+C72
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133721,9 +134063,9 @@ AcDbText
   0
 TEXT
   5
-C6A
+C73
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133755,9 +134097,9 @@ AcDbText
   0
 TEXT
   5
-C6B
+C74
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133789,9 +134131,9 @@ AcDbText
   0
 TEXT
   5
-C6C
+C75
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133823,9 +134165,9 @@ AcDbText
   0
 TEXT
   5
-C6D
+C76
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133857,9 +134199,9 @@ AcDbText
   0
 TEXT
   5
-C6E
+C77
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -133891,9 +134233,9 @@ AcDbText
   0
 VIEWPORT
   5
-C6F
+C78
 330
-C5B
+C64
 100
 AcDbEntity
  67
@@ -134001,13 +134343,13 @@ AcDbViewport
 331
 B6B
 331
-B68
+B67
 331
 B66
 331
-B64
+B65
 331
-B67
+B64
 331
 B6D
 331
@@ -134015,7 +134357,7 @@ B69
 331
 B6A
 331
-B65
+B68
 331
 B6C
  90
@@ -134153,19 +134495,19 @@ Model
   3
 FLOOR PLAN
 350
-C5E
+C67
   3
 SITE PLAN
 350
-C73
+C7C
   3
 GRADING AND SURVEY (REFERENCE)
 350
-C88
+C91
   3
 NOTES AND SCHEDULES
 350
-C9D
+CA6
   0
 DICTIONARY
   5
@@ -135031,7 +135373,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-CB1
+CBA
   0
 DICTIONARYVAR
   5
@@ -135043,7 +135385,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-15T22:08:42.767532+00:00
+1.4.4 @ 2026-12-15T22:19:45.632642+00:00
   0
 VISUALSTYLE
   5
@@ -141597,7 +141939,7 @@ strokes_ogs.tif
   0
 LAYOUT
   5
-C5E
+C67
 330
 D
 100
@@ -141719,13 +142061,13 @@ FLOOR PLAN
  76
 1
 330
-C5B
+C64
 331
-C5F
+C68
   0
 LAYOUT
   5
-C73
+C7C
 330
 D
 100
@@ -141847,13 +142189,13 @@ SITE PLAN
  76
 1
 330
-C70
+C79
 331
-C74
+C7D
   0
 LAYOUT
   5
-C88
+C91
 330
 D
 100
@@ -141975,13 +142317,13 @@ GRADING AND SURVEY (REFERENCE)
  76
 1
 330
-C85
+C8E
 331
-C89
+C92
   0
 LAYOUT
   5
-C9D
+CA6
 330
 D
 100
@@ -142103,13 +142445,13 @@ NOTES AND SCHEDULES
  76
 1
 330
-C9A
+CA3
 331
-C9E
+CA7
   0
 DICTIONARYVAR
   5
-CB1
+CBA
 330
 2D
 100
@@ -142117,7 +142459,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-15T22:09:06.803640+00:00
+1.4.4 @ 2026-12-15T22:20:09.400856+00:00
   0
 ENDSEC
   0
