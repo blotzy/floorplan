@@ -993,7 +993,7 @@ def plan_dim_strings(first=50.0, step=30.0):
             ([PORCH_Y, S] + e_open, E - 30, False, E)]
 
 
-PLAN_REV = "2026-12-14"     # revision stamp on the delivered DXFs: bump whenever the plan changes
+PLAN_REV = "2026-12-15"     # revision stamp on the delivered DXFs: bump whenever the plan changes
 
 # Layers of the delivered DXF: name -> (ACI colour, plot weight in 1/100 mm, linetype, description).
 CAD_LAYERS = {
@@ -1282,8 +1282,10 @@ def paper_sheets(sh: Sheet, plan_ids: set | None = None, site: bool = False) -> 
         topo = [n for n in present if n.startswith(("C-TOPO-MAJR-N", "C-TOPO-MINR-N", "V-"))]   # existing contours shown
         surfaces = [n for n in present if n.startswith(("L-SITE-PAVR", "L-SITE-CONC", "L-SITE-DG", "L-SITE-GRVL",
                                                          "L-SITE-SWAL", "L-PLNT-", "L-SITE-PATT", "L-ANNO-TEXT"))]
-        sheets += [("SITE PLAN", lot, 96, [n for n in INTERIOR_LAYERS if n not in ("A-ROOF", "A-ROOF-IDEN")] + topo),
-                   ("GRADING AND SURVEY (REFERENCE)", lot, 96, INTERIOR_LAYERS + surfaces)]
+        side_notes = ["A-ANNO-NOTE", "A-ANNO-SCHD"]                    # plan notes and schedules, just past the lot
+        sheets += [("SITE PLAN", lot, 96, [n for n in INTERIOR_LAYERS if n not in ("A-ROOF", "A-ROOF-IDEN")] + topo
+                    + side_notes),
+                   ("GRADING AND SURVEY (REFERENCE)", lot, 96, INTERIOR_LAYERS + surfaces + side_notes)]
     sheets.append(("NOTES AND SCHEDULES", notes, 48, [n for n in site_layers if n != "L-ANNO-NOTE"] if site else []))
     old = [lay.name for lay in doc.layouts if lay.name != "Model"]
     views = {}
