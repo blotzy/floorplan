@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461391.904537037
+2461391.907372685
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461391.9048032407
+2461391.907638889
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{341100F8-3312-47D2-B2F0-A48A4E11FEA0}
+{FC2951CB-DBA4-46D7-92B9-31D93D4DF4B6}
   9
 $VERSIONGUID
   2
-{0A0E32D6-2D2E-49B2-BF3D-8C87FE09586E}
+{61AB2B5E-7F09-4221-AFE5-CB9DE36B8F76}
   9
 $EXTNAMES
 290
@@ -3889,36 +3889,6 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-V-SURV-FENC
- 70
-0
- 62
-3
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-1001
-AcAecLayerStandard
-1000
-
-1000
-Topographic survey (existing): fences
-  0
-LAYER
-  5
-B67
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
 V-SURV-WALL
  70
 0
@@ -3938,6 +3908,36 @@ AcAecLayerStandard
 
 1000
 Topographic survey (existing): walls
+  0
+LAYER
+  5
+B67
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+V-SURV-FENC
+ 70
+0
+ 62
+3
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): fences
   0
 LAYER
   5
@@ -37475,7 +37475,7 @@ AcDbViewport
 331
 B6B
 331
-B66
+B67
 331
 B64
 331
@@ -37489,7 +37489,7 @@ B69
 331
 B6A
 331
-B67
+B66
 331
 B6C
  90
@@ -39093,7 +39093,7 @@ AcDbViewport
 331
 B6B
 331
-B66
+B67
 331
 B64
 331
@@ -39107,7 +39107,7 @@ B69
 331
 B6A
 331
-B67
+B66
 331
 B6C
  90
@@ -42583,7 +42583,7 @@ AcDbPolyline
  70
 1
  10
-423.5
+429.5
  20
 300.0
  10
@@ -42595,7 +42595,7 @@ AcDbPolyline
  20
 330.0
  10
-423.5
+429.5
  20
 330.0
   0
@@ -42611,7 +42611,7 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-437.0
+440.0
  20
 306.62167689161555
  30
@@ -42627,7 +42627,7 @@ ARIAL
  72
 1
  11
-435.5
+438.5
  21
 315.0
  31
@@ -42653,7 +42653,7 @@ AcDbPolyline
  70
 1
  10
-423.5
+429.5
  20
 330.0
  10
@@ -42665,7 +42665,7 @@ AcDbPolyline
  20
 370.0
  10
-423.5
+429.5
  20
 370.0
   0
@@ -42681,7 +42681,7 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-437.0
+440.0
  20
 342.66973415132924
  30
@@ -42697,7 +42697,7 @@ ARIAL
  72
 1
  11
-435.5
+438.5
  21
 350.0
  31
@@ -42723,7 +42723,7 @@ AcDbPolyline
  70
 1
  10
-423.5
+429.5
  20
 370.0
  10
@@ -42735,7 +42735,7 @@ AcDbPolyline
  20
 400.0
  10
-423.5
+429.5
  20
 400.0
   0
@@ -42751,7 +42751,7 @@ A-ANNO-TEXT
 100
 AcDbText
  10
-437.0
+440.0
  20
 376.62167689161555
  30
@@ -42767,7 +42767,7 @@ ARIAL
  72
 1
  11
-435.5
+438.5
  21
 385.0
  31
@@ -134343,7 +134343,7 @@ AcDbViewport
 331
 B6B
 331
-B66
+B67
 331
 B64
 331
@@ -134357,7 +134357,7 @@ B69
 331
 B6A
 331
-B67
+B66
 331
 B6C
  90
@@ -135385,7 +135385,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-17T05:42:32.173207+00:00
+1.4.4 @ 2026-12-17T05:46:37.215723+00:00
   0
 VISUALSTYLE
   5
@@ -142459,7 +142459,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-17T05:42:55.910484+00:00
+1.4.4 @ 2026-12-17T05:47:00.757240+00:00
   0
 ENDSEC
   0
