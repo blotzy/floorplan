@@ -14,7 +14,7 @@ An upside-down U: a counter on the south wall under the window (its sill about 1
 | Dishwasher | In the peninsula on the kitchen side, to the right of the sink (facing it), at the peninsula's south end, a 3" filler from the corner cabinet so its door and handle clear that cabinet's front; clear of the range across the aisle, and its open door doesn't block the sink. The sink is across the aisle from the range (about 3" off its centre). |
 | Sink | Single deep bowl, about 32"–33" wide and 9"–10" deep, undermount (16-gauge stainless or fireclay), in a 36" sink base in the peninsula's kitchen side, across the aisle from the range; pull-down faucet. Its supplies come in through the rear wall and the corner cabinet, behind the dishwasher (none under the slab; see the plumbing doc). RO filter tap (the tankless RO unit is in the mechanical closet); integrated drain board on the dishwasher side. Venting: see the plumbing doc. No prep sink. |
 | Microwave | A **24"** microwave drawer under the counter at the peninsula's north end on the kitchen side, facing the aisle, across from the fridge (the counter above is its landing); its own 20A circuit, fed up through the slab. A narrow drawer or tray cabinet fills the rest of that run. Check the chosen model's cutout and that its drawer clears the fridge's open doors across the aisle. |
-| Peninsula | Three stools; a small under-counter drink fridge at the stool-side corner by the south wall, opening toward the dining room, with the coffee station on the counter above |
+| Peninsula | Three stools; a small under-counter drink fridge at the stool-side corner by the south wall, opening toward the dining room |
 | Corner storage | Two blind corners under the counter: the southwest one, where the window counter meets the range wall, and the southeast one, where the peninsula meets the window counter. A blind-corner pull-out (swing-out shelves) or a corner carousel in each. |
 | Pantry | Off the lobby at the corner by the fridge; outlets inside |
 
@@ -22,7 +22,7 @@ An upside-down U: a counter on the south wall under the window (its sill about 1
 
 - Doors on the dining-room side of the peninsula's corner end, turning the blind corner into a buffet cabinet.
 - 24" triple pull-out (trash, recycling, and a small lidded food-scraps bin for LA County's green organics cart) in the peninsula on the kitchen side, to the left of the sink (facing it): scrape into the bin, rinse, load the dishwasher on the right. Make recycling the larger bin.
-- Appliance garage with an outlet, on the counter in the range wall's inside corner, under the corner wall cabinet (about 18" each way, tambour or lift-up door), for the coffee maker and toaster.
+- Appliance garage with an outlet, on the counter in the range wall's inside corner, under the corner wall cabinet (about 18" each way, tambour or lift-up door), for the toaster and small appliances. The coffee maker is in the pantry, plumbed from the RO filter.
 - Under-cabinet lighting.
 - 42" or stacked upper cabinets to suit the tall vaulted ceiling.
 - 3" fillers at each corner so drawers and doors clear each other.

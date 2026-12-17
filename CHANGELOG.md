@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 16, 2026
+
+- **9:16 PM**: Coffee maker moved to the pantry, plumbed: an RO line through the mechanical closet wall to a recessed valve box in the pantry's back wall at counter height, with a remineralizing cartridge and a leak sensor (docs 02, 04, 08).
+
 ## Dec 15, 2026
 
 - **2:20 PM**: Plan DXF/DWG: CAD notes on the notes sheet (units and local coordinates, aligning to the survey, what each layout shows, elevations as Z, layer naming); the survey layers described in the layer table.
