@@ -776,7 +776,7 @@ def build() -> Sheet:
     sh.movable_since(m0)
     fw = face("foyer wall", -1)             # closet | bench niche | closet on the foyer side of the TV wall
     for y0, y1, lab in ((300.0, 330.0, "CLOSET"), (330.0, 370.0, "BENCH"), (370.0, 400.0, "CLOSET")):
-        sh.rect(fw - 18, y0, fw, y1, fu); sh.text(lab, fw - 9, (y0 + y1) / 2, 3.0, rot=90)
+        sh.rect(fw - 24, y0, fw, y1, fu); sh.text(lab, fw - 12, (y0 + y1) / 2, 3.0, rot=90)   # full depth: coats crosswise
 
     def bed(head_x, cy, w, d):              # 80" mattress + 3" headboard on the wall at head_x,
         hb = head_x + d * 3                 # running in x-direction d; 18" x 16" nightstands

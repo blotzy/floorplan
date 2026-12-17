@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 16, 2026
 
+- **9:43 PM**: Foyer built-in (closets and bench niche) full depth, 24", one flat front with flush handleless doors: coats hang crosswise, and the AV closet takes a full-size receiver with room for its cables.
 - **9:16 PM**: Coffee maker moved to the pantry, plumbed: an RO line through the mechanical closet wall to a recessed valve box in the pantry's back wall at counter height, with a remineralizing cartridge and a leak sensor (docs 02, 04, 08).
 
 ## Dec 15, 2026
