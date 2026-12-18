@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 18, 2026
+
+- **12:35 AM**: Parkway trees packet: the A-1 pages (detail and full sheet) embedded as vector drawings instead of low-resolution images, so they stay sharp at any zoom.
+
 ## Dec 16, 2026
 
 - **9:47 PM**: Foyer built-in back to 18" deep (clear of the front door's latch side); the AV closet's back is recessed into the foyer wall's stud bays behind its shelf (conduit, data, speaker wires and a recessed outlet end there), so a full-size receiver fits. Coats on front-facing hooks or pull-out rods.

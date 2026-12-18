@@ -29,14 +29,21 @@ HEAD = "220 Laurel Dr, Altadena 91001 (APN 5832-003-027) - Eaton Fire rebuild - 
 DETAIL = (S.LOT_X0 - 20, S.EDGE_OF_PAVEMENT - 45, 720, 420)        # plan inches: x0, y0, x1, y1
 
 
-def page(img_bytes, caption):
+PLAN_BOX = (0.04, 0.13, 0.96, 0.93)                                 # the drawing's area on the page (fractions)
+
+
+def page(caption):
+    """A letter page with the header and caption; the drawing goes in PLAN_BOX afterwards, as vectors."""
     fig = plt.figure(figsize=(11, 8.5))
     fig.text(0.5, 0.965, HEAD, ha="center", va="top", fontsize=11, color="#444")
-    ax = fig.add_axes([0.04, 0.13, 0.92, 0.80])
-    ax.imshow(plt.imread(io.BytesIO(img_bytes))); ax.axis("off")
     import textwrap
     fig.text(0.5, 0.075, "\n".join(textwrap.wrap(caption, 110)), ha="center", va="center", fontsize=12)
     return fig
+
+
+def vector_pdf(fig):
+    buf = io.BytesIO(); fig.savefig(buf, format="pdf"); plt.close(fig)
+    return buf.getvalue()
 
 
 def detail_png():
@@ -54,14 +61,12 @@ def detail_png():
     w, h = (x1 - x0), (y1 - y0)
     fig.set_size_inches(10, 10 * h / w)
     ax.set_position([0, 0, 1, 1])
-    buf = io.BytesIO(); fig.savefig(buf, format="png", dpi=200); plt.close(fig)
-    return buf.getvalue()
+    return vector_pdf(fig)
 
 
-def sheet_png():
+def sheet_pdf():
     fig, _ = P.site_plan_fig()
-    buf = io.BytesIO(); fig.savefig(buf, format="png", dpi=110); plt.close(fig)
-    return buf.getvalue()
+    return vector_pdf(fig)
 
 
 def main():
@@ -70,13 +75,21 @@ def main():
     old = pymupdf.open(OUT)
     buf = io.BytesIO()
     with PdfPages(buf) as pdf:
+        drawings = []
         for img, cap in ((detail_png(), "Site plan A-1 (detail): the new driveway approach (18' wide, straight to the "
                           "carport), the two east parkway trees marked for removal (the ficus and, about 13'-6\" "
                           "west of it, the olive; both on the survey), and the old driveway and its approach (from "
                           "the survey) to be removed, the approach closed and the parkway restored."),
-                         (sheet_png(), "Site plan A-1, full sheet (owner-prepared draft).")):
-            fig = page(img, cap); pdf.savefig(fig); plt.close(fig)
+                         (sheet_pdf(), "Site plan A-1, full sheet (owner-prepared draft).")):
+            drawings.append(img)
+            fig = page(cap); pdf.savefig(fig); plt.close(fig)
     new = pymupdf.open("pdf", buf.getvalue())
+    for i, d in enumerate(drawings):                                  # the drawings as vectors, fitted in PLAN_BOX
+        pg = new[i]; W, H = pg.rect.width, pg.rect.height
+        x0, y0, x1, y1 = PLAN_BOX
+        src = pymupdf.open("pdf", d)
+        pg.show_pdf_page(pymupdf.Rect(W * x0, H * (1 - y1), W * x1, H * (1 - y0)), src, 0)
+        src.close()
     new.insert_pdf(old, from_page=2)                                  # the photo pages
     new.set_metadata({"title": OUT.stem})
     data = new.tobytes(garbage=3, deflate=True)
