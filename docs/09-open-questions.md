@@ -32,6 +32,10 @@
 - [x] Energy consultant (Title 24) found. The CF1R goes in with the initial plan check submittal (the County lists a missing Title 24 report as a common error), modelled as new construction, solar-ready (the fire-rebuild solar waiver noted on it); send them the [Title 24 inputs](14-title24-inputs.md) and the A-sheets.
 - [ ] After the permit is approved: set up a pre-construction meeting with the County building inspector and the builder, before work starts (inspection sequence, the HERS and special inspections, the surveyor's form check before the slab, and anything the inspector wants to see on site).
 - [ ] Before any digging (demolition of the old foundation, grading, trenching, even fence posts): call 811 (DigAlert, digalert.org) at least 2 working days ahead so the utilities mark their lines; the ticket is good for 28 days. Done by whoever digs (GC or demo contractor); confirm it's on their schedule.
+- [ ] Construction and demolition (C&D) deposit (LA County Public Works, invoiced in EPIC-LA; refundable, not covered by the fire fee waivers):
+  - Pay it online in EPIC-LA, then email the plan checker so it clears faster (an in-person payment needs the receipt emailed back to the C&D staff).
+  - During construction, take all C&D waste only to County-approved recycling facilities (non-approved ones, without prior approval, bring penalties that can exceed the deposit and must be settled before final). Put this in the GC's and demo contractor's scope, and keep every weight ticket and receipt as proof. This also covers CALGreen's 65% waste diversion.
+  - After construction: apply for the Final Compliance Report (FCR) per Step 3, "After the Project", at [cleanla.lacounty.gov/cnd](https://cleanla.lacounty.gov/cnd/). Its approval releases the refund (minus any penalties) and is required before the Certificate of Occupancy.
 
 **Design decisions (owner)**
 

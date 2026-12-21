@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 21, 2026
+
+- **8:31 AM**: Open questions: to-do for the County's C&D deposit (pay in EPIC-LA, approved recycling facilities with weight tickets, the Final Compliance Report for the refund and the Certificate of Occupancy).
+
 ## Dec 18, 2026
 
 - **12:35 AM**: Parkway trees packet: the A-1 pages (detail and full sheet) embedded as vector drawings instead of low-resolution images, so they stay sharp at any zoom.
