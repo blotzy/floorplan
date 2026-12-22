@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 22, 2026
 
+- **3:33 PM**: Guest bedroom: storage cabinets over the closet, up to the 9' ceiling (closet doors to 7', cabinets above). Plan, DXF, 3D, A-2 and floor-plan doc.
 - **2:35 PM**: 3D model: the address numbers (220) modelled on the entry court's seat wall in place of a blank plaque, 10" high in dark numerals; the A-0 cover view re-rendered at twice the resolution.
 - **2:34 PM**: A-1: the Fire Department's address-number note (Fire Code 505.1) added word for word as note 16, and the numbers' spot on the entry court's seat wall labelled. Open questions: written response sheet for the resubmittal.
 - **2:19 PM**: A-8: the bedroom's door from the hall tagged 32" min. net clear, like the dressing room and bath doors; the hall's 3'-8" clear width dimensioned; doorway notes to match.

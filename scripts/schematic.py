@@ -822,7 +822,9 @@ def build() -> Sheet:
 
     gap = 12.0                               # each closet stops 12" from its door's latch-side jamb: the trim,
                                              # and the light switch on the hall wall beside the door (no gym closet)
-    closet(939.5 + gap, face("guest|office", -1))   # guest: one long closet past the door
+    g0, g1 = 939.5 + gap, face("guest|office", -1)
+    closet(g0, g1)                           # guest: one long closet past the door, with storage cabinets over it
+    sh.text("STORAGE ABOVE, TO CEILING", (g0 + g1) / 2, hall_n - 5, 2.2)      # (the closet's doors to 7'-0")
     closet(1103.0 + gap, W_IN)               # office: one long closet past the door
     sh.text("S", 425.0, PORCH_Y + EXT + 4, 2.4)                         # front door, latch side
     hs_ = face("south hall wall", -1)                                  # other switches (see docs/06):
