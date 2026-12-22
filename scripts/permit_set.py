@@ -1690,6 +1690,11 @@ def aging_in_place(pdf):
         c = next(w[2] for w in S.WALLS if w[0] == wall)
         ax.text(c, (e0 + e1) / 2, "32\" MIN\nNET CLEAR", fontsize=6.5, weight="bold", color=RED, ha="center",
                 va="center", zorder=8, bbox=dict(fc="white", ec=RED, lw=0.6, pad=1.5))
+    _, h0, h1 = next(o for o in S.OPENINGS if o[0] == "hall end")[:3]    # the bedroom's door, from the hall
+    ax.text(S.HALL_END, (h0 + h1) / 2, "32\" MIN\nNET CLEAR", fontsize=6.5, weight="bold", color=RED, ha="center",
+            va="center", zorder=8, bbox=dict(fc="white", ec=RED, lw=0.6, pad=1.5))
+    hn, hs = S.face("bedroom hall wall", +1), S.face("south hall wall", -1)
+    dim_string(ax, [hn, hs], S.HATCH_X - 20, horiz=False, color=RED)# the hall's clear width
     for (x, y), n in (((m0 + 34, wy - 6), "2"), ((m0 + 38, gy - 6), "3"), ((m0 + 14, iy + 12), "4"),
                       (((m0 + b1) / 2, S.S_IN - 22), "5"), ((b1 - 14, iy + 10), "6")):
         ax.add_patch(Circle((x, y), 4, fc="white", ec=INK, lw=0.9, zorder=8))
@@ -1745,8 +1750,8 @@ def aging_in_place(pdf):
     a.text((leaf + 4) / 2, 14.5, "32\" MIN NET CLEAR", fontsize=8, weight="bold", color=RED, ha="center", va="bottom",
            bbox=dict(fc="white", ec="none", pad=1))
     fig.text(18.6 / W_IN, 14.4 / H_IN, "7  DOORWAY, 3'-0\" DOOR AT 90 DEGREES   1\" = 1'-0\"", fontsize=8.5, weight="bold", va="top")
-    fig.text(18.6 / W_IN, 14.12 / H_IN, "Face of the door (open 90 degrees) to the stop.\nPrimary bath and "
-             "primary bedroom: doors 13 and 14, A-2;\nlobby to the suite: door 10, the same size.", fontsize=7.5, va="top", linespacing=1.35)
+    fig.text(18.6 / W_IN, 14.12 / H_IN, "Face of the door (open 90 degrees) to the stop.\nPrimary bedroom, from the hall: door 10 (A-2). "
+             "Primary\nbath: door 14. Bedroom to dressing room: door 13.", fontsize=7.5, va="top", linespacing=1.35)
     # 7. outlet, switch and control heights
     a = scaled_axes(fig, 24.8, 14.6, -4, -6, 74, 62, scale=0.5)
     a.plot([-2, 72], [0, 0], color=INK, lw=1.6)
@@ -1760,7 +1765,8 @@ def aging_in_place(pdf):
     notes = ("AGING-IN-PLACE NOTES\n"
              "(CRC R327 in the 2022 / LA County 2023 edition; R328 in the 2025 edition. See also the County's sheet GN.)\n"
              "1. Complying bathroom: the PRIMARY BATH. Complying bedroom: the PRIMARY BEDROOM. Both on the entry level.\n"
-             "2. Doorways: 32\" min. net clear with the door at 90 degrees, face of the door to the stop.\n"
+             "2. Doorways: 32\" min. net clear with the door at 90 degrees, face of the door to the stop: the bedroom's door from\n"
+             f"   the hall and both doors on the way to the bath. Hall {ftin(hs - hn)} clear; its cased openings 3'-0\" wide.\n"
              "3. Blocking: solid lumber, 2x8 nominal min. (1-1/2\" x 7-1/4\") or equal, flush with the wall framing, between 32\" and\n"
              "   39-1/4\" above the finished floor. Continuous on all three framed shower walls.\n"
              "4. Toilet: blocking on one side wall (the half wall) and the back wall, as the code requires.\n"
