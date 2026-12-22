@@ -116,10 +116,13 @@ HALL_S = HALL_N + INT + 44.0         # centreline of the hall's south wall: a 3'
 KITCHEN_ROW = 461.5                  # front line of the kitchen peninsula and fridge (the lounge's south edge)
 SUITE_SPLIT = 964.0                  # primary suite: bath | dressing room wall (centreline), side by side from the
                                      # hall to the rear wall: a 6'-2" bath on the plumbing wall, an 8' dressing room
+PRIMARY_BED_DY = 3.0                 # primary bed and TV: 3" toward the rear of the wall's centre, so the TV clears the
+                                     # dressing room door's trim
+GUEST_BED_Y = 300.5                  # guest bed and TV centre: toward the street, so the TV clears the ensuite door's trim
 SHOWER_D = 60.0                      # primary shower: across the rear wall, 5'-0" deep
 SHOWER_BENCH_D = 16.0                # primary shower: solid bench along the rear wall, under the window
 SHOWER_ENTRY = 30.0                  # primary shower: walk-in entry at the dressing-room end of the glass
-SUITE_ENTRY = (463.0, 495.0)         # bedroom -> dressing room: 32" cased opening in the hall corner
+SUITE_ENTRY = (463.0, 499.0)         # bedroom -> dressing room: 36" door in the hall corner
 NOOK_SHELF_D, NOOK_SHELF_START, NOOK_SHELF_H = 12.0, 40.0, 42.0   # reading nook: low bookshelves on its office wall,
                                      # 12" deep, past the open suite door, up to the window's sill (clear of the hall's view)
 HALL_ARCH = 897.5                    # centreline of the threshold wall: in line with the ensuite | guest wall, just
@@ -197,7 +200,7 @@ OPENINGS = [
                                                           # leaving ~2'-7" of solid wall at the dining corner
     # interior
     ("bedroom hall wall", 781.5, 817.5, "door", "b", -1),   # gym
-    ("ensuite|guest", 335.0, 365.0, "door", "b", -1),       # guest ensuite's only door: swings into the bath, hinged on the
+    ("ensuite|guest", 329.0, 365.0, "door", "b", -1),       # guest ensuite's only door, 36": swings into the bath, hinged on the
                                                             # hall side (it stops at about 105 deg against the linen
                                                             # closet's wall); the guest room's east wall stays clear for the TV
     ("bedroom hall wall", 906.5, 942.5, "door", "a", -1),  # guest
@@ -219,9 +222,9 @@ OPENINGS = [
     ("pantry|laundry", 565.75, 601.75, "bifold", "a", +1, 80.0),  # mech closet: a 36" louvered bifold, centred, 6'-8"
                                                             # (stock), drywall above; ~30" clear passes the HPWH
     ("laundry|bath", 574.0, 606.0, "cased"),                # storage room, open to the laundry
-    ("suite|primary", *SUITE_ENTRY, "door", "a", -1),       # bedroom -> dressing room: 2'-8", swinging into the
+    ("suite|primary", *SUITE_ENTRY, "door", "a", -1),       # bedroom -> dressing room: 3'-0", swinging into the
                                                             # dressing room, hinged on the hall side, back against the hall wall
-    ("bath|wic", 463.0, 493.0, "door", "a", -1),            # dressing room -> primary bath, 30", in line with the
+    ("bath|wic", *SUITE_ENTRY, "door", "a", -1),            # dressing room -> primary bath, 36", in line with the
                                                             # opening along the hall wall; swings in, flat on the hall wall
 ]
 
@@ -480,7 +483,7 @@ def utility_block(sh):
     # then a curbless shower across the end; the door at the east end keeps the toilet out of view from the
     # lounge. The shower is entered at the door (east) end; its valve (beside the entry) and head are on that end
     # wall (the laundry's), the head spraying down the shower's length, away from the opening
-    vanity(sh, b1 - 20, 472.0, b1, 496.0, "SINK", rot=90)            # clear of the door's swing
+    vanity(sh, b1 - 18, 461.0, b1, 497.0, "VANITY 36", rot=90)       # 18" deep: 2" clear of the 32" door's swing
     wc(sh, b1 - 28, 499.0, b1, 529.0)                                        # 16" from its centre to the glass
     gy = 530.0                                                               # shower: full width x 36"
     wet_zone(sh, b0, gy, b1, be)
@@ -539,7 +542,7 @@ def wic(sh):
         sh.line(((a + b) / 2, h0), ((a + b) / 2, y1), fu)
         sh.text("HANG", (a + b) / 2, (h0 + y1) / 2, 3.0, rot=90)
     sh.rect(x0 + 24, y1 - 24, x1 - 24, y1, fu); sh.text("DRAWERS + SHELVES", (x0 + x1) / 2, y1 - 12, 2.0)
-    bx, by = face("suite|primary", +1), (y0 + y1) / 2                  # bedroom TV, centred on the bed
+    bx, by = face("suite|primary", +1), (y0 + y1) / 2 + PRIMARY_BED_DY  # bedroom TV, centred on the bed
     sh.rect(bx, by - 33.5, bx + 3, by + 33.5, fu); sh.text('TV 77"', bx + 6, by + 24, 2.6, rot=90)
     room_label(sh, "WIC / DRESSING", x0, y0, x1, y1, cx=(x0 + x1) / 2, cy=(SUITE_ENTRY[1] + y1) / 2 - 10, h=3.6)
 
@@ -793,11 +796,11 @@ def build() -> Sheet:
     open_mid = (N_IN + hall_n - 24) / 2     # gym, guest, office: head wall from the window side to the closets
     m0 = sh.mark()
     bed(face("lounge|gym", +1), open_mid, 60, +1)
-    bed(face("guest|office", -1), open_mid - 10, 60, -1)   # guest: head on the office wall, 10" toward the street
+    bed(face("guest|office", -1), GUEST_BED_Y, 60, -1)     # guest: head on the office wall, toward the street
     gx = face("ensuite|guest", +1)                          # so the TV, centred on it, clears the ensuite door's trim
-    sh.rect(gx, open_mid - 10 - 24, gx + 3, open_mid - 10 + 24, fu); sh.text('TV 55"', gx + 6, open_mid - 10, 2.2, rot=90)
+    sh.rect(gx, GUEST_BED_Y - 24, gx + 3, GUEST_BED_Y + 24, fu); sh.text('TV 55"', gx + 6, GUEST_BED_Y, 2.2, rot=90)
     bed(W_IN, open_mid, 60, -1)
-    bed(W_IN, (srow + S_IN) / 2, 76, -1)   # primary: the whole west wall is open
+    bed(W_IN, (srow + S_IN) / 2 + PRIMARY_BED_DY, 76, -1)   # primary: the whole west wall is open
     sh.movable_since(m0)
     n0, ny = HALL_END + INT / 2, hall_n + INT                                 # reading nook: a reading chair and
     sh.rect(n0 + NOOK_SHELF_START, ny, W_IN, ny + NOOK_SHELF_D, fu)
@@ -825,8 +828,8 @@ def build() -> Sheet:
                  (800.0, face("south hall wall", +1) + 4),             # laundry
                  (face("pantry|laundry", +1) + 4, 534.0),              # mech closet + storage (2-gang)
                  (872.0, face("south hall wall", +1) + 4),             # common bath
-                 (face("ensuite|guest", -1) - 4, 327.0),               # guest ensuite, street side of its door
-                 (face("bath|wic", -1) - 4, 500.0),                    # primary bath
+                 (face("ensuite|guest", -1) - 4, 321.0),               # guest ensuite, street side of its door
+                 (face("bath|wic", -1) - 4, 506.0),                    # primary bath
                  (1102.0, face("south hall wall", +1) + 4),            # primary 4-gang: its hall wall, by the nook
                  (HALL_END + INT / 2 + 4, 455.0)):                     # primary bedroom light: end wall, nook side
         sh.text("S", x, y, 2.4)
@@ -993,7 +996,7 @@ def plan_dim_strings(first=50.0, step=30.0):
             ([PORCH_Y, S] + e_open, E - 30, False, E)]
 
 
-PLAN_REV = "2026-12-15"     # revision stamp on the delivered DXFs: bump whenever the plan changes
+PLAN_REV = "2026-12-22"     # revision stamp on the delivered DXFs: bump whenever the plan changes
 
 # Layers of the delivered DXF: name -> (ACI colour, plot weight in 1/100 mm, linetype, description).
 CAD_LAYERS = {

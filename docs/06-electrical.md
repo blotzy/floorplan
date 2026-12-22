@@ -50,8 +50,8 @@
 - Lounge subwoofers: an outlet near the floor in each of the lounge's two street-wall corners (by the TV wall and by the gym wall), beside the subwoofer-cable plates; also handy for a lamp.
 - **Floor boxes** (in the slab, set before the pour, with conduit to the nearest wall; listed for floor use, flush with a hinged lid or pop-up, finish to suit the flooring): one at the floating end of the lounge sectional, under its end table (a duplex plus USB, for a lamp and charging, or a power recliner later); one under the centre of the dining table (a duplex plus USB). Fix both locations from the final furniture layout before the slab is poured.
 - **AV closet** (the foyer closet at the dining-room end, behind the TV): a recessed outlet (a recessed power/low-voltage box in the closet's recessed back, behind the AV shelf, so the plugs sit flush), and a quiet thermostat-controlled exhaust fan (or a louvered door) to vent the gear.
-- Primary bedroom TV, on the east wall centred on the bed (the dressing room's opening is in the hall corner), facing the bed: a recessed TV box (power and low-voltage pass-through) set for a lower, tilting mount (tilting down 5–10° keeps window reflections off the screen), with blocking in the wall for the mount.
-- Guest room TV, on the east (ensuite) wall facing the bed, on the street side of the ensuite door (a 55" TV centred on the bed clears the door trim): a recessed TV box and blocking, as in the primary.
+- Primary bedroom TV, on the east wall centred on the bed, both a little toward the rear wall so the TV clears the trim of the dressing room's door (in the hall corner), facing the bed: a recessed TV box (power and low-voltage pass-through) set for a lower, tilting mount (tilting down 5–10° keeps window reflections off the screen), with blocking in the wall for the mount.
+- Guest room TV, on the east (ensuite) wall facing the bed, on the street side of the ensuite door (a 55" TV centred on the bed, both set toward the street, clears the door trim): a recessed TV box and blocking, as in the primary.
 - Office: outlets at desk height on the desk wall.
 - Exterior GFCI outlets outside the dining slider and near the bin pad.
 - Carport: two weatherproof (in-use cover) GFCI outlets on the house wall, one near the porch end and one toward the courtyard, and one on the carport post at the courtyard end, on a 20A circuit, for speakers, a drinks fridge or an electric patio heater.
@@ -81,7 +81,7 @@
 | Pantry: hall wall on the kitchen side of the pocket door (the pocket stretch toward the laundry stays clear) | 1-gang | Vacancy-sensor switch |
 | Laundry: hall wall, latch side, above the folding counter | 1-gang | Laundry |
 | Laundry, beside the mechanical closet's bifold | 2-gang | Mechanical closet light; storage room light |
-| Common bath: hall wall, latch side, above the end of the sink | 2-gang | Light, fan boost |
+| Common bath: hall wall, latch side, above the end of the vanity (clear of its backsplash) | 2-gang | Light, fan boost |
 | Gym, guest, office: hall wall, latch side, between the door trim and the closet (the closets stop about a foot short of the door) | 2-gang (gym 1-gang) | Light, ceiling fan (gym: light only) |
 | Guest ensuite: its west wall on the street side of the door, across from the WC | 2-gang | Light, fan |
 | Just inside the suite's door: the hall end wall's nook side, past the door's latch (about 5" of wall past the casing), the first switch reached coming in | 1-gang | Primary bedroom light |

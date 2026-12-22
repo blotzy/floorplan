@@ -1536,7 +1536,8 @@ def floor_plan(pdf):
         "8. All-electric: heat pump HVAC (air handlers in the sealed\n   attic; outdoor unit at the rear wall), heat pump water\n   heater (HPWH) in the mechanical closet. Whole-house\n   ventilation by a continuous exhaust fan.\n"
         "9. Fire sprinklers throughout (NFPA 13D); plans by the\n   sprinkler designer (deferred submittal).\n"
         "10. Attic access in the hall: insulated, gasketed pull-down\n   ladder, 30\" x 54\" opening (passes the air handler), 30\" min\n   headroom above (CRC R807.1).\n"
-        "11. Furniture not shown; closets, cabinets and fixtures\n   shown for reference.\n")
+        "11. Furniture not shown; closets, cabinets and fixtures\n   shown for reference.\n"
+        "12. Primary bath and primary bedroom: doorways 32\" min net\n   clear with the door at 90 degrees; blocking for grab bars\n   at the primary bath's toilet and shower (CRC aging-in-place\n   provisions).\n")
     fig.text(27.0 / W_IN, 22.9 / H_IN, notes, fontsize=8.5, va="top", linespacing=1.35)
     lg = fig.add_axes([27.0 / W_IN, 6.3 / H_IN, 5.5 / W_IN, 3.0 / H_IN]); lg.axis("off")
     lg.set_xlim(0, 55); lg.set_ylim(-6, 24)

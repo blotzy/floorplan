@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 22, 2026
+
+- **1:12 PM**: Wider bath doors: the primary bath (from 2'-6") and dressing room (from 2'-8") doors are 3'-0", making the primary bath and bedroom the pair for the code's aging-in-place rules (32" net clear doorways; grab-bar blocking at the toilet and shower, A-2 note 12); the hanging starts 4" farther from the hall, and the primary bed and TV shift 3" toward the rear. The guest ensuite's door is 3'-0" (from 2'-6"), its switch and the guest bed and TV shifted toward the street. The common bath keeps its 2'-8" door and gets a 36" x 18" vanity (from a 24" x 20" sink). Plan revision 2026-12-22; docs 02, 06, 09.
+
 ## Dec 21, 2026
 
 - **8:31 AM**: Open questions: to-do for the County's C&D deposit (pay in EPIC-LA, approved recycling facilities with weight tickets, the Final Compliance Report for the refund and the Certificate of Occupancy).
