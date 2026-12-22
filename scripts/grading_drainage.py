@@ -49,14 +49,14 @@ RAIN = 3.0                                        # in/hr, assumed design intens
 label = GP.label
 
 # the drainage system (plan inches)
-DS1 = (G.AD_U[0] - 6.0, S.S + 6.0)               # the shed roof's rear downspout: on the blank rear wall between the
+DS1 = S.DOWNSPOUTS["DS-1"]                       # the shed roof's rear downspout: on the blank rear wall between the
                                                   # kitchen window's canopy and the seat wall (its gutter falls to it from
                                                   # both ends); tight-lined to the rear pipe
 TX = S.E - 36.0                                   # carport line, 3' east of the house wall, under the terrace
 J1 = (TX, CY0 + 2)                                 # its start at the carport channel drain
 CARLINE = [J1, (TX, G.RS_Y)]                       # to the rear drain line
 REARLINE = [(TX, G.RS_Y), G.AD_U, G.AD_L, G.SUMP]   # under the low wall and the terraces, about 9½' off the house, to the sump
-DS2, DS3 = (990.0, S.S + 6), (S.W - 10.0, S.S + 6)   # gable's rear downspouts (DS-2 clear of the condenser)
+DS2, DS3 = S.DOWNSPOUTS["DS-2"], S.DOWNSPOUTS["DS-3"]   # gable's rear downspouts (DS-2 clear of the condenser)
 REAR_INV = {"tx": 1432.3, "adu": 1429.9, "adl": 1428.9, "sump": 1428.5}   # rear drain line inverts
 FORCE = [G.SUMP, (S.W + 84.0, G.SUMP[1]), (S.W + 84.0, 22.0), (G.EMIT[0], 22.0), G.EMIT]   # to the civil set's pop-up
 CH_OUT = 1434.3                                   # channel drain's outlet invert

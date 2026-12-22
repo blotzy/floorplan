@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461397.5527083334
+2461397.569375
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461397.552986111
+2461397.5696527776
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{0EAC19A0-A681-4661-8280-C9E87A48AFE6}
+{D436977D-DFC7-4347-9FCB-B521E734594A}
   9
 $VERSIONGUID
   2
-{BA2C059B-5067-4AFA-8142-A40DC463F1FF}
+{56817837-6838-4092-B074-32226992C73D}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -3697,7 +3697,7 @@ AcAecLayerStandard
 1000
 
 1000
-Gutters and downspouts (approximate; number, locations and discharge per civil)
+Gutters and downspouts (discharge per civil)
   0
 LAYER
   5
@@ -3829,66 +3829,6 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-V-SURV-FENC
- 70
-0
- 62
-3
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-1001
-AcAecLayerStandard
-1000
-
-1000
-Topographic survey (existing): fences
-  0
-LAYER
-  5
-B62
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-V-SURV-WALL
- 70
-0
- 62
-1
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-1001
-AcAecLayerStandard
-1000
-
-1000
-Topographic survey (existing): walls
-  0
-LAYER
-  5
-B63
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
 V-SURV-PAVE
  70
 0
@@ -3911,7 +3851,7 @@ Topographic survey (existing): paving and driveways
   0
 LAYER
   5
-B64
+B62
 330
 1
 100
@@ -3941,7 +3881,37 @@ Topographic survey (existing): other features
   0
 LAYER
   5
-B65
+B63
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+V-SURV-WALL
+ 70
+0
+ 62
+1
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): walls
+  0
+LAYER
+  5
+B64
 330
 1
 100
@@ -3968,6 +3938,36 @@ AcAecLayerStandard
 
 1000
 Topographic survey (existing): lot lines
+  0
+LAYER
+  5
+B65
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+V-SURV-FENC
+ 70
+0
+ 62
+3
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): fences
   0
 LAYER
   5
@@ -37035,13 +37035,13 @@ AcDbViewport
 331
 B68
 331
-B61
-331
 B65
 331
 B64
 331
-B63
+B62
+331
+B61
 331
 B6A
 331
@@ -37049,7 +37049,7 @@ B66
 331
 B67
 331
-B62
+B63
 331
 B69
  90
@@ -38653,13 +38653,13 @@ AcDbViewport
 331
 B68
 331
-B61
-331
 B65
 331
 B64
 331
-B63
+B62
+331
+B61
 331
 B6A
 331
@@ -38667,7 +38667,7 @@ B66
 331
 B67
 331
-B62
+B63
 331
 B69
  90
@@ -77965,7 +77965,7 @@ C-STRM-DSPT
 100
 AcDbCircle
  10
-990.0
+968.875
  20
 625.25
  30
@@ -77985,7 +77985,7 @@ C-STRM-DSPT
 100
 AcDbText
  10
-980.4580777096114
+959.3330777096114
  20
 632.25
  30
@@ -77999,7 +77999,7 @@ ARIAL
  72
 1
  11
-990.0
+968.875
  21
 635.25
  31
@@ -78171,7 +78171,7 @@ C-STRM-DSPT
 100
 AcDbText
  10
-535.7402862985684
+529.9243353783231
  20
 686.25
  30
@@ -78179,7 +78179,7 @@ AcDbText
  40
 6.0
   1
-GUTTERS: REAR EAVE AND CARPORT EAST EDGE; FRONT EAVE GUTTERLESS (GRAVEL BELOW). DOWNSPOUTS APPROX.:
+GUTTERS: REAR EAVE AND CARPORT EAST EDGE; FRONT EAVE GUTTERLESS (GRAVEL BELOW). DOWNSPOUT SIZES ON A-4;
   7
 ARIAL
  72
@@ -78207,7 +78207,7 @@ C-STRM-DSPT
 100
 AcDbText
  10
-684.6748466257668
+740.523517382413
  20
 677.25
  30
@@ -78215,7 +78215,7 @@ AcDbText
  40
 6.0
   1
-NUMBER, LOCATIONS AND DISCHARGE PER CIVIL.
+DISCHARGE PER CIVIL.
   7
 ARIAL
  72
@@ -133077,7 +133077,7 @@ AcDbText
  40
 5.0
   1
-   (SURVEY SURFACE); V-SURV-* IS THE SURVEY; C-STRM-DSPT AND C-UTIL-POC ARE APPROXIMATE.
+   (SURVEY SURFACE); V-SURV-* IS THE SURVEY; C-UTIL-POC IS APPROXIMATE.
   7
 ARIAL
  11
@@ -133811,13 +133811,13 @@ AcDbViewport
 331
 B68
 331
-B61
-331
 B65
 331
 B64
 331
-B63
+B62
+331
+B61
 331
 B6A
 331
@@ -133825,7 +133825,7 @@ B66
 331
 B67
 331
-B62
+B63
 331
 B69
  90
@@ -134853,7 +134853,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-22T21:15:54.535069+00:00
+1.4.4 @ 2026-12-22T21:39:54.687141+00:00
   0
 VISUALSTYLE
   5
@@ -141927,7 +141927,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-22T21:16:18.385449+00:00
+1.4.4 @ 2026-12-22T21:40:18.516006+00:00
   0
 ENDSEC
   0

@@ -77,6 +77,11 @@ CARPORT_ROOF = (CARPORT[0] - 6, PORCH_OUT[1], E, CARPORT[3] + 6)   # 6" past the
 # Drive) to the carport; the lot tree and the east parkway olive and ficus in its way are removed.
 EXIST_TREES = [(1255.0, -112.0), (1087.0, -98.0), (1019.0, -110.0)]   # survey trunks: the mature olives
                                                                         # in the northwest parkway
+# Downspouts, plan inches (A-1, A-3, A-4, GD-1 and the DXF): DS-1 the shed roof's, on the blank rear wall west of the
+# kitchen window's canopy; DS-2 and DS-3 the gable's rear slope, DS-2 on the pier between the primary bath and
+# dressing room windows (clear of the condenser), DS-3 near the west corner; DS-4 the carport gutter's rear corner.
+DOWNSPOUTS = {"DS-1": (670.0, S + 6.0), "DS-2": (968.875, S + 6.0), "DS-3": (W - 10.0, S + 6.0),
+              "DS-4": (CARPORT_ROOF[0] + 3.0, CARPORT_ROOF[3] - 6.0)}
 METER_Y = N + 23.0                      # exterior meter-main (200A, 400A-ready conduit) on the west wall, centred
                                         # 23" behind the street corner, just inside the side-yard fence and gate
                                         # (kept unlocked for SCE and fire access), clear of the office's high window

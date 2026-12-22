@@ -54,7 +54,7 @@ LAYERS = {
     "L-ANNO-SYMB": (7, 25, None, "North arrow"),
     "L-ANNO-DIMS": (1, 13, None, "Site dimensions: the lot, and the house to the property lines"),
     "C-UTIL-POC": (150, 25, None, "Utility points of connection and equipment (routing per civil / MEP)"),
-    "C-STRM-DSPT": (5, 25, None, "Gutters and downspouts (approximate; number, locations and discharge per civil)"),
+    "C-STRM-DSPT": (5, 25, None, "Gutters and downspouts (discharge per civil)"),
     "C-TOPO-SPOT": (5, 18, None, "Target finished elevations (ft), a point at each elevation"),
     "C-TOPO-MAJR-N": (3, 25, None, "Owner's proposed finished grade, 1' contours (civil to design)"),
     "C-TOPO-MINR-N": (83, 9, None, "Owner's proposed finished grade, 6\" contours"),
@@ -213,7 +213,7 @@ def site_notes(sh, x, y):
              "   CAN BE BUILT FROM THEM; EVERYTHING ELSE IS AT Z = 0. HOUSE FF 1435.50.",
              "4. LAYERS: AIA/NCS NAMES, EACH DESCRIBED IN THE LAYER PROPERTIES MANAGER. C-TOPO-MAJR-N / -MINR-N ARE THE",
              "   OWNER'S PROPOSED FINISHED GRADE (REFERENCE ONLY; GRADING PER CIVIL); C-TOPO-MAJR-E IS THE EXISTING GRADE",
-             "   (SURVEY SURFACE); V-SURV-* IS THE SURVEY; C-STRM-DSPT AND C-UTIL-POC ARE APPROXIMATE."]
+             "   (SURVEY SURFACE); V-SURV-* IS THE SURVEY; C-UTIL-POC IS APPROXIMATE."]
     for i, s in enumerate(rows):
         if s:
             _text(msp, s, x, y - 11 * i, 6.0 if i in (0, 1) else 5.0, "L-ANNO-NOTE", align=TextEntityAlignment.LEFT)
@@ -236,20 +236,18 @@ def extras(sh):
     """What the civil engineer designs around: downspouts, existing trees to be removed, the utility points of
     connection and the outdoor unit, a north arrow, and the house's distances to the property lines."""
     import math
-    import grading_drainage as GD
     import permit_set as P
     msp, doc = sh.msp, sh.doc
     L = TextEntityAlignment.MIDDLE_LEFT
     gx, gy0, gy1 = S.CARPORT_ROOF[0] + 3, S.CARPORT_ROOF[1], S.CARPORT_ROOF[3]     # the carport's east-edge gutter
     msp.add_line((gx, gy0), (gx, gy1), dxfattribs={"layer": "C-STRM-DSPT"})
-    ds4 = (gx, gy1 - 6)                                                # its downspout at the back (south) corner
-    for (x, y), nm in ((GD.DS1, "DS-1"), (GD.DS2, "DS-2"), (GD.DS3, "DS-3"), (ds4, "DS-4")):
+    for nm, (x, y) in S.DOWNSPOUTS.items():
         msp.add_circle((x, y), 3.0, dxfattribs={"layer": "C-STRM-DSPT"})
         _text(msp, nm, x, y + 10, 6.0, "C-STRM-DSPT")
     _text(msp, "CARPORT GUTTER", gx - 8, (gy0 + gy1) / 2 - 60, 6.0, "C-STRM-DSPT", rot=90)
-    _text(msp, "GUTTERS: REAR EAVE AND CARPORT EAST EDGE; FRONT EAVE GUTTERLESS (GRAVEL BELOW). DOWNSPOUTS APPROX.:",
+    _text(msp, "GUTTERS: REAR EAVE AND CARPORT EAST EDGE; FRONT EAVE GUTTERLESS (GRAVEL BELOW). DOWNSPOUT SIZES ON A-4;",
           (S.E + S.W) / 2, S.S + 70, 6.0, "C-STRM-DSPT")
-    _text(msp, "NUMBER, LOCATIONS AND DISCHARGE PER CIVIL.", (S.E + S.W) / 2, S.S + 61, 6.0, "C-STRM-DSPT")
+    _text(msp, "DISCHARGE PER CIVIL.", (S.E + S.W) / 2, S.S + 61, 6.0, "C-STRM-DSPT")
     for x, y, nm in S.REMOVED_TREES:
         msp.add_circle((x, y), 18.0, dxfattribs={"layer": "L-PLNT-DEMO"})
         for a, b in (((x - 13, y - 13), (x + 13, y + 13)), ((x - 13, y + 13), (x + 13, y - 13))):

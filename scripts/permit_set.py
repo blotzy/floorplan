@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["ezdxf>=1.4", "matplotlib", "shapely>=2"]
+# dependencies = ["ezdxf>=1.4", "matplotlib", "shapely>=2", "pymupdf"]
 # ///
 """Architectural permit set (draft), 24" x 36" sheets drawn to scale, from the schematic and the main
 plan's exterior. Sheets follow LA County Building and Safety's Eaton & Palisades Fire Rebuild minimum
@@ -33,9 +33,10 @@ from shapely.geometry import Point, box  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
 
 OUT = S.RENDERS / "permit"
+GN_SHEET = S.RENDERS / "county" / "GN-standard-notes-2023.pdf"   # the County's sheet GN, appended to the set
 W_IN, H_IN = 36.0, 24.0                         # ARCH D sheet, landscape
 INK, RED = "#111", "#b03a2e"
-REV_DATE = "December 10, 2026"                         # the set's revision date (title block); bump with each issue
+REV_DATE = "December 22, 2026"                         # the set's revision date (title block); bump with each issue
 SETBACK = "#7b2fbe"                                    # A-1 setback lines and required yards (purple)
 ftin = Z.ftin
 DOOR_H = 96.0                                   # interior and front doors: 8' (headers at 8')
@@ -55,6 +56,7 @@ def sheet(num, title):
     t(20.9, "Zone R-1 · Altadena CSD\nVery High Fire Hazard\nSeverity Zone", fontsize=9)
     t(19.6, "Owner: Richard Acosta", fontsize=9)
     t(19.15, "Prepared by: Richard Acosta, owner", fontsize=9)
+    t(17.9, "Signature: ______________\n\nDate signed: ____________", fontsize=9)
     t(18.7, "Structural: by engineer\n(separate sheets)", fontsize=9)
     t(16.6, f"Date: {Z.DATE}\nRevision date: {REV_DATE}", fontsize=9)
     t(6.2, "\u00a9 2026 Richard Acosta.\nAll rights reserved.\nThese drawings are for\n220 Laurel Dr only. Not to\nbe copied, adapted, sold\nor built from on any\nother site.", fontsize=8.5)
@@ -345,7 +347,7 @@ def site_plan_fig():
     lab = dict(color=SETBACK, fontsize=7, weight="bold", ha="center", zorder=4,
                bbox=dict(fc="white", ec="none", pad=0.8, alpha=0.9))
     ax.text(700, by0 - 4, f"FRONT SETBACK LINE ({ftin(240.0)})", va="top", **lab)
-    ax.text((bx0 + bx1) / 2, by1 + 4, f"REAR SETBACK LINE ({ftin(Z.REAR_REQ)})", va="bottom", **lab)
+    ax.text(1090, by1 + 4, f"REAR SETBACK LINE ({ftin(Z.REAR_REQ)})", va="bottom", **lab)
     ax.text(bx0 + 4, 330, f"SIDE SETBACK LINE ({ftin(Z.SIDE_REQ)})", va="center", rotation=90, **{**lab, "ha": "left"})
     ax.text(bx1 - 4, 330, f"SIDE SETBACK LINE ({ftin(Z.SIDE_REQ)})", va="center", rotation=90,
             **{**lab, "ha": "right"})
@@ -487,13 +489,32 @@ def site_plan_fig():
     mx, my = S.W, S.METER_Y                                             # on the west wall, behind the side-yard gate
     ax.add_patch(Rectangle((mx, my - 10), 6, 20, fc=blue, ec=INK, lw=0.6, zorder=6))
     ax.plot([mx + 6, mx + 12, mx + 12], [my, my, 0], color=blue, lw=1.0, ls=(0, (6, 3)), zorder=5)   # conduit to the P/L
-    ax.annotate("PROPOSED METER-MAIN (EXTERIOR, WEST WALL, BEHIND THE\nSIDE-YARD GATE: GATE UNLOCKED FOR SCE AND FIRE ACCESS):\n"
+    ax.annotate("E  PROPOSED METER-MAIN (EXTERIOR, WEST WALL, BEHIND THE\nSIDE-YARD GATE: GATE UNLOCKED FOR SCE AND FIRE ACCESS):\n"
                 "200A MAIN, 225A BUS, 120/240V 1-PHASE; UNDERGROUND SERVICE\nCONDUIT SIZED FOR 400A TO THE SCE SERVICE POINT (PER SCE)",
-                (mx + 3, my), (mx - 330, 80), fontsize=5, color=blue, va="center",
+                (mx + 3, my), (mx - 258, 80), fontsize=5, color=blue, va="center",
                 arrowprops=dict(arrowstyle="-|>", color=blue, lw=0.6, mutation_scale=6),
                 bbox=dict(fc="white", ec="none", pad=0.8, alpha=0.9), zorder=7)
     Z.dim(ax, (mx + 6, my + 40), (L[2], my + 40), f"{ftin(L[2] - mx - 6)} TO P/L", fs=5, color=blue)
     Z.dim(ax, (mx + 122, 0), (mx + 122, my), f"{ftin(my)} TO P/L", fs=5, color=blue, rot=90)
+    wmx, wmy = utils["WATER METER"]                                     # water: meter to the house's northwest corner
+    ex, ey = S.W + 26, S.N + 60
+    ax.plot([wmx, wmx, ex, ex, S.W + 6], [wmy + 5, 14, 14, ey, ey], color="#0a7d8c", lw=1.3, ls=(0, (9, 2, 2, 2)), zorder=5)
+    ax.add_patch(Circle((S.W + 4, ey), 4, fc="#0a7d8c", ec=INK, lw=0.6, zorder=6))
+    tag = dict(fontsize=5, va="center", bbox=dict(fc="white", ec="none", pad=0.8, alpha=0.9), zorder=7)
+    ax.text(wmx + 22, -14, "W  NEW WATER SERVICE, 1\" MIN. (UPSIZED METER): BACKFLOW PREVENTER, FIRE\n"
+            "SPRINKLER TEE, MAIN SHUTOFF; HAND DIG AT THE OLIVE'S ROOTS", color="#0a7d8c", va="top",
+            **{k: v for k, v in tag.items() if k != "va"})
+    scx, scy = utils["SEWER CLEANOUT"]                                  # sewer: house to the cleanout, then the lateral
+    ax.plot([scx, scx], [S.N, scy + 5], color="#7a4a1e", lw=1.6, zorder=5)
+    ax.annotate("", (scx, S.EDGE_OF_PAVEMENT - 28), (scx, scy - 5), zorder=5,
+                arrowprops=dict(arrowstyle="-|>", color="#7a4a1e", lw=1.3, ls=(0, (6, 3)), mutation_scale=8))
+    ax.text(scx + 8, 128, "S  NEW 4\" BUILDING SEWER,\n1/4\" PER FT, TO THE CLEANOUT", color="#7a4a1e", **tag)
+    ax.text(scx + 8, -72, "S  EXIST. LATERAL TO THE 8\" CLAY\nMAIN IN LAUREL DR: ROUTE AND\nCONDITION TO BE VERIFIED BY CAMERA",
+            color="#7a4a1e", **tag)
+    ax.text(1212, 132, "G  NO GAS SERVICE\nOR METER (ALL-ELECTRIC)", color="#555", ha="right", **tag)
+    for nm, (dx, dy) in S.DOWNSPOUTS.items():
+        ax.add_patch(Circle((dx, dy), 4, fc="white", ec=blue, lw=1.1, zorder=6))
+        ax.text(dx + 7, dy + 6, nm, fontsize=5, color=blue, va="center", zorder=7, bbox=dict(fc="white", ec="none", pad=0.4))
     px, py = utils["POWER POLE"]
     ax.text(px - 8, py - 22, "EXIST. SCE POWER POLE (SURVEY);\nAREA UNDERGROUNDING IN PROGRESS.\n"
             "NO TRANSFORMER ON THE SURVEY", fontsize=4.5, color=blue, ha="right", va="top",
@@ -538,7 +559,7 @@ def site_plan_fig():
              "3. Eaves (dashed) 2'-6\"; the rear 2'-0\" so its gutter\n   stays within the 2'-6\" projection (LACC 22.110.090).\n"
              "4. West parkway olives protected during construction\n   (root zones); the dead maple and the east\n   parkway olive and ficus removed (County permit;\n   parkway sheet per civil, with Public Works).\n"
              "5. Ember-resistant zone under the eaves and 5' beyond\n   them; planting per the fuel modification plan (FM-1).\n"
-             "6. Water, sewer and SCE service per the utilities;\n   no gas service (all-electric).\n"
+             "6. Utilities: new water (W), building sewer (S) and\n   electric (E) lines as drawn, routes approximate,\n   final per the utilities. No gas service or meter\n   (all-electric); any old gas service is cut and\n   capped by the gas company. Call 811 first.\n"
              "7. Demolition: remove the remaining retaining wall and\n   chimney from the burned house (dashed red); asbestos\n"
              "   survey first if required (SCAQMD Rule 1403); fill\n   and grade per civil.\n"
              "8. The retaining wall along the east line holds the\n   neighbor's higher grade: protect it in place.\n"
@@ -551,7 +572,8 @@ def site_plan_fig():
              "12. Not applicable: bike parking (single-family);\n   on-site access roads; septic and wells (public\n"
              "   sewer and water); no oak trees on the site.\n"
              "13. Fences: new 6' fences and gates as shown;\n   existing property-line fences and walls to remain.\n"
-             "14. Site walls and steps: W1 new retaining wall\n   along the house's east face (per civil/\n   structural); W2 terrace wall, reclaimed\n   concrete; W3 curb under the west fence;\n   surfaces and walls per L-1 (site plan).")
+             "14. Site walls and steps: W1 new retaining wall\n   along the house's east face (per civil/\n   structural); W2 terrace wall, reclaimed\n   concrete; W3 curb under the west fence;\n   surfaces and walls per L-1 (site plan).\n"
+             "15. Downspouts DS-1 to DS-4: sizes and discharge\n   on A-4.")
     fig.text(25.9 / W_IN, (y - 0.3) / H_IN, notes, fontsize=8, va="top", linespacing=1.35)
     return fig, ax
 
@@ -591,15 +613,18 @@ def roof_plan(pdf):
     ax.text((cx0 + cx1) / 2, (cy0 + cy1) / 2 + 14, "CARPORT ROOF\n1/2\":12 DN, away from house\nstanding-seam metal, double-lock",
             ha="center", fontsize=6.5)
     ax.plot([X0, X1], [Y1 + 4, Y1 + 4], color=INK, lw=2.5)                 # rear gutter
-    for gx in (X0 + 14, (X0 + X1) / 2, X1 - 14):
+    for nm in ("DS-1", "DS-2", "DS-3"):
+        gx = S.DOWNSPOUTS[nm][0]
         ax.add_patch(Circle((gx, Y1 + 4), 6, fc="white", ec=INK, lw=1.0))
-    ax.text(X1 - 14, Y1 + 18, "GUTTER ALONG THE REAR EAVE; DOWNSPOUTS (O) APPROX.: NUMBER, LOCATIONS AND DISCHARGE PER CIVIL",
-            fontsize=6.5, ha="right", va="bottom")
+        ax.text(gx, Y1 + 13, nm, fontsize=6.5, weight="bold", ha="center", va="bottom")
+    ax.text(X1 - 14, Y1 + 26, "6\" GUTTER ALONG THE REAR EAVE, SLOPED TO THE DOWNSPOUTS (O); HIGH POINT AT THE SHED / GABLE LINE. "
+            "SIZES AND DISCHARGE ON A-4", fontsize=6.5, ha="right", va="bottom")
     ax.text(X1 - 14, Y0 - 16, "WING'S STREET EAVE: NO GUTTER (drip edge to a gravel drip trench with a drain, per civil)",
             fontsize=6.5, ha="right")
     ax.plot([cx0 - 8, cx0 - 8], [S.CARPORT_ROOF[1], S.CARPORT_ROOF[3]], color=INK, lw=2.0)
     ax.text(cx0 - 14, (cy0 + cy1) / 2, "GUTTER", fontsize=5.5, rotation=90, ha="right", va="center")
-    ax.add_patch(Circle((cx0 - 8, S.CARPORT_ROOF[3] - 6), 6, fc="white", ec=INK, lw=1.0))   # its downspout (approx.)
+    ax.add_patch(Circle((cx0 - 8, S.CARPORT_ROOF[3] - 6), 6, fc="white", ec=INK, lw=1.0))   # its downspout
+    ax.text(cx0 - 20, S.CARPORT_ROOF[3] - 6, "DS-4", fontsize=6.5, weight="bold", ha="right", va="center")
     sh = S.build()
     sk = text_at(sh, "SKYLIGHT")                                        # the common bath's skylight: its dome in the
     sk = sk and (868.0, sk[1])                                          # rear-slope row, the tube angling a little
@@ -689,7 +714,7 @@ def roof_plan(pdf):
              "3. Eaves 2'-6\" (the rear 2'-0\"), enclosed; dark metal fascia, drip edge.\n"
              "   See A-6 for fire-zone details (CRC R337).\n"
              "4. Rear gutter with noncombustible gutter guards (CRC R337.5.4);\n"
-             "   downspouts: number, locations and discharge per civil. No gutter\n"
+             "   downspouts DS-1 to DS-3, sizes and discharge on A-4. No gutter\n"
              "   on the wing's street eave: drip edge over a gravel drip trench.\n"
              "5. Roof framing, sheathing and connections per structural.\n"
              "6. Roof penetrations flashed per the panel maker (curbs or boots\n"
@@ -708,7 +733,7 @@ def roof_plan(pdf):
              "   rake overhang above the gable.\n"
              "7. Carport: attached open carport, its own roof at 1/2\":12 in\n"
              "   double-lock standing seam (Class A assembly, uplift-rated),\n"
-             "   gutter on its east edge, downspout per civil.\n"
+             "   gutter on its east edge, downspout DS-4 (A-4).\n"
              "8. Solar: first array (about 10 kW) on the shed, footprint shown;\n"
              "   layout by the solar provider, separate permit. Mounted with\n"
              "   clamps on the standing seams (no roof penetrations).\n"
@@ -781,6 +806,10 @@ def grade_line(ax, side, ff):
 FENCE_C = "#2b2d30"                                   # fences: matte black aluminum, like the carport
 
 
+ELEV_DS = {"north": (), "south": (("DS-1", 4.0, 7), ("DS-2", 3.0, 7), ("DS-3", 3.0, 7), ("DS-4", 3.0, 7)),
+           "east": (("DS-1", 4.0, -7), ("DS-4", 3.0, 7)), "west": (("DS-3", 3.0, 7),)}   # (tag, diameter, label offset)
+
+
 def site_elements(ax, side, ff):
     """On an elevation: the finished grade at the walls and the 9' ceiling line (the fences, gates and walls
     are in the typical detail, fence_detail; the existing east-line retaining wall noted on the east)."""
@@ -788,8 +817,29 @@ def site_elements(ax, side, ff):
     h = {"north": lambda x, y: x, "south": lambda x, y: -x, "east": lambda x, y: -y, "west": lambda x, y: y}[side]
     a, b = ((S.E, S.N), (S.W, S.N)) if side in ("north", "south") else ((S.E, S.N), (S.E, S.S))
     u0, u1 = sorted((h(*a), h(*b)))
-    ax.plot([u0, u1], [-6, -6], color="#9a7b4f", lw=1.2)                          # finished grade at the walls
-    ax.text(u1 + 6, -6, "FIN. GRADE AT WALLS ≈ -6\"\n(PER CIVIL)", fontsize=5, color="#9a7b4f", va="center")
+    import site_grade as G                                               # finished grade 8" off the wall: the owner's
+    q = {"north": lambda t: (t, S.N - 8), "south": lambda t: (t, S.S + 8), "east": lambda t: (S.E - 8, t),
+         "west": lambda t: (S.W + 8, t)}[side]                           # target grades (L-1), the civil's to finalize
+    t0, t1 = (S.E, S.W) if side in ("north", "south") else (S.N, S.S)
+    fgp = sorted((h(t, t), (G.fg(*q(t)) - ff) * 12) for t in [t0 + 2 + i * (t1 - t0 - 4) / 90 for i in range(91)])
+    ax.plot([p[0] for p in fgp], [p[1] for p in fgp], color="#9a7b4f", lw=1.6)
+    ax.text(u1 + (18 if side == "west" else 6), fgp[-1][1] - 1, "FIN. GRADE AT THE WALL\n(TARGET; CIVIL GOVERNS)", fontsize=5, color="#9a7b4f", va="top")
+    for nm, w, us in ELEV_DS[side]:                                      # gutters and downspouts
+        dx, dy = S.DOWNSPOUTS[nm]
+        top = 108.0 if nm == "DS-4" else Z.UNDER(S.S + X.EAVE_REAR) + 1
+        foot = (G.fg(dx, dy) - ff) * 12
+        u = h(dx, dy)
+        if side == "south" and nm != "DS-4":                             # offset from the gutter back to the wall
+            ax.add_patch(Rectangle((u - w / 2, foot), w, top - foot, fc="#2b2d30", ec=INK, lw=0.5, zorder=6))
+        else:                                                            # seen edge-on, past the wall's corner
+            ax.add_patch(Rectangle((u - w / 2, foot), w, top - foot, fc="#2b2d30", ec=INK, lw=0.5, zorder=6))
+        ax.add_patch(Rectangle((u - w / 2 - 1.5, foot - 6), w + 3, 6, fc="#777", ec=INK, lw=0.6, zorder=6))   # boot
+        ax.text(u + us, foot + (40 if side == "east" and nm == "DS-1" else 14), f"{nm}, {w:.0f}\" DIA.", fontsize=5.5, weight="bold", color=INK, zorder=7,
+                ha="left" if us > 0 else "right", va="center", bbox=dict(fc="white", ec="none", pad=0.6, alpha=0.9))
+    if side == "south":
+        zg = Z.UNDER(S.S + X.EAVE_REAR)
+        ax.add_patch(Rectangle((h(S.W + X.EAVE, 0), zg), S.W - S.E + 2 * X.EAVE, 5, fc="#2b2d30", ec=INK, lw=0.6, zorder=5))
+        ax.text(h(S.W - 60, 0), zg + 22, "6\" GUTTER WITH NONCOMBUSTIBLE GUARD", fontsize=5.5, ha="left", va="bottom")
     ax.plot([u0, u1], [M_CEIL, M_CEIL], color="#777", lw=0.6, ls=(0, (6, 4)))       # interior ceiling
     ax.text(u0 + 6, M_CEIL - 3, "INTERIOR CLG 9'-0\" (FLAT AREAS; SEE NOTES)", fontsize=4.5, color="#777", va="top")
 
@@ -873,10 +923,23 @@ def elevations(pdf):
              f"wall to about {ftin(under(S.N_IN))} at the street wall (A-5).\n\n"
              "GRADING (PER CIVIL)\n"
              "1. Finished floor, pad and site grading per the civil\n   sheets (C-3) and the soils report.\n"
-             "2. Finished grade 6\" min. below the floor at the walls,\n   sloping away 6\" in 10' (CRC R401.3).\n"
+             "2. Finished grade at the walls (solid tan line): the\n   owner's target grades; the civil sheets govern,\n   sloping away from the house (CRC R401.3). Weep\n   screed 4\" min. above earth, 2\" above paving.\n"
              "3. Pad: engineered fill (approx. 215 cu yd per civil);\n   compaction observed by the soils engineer.\n"
              "4. Site retaining walls W1 and W2 per A-1 and civil.\n"
              "5. Burned house's retaining wall and chimney removed;\n   east-line retaining wall to remain.", fontsize=8.5, va="top")
+    X0, X1, Y0, Y1 = S.E - X.EAVE, S.W + X.EAVE, S.N - X.EAVE, S.S + X.EAVE_REAR      # roof area each one drains
+    c0, d0, c1, d1 = S.CARPORT_ROOF
+    shed, wing, car = (X.WING_X - X0) * (Y1 - Y0) / 144, (X1 - X.WING_X) * (Y1 - X.RIDGE_Y) / 144, (c1 - c0) * (d1 - d0) / 144
+    boot = "Boot with cleanout at grade into 4\" solid pipe, to the {} drain line per the civil sheets"
+    rows = [("DS-1", "Shed roof (rear gutter)", f"{shed:,.0f} sq ft", "4\" dia.", boot.format("rear")),
+            ("DS-2", "Bedroom wing, rear slope", f"{wing / 2:,.0f} sq ft", "3\" dia.", boot.format("rear")),
+            ("DS-3", "Bedroom wing, rear slope", f"{wing / 2:,.0f} sq ft", "3\" dia.", boot.format("rear")),
+            ("DS-4", "Carport roof (east gutter)", f"{car:,.0f} sq ft", "3\" dia.", boot.format("courtyard"))]
+    table(fig, 0.9, 3.5, "DOWNSPOUT SCHEDULE", ("TAG", "SERVES", "ROOF AREA", "SIZE", "TERMINATION"),
+          (0.6, 2.3, 1.2, 0.9, 6.6), rows, fs=7.5)
+    fig.text(0.9 / W_IN, 2.15 / H_IN, "Roof areas in plan, eaves included. Sized for about 3 in/hr of rain; the civil engineer confirms the rate, the sizes and "
+             "the outlet. Metal gutters and downspouts, matte black.\nThe bedroom wing's street eave has no gutter: it drips onto a gravel strip (A-3).",
+             fontsize=7.5, va="top", linespacing=1.35)
     pdf.savefig(fig); Z.save_png(fig, OUT / "A-4-elevations.png", dpi=80); plt.close(fig)
 
 
@@ -1030,6 +1093,16 @@ R337 = [
                              "no bark mulch or plants against the walls."),
 ]
 
+VH_NOTES = ("VERY HIGH FIRE HAZARD SEVERITY ZONE NOTES\n"
+            "1. The use of paints, coatings, stains or other surface treatments is not an approved method of protection.\n"
+            "2. Additional products approved for use in the Very High Fire Hazard Severity Zone are listed by the State Fire Marshal's\n"
+            "   Building Materials Listing Program: https://www.fire.ca.gov/\n"
+            "3. The County's Standard Construction Notes for the Very High Fire Hazard Severity Zone are part of these plans (sheet GN).\n"
+            "   Nothing on these plans shall be construed as contrary to those notes or to CRC R337; where they differ, the notes\n"
+            "   and the code govern.\n"
+            "4. Every exterior product (roofing, vents, wall and soffit materials, glazing, doors) carries the listing or label the\n"
+            "   code requires; keep the listings on site for the inspector.")
+
 
 def detail_box(fig, left, bottom, w, h, title):
     ax = fig.add_axes([left / W_IN, bottom / H_IN, w / W_IN, h / H_IN])
@@ -1067,7 +1140,7 @@ def details(pdf):
     ax.add_patch(MPoly([(0, 60), (14, 60), (14, 72), (0, 72)], closed=True, fill=False, ec=INK, lw=1.4))
     ax.plot([0, 14], [74, 74], color=INK, lw=1, ls=":")
     for txt, (x, y) in {"Noncombustible gutter guard\n(CRC R337.5.4)": (2, 96), "Metal gutter + drip edge": (16, 62),
-                        "Downspout to site drainage\n(per civil)": (2, 50)}.items():
+                        "Downspout into a boot at grade and\nsolid pipe (schedule on A-4)": (2, 50)}.items():
         ax.text(x, y, txt, fontsize=7, va="top")
     # 4. exhaust terminations: roof caps (range hood, bath fans); no wall caps
     ax = detail_box(fig, 25.2, 13.0, 7.3, 9.8, "4  EXHAUST TERMINATIONS   NTS")
@@ -1085,6 +1158,7 @@ def details(pdf):
             "that open; clear of eaves, ridge and the\nshed / gable transition.", fontsize=7, va="top")
     table(fig, 0.9, 11.9, "WILDLAND-URBAN INTERFACE REQUIREMENTS (VERY HIGH FIRE HAZARD SEVERITY ZONE)",
           ("CRC", "ITEM", "THIS PROJECT"), (1.0, 1.6, 9.5), [(a, b, c) for a, b, c in R337], fs=7.5)
+    fig.text(14.6 / W_IN, 12.0 / H_IN, VH_NOTES, fontsize=9.5, va="top", linespacing=1.5)
     pdf.savefig(fig); Z.save_png(fig, OUT / "A-6-fire-details.png", dpi=80); plt.close(fig)
 
 
@@ -1274,6 +1348,8 @@ def cover(pdf):
               ("A-2", "Floor plan, door and window schedules"), ("A-3", "Roof plan"), ("A-4", "Exterior elevations"),
               ("A-5", "Building sections"), ("A-6", "Fire-zone details (CRC R337)"),
               ("A-7", "Attic and structural loads plan"),
+              ("A-8", "Aging-in-place details"),
+              ("GN", "County standard construction notes and\nVHFHSZ requirements"),
               ("S-", "Structural (by the structural engineer)"), ("C-", "Grading, drainage, parkway (by the civil)"),
               ("T-24", "Energy compliance (CF1R), solar-ready"), ("CALGreen", "Green building checklist")]
     table(fig, 0.9, 8.2, "SHEET INDEX", ("SHEET", "TITLE"), (1.1, 5.6), sheets, fs=8)
@@ -1392,6 +1468,19 @@ def vicinity_map(fig, left_in, top_in, width_in, height_in):
              fontsize=6.5, va="top")
 
 
+EQUIPMENT = [
+    ("EQ-1", "Heat pump water heater", "Mechanical closet, on the slab", "80 gal; about 24\" dia. x 6'-3\";\n240V, 30A circuit",
+     "Rheem ProTerra XE80T10HS45U1 or equal (NEEA Tier 4, JA13);\nseismic straps, pan and drain, T&P relief piped per code"),
+    ("EQ-2", "Heat pump, outdoor unit", "Rear yard, on a pad at the\nrear wall", "36,000 Btu/h (3 tons) nominal\nat 47\u00b0F",
+     "Make and model: ____________________\nMin. SEER2 14.3, EER2 10.5, HSPF2 7.5"),
+    ("EQ-3", "Air handler, main house", "Sealed attic, on a platform by\nthe attic ladder", "Matched to EQ-2 per\nManual S",
+     "Make and model: ____________________\nMERV 13 filter; drain pan with float switch"),
+    ("EQ-4", "Air handler, primary suite", "Same platform", "Slim ducted, matched to EQ-2",
+     "Make and model: ____________________\nDrain pan with float switch"),
+    ("EQ-5", "Whole-house exhaust fan", "Common bath ceiling", "105 cfm, continuous", "Continuous-rated, 1.0 sone max., HVI-listed"),
+]
+
+
 # ---- A-2 floor plan --------------------------------------------------------------------------
 def floor_plan(pdf):
     fig = sheet("A-2", "FLOOR PLAN,\nDOOR & WINDOW\nSCHEDULES")
@@ -1501,7 +1590,7 @@ def floor_plan(pdf):
         alarm(x, y, "SD")
     alarm(S.HATCH_X - 10, hall_y - 15, "SD/\nCO")           # one, mid-lobby: within 21' of every bedroom door;
                                                              # off the centreline, clear of its lights
-    ax.text(S.HATCH_X + 27, hall_y + 15, "AIR HANDLERS ABOVE (SEALED ATTIC)", fontsize=5,
+    ax.text(S.HATCH_X + 27, hall_y + 15, "EQ-3, EQ-4: AIR HANDLERS ABOVE (SEALED ATTIC)", fontsize=5,
             ha="center", va="bottom", color=INK)
     for x, y in ((560, 360), (430, 560), (610, 470)):
         pass
@@ -1516,6 +1605,10 @@ def floor_plan(pdf):
             ax.add_patch(Circle(q, 11, fc="white", ec=INK, lw=0.9, zorder=6))
             ax.text(q[0], q[1] + 3, tag, fontsize=6.5, weight="bold", ha="center", va="center", zorder=7)
             ax.text(q[0], q[1] - 5, "A-5", fontsize=4.5, ha="center", va="center", zorder=7)
+    hx = sum(next(w[3:5] for w in S.WALLS if w[0] == "bath|storage")) / 2
+    for tag, x, y in (("EQ-1", 689.25, 583.0), ("EQ-2", hx, S.S + 40), ("EQ-5", 849.0, 513.0)):
+        ax.text(x, y, tag, fontsize=5, weight="bold", ha="center", va="center", zorder=8,
+                bbox=dict(boxstyle="square,pad=0.25", fc="white", ec=INK, lw=0.7))
     ax.text(585, 445, "VAULTED CEILING\n(LOUNGE, DINING, KITCHEN)", fontsize=6, ha="center", color="#555")
     ax.text((S.E_IN + S.face("foyer wall", -1)) / 2, S.FOYER_WALL_END - 8, "9'-0\" FLAT CLG,\nSTORAGE ABOVE",
             fontsize=4.5, ha="center", va="top", color="#555")
@@ -1533,11 +1626,11 @@ def floor_plan(pdf):
         "5. All exterior glazing dual-pane with at least one tempered\n   pane (CRC R337.8.2.1). Fully tempered where noted\n   (CRC R308.4).\n"
         "6. Bedroom windows meet emergency escape: 5.7 sq ft net\n   clear, 20\" min width, 24\" min height, sill 44\" max\n   (CRC R310).\n"
         "7. Smoke alarms: hard-wired, interconnected, battery\n   backup, at least 3' from bathroom doors (CRC R314),\n   supply registers and ceiling fan blade tips (NFPA 72).\n   Combination smoke / CO alarms outside the sleeping areas.\n"
-        "8. All-electric: heat pump HVAC (air handlers in the sealed\n   attic; outdoor unit at the rear wall), heat pump water\n   heater (HPWH) in the mechanical closet. Whole-house\n   ventilation by a continuous exhaust fan.\n"
+        "8. All-electric: heat pump HVAC (air handlers in the sealed\n   attic; outdoor unit at the rear wall), heat pump water\n   heater (HPWH) in the mechanical closet. Whole-house\n   ventilation by a continuous exhaust fan. Sizes and\n   models: equipment schedule (EQ tags).\n"
         "9. Fire sprinklers throughout (NFPA 13D); plans by the\n   sprinkler designer (deferred submittal).\n"
         "10. Attic access in the hall: insulated, gasketed pull-down\n   ladder, 30\" x 54\" opening (passes the air handler), 30\" min\n   headroom above (CRC R807.1).\n"
         "11. Furniture not shown; closets, cabinets and fixtures\n   shown for reference.\n"
-        "12. Primary bath and primary bedroom: doorways 32\" min net\n   clear with the door at 90 degrees; blocking for grab bars\n   at the primary bath's toilet and shower (CRC aging-in-place\n   provisions).\n")
+        "12. Primary bath and primary bedroom: doorways 32\" min net\n   clear with the door at 90 degrees; blocking for grab bars\n   at the primary bath's toilet and shower (CRC aging-in-place\n   provisions). Details on A-8.\n")
     fig.text(27.0 / W_IN, 22.9 / H_IN, notes, fontsize=8.5, va="top", linespacing=1.35)
     lg = fig.add_axes([27.0 / W_IN, 6.3 / H_IN, 5.5 / W_IN, 3.0 / H_IN]); lg.axis("off")
     lg.set_xlim(0, 55); lg.set_ylim(-6, 24)
@@ -1564,9 +1657,130 @@ def floor_plan(pdf):
           (0.45, 2.6, 1.15, 1.6, 6.2), dsched, fs=7)
     table(fig, 13.4, 9.0, "WINDOW SCHEDULE", ("TAG", "QTY", "LOCATION", "SIZE (W x H)", "SILL", "OPERATION", "NOTES"),
           (0.45, 0.45, 2.3, 1.15, 0.6, 2.0, 4.2), wsched, fs=7)
+    table(fig, 13.4, 5.2, "EQUIPMENT SCHEDULE (ALL-ELECTRIC)", ("TAG", "EQUIPMENT", "LOCATION", "SIZE", "MANUFACTURER / MODEL, MINIMUM RATINGS"),
+          (0.55, 2.2, 2.5, 2.5, 4.9), EQUIPMENT, fs=7)
+    fig.text(13.4 / W_IN, 2.65 / H_IN, "Equipment to match the Title 24 report (CF1R); an equal must meet its ratings. Heating and cooling loads and "
+             "duct design per ACCA Manuals J, S and D by the mechanical\ncontractor. Manufacturers' installation instructions on site for the inspector.",
+             fontsize=7, va="top", linespacing=1.35)
     pdf.savefig(fig)
     Z.save_png(fig, OUT / "A-2-floor-plan.png", dpi=80)
     plt.close(fig)
+
+
+# ---- A-8 aging-in-place details --------------------------------------------------------------
+BLK, BLK_LO, BLK_HI = "#e0a050", 32.0, 39.25           # grab-bar blocking band above the floor (CRC aging in place)
+
+
+def aging_in_place(pdf):
+    """The code's aging-in-place provisions (CRC R327 in the 2022 / County 2023 edition, R328 in the 2025):
+    the complying bath and bedroom, their doorways, the grab-bar blocking and the control heights."""
+    fig = sheet("A-8", "AGING-IN-PLACE\nDETAILS")
+    m0, b1 = S.face("utility|bath", +1), S.face("bath|wic", -1)
+    y0, gy = S.face("south hall wall", +1), S.S_IN - S.SHOWER_D
+    # 1. enlarged plan of the suite
+    x0, x1, yb, yt = m0 - 14, S.W + 8, S.HALL_S - 60, S.S + 26
+    ax = scaled_axes(fig, 1.0, 12.6, x0, yb, x1, yt, scale=0.5)
+    Z.draw_dxf(ax, build_doc().doc, x0, yb, x1, yt)
+    wy = (y0 + 60 + gy) / 2                                              # the toilet's centreline
+    d = 3.5
+    for x, y, w, h in ((m0 - d, y0 + 62, d, gy - y0 - 62), (m0 - d, gy, d, S.S_IN - gy),          # toilet, shower walls
+                       (m0, S.S_IN, b1 - m0, d), (b1, gy, d, S.S_IN - gy)):
+        ax.add_patch(Rectangle((x, y), w, h, fc=BLK, ec=INK, lw=0.6, zorder=30))
+    e0, e1 = S.SUITE_ENTRY
+    for wall in ("bath|wic", "suite|primary"):
+        c = next(w[2] for w in S.WALLS if w[0] == wall)
+        ax.text(c, (e0 + e1) / 2, "32\" MIN\nNET CLEAR", fontsize=6.5, weight="bold", color=RED, ha="center",
+                va="center", zorder=8, bbox=dict(fc="white", ec=RED, lw=0.6, pad=1.5))
+    for (x, y), n in (((m0 + 36, wy), "2"), ((m0 + 12, gy + 14), "3"), (((m0 + b1) / 2, S.S_IN - 22), "4"),
+                      ((b1 - 9, gy + 20), "5")):
+        ax.add_patch(Circle((x, y), 4, fc="white", ec=INK, lw=0.9, zorder=8))
+        ax.text(x, y, n, fontsize=8, weight="bold", ha="center", va="center", zorder=9)
+    fig.text(1.0 / W_IN, 12.2 / H_IN, "1  PRIMARY SUITE, THE COMPLYING BATHROOM AND BEDROOM   1/2\" = 1'-0\"",
+             fontsize=10, weight="bold", va="top")
+    fig.text(1.0 / W_IN, 11.92 / H_IN, "Orange: solid blocking in the walls. Numbers: the elevations below. "
+             "All rooms are on the entry level; no steps between them.", fontsize=8, va="top")
+
+    # 2-5. wall elevations with the blocking band
+    def wall(left, n, title, width, items, notes=()):
+        a = scaled_axes(fig, left, 5.4, -6, -22, width + 6, S.CEIL + 14 if hasattr(S, "CEIL") else 122, scale=0.5)
+        a.add_patch(Rectangle((0, 0), width, 108, fc="white", ec=INK, lw=1.4))
+        a.add_patch(Rectangle((0, BLK_LO), width, BLK_HI - BLK_LO, fc=BLK, ec=INK, lw=0.8, hatch="///", alpha=0.85))
+        for kind, u, z, w, h, lab in items:
+            a.add_patch(Rectangle((u, z), w, h, fc="#bfe3f2" if kind == "glass" else "white" if kind == "solid" else "none",
+                                  ec=INK, lw=0.9, ls="--" if kind == "dash" else "-", zorder=4))
+            a.text(u + w / 2, z + h / 2, lab, fontsize=6, ha="center", va="center", zorder=5)
+        dim_string(a, [0, width], -14, fs=6.5)
+        a.text(width / 2, 114, "9'-0\" CEILING", fontsize=5.5, ha="center", va="center", color="#777")
+        fig.text((left + 0.25) / W_IN, 5.3 / H_IN, f"{n}  {title}   1/2\" = 1'-0\"", fontsize=8.5, weight="bold", va="top")
+        fig.text((left + 0.25) / W_IN, 5.05 / H_IN, "\n".join(notes), fontsize=7.5, va="top", linespacing=1.35)
+    wc_w = gy - y0 - 62                                                  # vanity's end to the shower glass
+    wall(0.75, 2, "TOILET WALL", wc_w, [("solid", wc_w / 2 - 9, 0, 18, 30, "TOILET")],
+         ("Plumbing wall, vanity to the", "shower glass. No side walls:", "see note 4."))
+    dp = S.S_IN - gy
+    wall(4.6, 3, "SHOWER, PLUMBING WALL", dp,
+         [("solid", dp - S.SHOWER_BENCH_D, 0, S.SHOWER_BENCH_D, 18, "BENCH"), ("dash", 2, 42, 8, 8, "VALVE")],
+         ("Blocking continuous, glass line to rear wall.",))
+    ww = b1 - m0
+    win = next(o for o in S.OPENINGS if o[0] == "south" and m0 < o[1] < b1)
+    wall(8.6, 4, "SHOWER, REAR WALL", ww, [("solid", 0, 0, ww, 18, "BENCH"),
+                                            ("glass", win[1] - m0, win[4], win[2] - win[1], win[5] - win[4], "WINDOW")],
+         ("Blocking continuous, under the window.",))
+    wall(13.2, 5, "SHOWER, DRESSING-ROOM WALL", dp,
+         [("solid", 0, 0, S.SHOWER_BENCH_D, 18, "BENCH"), ("solid", 6, 42, 16, 12, "NICHE"), ("dash", dp - 10, 42, 8, 8, "VALVE")],
+         ("Blocking continuous; niche and valves", "above the blocking."))
+
+    # 6. doorway: net clear width
+    leaf, thick = e1 - e0, 1.75
+    a = scaled_axes(fig, 18.6, 14.6, -14, -12, leaf + 14, leaf + 14, scale=1.0)
+    for u in (-12.75, leaf + 0.75):
+        a.add_patch(Rectangle((u, 0), 12, 4.5, fc="#ccc", ec=INK, lw=0.8))
+    a.add_patch(Rectangle((-0.75, 0), 0.75, 4.5, fc="white", ec=INK, lw=0.7)); a.add_patch(Rectangle((leaf, 0), 0.75, 4.5, fc="white", ec=INK, lw=0.7))
+    a.add_patch(Rectangle((0, 4.5), thick, leaf, fc="white", ec=INK, lw=1.0))
+    from matplotlib.patches import Arc
+    a.add_patch(Arc((0, 4.5), 2 * leaf, 2 * leaf, theta1=0, theta2=90, ec=INK, lw=0.6, ls="--"))
+    dim_string(a, [thick, leaf - 0.5], 9, color=RED, fs=7)
+    a.text((leaf + 4) / 2, 14.5, "32\" MIN NET CLEAR", fontsize=8, weight="bold", color=RED, ha="center", va="bottom",
+           bbox=dict(fc="white", ec="none", pad=1))
+    fig.text(18.6 / W_IN, 14.4 / H_IN, "6  DOORWAY, 3'-0\" DOOR AT 90 DEGREES   1\" = 1'-0\"", fontsize=8.5, weight="bold", va="top")
+    fig.text(18.6 / W_IN, 14.12 / H_IN, "Face of the door (open 90 degrees) to the stop.\nPrimary bath and "
+             "primary bedroom: doors 13 and 14, A-2;\nlobby to the suite: door 10, the same size.", fontsize=7.5, va="top", linespacing=1.35)
+    # 7. outlet, switch and control heights
+    a = scaled_axes(fig, 24.8, 14.6, -4, -6, 74, 62, scale=0.5)
+    a.plot([-2, 72], [0, 0], color=INK, lw=1.6)
+    for z, lab in ((48, "48\" MAX, TOP OF THE BOX"), (15, "15\" MIN, BOTTOM OF THE BOX")):
+        a.plot([-2, 72], [z, z], color=RED, lw=0.8, ls="--"); a.text(72, z + 1.5, lab, fontsize=6, color=RED, ha="right")
+    for u, z0, z1, lab in ((4, 43.5, 48, "SWITCH"), (4, 15, 19.5, "OUTLET"), (22, 43, 48, "THERMOSTAT"), (41, 42, 46, "DOORBELL\nBUTTON")):
+        a.add_patch(Rectangle((u, z0), 3.2, z1 - z0, fc="white", ec=INK, lw=0.9)); a.text(u + 1.6, z0 - 1.5, lab, fontsize=6, ha="center", va="top")
+    a.text(35, -1.5, "FINISHED FLOOR (doorbell: exterior landing)", fontsize=6, ha="center", va="top")
+    fig.text(24.8 / W_IN, 14.4 / H_IN, "7  OUTLET, SWITCH AND CONTROL HEIGHTS   1/2\" = 1'-0\"", fontsize=8.5, weight="bold", va="top")
+
+    notes = ("AGING-IN-PLACE NOTES\n"
+             "(CRC R327 in the 2022 / LA County 2023 edition; R328 in the 2025 edition. See also the County's sheet GN.)\n"
+             "1. Complying bathroom: the PRIMARY BATH. Complying bedroom: the PRIMARY BEDROOM. Both on the entry level.\n"
+             "2. Doorways: 32\" min. net clear with the door at 90 degrees, face of the door to the stop.\n"
+             "3. Blocking: solid lumber, 2x8 nominal min. (1-1/2\" x 7-1/4\") or equal, flush with the wall framing, between 32\" and\n"
+             "   39-1/4\" above the finished floor. Continuous on all three framed shower walls.\n"
+             "4. Toilet: no side wall can take a grab bar (vanity one side, shower glass the other), so the bath uses the code's\n"
+             "   exception for that condition: provisions for fold-down bars on the wall behind the toilet, one each side, on\n"
+             "   continuous blocking from the vanity to the glass (or floor-mounted bars on the slab), as approved by the County.\n"
+             "5. Shower pan and wall waterproofing continuous over the blocking. The glass panel carries no grab bar.\n"
+             "6. Outlets, switches and controls (including heating, cooling and ventilation) used by the occupants: 48\" max. to the\n"
+             "   top of the box, 15\" min. to the bottom of the box, above the finished floor (code exceptions apply).\n"
+             "7. Doorbell button or control: 48\" max. above the exterior floor or landing, to the top of the button assembly.\n"
+             "8. The builder records the blocking's locations (photos before drywall) and gives them to the owner with the\n"
+             "   operation and maintenance manual.")
+    fig.text(18.6 / W_IN, 12.2 / H_IN, notes, fontsize=9, va="top", linespacing=1.5)
+    pdf.savefig(fig); Z.save_png(fig, OUT / "A-8-aging-in-place.png", dpi=80); plt.close(fig)
+
+
+def add_gn(path):
+    """Append the County's sheet GN (Standard Construction Notes and VHFHSZ requirements, required on the plans)."""
+    import pymupdf
+    doc, gn = pymupdf.open(path), pymupdf.open(GN_SHEET)
+    doc.insert_pdf(gn)
+    tmp = path.with_suffix(".tmp.pdf")
+    doc.save(tmp, garbage=3, deflate=True); doc.close()
+    path.write_bytes(tmp.read_bytes()); tmp.unlink()
 
 
 def main():
@@ -1580,6 +1794,8 @@ def main():
         sections(pdf)
         details(pdf)
         loads_plan(pdf)
+        aging_in_place(pdf)
+    add_gn(OUT / "architectural-set.pdf")
     print("  ", (OUT / "architectural-set.pdf").relative_to(S.ROOT))
 
 
