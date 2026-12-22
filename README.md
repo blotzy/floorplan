@@ -1,6 +1,6 @@
 # Accosting rebuild: floor plan and design wishlist
 
-220 Laurel Dr, Altadena. All-electric, single-story Eaton Fire rebuild (non-like-for-like). Updated Dec 22, 2026, 3:36 PM PT · @Richard
+220 Laurel Dr, Altadena. All-electric, single-story Eaton Fire rebuild (non-like-for-like). Updated Dec 22, 2026, 3:54 PM PT · @Richard
 
 [CHANGELOG](CHANGELOG.md)
 
@@ -16,7 +16,7 @@
 
 **Download the plan: [220-laurel-plan.dxf](220-laurel-plan.dxf) or [220-laurel-plan.dwg](220-laurel-plan.dwg)** (AutoCAD 2018 DXF, full size in inches with architectural units, walls and openings on a 1/8" grid; AIA/NCS layers with plot lineweights; doors and windows as blocks tagged as the A-2 schedules, with size, sill and head as attributes; plumbing fixtures and equipment as blocks; measured dimension strings; the exterior face of stud, the required yards, the roof edge, ridge and ceiling lines above; plan notes, the door and window schedules and a revision stamp; opens in AutoCAD, QCAD or any DXF viewer). One file holds everything: the floor plan, the site plan from L-1 (each surface on its own L- layer with its hatch, walls W1 and W2, steps, fences and gates, trees with those to be removed, target finished elevations, the gutters and downspouts, the utility points of connection, site dimensions, a north arrow and the site notes), the owner's proposed and the existing grade as contours (C-TOPO layers, at their elevations as Z) and the topographic survey's existing conditions (V-SURV layers), with four sheets in paper space: floor plan, [site plan](renders/plan-dxf-site.png) (over the existing contours), [grading and survey](renders/plan-dxf-grading.png) (the proposed contours, reference only), and notes and schedules; each sheet's viewport freezes the layers that aren't its drawing.
 
-Walls are drawn at realistic thicknesses: exterior 8" (2x6 + sheathing + stucco), interior 4½", plumbing walls 6½". Room sizes on the drawing are clear dimensions, finish face to finish face. Sizes and fine details are the architect's call; the drawing shows one way the [wishlist](#design-wishlist-by-trade) fits.
+Walls are drawn at realistic thicknesses: exterior 8" (2x6 + sheathing + stucco), interior 4½", plumbing walls 6½". Room sizes on the drawing are clear dimensions, finish face to finish face. The [wishlist](#design-wishlist-by-trade) lists what each trade needs.
 
 ## Survey overlay
 
@@ -37,7 +37,7 @@ Walls are drawn at realistic thicknesses: exterior 8" (2x6 + sheathing + stucco)
 ## Design wishlist by trade
 
 1. [Project basics](docs/01-project-basics.md): orientation, key decisions, code basis
-2. [Architect: floor plan, roof, finishes](docs/02-floor-plan.md): rooms, entry, pantry/laundry/mech block, bedroom wing, attic, wildfire
+2. [Floor plan, roof, finishes](docs/02-floor-plan.md): rooms, entry, pantry/laundry/mech block, bedroom wing, attic, wildfire
 3. [Site, carport, and landscape](docs/03-site-and-landscape.md): siting, courtyard, bins, fences, outdoor unit, front yard
 4. [Plumbing](docs/04-plumbing.md)
 5. [HVAC and ventilation](docs/05-hvac.md)
@@ -49,7 +49,6 @@ Walls are drawn at realistic thicknesses: exterior 8" (2x6 + sheathing + stucco)
 11. [CALGreen checklist](docs/13-calgreen-checklist.md): green building mandatory measures
 12. [Title 24 inputs](docs/14-title24-inputs.md): what the energy consultant needs
 13. [Inspiration](docs/15-inspiration.md): reference photos (foyer storage)
-14. [Architect review](docs/16-architect-review.md): requirements, the reasoning behind the layout, and open concerns for the architect consultation
 
 **Preliminary zoning check:** [zoning check set (PDF)](renders/zoning/zoning-check-set.pdf) and [how to submit it](docs/11-zoning-check.md) (eCheck or a planner consultation).
 

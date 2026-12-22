@@ -21,7 +21,7 @@ Richard Acosta's Eaton Fire rebuild at 220 Laurel Dr, Altadena (APN 5832-003-027
 - `scripts/grading_changes.py`: GC-1, the owner's grading changes from the civil set, grading only (drainage by civil) (`renders/civil/grading-changes.pdf`).
 - `scripts/grading_drainage.py`: owner's grading and drainage plan GD-1/GD-2 for the civil engineer (`renders/civil/grading-drainage-plan.pdf`); `scripts/site_grade.py`: its finished grade, also used by `make_3d.py`; `scripts/grading_proposal.py`: the earlier GP sheets, superseded (kept for its helpers and constants).
 - `scripts/experiment_*.py`: experiments (`renders/experiments/`); the suite-* ones are stale against the current plan.
-- `docs/`: project docs (01 basics, 02 floor plan, 03 site and landscape, 04-08 trades, 09 open questions, 11 zoning check, 12 engineer briefs, 13 CALGreen, 14 Title 24). `docs/10` is retired; don't update it. `docs/16` (architect review) was for the consultation, now held: don't maintain it.
+- `docs/`: project docs (01 basics, 02 floor plan, 03 site and landscape, 04-08 trades, 09 open questions, 11 zoning check, 12 engineer briefs, 13 CALGreen, 14 Title 24). `docs/10` is retired; don't update it. There is no architect on the project: Richard prepares the architectural set himself.
 - `inspiration/` + `docs/15-inspiration.md`: reference photos, saved in the repo (in case links die) and credited to their source.
 - `renders/county/`: documents shared with the County (e.g., the parkway trees packet).
 - `private/`: gitignored, its own local-only repo with the original designer's drawings. **Never** copy anything from it into the public tree or commits, and don't update it.
@@ -57,8 +57,8 @@ If Windows has a PNG open, `save_png` writes a timestamped copy (`*-HHMMSS.png`)
 
 ## Writing rules
 
-- README and docs describe the **current** house for an architect seeing it fresh: no change history, deltas ("now", "was", "moved"), step numbers or designer narrative. History goes in CHANGELOG.md and commit messages.
-- `docs/02-floor-plan.md`: architect items only (walls, openings, structure, reserved space). No flooring, bed types, shades or furnishings, and no specific measurements; leave sizes to the architect. Code requirements and structural loads can stay.
+- README and docs describe the **current** house for an engineer, plan checker or builder seeing it fresh: no change history, deltas ("now", "was", "moved"), step numbers or designer narrative. History goes in CHANGELOG.md and commit messages.
+- `docs/02-floor-plan.md`: building items only (walls, openings, structure, reserved space). No flooring, bed types, shades or furnishings, and no specific measurements (sizes are on the drawings). Code requirements and structural loads can stay.
 - README Files section lists DXFs, the survey, renders, the 3D model and experiments, never scripts.
 - Shopping checks go in the open-questions to-dos, not as design notes.
 - Plans are all rights reserved (see LICENSE).

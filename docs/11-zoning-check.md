@@ -2,7 +2,7 @@
 
 [← Back to README](../README.md)
 
-An owner-prepared set for a first zoning read before the architect's permit drawings: is the house's size, placement and height in line with the R-1 zone and the Altadena Community Standards District (CSD)?
+An owner-prepared set for a first zoning read before the permit submittal: is the house's size, placement and height in line with the R-1 zone and the Altadena Community Standards District (CSD)?
 
 **The set:** [zoning-check-set.pdf](../renders/zoning/zoning-check-set.pdf) (four 11x17 sheets)
 
@@ -31,7 +31,7 @@ Check the site for any current requirements on file format or sheets before uplo
 
 **Consultation:** book a zoning consultation at the Altadena One-Stop Permit Center (in person or virtual) and bring or email the PDF. Ask for a preliminary read on the questions below.
 
-**EPIC-LA:** the formal route is the County Disaster Recovery Permit (rebuild) application in EPIC-LA, where the zoning review is the first step. Use it once the architect is ready to submit; the zoning check set is a preview, not the permit submittal.
+**EPIC-LA:** the formal route is the County Disaster Recovery Permit (rebuild) application in EPIC-LA, where the zoning review is the first step. Use it once the permit drawings are ready to submit; the zoning check set is a preview, not the permit submittal.
 
 **Project description to paste:**
 
@@ -52,4 +52,4 @@ Check the site for any current requirements on file format or sheets before uplo
 9. **Driveway Zone:** what are its dimensions for fences, walls and hedges near the driveway? (The entry court's seat wall is 24".)
 10. **Rebuild size limit** (confirmed by Planning, Oct 20, 2026): none; as a non-like-for-like rebuild, only the CSD limits apply.
 
-Note the answers in [open questions](09-open-questions.md) and pass them to the architect.
+Note the answers in [open questions](09-open-questions.md).

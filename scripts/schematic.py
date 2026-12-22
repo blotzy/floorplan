@@ -18,7 +18,7 @@ house east or west on the lot). Plan north is at the bottom of the sheet, matchi
 designer's sheet. Everything is defined in the DATA section;
 change a number and re-run.
 
-Not for construction. Schematic for owner review / architect briefing.
+Not for construction. Schematic for owner review.
 """
 from __future__ import annotations
 

@@ -2,7 +2,7 @@
 
 [← Back to README](../README.md)
 
-All-electric single-story rebuild at 220 Laurel Dr, Altadena, replacing the house destroyed in the Eaton Fire, with no gas service, a vaulted great room and 9' ceilings elsewhere, a sealed attic, and an attached 18'-wide two-car carport. The architect owns the floor plan, roof, and finishes. Plumbing, HVAC, and electrical are designed by separate trades, so the architect only needs to reserve the spaces, chases, and openings those sections call for.
+All-electric single-story rebuild at 220 Laurel Dr, Altadena, replacing the house destroyed in the Eaton Fire, with no gas service, a vaulted great room and 9' ceilings elsewhere, a sealed attic, and an attached 18'-wide two-car carport. The owner prepares the floor plan, roof and finishes (the architectural set); a structural engineer and a civil engineer design the structure, grading and drainage. Plumbing, HVAC and electrical are designed by separate trades; the plan reserves the spaces, chases and openings those sections call for.
 
 **Fire rebuild, not like-for-like.** The house burned in the Eaton Fire (January 2025). The new house differs from the old one in layout and size, so it is permitted as a **non-like-for-like** rebuild: a County Disaster Recovery Permit that still gets the expedited fire-rebuild review, but must meet current zoning (Altadena CSD) in full, and the building, energy and green building codes in full (the 2025 editions: see the code basis below). The relief the County gives like-for-like rebuilds (keeping the old setbacks, and the suspended CALGreen items: future EV charging, cool roof, graywater irrigation, low-impact development) does not apply.
 

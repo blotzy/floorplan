@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 22, 2026
 
+- **3:54 PM**: Architect review doc (docs/16) removed: no architect on the project. The other docs' architect references now name the owner, the structural engineer or the civil engineer.
 - **3:36 PM**: Dining window sill raised to 3'-0" (12'-0" x 5'-0", head unchanged at 8'-0"), so a buffet or banquette fits under it; glazing about 418 sq ft (18.8%), Title 24 rerun added to the open questions. Office: storage cabinets over the closet to the ceiling, as in the guest room. Plan, DXF, 3D, A-2, A-4, zoning set, floor-plan and Title 24 docs.
 - **3:33 PM**: Guest bedroom: storage cabinets over the closet, up to the 9' ceiling (closet doors to 7', cabinets above). Plan, DXF, 3D, A-2 and floor-plan doc.
 - **2:35 PM**: 3D model: the address numbers (220) modelled on the entry court's seat wall in place of a blank plaque, 10" high in dark numerals; the A-0 cover view re-rendered at twice the resolution.

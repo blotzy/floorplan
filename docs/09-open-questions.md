@@ -33,7 +33,7 @@
 - [ ] Mechanical contractor: heat pump and air handler makes and models for the A-2 equipment schedule (the plan review asks for them); they must meet the Title 24 report's ratings.
 - [ ] Fire Department plan review: the address-number note (Fire Code 505.1) is on A-1, note 16. Send a written response to every comment, with the sheet and note number, along with the resubmittal (one without it may be returned unreviewed). House numbers: 4" high minimum, 1/2" stroke minimum, contrasting with their background, readable from the street.
 - [ ] Before resubmitting: fill in and sign the County's GN sheet (project information, stormwater certification) and sign each A-sheet; combine every discipline's sheets in one PDF.
-- [ ] Architect: final square footage, checked against the CSD floor-area limit (about 2,830 sq ft).
+- [x] Square footage: 2,226 sq ft, under the CSD floor-area limit (about 2,830 sq ft).
 - [x] Energy consultant (Title 24) found. The CF1R goes in with the initial plan check submittal (the County lists a missing Title 24 report as a common error), modelled as new construction, solar-ready (the fire-rebuild solar waiver noted on it); send them the [Title 24 inputs](14-title24-inputs.md) and the A-sheets.
 - [ ] After the permit is approved: set up a pre-construction meeting with the County building inspector and the builder, before work starts (inspection sequence, the HERS and special inspections, the surveyor's form check before the slab, and anything the inspector wants to see on site).
 - [ ] Before any digging (demolition of the old foundation, grading, trenching, even fence posts): call 811 (DigAlert, digalert.org) at least 2 working days ahead so the utilities mark their lines; the ticket is good for 28 days. Done by whoever digs (GC or demo contractor); confirm it's on their schedule.
@@ -115,14 +115,14 @@
   - Common bath: all three shower walls (the laundry wall at the entry matters most); behind the toilet, from the vanity to the shower glass (fold-down bars).
   - The 2x6 wall between the common and primary baths has both toilets and blocking on both faces, which leaves about 2-1/2" for pipes (a 2" vent fits): framer and plumber plan it together before rough-in.
   - Photograph all the blocking with a tape measure in view before drywall.
-- [ ] Architect and civil engineer: foundation and grading for the slope (about 4 ft of fall across the house footprint, more across the lot): stepped vs. raised slab, how the dining slider meets grade, and drainage around the house.
+- [ ] Structural and civil engineers: foundation and grading for the slope (about 4 ft of fall across the house footprint, more across the lot): the slab on engineered fill and its stem walls, how the dining slider meets grade, and drainage around the house.
 - [ ] Civil / demolition: remove the old retaining wall under the southeast corner and the standing chimney in the courtyard; deal with the lower rear terrace they leave.
 - [ ] East property-line wall (front half of the lot, sits above our grade):
   - It retains the neighbour's soil (their side is higher), so our side is the toe of the wall.
   - [ ] Surveyor: exact position relative to the line (it appears to straddle it).
   - [ ] Condition check after the fire (cracks, lean, bulging, weep holes, heat damage); structural/geotechnical engineer if anything looks off. Repairs to walls over 4 ft (footing to top) or ones holding up a slope or driveway need a permit.
   - [ ] Neighbour: since it holds their soil, maintenance and repair usually fall mainly on them; agree on ownership and responsibilities in writing. If both lots are rebuilding, consider a shared repair or a new noncombustible wall (with a privacy fence on top, if wanted).
-  - [ ] Before demolition: photograph it. Architect / civil: no excavation or lowering of grade along its base on our side; a swale or gravel drain along the wall carries its seepage to the site drainage, away from the house and carport.
+  - [ ] Before demolition: photograph it. Civil: no excavation or lowering of grade along its base on our side; a swale or gravel drain along the wall carries its seepage to the site drainage, away from the house and carport.
 - [ ] Plumber: show the drain cleanout locations on the plumbing layout: at least two at the rear of the house (exterior, reachable from the rear yard, serving the rear fixture groups), one on the main building sewer in front of the house, and possibly one indoors in the storage room behind the common bath (off the laundry), where the common bath and laundry drains meet, kept reachable at the shelves. Plus the code-required ones at changes of direction and the ends of runs.
 - [ ] Plumber: confirm the building sewer can reach the existing front cleanout with code slope from the west-end baths, given the lot falls to the west.
 

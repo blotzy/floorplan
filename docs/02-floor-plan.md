@@ -1,8 +1,8 @@
-# Architect: floor plan, roof, finishes
+# Floor plan, roof, finishes
 
 [← Back to README](../README.md)
 
-These are the rooms, spaces, and openings the plan must provide so the trades can do their work. The plan drawing and the schematic show one way to fit them; sizes and fine details are the architect's call.
+These are the rooms, spaces, and openings the plan must provide so the trades can do their work. Sizes are on the plan drawing and the [architectural set](../renders/permit/architectural-set.pdf).
 
 ## Entry, foyer, and lounge
 
