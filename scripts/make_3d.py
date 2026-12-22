@@ -58,6 +58,7 @@ LABEL_H = [            # label inside a shape -> (z0, z1); first match wins
     ("WASHER", (0, 53)), ("FOLDING", (0, 36)), ("PANEL", (36, 66)), ("RACK", (0, 72)),
     ("TALL STORAGE", (0, 96)), ("CLOSET", (0, 96)), ("LINEN", (0, 84)), ("HANG", (0, 84)), ("SHELVES TO", (0, 70)), ("SHELVES", (0, 84)), ("CL", (0, 96)), ("HEARTH", (4, 18)), ("BENCH", (0, 18)),
     ("DRAWERS", (0, 36)),  # WIC end-wall drawer stack (shelves/mirror above in reality)
+    ("HALF WALL", (0, 42)),   # primary shower: half wall beside the WC, the glass standing on it
     ("LEDGE", (0, 42)),    # shower ledge wall, tiled shelf on top
     ("TV", (24, 68)),      # 90" TV: ~44" tall, centre ~42" above the floor for seated viewing
     ("CONSOLE", (0, 30)),
@@ -299,7 +300,9 @@ def build_schematic() -> Scene:
         elif lay == "A-GLAZ" and inside_house(*b) and min(w, h) <= 1.5 and \
                 not (h <= 1.5 and any(abs(b[1] - f) < 10 for f in (N_, S_))) and \
                 not (w <= 1.5 and any(abs(b[0] - f) < 10 for f in (E_, W_))):   # not along an outside wall
-            sc.boxes["glass"].append([*b, 0, 80.0])              # fixed shower glass
+            gy = S.S_IN - S.SHOWER_D                              # fixed shower glass (on the primary's half wall)
+            on_half = gy <= b[1] <= gy + S.SHOWER_HALF_W and b[0] >= S.face("utility|bath", +1) - 1
+            sc.boxes["glass"].append([*b, S.SHOWER_HALF_H if on_half else 0, 80.0])
         elif lay == "L-SITE":
             if e.dxf.get("linetype", "BYLAYER").upper().startswith("DASH"):
                 continue                                         # carport roof outline

@@ -199,7 +199,7 @@ def window_type(rm, w, h, sill, kind):
 
 CASEWORK_WORDS = {"HANG", "SHELVES", "SHELVES ABOVE", "SHELVES TO 6'", "DRAWERS", "BENCH", "BEV",
                   "TALL STORAGE", "WALL CAB. ABOVE", "HOOD CAB. ABOVE", "APPL. GARAGE", "CAB. ABOVE FRIDGE", "TRASH", "ON PEDESTAL", "HIGH WINDOW", "FOLDING COUNTER",
-                  "LEDGE", "CURBLESS"}
+                  "LEDGE", "CURBLESS", "HALF WALL 42\""}
 KEEP_OUTSIDE = {"CARPORT", S.carport_size(), "COVERED WALKWAY (NOT PARKING)", "CONDENSER", "PORCH", "WOOD-LOOK FEATURE WALL"}
 
 
@@ -1681,17 +1681,17 @@ def aging_in_place(pdf):
     ax = scaled_axes(fig, 1.0, 12.6, x0, yb, x1, yt, scale=0.5)
     Z.draw_dxf(ax, build_doc().doc, x0, yb, x1, yt)
     wy = (y0 + 60 + gy) / 2                                              # the toilet's centreline
-    d = 3.5
-    for x, y, w, h in ((m0 - d, y0 + 62, d, gy - y0 - 62), (m0 - d, gy, d, S.S_IN - gy),          # toilet, shower walls
-                       (m0, S.S_IN, b1 - m0, d), (b1, gy, d, S.S_IN - gy)):
+    d, iy, hx = 3.5, gy + S.SHOWER_HALF_W, b1 - S.SHOWER_ENTRY          # half wall: its shower face and its free end
+    for x, y, w, h in ((m0 - d, y0 + 60, d, gy - y0 - 60), (m0 - d, iy, d, S.S_IN - iy),          # toilet, shower walls
+                       (m0, S.S_IN, b1 - m0, d), (b1, iy, d, S.S_IN - iy), (m0, gy + 0.5, hx - m0, 1.5)):   # and the half wall
         ax.add_patch(Rectangle((x, y), w, h, fc=BLK, ec=INK, lw=0.6, zorder=30))
     e0, e1 = S.SUITE_ENTRY
     for wall in ("bath|wic", "suite|primary"):
         c = next(w[2] for w in S.WALLS if w[0] == wall)
         ax.text(c, (e0 + e1) / 2, "32\" MIN\nNET CLEAR", fontsize=6.5, weight="bold", color=RED, ha="center",
                 va="center", zorder=8, bbox=dict(fc="white", ec=RED, lw=0.6, pad=1.5))
-    for (x, y), n in (((m0 + 36, wy), "2"), ((m0 + 12, gy + 14), "3"), (((m0 + b1) / 2, S.S_IN - 22), "4"),
-                      ((b1 - 9, gy + 20), "5")):
+    for (x, y), n in (((m0 + 34, wy - 6), "2"), ((m0 + 38, gy - 6), "3"), ((m0 + 14, iy + 12), "4"),
+                      (((m0 + b1) / 2, S.S_IN - 22), "5"), ((b1 - 14, iy + 10), "6")):
         ax.add_patch(Circle((x, y), 4, fc="white", ec=INK, lw=0.9, zorder=8))
         ax.text(x, y, n, fontsize=8, weight="bold", ha="center", va="center", zorder=9)
     fig.text(1.0 / W_IN, 12.2 / H_IN, "1  PRIMARY SUITE, THE COMPLYING BATHROOM AND BEDROOM   1/2\" = 1'-0\"",
@@ -1699,32 +1699,35 @@ def aging_in_place(pdf):
     fig.text(1.0 / W_IN, 11.92 / H_IN, "Orange: solid blocking in the walls. Numbers: the elevations below. "
              "All rooms are on the entry level; no steps between them.", fontsize=8, va="top")
 
-    # 2-5. wall elevations with the blocking band
-    def wall(left, n, title, width, items, notes=()):
+    # 2-6. wall elevations with the blocking band
+    def wall(left, n, title, width, items, notes=(), top=108.0):
         a = scaled_axes(fig, left, 5.4, -6, -22, width + 6, S.CEIL + 14 if hasattr(S, "CEIL") else 122, scale=0.5)
-        a.add_patch(Rectangle((0, 0), width, 108, fc="white", ec=INK, lw=1.4))
+        a.add_patch(Rectangle((0, 0), width, top, fc="white", ec=INK, lw=1.4))
         a.add_patch(Rectangle((0, BLK_LO), width, BLK_HI - BLK_LO, fc=BLK, ec=INK, lw=0.8, hatch="///", alpha=0.85))
         for kind, u, z, w, h, lab in items:
             a.add_patch(Rectangle((u, z), w, h, fc="#bfe3f2" if kind == "glass" else "white" if kind == "solid" else "none",
                                   ec=INK, lw=0.9, ls="--" if kind == "dash" else "-", zorder=4))
             a.text(u + w / 2, z + h / 2, lab, fontsize=6, ha="center", va="center", zorder=5)
         dim_string(a, [0, width], -14, fs=6.5)
-        a.text(width / 2, 114, "9'-0\" CEILING", fontsize=5.5, ha="center", va="center", color="#777")
+        a.text(width / 2, 114, "9'-0\" CEILING" if top == 108 else "", fontsize=5.5, ha="center", va="center", color="#777")
         fig.text((left + 0.25) / W_IN, 5.3 / H_IN, f"{n}  {title}   1/2\" = 1'-0\"", fontsize=8.5, weight="bold", va="top")
         fig.text((left + 0.25) / W_IN, 5.05 / H_IN, "\n".join(notes), fontsize=7.5, va="top", linespacing=1.35)
-    wc_w = gy - y0 - 62                                                  # vanity's end to the shower glass
+    wc_w = gy - y0 - 60                                                  # vanity's end to the half wall
     wall(0.75, 2, "TOILET WALL", wc_w, [("solid", wc_w / 2 - 9, 0, 18, 30, "TOILET")],
-         ("Plumbing wall, vanity to the", "shower glass. No side walls:", "see note 4."))
-    dp = S.S_IN - gy
-    wall(4.6, 3, "SHOWER, PLUMBING WALL", dp,
+         ("Behind the toilet, vanity", "to the half wall."))
+    hw = hx - m0
+    wall(3.6, 3, "HALF WALL, TOILET SIDE", hw, [("glass", 0, S.SHOWER_HALF_H, hw, 80 - S.SHOWER_HALF_H, "FIXED GLASS")],
+         ("The toilet's side wall, 42\" high:", "blocking its full length."), top=S.SHOWER_HALF_H)
+    dp = S.S_IN - iy
+    wall(7.0, 4, "SHOWER, PLUMBING WALL", dp,
          [("solid", dp - S.SHOWER_BENCH_D, 0, S.SHOWER_BENCH_D, 18, "BENCH"), ("dash", 2, 42, 8, 8, "VALVE")],
-         ("Blocking continuous, glass line to rear wall.",))
+         ("Blocking continuous, half wall to rear wall.",))
     ww = b1 - m0
     win = next(o for o in S.OPENINGS if o[0] == "south" and m0 < o[1] < b1)
-    wall(8.6, 4, "SHOWER, REAR WALL", ww, [("solid", 0, 0, ww, 18, "BENCH"),
+    wall(10.9, 5, "SHOWER, REAR WALL", ww, [("solid", 0, 0, ww, 18, "BENCH"),
                                             ("glass", win[1] - m0, win[4], win[2] - win[1], win[5] - win[4], "WINDOW")],
          ("Blocking continuous, under the window.",))
-    wall(13.2, 5, "SHOWER, DRESSING-ROOM WALL", dp,
+    wall(14.7, 6, "SHOWER, DRESSING-ROOM WALL", dp,
          [("solid", 0, 0, S.SHOWER_BENCH_D, 18, "BENCH"), ("solid", 6, 42, 16, 12, "NICHE"), ("dash", dp - 10, 42, 8, 8, "VALVE")],
          ("Blocking continuous; niche and valves", "above the blocking."))
 
@@ -1740,7 +1743,7 @@ def aging_in_place(pdf):
     dim_string(a, [thick, leaf - 0.5], 9, color=RED, fs=7)
     a.text((leaf + 4) / 2, 14.5, "32\" MIN NET CLEAR", fontsize=8, weight="bold", color=RED, ha="center", va="bottom",
            bbox=dict(fc="white", ec="none", pad=1))
-    fig.text(18.6 / W_IN, 14.4 / H_IN, "6  DOORWAY, 3'-0\" DOOR AT 90 DEGREES   1\" = 1'-0\"", fontsize=8.5, weight="bold", va="top")
+    fig.text(18.6 / W_IN, 14.4 / H_IN, "7  DOORWAY, 3'-0\" DOOR AT 90 DEGREES   1\" = 1'-0\"", fontsize=8.5, weight="bold", va="top")
     fig.text(18.6 / W_IN, 14.12 / H_IN, "Face of the door (open 90 degrees) to the stop.\nPrimary bath and "
              "primary bedroom: doors 13 and 14, A-2;\nlobby to the suite: door 10, the same size.", fontsize=7.5, va="top", linespacing=1.35)
     # 7. outlet, switch and control heights
@@ -1751,7 +1754,7 @@ def aging_in_place(pdf):
     for u, z0, z1, lab in ((4, 43.5, 48, "SWITCH"), (4, 15, 19.5, "OUTLET"), (22, 43, 48, "THERMOSTAT"), (41, 42, 46, "DOORBELL\nBUTTON")):
         a.add_patch(Rectangle((u, z0), 3.2, z1 - z0, fc="white", ec=INK, lw=0.9)); a.text(u + 1.6, z0 - 1.5, lab, fontsize=6, ha="center", va="top")
     a.text(35, -1.5, "FINISHED FLOOR (doorbell: exterior landing)", fontsize=6, ha="center", va="top")
-    fig.text(24.8 / W_IN, 14.4 / H_IN, "7  OUTLET, SWITCH AND CONTROL HEIGHTS   1/2\" = 1'-0\"", fontsize=8.5, weight="bold", va="top")
+    fig.text(24.8 / W_IN, 14.4 / H_IN, "8  OUTLET, SWITCH AND CONTROL HEIGHTS   1/2\" = 1'-0\"", fontsize=8.5, weight="bold", va="top")
 
     notes = ("AGING-IN-PLACE NOTES\n"
              "(CRC R327 in the 2022 / LA County 2023 edition; R328 in the 2025 edition. See also the County's sheet GN.)\n"
@@ -1759,10 +1762,9 @@ def aging_in_place(pdf):
              "2. Doorways: 32\" min. net clear with the door at 90 degrees, face of the door to the stop.\n"
              "3. Blocking: solid lumber, 2x8 nominal min. (1-1/2\" x 7-1/4\") or equal, flush with the wall framing, between 32\" and\n"
              "   39-1/4\" above the finished floor. Continuous on all three framed shower walls.\n"
-             "4. Toilet: no side wall can take a grab bar (vanity one side, shower glass the other), so the bath uses the code's\n"
-             "   exception for that condition: provisions for fold-down bars on the wall behind the toilet, one each side, on\n"
-             "   continuous blocking from the vanity to the glass (or floor-mounted bars on the slab), as approved by the County.\n"
-             "5. Shower pan and wall waterproofing continuous over the blocking. The glass panel carries no grab bar.\n"
+             "4. Toilet: blocking on one side wall (the half wall) and the back wall, as the code requires.\n"
+             "5. Half wall: framed, 42\" high, anchored to the slab and to the plumbing wall, with a solid post at its free end, stiff\n"
+             "   enough for a grab bar. Waterproofing continuous over it and the other shower walls. The glass carries no grab bar.\n"
              "6. Outlets, switches and controls (including heating, cooling and ventilation) used by the occupants: 48\" max. to the\n"
              "   top of the box, 15\" min. to the bottom of the box, above the finished floor (code exceptions apply).\n"
              "7. Doorbell button or control: 48\" max. above the exterior floor or landing, to the top of the button assembly.\n"

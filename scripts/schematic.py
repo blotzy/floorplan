@@ -125,6 +125,8 @@ PRIMARY_BED_DY = 3.0                 # primary bed and TV: 3" toward the rear of
                                      # dressing room door's trim
 GUEST_BED_Y = 300.5                  # guest bed and TV centre: toward the street, so the TV clears the ensuite door's trim
 SHOWER_D = 60.0                      # primary shower: across the rear wall, 5'-0" deep
+SHOWER_HALF_W, SHOWER_HALF_H = 4.5, 42.0   # primary shower: framed half wall beside the WC under the glass (thickness into
+                                     # the shower, height): the WC's side wall, blocked for a grab bar (A-8)
 SHOWER_BENCH_D = 16.0                # primary shower: solid bench along the rear wall, under the window
 SHOWER_ENTRY = 30.0                  # primary shower: walk-in entry at the dressing-room end of the glass
 SUITE_ENTRY = (463.0, 499.0)         # bedroom -> dressing room: 36" door in the hall corner
@@ -452,28 +454,31 @@ def primary_bath(sh):
     two stations facing each other, each a fixed head and a slide-bar handheld on its own thermostatic valve with
     a diverter: the main one on the dressing-room wall at the open end, spraying away from the opening, the
     second on the plumbing wall with its valve toward the front; a niche over the bench), the double vanity
-    facing the door and the WC between it and the glass, both on the plumbing wall; the door from the dressing
+    facing the door and the WC between it and the half wall that carries the glass, both on the plumbing wall; the door from the dressing
     room at the hall end."""
     m0, b1 = face("utility|bath", +1), face("bath|wic", -1)
     y0 = face("south hall wall", +1)
     gy = S_IN - SHOWER_D
     wet_zone(sh, m0, gy, b1, S_IN)
-    hy = (gy + S_IN - SHOWER_BENCH_D) / 2                              # heads centred on the standing area
+    iy = gy + SHOWER_HALF_W                                            # the half wall's shower face
+    hy = (iy + S_IN - SHOWER_BENCH_D) / 2                              # heads centred on the standing area
     for x, d, lab in ((b1, -1.0, "MAIN"), (m0, 1.0, "2ND")):           # two stations facing each other: a fixed
         sh.circle((x + d * 4, hy), 2.5, "A-EQPM"); sh.heads.append((x, hy, d, 0.0))   # head and, beside it, a
         sh.rect(x, hy - 14, x + d * 1.5, hy - 6, "A-EQPM")             # slide-bar handheld; each on its own valve
-        sh.text("VALVE", x + d * 5, gy + 6, 1.4, rot=90)               # (thermostatic, with a diverter) toward
+        sh.text("VALVE", x + d * 5, iy + 5.5, 1.4, rot=90)               # (thermostatic, with a diverter) toward
         sh.text(lab, x + d * 8, hy + 8, 1.4)                           # the front, out of its spray
     sh.rect(b1, S_IN - 22, b1 + 3.5, S_IN - 6, "A-EQPM")               # niche in the dressing-room wall, over the bench
     sh.text("NICHE", b1 - 7, S_IN - 14, 2.0, rot=90)
     sh.text("CURBLESS SHOWER", (m0 + b1) / 2, hy, 2.6)
     sh.rect(m0, S_IN - SHOWER_BENCH_D, b1, S_IN, "A-EQPM")             # solid bench, sloped top, under the window
     sh.text("BENCH (SOLID) · WINDOW ABOVE", (m0 + b1) / 2, S_IN - SHOWER_BENCH_D / 2, 1.8)
-    glass(sh, (m0, gy), (b1 - SHOWER_ENTRY, gy))                       # glass, open at the dressing-room end
-    drain(sh, (m0 + 3, gy + 3), (b1 - 3, gy + 3))                      # linear drain along the glass line
+    sh.rect(m0, gy, b1 - SHOWER_ENTRY, iy, "A-EQPM")                   # half wall beside the WC, the glass on it toward
+    sh.text("HALF WALL 42\"", (m0 + b1 - SHOWER_ENTRY) / 2, gy + 1.5, 1.3)   # the shower side; open at the dressing-
+    glass(sh, (m0, iy - 1), (b1 - SHOWER_ENTRY, iy - 1))               # room end
+    drain(sh, (m0 + 3, iy + 2.5), (b1 - 3, iy + 2.5))                  # linear drain along the half wall
     vanity(sh, m0, y0, m0 + 22, y0 + 60, "DOUBLE VANITY 60", rot=90)   # plumbing wall, facing the door
     wy = (y0 + 60 + gy) / 2
-    wc(sh, m0, wy - 15, m0 + 28, wy + 15)                              # between the vanity and the glass (15"+ each)
+    wc(sh, m0, wy - 15, m0 + 28, wy + 15)                              # between the vanity and the half wall (15"+ each)
     room_label(sh, "PRIMARY BATH", m0, y0, b1, S_IN, cx=(m0 + 22 + b1) / 2, cy=wy - 22, h=2.4)
 
 
@@ -1045,7 +1050,7 @@ FRONT_YARD, SIDE_YARD, REAR_YARD = 240.0, 0.1 * LOT_W, 0.2 * LOT_D   # required 
 # build()'s working layer names -> the National CAD Standard's, in the delivered files
 STD_LAYERS = {"A-CLNG": "A-FLOR-OVHD", "A-CANP": "A-FLOR-OVHD", "A-FENC": "L-SITE-FENC"}
 PLUMBING = {"WC", "SINK", "TUB", "VANITY", "DOUBLE", "SHOWER"}
-CASEWORK = {"WALL", "APPL", "CAB", "TRASH", "NICHE", "HOOD"}
+CASEWORK = {"WALL", "HALF", "APPL", "CAB", "TRASH", "NICHE", "HOOD"}
 DOOR_KINDS = ("door", "pair", "slider", "bifold", "pocket")
 
 

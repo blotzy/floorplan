@@ -28,7 +28,7 @@
 - [ ] Driveway: remove the dead maple beside the carport; drain the drive away from the house at the carport.
 - [ ] East parkway trees (owner wants both removed; both healthy): the olive in the driveway and a ficus about 13'-6" east of it (both on the survey, revision 102a). They're County trees in the right-of-way: call Road Maintenance District 2 (Alhambra), (626) 300-2080, for the Urban Forestry contact; ask whether they'll support removing both for the new driveway approach, what replacement street trees they require and where, and whether the removal can go on the driveway approach's Road Encroachment Permit (EPIC-LA). Removal of healthy trees is approved only for a conflict with infrastructure (the new approach). Fallbacks if refused: keep the olive (12' approach east of it, removing only the ficus) or keep both (angle the drive from the old opening west of the olive). The olives in the west parkway stay.
 - [ ] Building and Safety: the plan review form and the GN sheet cite the County's 2023 codes: confirm the 2025 codes may be used throughout (architectural, structural, Title 24 and CALGreen) with the Executive Order N-29-25 solar and battery exemption. If the County requires the 2022 codes instead, the structural notes change and the Title 24 is rerun in the 2022 software.
-- [ ] Building and Safety: aging-in-place rules (CRC R327, or R328 in the 2025 edition) apply; the primary bath and bedroom are the complying pair (A-8). Confirm the County accepts fold-down bars on the wall behind the toilet (the code's exception where no side wall can take a grab bar), and that the bath counts although it's reached through the bedroom and dressing room.
+- [ ] Building and Safety: aging-in-place rules (CRC R327, or R328 in the 2025 edition) apply; the primary bath and bedroom are the complying pair (A-8). Confirm that the bath counts although it's reached through the bedroom and dressing room.
 - [ ] Building and Safety: are owner-prepared, owner-signed architectural sheets accepted for this one-story wood-frame house, or must a licensed professional stamp them?
 - [ ] Mechanical contractor: heat pump and air handler makes and models for the A-2 equipment schedule (the plan review asks for them); they must meet the Title 24 report's ratings.
 - [ ] Before resubmitting: fill in and sign the County's GN sheet (project information, stormwater certification) and sign each A-sheet; combine every discipline's sheets in one PDF.
@@ -109,6 +109,11 @@
 
 **Trades**
 
+- [ ] Framer and plumber: optional grab-bar blocking in the other two baths (owner's request, not a code item, so not on the plans): 2x8 flat between the studs, flush with their faces, about 32" to 39-1/4" above the floor; shower valves and niches above or below it.
+  - Guest ensuite: both ends of the tub (the valve wall on the gym side and the guest-room side); the long wall behind the tub, under the window, plus a second lower row starting no more than 6" above the tub's rim; behind the toilet, from the vanity to the tub (fold-down bars).
+  - Common bath: all three shower walls (the laundry wall at the entry matters most); behind the toilet, from the vanity to the shower glass (fold-down bars).
+  - The 2x6 wall between the common and primary baths has both toilets and blocking on both faces, which leaves about 2-1/2" for pipes (a 2" vent fits): framer and plumber plan it together before rough-in.
+  - Photograph all the blocking with a tape measure in view before drywall.
 - [ ] Architect and civil engineer: foundation and grading for the slope (about 4 ft of fall across the house footprint, more across the lot): stepped vs. raised slab, how the dining slider meets grade, and drainage around the house.
 - [ ] Civil / demolition: remove the old retaining wall under the southeast corner and the standing chimney in the courtyard; deal with the lower rear terrace they leave.
 - [ ] East property-line wall (front half of the lot, sits above our grade):
