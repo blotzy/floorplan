@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 22, 2026
 
+- **2:18 PM**: Primary shower: a second niche in the plumbing wall over the bench, matching the one in the dressing-room wall. Plan, DXF, A-2, A-8, floor-plan and plumbing docs; the 3D model leaves out both niches (recessed).
 - **2:12 PM**: Gym | guest ensuite wall moved 3" east, centred on the line of the laundry | common bath wall across the hall. The gym gives up 3" (about 11'-11" wide) and the guest room gains it (13'-7"); the ensuite and linen closet keep their size and shift with the wall, along with the hall's cased opening, the gym, guest and linen doors and the ensuite's window. Gym and guest windows recentred; the shed / gable break follows the wall. All drawings, DXF, 3D and the engineer brief.
 - **2:06 PM**: Reading nook: low built-in bookshelves removed, leaving open floor under the window. Plan, DXF, 3D, A-2, A-7, A-8, zoning set, survey overlay, floor-plan and electrical docs.
 - **1:59 PM**: Primary bath: a framed 42" half wall with the shower glass on top, beside the toilet, taken from the shower (toilet clearances unchanged). It gives the toilet a side wall for a grab bar, so A-8 no longer relies on the fold-down bar exception. A-2, A-7, A-8, plan DXF, 3D and docs updated. Optional grab-bar blocking in the other two baths added to the trades to-dos (not on the plans).

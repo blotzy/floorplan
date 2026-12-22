@@ -465,8 +465,9 @@ def primary_bath(sh):
         sh.rect(x, hy - 14, x + d * 1.5, hy - 6, "A-EQPM")             # slide-bar handheld; each on its own valve
         sh.text("VALVE", x + d * 5, iy + 5.5, 1.4, rot=90)               # (thermostatic, with a diverter) toward
         sh.text(lab, x + d * 8, hy + 8, 1.4)                           # the front, out of its spray
-    sh.rect(b1, S_IN - 22, b1 + 3.5, S_IN - 6, "A-EQPM")               # niche in the dressing-room wall, over the bench
-    sh.text("NICHE", b1 - 7, S_IN - 14, 2.0, rot=90)
+    for x, d in ((b1, 1.0), (m0, -1.0)):                               # two matching niches over the bench's ends: in the
+        sh.rect(x, S_IN - 22, x + d * 3.5, S_IN - 6, "A-EQPM")         # dressing-room wall and the plumbing wall (the
+        sh.text("NICHE", x - d * 3, S_IN - 14, 1.6, rot=90)            # storage room behind it)
     sh.text("CURBLESS SHOWER", (m0 + b1) / 2, hy, 2.6)
     sh.rect(m0, S_IN - SHOWER_BENCH_D, b1, S_IN, "A-EQPM")             # solid bench, sloped top, under the window
     sh.text("BENCH (SOLID) · WINDOW ABOVE", (m0 + b1) / 2, S_IN - SHOWER_BENCH_D / 2, 1.8)

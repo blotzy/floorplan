@@ -230,6 +230,8 @@ def build_schematic() -> Scene:
                 lab = label_in(b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad) if w <= 4 else ""
                 if lab and lab.split()[0] not in ("TV", "PANEL"):
                     lab = ""
+            if lay == "A-EQPM" and not lab and (round(w, 2), round(h, 2)) == (3.5, 16.0):
+                continue                                        # the primary shower's niches: recessed in the walls
             z = None
             for key, zz in LABEL_H:
                 if key in lab.split() or (key in lab and len(key) > 3):

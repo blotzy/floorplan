@@ -1720,8 +1720,9 @@ def aging_in_place(pdf):
          ("The toilet's side wall, 42\" high:", "blocking its full length."), top=S.SHOWER_HALF_H)
     dp = S.S_IN - iy
     wall(7.0, 4, "SHOWER, PLUMBING WALL", dp,
-         [("solid", dp - S.SHOWER_BENCH_D, 0, S.SHOWER_BENCH_D, 18, "BENCH"), ("dash", 2, 42, 8, 8, "VALVE")],
-         ("Blocking continuous, half wall to rear wall.",))
+         [("solid", dp - S.SHOWER_BENCH_D, 0, S.SHOWER_BENCH_D, 18, "BENCH"), ("dash", 2, 42, 8, 8, "VALVE"),
+          ("solid", dp - 22, 42, 16, 12, "NICHE")],
+         ("Blocking continuous; niche and valve", "above the blocking."))
     ww = b1 - m0
     win = next(o for o in S.OPENINGS if o[0] == "south" and m0 < o[1] < b1)
     wall(10.9, 5, "SHOWER, REAR WALL", ww, [("solid", 0, 0, ww, 18, "BENCH"),
@@ -1729,7 +1730,7 @@ def aging_in_place(pdf):
          ("Blocking continuous, under the window.",))
     wall(14.7, 6, "SHOWER, DRESSING-ROOM WALL", dp,
          [("solid", 0, 0, S.SHOWER_BENCH_D, 18, "BENCH"), ("solid", 6, 42, 16, 12, "NICHE"), ("dash", dp - 10, 42, 8, 8, "VALVE")],
-         ("Blocking continuous; niche and valves", "above the blocking."))
+         ("Blocking continuous; niche and valve", "above the blocking."))
 
     # 6. doorway: net clear width
     leaf, thick = e1 - e0, 1.75
