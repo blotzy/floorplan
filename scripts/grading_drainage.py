@@ -177,8 +177,7 @@ def plan(fig, z):
     label(ax, 650, -40, "PARKWAY: EXISTING GRADE (no regrading; owner reports no drainage problems in the past)", size=7, color=GRN)
     for tx, ty in (S.PRIVACY_TREE, S.FRONT_TREE):
         ax.add_patch(Circle((tx, ty), 26, fill=False, ec="#2e7d32", lw=0.8, zorder=4))
-    ax.plot([S.W, S.WEST_GATE[0]], [S.N, S.N], color="#777", lw=4, zorder=8, solid_capstyle="butt")   # curb under the fence
-    label(ax, S.WEST_GATE[0] + 4, S.N - 22, f"◄ CURB under the fence, level top {G.curb_top():.1f}", size=6, ha="left")
+    label(ax, S.W + 6, S.N - 22, "GRADE, FRONT YARD TO SIDE YARD: PER CIVIL", size=6, ha="left")
     ax.plot([S.W, L1], [S.N, S.N], color="#333", lw=2, zorder=6)
     label(ax, S.W + 70, S.N + 14, "FENCE, 4' GATE", size=6.5)
     label(ax, 900, G.RS_Y + 14, "REAR DRAIN LINE 4-6\", about 9½' off the house (the latest C-3's pipe): each terrace (DG) falls 2% to it", size=7.5, color=BLUE, weight="bold")
@@ -309,7 +308,7 @@ def tables(fig, q):
     bx(0.9, 7.25, "FOR THE CIVIL ENGINEER TO VERIFY AND DESIGN", fontsize=11, weight="bold")
     bx(0.9, 6.85,
        "a. The front yard, driveway, carport slab, channel drain and pop-up emitter stay as drawn on C-3.\n"
-       "b. Rear and west yards as drawn: two terraces and a 22\" reclaimed-concrete terrace wall; the side yard's landing, two flights of 3 steps and gravel swale; planted edges at the lot lines (no walls); the gate curb.\n"
+       "b. Rear and west yards as drawn: two terraces and a 22\" reclaimed-concrete terrace wall; the side yard's landing, two flights of 3 steps and gravel swale; planted edges at the lot lines (no walls); the grade between the front yard and the side yard at the fence.\n"
        "c. Carport and rear drain lines: sleeved through the carport's footing and under the low wall; cleanouts at the bends and every 50'; sediment basket in the channel drain.\n"
        "d. Sump basin with two pumps for the flow shown (≈ 150 gpm), check valves, high-water alarm, battery backup; discharge to C-3's pop-up emitter.\n"
        "e. Low-impact-development measures if required for a fire rebuild: downspouts tight-lined, their base overflows can discharge to planting.\n"

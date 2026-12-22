@@ -123,8 +123,7 @@ def site_items():
         piece("step", G.SIDE_PATH[0], ya_, G.SIDE_PATH[1], yb_, "#d7ccc8")
     lab(G.SIDE_PATH[1] + 12, (flights[0][0] + flights[2][1]) / 2, "ST1: 3 risers", size=6.5, ha="left")
     lab(G.SIDE_PATH[1] + 12, (flights[3][0] + flights[5][1]) / 2, "ST2: 3 risers", size=6.5, ha="left")
-    piece("wall", W, N - 4, S.WEST_GATE[0], N + 4, "#777")             # W3, the curb
-    lab(S.WEST_GATE[0] + 4, N - 22, "◄ W3 curb", size=6.5, ha="left", weight="bold")
+    lab(W + 6, N - 22, "GRADE, FRONT YARD TO SIDE YARD: PER CIVIL", size=6, ha="left")
     out += [{"t": "fence", "a": (W, N), "b": (S.WEST_GATE[0], N)}, {"t": "fence", "a": (S.WEST_GATE[1], N), "b": (L1, N)},
             {"t": "gate", "a": (S.WEST_GATE[0], N), "b": (S.WEST_GATE[1], N)}]
     lab((S.WEST_GATE[0] + S.WEST_GATE[1]) / 2, N + 14, "4' GATE", size=6.5)
@@ -195,8 +194,6 @@ def wall_rows():
              f"house corner to the rear line; top about {GP.TERRACE + 2 / 12:.1f}, about 2' exposed. Civil/structural."),
             ("W2", "Terrace wall: reclaimed concrete (the site's old paving), dry-stacked;",
              f"top about {G.ter_wall_top(G.RS_Y):.1f}, about 22\" exposed; stops 3' short of the rear fence."),
-            ("W3", f"Curb under the west fence, house to gate: concrete, level top {G.curb_top():.1f},",
-             "about 2' above the landing; the fence on it about 4', its top level with the rest."),
             ("STEPS", "Courtyard (W1) and terrace (W2): 3 risers each, 3' wide, in line, 3'-6\" off the house.",
              "Side yard: two flights of 3 risers (6\"), 14\" treads, 3' landings; reclaimed concrete."),
             ("FENCES", "6' fence + 4' gate across the west side yard; 14' gate carport to courtyard;",
@@ -208,7 +205,7 @@ LIMITS = ("1. Target elevations (blue) are approximate; adjust as the drainage n
           "3. Ground and hard surfaces fall away from the house: hard surfaces 2% min. within 10';\n"
           "   drains or swales within 10' where 5% doesn't fit (CRC R401.3).\n"
           "4. No walls or channels at the property lines; the grading meets the existing ground there\n"
-          "   (2:1 max; steeper bits armored with the reclaimed concrete). Walls only as W1-W3 above\n"
+          "   (2:1 max; steeper bits armored with the reclaimed concrete). Walls only as W1 and W2 above\n"
           "   and the existing east-line wall.\n"
           "5. Courtyard: one plane (no dished drains in the paving), drain at its low corner.\n"
           "6. Rear terraces: two, about 2.5% west, with W2 between; drains where needed (the rear\n"
@@ -216,7 +213,7 @@ LIMITS = ("1. Target elevations (blue) are approximate; adjust as the drainage n
           "7. West side yard: level-ish 4' landing at the gate (2%; the meter-main's 36\" working\n"
           "   space), the two flights of steps, walks 1-2%; water beside the walk, not on it.\n"
           "8. Gutters at the rear eave and the carport's east edge; the front eave is gutterless (gravel\n"
-          "   below). Downspout number, locations and discharge per civil (locations shown approximate).\n"
+          "   below). Downspout locations and sizes on A-4; discharge per civil.\n"
           "9. Front yard, driveway, carport, east strip and front drainage: as the latest C-3.")
 
 

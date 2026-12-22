@@ -139,13 +139,6 @@ def rear(x, y):
     return g
 
 
-def curb_top():
-    """The west fence's curb, house to gate: a level top 2" above the front yard's highest point beside it (at
-    the house corner), so the fence on it runs level."""
-    x0, x1 = S.W, S.WEST_GATE[0]
-    return max(fg(x0 + (x1 - x0) * k / 12, S.N - 6) for k in range(13)) + 2 / 12
-
-
 def side_layout(x=None):
     """The side yard's walk, gate to rear: [(y, z)] knots (risers as near-vertical jumps) and the step blocks
     [(y0, y1, top)], at plan x (the rear yard's grade there sets the bottom)."""
@@ -234,7 +227,9 @@ def fg(x, y):
         e = z(x, 0.5)                                                 # from the front line to the gate line,
         pl = front_pl(x)                                              # blended into the front yard up to the gate
         strip = pl + (_C["gate"] - pl) * y / S.N
-        t = min(1.0, (x - S.W) / (S.WEST_GATE[0] - S.W))             # to the gate, behind the fence's curb
+        import math                                                   # to the gate; beside the house corner the front
+        t = min(1.0, (x - S.W) / (S.WEST_GATE[0] - S.W))             # yard slopes around to the landing's level at the
+        t = max(t, math.atan2(x - S.W, S.N - y) / (math.pi / 2))       # fence (a placeholder: the civil designs it)
         return (1 - t) * front(S.W, y) + t * strip
     if S.EDGE_OF_PAVEMENT <= y < 0 and L0 <= x <= L1:                  # parkway: existing grade,
         a, e = fg(x, 0.0), z(x, y)                                     # met within 3' of the front line

@@ -6,7 +6,7 @@
 
   L-SITE-PAVR / -CONC / -DG / -GRVL / -SWAL, L-PLNT-TURF / -BEDS   the surfaces of L-1, as closed outlines that
                     don't overlap, with their hatches on L-SITE-PATT
-  L-WALL, L-SITE-STEP, L-SITE-FENC, L-PLNT                           walls W1-W3 and the east-line wall, steps,
+  L-WALL, L-SITE-STEP, L-SITE-FENC, L-PLNT                           walls W1, W2 and the east-line wall, steps,
                     fences and gates, trees
   L-ANNO-TEXT, L-ANNO-NOTE                                           L-1's labels; its legend, walls table and limits
   C-TOPO-SPOT       target finished elevations (L-1), a POINT at each elevation
@@ -44,7 +44,7 @@ LAYERS = {
     "L-PLNT-TURF": (82, 18, None, "Lawn"),
     "L-PLNT-BEDS": (92, 18, None, "Groundcover / planting beds, drip irrigated (per FM-1)"),
     "L-SITE-PATT": (253, 5, None, "Surface hatches"),
-    "L-WALL": (94, 35, None, "Site walls: W1 courtyard retaining wall, W2 terrace wall, W3 curb; existing east-line wall"),
+    "L-WALL": (94, 35, None, "Site walls: W1 courtyard retaining wall, W2 terrace wall; existing east-line wall"),
     "L-SITE-STEP": (94, 25, None, "Site steps"),
     "L-SITE-FENC": (8, 35, None, "Fences; gates dashed"),
     "L-PLNT": (3, 18, None, "Trees"),
