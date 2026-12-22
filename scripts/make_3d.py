@@ -298,7 +298,7 @@ def build_schematic() -> Scene:
                 sc.boxes["cooktop"].append([b[0] - 0.5, b[1], b[2], b[3], 35, 36.2])
                 continue
             if lab == "CL" and any(t.startswith("STORAGE ABOVE") and b[0] <= x <= b[2] and b[1] <= y <= b[3]
-                                   for t, _, x, y in texts):       # guest closet: 7' doors, cabinets over it to the ceiling
+                                   for t, _, x, y in texts):       # guest, office closets: 7' doors, cabinets over it to the ceiling
                 sc.boxes["closet"] += [[*b, 0, 84.0], [*b, 84.0, CEIL]]
                 continue
             if lab.startswith("CL") or lab in ("CLOSET", "LINEN", "HANG", "SHELVES"):

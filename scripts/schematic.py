@@ -175,6 +175,7 @@ WALLS = [
 #   transom: (sill, head) glass above a door on the same span.
 #   hinge: "a" = at `from`, "b" = at `to`;  swing: +1 / -1 along the wall normal
 #   (normal = +y for "x" walls, +x for "y" walls).
+DINING_SILL = 36.0
 OPENINGS = [
     # exterior
     ("north",       502.375, 622.375, "window"),             # lounge 10' (centred)
@@ -185,8 +186,8 @@ OPENINGS = [
     ("porch front", 381.0, 419.0, "door", "a", +1),      # front door 36", centred in the notch, opens flat against
                                                           # the east wall; the latch side takes a 3-gang switch box
     ("porch side",  255.0, 279.0, "window"),             # reeded glass
-    ("south",       384.0, 528.0, "window", 24.0, 96.0),  # dining: one 12' window (two 6' x 6' units, a common
-                                                          # size), sill below the table top; centred on the wall and table
+    ("south",       384.0, 528.0, "window", DINING_SILL, 96.0),  # dining: one 12' window (two 6' x 5' units), 3' sill:
+                                                          # a buffet or banquette fits below; centred on the wall and table
     ("south",       573.25, 633.25, "window", 48.0, 96.0),  # kitchen: 5'-0" x 4'-0", over the inside corner and the
                                                           # peninsula's corner counter, about 15" from the tall corner unit;
                                                           # 4' sill: a 12" backsplash below it for outlets and appliances
@@ -255,11 +256,11 @@ CANOPY_D, CANOPY_RUN, CANOPY_Z = 36.0, 12.0, 98.0   # depth off the wall, run pa
 
 def canopies(wall=None):
     """[(wall, x0, x1)] of the window canopies: the kitchen and primary bedroom windows at the rear
-    (the standard-sill ones: not the dining window's lower sill or the baths' and laundry's high ones)."""
+    (not the dining window, or the baths' and laundry's high ones)."""
     out = []
     for o in OPENINGS:
         sill = o[4] if len(o) > 4 else 30.0
-        if o[3] == "window" and o[0] == "south" and 30 <= sill < 60:
+        if o[3] == "window" and o[0] == "south" and 30 <= sill < 60 and sill != DINING_SILL:
             out.append((o[0], o[1] - CANOPY_RUN, o[2] + CANOPY_RUN))
     return [c for c in out if wall in (None, c[0])]
 
@@ -822,10 +823,9 @@ def build() -> Sheet:
 
     gap = 12.0                               # each closet stops 12" from its door's latch-side jamb: the trim,
                                              # and the light switch on the hall wall beside the door (no gym closet)
-    g0, g1 = 939.5 + gap, face("guest|office", -1)
-    closet(g0, g1)                           # guest: one long closet past the door, with storage cabinets over it
-    sh.text("STORAGE ABOVE, TO CEILING", (g0 + g1) / 2, hall_n - 5, 2.2)      # (the closet's doors to 7'-0")
-    closet(1103.0 + gap, W_IN)               # office: one long closet past the door
+    for c0, c1 in ((939.5 + gap, face("guest|office", -1)), (1103.0 + gap, W_IN)):   # guest, office: one long closet
+        closet(c0, c1)                                                        # past the door, with storage cabinets over
+        sh.text("STORAGE ABOVE, TO CEILING", (c0 + c1) / 2, hall_n - 5, 2.2)  # it (the closet's doors to 7'-0")
     sh.text("S", 425.0, PORCH_Y + EXT + 4, 2.4)                         # front door, latch side
     hs_ = face("south hall wall", -1)                                  # other switches (see docs/06):
     for x, y in ((face("lounge|gym", -1) - 4, HALL_N - 12),            # hall opening (lounge, kitchen cans)
