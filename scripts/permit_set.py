@@ -1185,7 +1185,7 @@ def cover_view():
     tmp.write_text(src)
     win = lambda p: subprocess.run(["wslpath", "-w", str(p)], capture_output=True, text=True).stdout.strip()  # noqa: E731
     subprocess.run([str(chrome), "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
-                    "--window-size=1600,900", "--virtual-time-budget=15000", f"--screenshot={win(png)}",
+                    "--window-size=1600,900", "--force-device-scale-factor=2", "--virtual-time-budget=15000", f"--screenshot={win(png)}",
                     "file:///" + win(tmp).replace("\\", "/") + "#roof"], capture_output=True)
     tmp.unlink()
     return png if png.exists() else None

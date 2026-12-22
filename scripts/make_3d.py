@@ -137,7 +137,15 @@ def build_schematic() -> Scene:
     for x0, y0, x1, y1 in S.ENTRY_WALLS:
         sc.boxes["concrete"].append([x0, y0, x1, y1, 0, S.ENTRY_WALL_H])
     w0 = S.ENTRY_WALLS[0]
-    sc.boxes["post"].append([w0[2] - 30, w0[1] - 0.5, w0[2] - 12, w0[1], 10, 16])   # lit house numbers
+    dw, dh, st, z0 = 7.0, 10.0, 1.5, 8.0                                # address numbers on the seat wall's street face:
+    strokes = {"t": (0, dh - st, dw, dh), "m": (0, (dh - st) / 2, dw, (dh + st) / 2), "b": (0, 0, dw, st),   # 10" high,
+               "ul": (0, dh / 2, st, dh), "ur": (dw - st, dh / 2, dw, dh),                                   # 1 1/2" strokes,
+               "ll": (0, 0, st, dh / 2), "lr": (dw - st, 0, dw, dh / 2)}                                     # dark on concrete
+    digits = {"2": ("t", "ur", "m", "ll", "b"), "0": ("t", "ul", "ur", "ll", "lr", "b")}
+    for i, ch in enumerate("220"):
+        nx = w0[2] - 36.0 + i * (dw + 2.5)
+        for a0, c0, a1, c1 in (strokes[k] for k in digits[ch]):
+            sc.boxes["post"].append([nx + a0, w0[1] - 0.6, nx + a1, w0[1], z0 + c0, z0 + c1])
     hx0, (hy0, hy1) = S.face("foyer wall", +1), S.HEARTH_Y              # hearth bench: recessed base (the bench
     hx1 = hx0 + S.HEARTH_D                                              # itself comes from the plan's label)
     sc.boxes["frame"].append([hx0, hy0 + 3, hx1 - 3, hy1 - 3, 0, 4])
