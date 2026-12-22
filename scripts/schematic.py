@@ -130,8 +130,6 @@ SHOWER_HALF_W, SHOWER_HALF_H = 4.5, 42.0   # primary shower: framed half wall be
 SHOWER_BENCH_D = 16.0                # primary shower: solid bench along the rear wall, under the window
 SHOWER_ENTRY = 30.0                  # primary shower: walk-in entry at the dressing-room end of the glass
 SUITE_ENTRY = (463.0, 499.0)         # bedroom -> dressing room: 36" door in the hall corner
-NOOK_SHELF_D, NOOK_SHELF_START, NOOK_SHELF_H = 12.0, 40.0, 42.0   # reading nook: low bookshelves on its office wall,
-                                     # 12" deep, past the open suite door, up to the window's sill (clear of the hall's view)
 HALL_ARCH = 897.5                    # centreline of the threshold wall: in line with the ensuite | guest wall, just
                                      # past the hall linen closet, so the closet gets its full-width doors
 ARCH_HEAD = 90.0                     # its dropped header: 7'-6" under the 9' ceiling
@@ -812,9 +810,7 @@ def build() -> Sheet:
     bed(W_IN, open_mid, 60, -1)
     bed(W_IN, (srow + S_IN) / 2 + PRIMARY_BED_DY, 76, -1)   # primary: the whole west wall is open
     sh.movable_since(m0)
-    n0, ny = HALL_END + INT / 2, hall_n + INT                                 # reading nook: a reading chair and
-    sh.rect(n0 + NOOK_SHELF_START, ny, W_IN, ny + NOOK_SHELF_D, fu)
-    sh.text("LOW BOOKSHELVES", (n0 + NOOK_SHELF_START + W_IN) / 2, ny + NOOK_SHELF_D / 2, 2.4)
+    n0, ny = HALL_END + INT / 2, hall_n + INT                                 # reading nook: open floor, no built-ins
     sh.text("READING NOOK", (n0 + W_IN) / 2 + 12, ny + 30, 3.5, "A-AREA-IDEN")
 
     def closet(x0, x1, label="CL"):          # 24" reach-in closets on the hall wall
