@@ -793,7 +793,7 @@ def build() -> Sheet:
         for ny in (y0 - 18, y1):
             sh.rect(n0, ny, n1, ny + 18, fu)                                  # nightstands
 
-    open_mid = (N_IN + hall_n - 24) / 2     # gym, guest, office: head wall from the window side to the closets
+    open_mid = (N_IN + hall_n - 24) / 2     # gym, guest, office: head wall from the window side to the closets (the gym has none)
     m0 = sh.mark()
     bed(face("lounge|gym", +1), open_mid, 60, +1)
     bed(face("guest|office", -1), GUEST_BED_Y, 60, -1)     # guest: head on the office wall, toward the street
@@ -814,7 +814,7 @@ def build() -> Sheet:
         sh.text(label, (x0 + x1) / 2, y1 - 18, 4.0)
 
     gap = 12.0                               # each closet stops 12" from its door's latch-side jamb: the trim,
-    closet(face("lounge|gym", +1), 781.5 - gap)   # and the light switch on the hall wall beside the door
+                                             # and the light switch on the hall wall beside the door (no gym closet)
     closet(942.5 + gap, face("guest|office", -1))   # guest: one long closet past the door
     closet(1103.0 + gap, W_IN)               # office: one long closet past the door
     sh.text("S", 425.0, PORCH_Y + EXT + 4, 2.4)                         # front door, latch side

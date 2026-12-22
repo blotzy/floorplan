@@ -82,7 +82,7 @@
 | Laundry: hall wall, latch side, above the folding counter | 1-gang | Laundry |
 | Laundry, beside the mechanical closet's bifold | 2-gang | Mechanical closet light; storage room light |
 | Common bath: hall wall, latch side, above the end of the vanity (clear of its backsplash) | 2-gang | Light, fan boost |
-| Gym, guest, office: hall wall, latch side, between the door trim and the closet (the closets stop about a foot short of the door) | 2-gang (gym 1-gang) | Light, ceiling fan (gym: light only) |
+| Gym, guest, office: hall wall, latch side, beside the door trim (the guest and office closets stop about a foot short of the door) | 2-gang (gym 1-gang) | Light, ceiling fan (gym: light only) |
 | Guest ensuite: its west wall on the street side of the door, across from the WC | 2-gang | Light, fan |
 | Just inside the suite's door: the hall end wall's nook side, past the door's latch (about 5" of wall past the casing), the first switch reached coming in | 1-gang | Primary bedroom light |
 | Primary bedroom: its hall wall, just around the corner from the nook (the wall is solid, on the bed side of the suite's door) | 4-gang | Ceiling fan, dressing room light, walkway path light, nook reading lights (dimmer) |

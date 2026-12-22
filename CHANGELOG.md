@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 22, 2026
 
+- **1:16 PM**: Gym closet removed: the hall end of the room is open floor, so the east wall is clear for equipment along its full length (plan, A-2, 3D, docs 02, 06).
 - **1:12 PM**: Wider bath doors: the primary bath (from 2'-6") and dressing room (from 2'-8") doors are 3'-0", making the primary bath and bedroom the pair for the code's aging-in-place rules (32" net clear doorways; grab-bar blocking at the toilet and shower, A-2 note 12); the hanging starts 4" farther from the hall, and the primary bed and TV shift 3" toward the rear. The guest ensuite's door is 3'-0" (from 2'-6"), its switch and the guest bed and TV shifted toward the street. The common bath keeps its 2'-8" door and gets a 36" x 18" vanity (from a 24" x 20" sink). Plan revision 2026-12-22; docs 02, 06, 09.
 
 ## Dec 21, 2026
