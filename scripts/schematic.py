@@ -130,11 +130,11 @@ SHOWER_HALF_W, SHOWER_HALF_H = 4.5, 42.0   # primary shower: framed half wall be
 SHOWER_BENCH_D = 16.0                # primary shower: solid bench along the rear wall, under the window
 SHOWER_ENTRY = 30.0                  # primary shower: walk-in entry at the dressing-room end of the glass
 SUITE_ENTRY = (463.0, 499.0)         # bedroom -> dressing room: 36" door in the hall corner
-HALL_ARCH = 897.5                    # centreline of the threshold wall: in line with the ensuite | guest wall, just
+HALL_ARCH = 894.5                    # centreline of the threshold wall: in line with the ensuite | guest wall, just
                                      # past the hall linen closet, so the closet gets its full-width doors
 ARCH_HEAD = 90.0                     # its dropped header: 7'-6" under the 9' ceiling
 HATCH_X = 954.0                         # attic pull-down ladder (30" x 54" opening, passes the air handler) along the hall,
-                                        # from here west: room for a recessed light either side of it (about 5'-8"
+                                        # from here west: room for a recessed light either side of it (about 5'-11"
                                         # to the header, 5'-1" to the skylight), beside the air handler platform
 HALL_TUBE = HALL_END - INT / 2 - 32.0   # 14" tubular skylight on the hall's centreline, 2'-8" short of the end
                                         # wall: lights the end wall
@@ -144,9 +144,9 @@ HALL_TUBE = HALL_END - INT / 2 - 32.0   # 14" tubular skylight on the hall's cen
 WALLS = [
     ("foyer wall",        "y", PORCH_X + EXT - INT / 2, PORCH_Y, FOYER_WALL_END, INT),
     ("lounge|gym",       "y", 674.0,  N_IN, HALL_N + INT / 2, INT),   # in line with the kitchen|pantry wall
-    ("gym|ensuite",       "y", 826.0,  N_IN, HALL_N + INT / 2, WET),
-    ("ensuite|guest",    "y", 897.5,  N_IN, HALL_N + INT / 2, INT),
-    ("ensuite|linen",    "x", HALL_N - INT / 2 - 27.0 - INT / 2, 826.0, 897.5, INT),   # hall linen closet, 2'-3" deep
+    ("gym|ensuite",       "y", 823.0,  N_IN, HALL_N + INT / 2, WET),   # in line with the laundry | common bath wall
+    ("ensuite|guest",    "y", 894.5,  N_IN, HALL_N + INT / 2, INT),
+    ("ensuite|linen",    "x", HALL_N - INT / 2 - 27.0 - INT / 2, 823.0, 894.5, INT),   # hall linen closet, 2'-3" deep
                                                      # (the ensuite's 2-gang switch fits between its door trim and this wall)
     ("guest|office",     "y", 1062.0, N_IN, HALL_N + INT / 2, INT),
     ("bedroom hall wall", "x", HALL_N,  671.75, W_IN, INT),
@@ -178,9 +178,9 @@ WALLS = [
 OPENINGS = [
     # exterior
     ("north",       502.375, 622.375, "window"),             # lounge 10' (centred)
-    ("north",       714.0, 786.0, "window"),             # gym 6' (centred)
-    ("north",       847.25, 877.25, "window", 78.0, 96.0),  # guest ensuite: high window above the shower spray
-    ("north",       943.75, 1015.75, "window"),          # guest 6'
+    ("north",       712.0, 784.0, "window"),             # gym 6' (centred)
+    ("north",       844.25, 874.25, "window", 78.0, 96.0),  # guest ensuite: high window above the shower spray
+    ("north",       942.25, 1014.25, "window"),          # guest 6'
     ("north",       1101.625, 1173.625, "window"),           # office 6'
     ("porch front", 381.0, 419.0, "door", "a", +1),      # front door 36", centred in the notch, opens flat against
                                                           # the east wall; the latch side takes a 3-gang switch box
@@ -204,11 +204,11 @@ OPENINGS = [
     ("east",        516.0, 588.0, "slider"),             # dining 6' slider: ~4" past the courtyard fence's post,
                                                           # leaving ~2'-7" of solid wall at the dining corner
     # interior
-    ("bedroom hall wall", 781.5, 817.5, "door", "b", -1),   # gym
+    ("bedroom hall wall", 778.5, 814.5, "door", "b", -1),   # gym
     ("ensuite|guest", 329.0, 365.0, "door", "b", -1),       # guest ensuite's only door, 36": swings into the bath, hinged on the
                                                             # hall side (it stops at about 105 deg against the linen
                                                             # closet's wall); the guest room's east wall stays clear for the TV
-    ("bedroom hall wall", 906.5, 942.5, "door", "a", -1),  # guest
+    ("bedroom hall wall", 903.5, 939.5, "door", "a", -1),  # guest
     ("bedroom hall wall", 1067.0, 1103.0, "door", "a", -1), # office: at the guest-wall end, by the hall's end
     ("south hall wall", 696.5, 724.5, "pocket", "b", -1),   # pantry: 28" pocket door centred on its aisle, sliding
                                                             # toward the laundry: its pocket runs past the pantry |
@@ -220,7 +220,7 @@ OPENINGS = [
     ("hall end", 413.5, 449.5, "door", "a", +1),          # the primary suite's door, 36", centred in the hall's end
                                                             # wall: swings into the reading nook, hinged on the office
                                                             # side, folding back against the nook's north wall
-    ("bedroom hall wall", 830.25, 890.25, "bifold", "a", +1),  # hall linen closet: 5' bifold, nearly its full width;
+    ("bedroom hall wall", 827.25, 887.25, "bifold", "a", +1),  # hall linen closet: 5' bifold, nearly its full width;
                                                             # 2" east of centre so its casing clears the header's stub
     ("hall threshold", 413.25, 449.25, "cased", 0.0, ARCH_HEAD),
     ("hall mouth", 413.25, 449.25, "cased", 0.0, 96.0),       # 3'-0" opening, its header at 8'-0", in line with the door heads
@@ -821,7 +821,7 @@ def build() -> Sheet:
 
     gap = 12.0                               # each closet stops 12" from its door's latch-side jamb: the trim,
                                              # and the light switch on the hall wall beside the door (no gym closet)
-    closet(942.5 + gap, face("guest|office", -1))   # guest: one long closet past the door
+    closet(939.5 + gap, face("guest|office", -1))   # guest: one long closet past the door
     closet(1103.0 + gap, W_IN)               # office: one long closet past the door
     sh.text("S", 425.0, PORCH_Y + EXT + 4, 2.4)                         # front door, latch side
     hs_ = face("south hall wall", -1)                                  # other switches (see docs/06):
@@ -839,7 +839,7 @@ def build() -> Sheet:
                  (1102.0, face("south hall wall", +1) + 4),            # primary 4-gang: its hall wall, by the nook
                  (HALL_END + INT / 2 + 4, 455.0)):                     # primary bedroom light: end wall, nook side
         sh.text("S", x, y, 2.4)
-    for x in (781.5 - 6, 942.5 + 6, 1103.0 + 6):                      # light switches, latch side
+    for x in (778.5 - 6, 939.5 + 6, 1103.0 + 6):                      # light switches, latch side
         sh.text("S", x, hall_n - 4, 2.4)
 
     common_bath(sh)
@@ -989,7 +989,7 @@ def plan_dim_strings(first=50.0, step=30.0):
     """The floor plan's dimension strings, as on A-2: [(points, offset line, horizontal?, face measured from)].
     Openings, walls and overall along the street (north) and rear (south) faces, `first` out from the wall and
     `step` apart; walls and overall up the west face; openings up the east face."""
-    n_walls = [E, PORCH_X, 674.0, 826.0, 897.5, 1062.0, W]
+    n_walls = [E, PORCH_X] + [wall_info(n)[1] for n in ("lounge|gym", "gym|ensuite", "ensuite|guest", "guest|office")] + [W]
     s_walls = [E, 674.0] + [next(w[2] for w in WALLS if w[0] == n) for n in ("pantry|laundry", "laundry|bath")] + \
               [884.5, 1062.0, W]
     n_open = [v for o in OPENINGS if o[0] == "north" for v in o[1:3]]
