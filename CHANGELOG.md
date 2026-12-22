@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 22, 2026
 
+- **2:34 PM**: A-1: the Fire Department's address-number note (Fire Code 505.1) added word for word as note 16, and the numbers' spot on the entry court's seat wall labelled. Open questions: written response sheet for the resubmittal.
 - **2:19 PM**: A-8: the bedroom's door from the hall tagged 32" min. net clear, like the dressing room and bath doors; the hall's 3'-8" clear width dimensioned; doorway notes to match.
 - **2:18 PM**: Primary shower: a second niche in the plumbing wall over the bench, matching the one in the dressing-room wall. Plan, DXF, A-2, A-8, floor-plan and plumbing docs; the 3D model leaves out both niches (recessed).
 - **2:12 PM**: Gym | guest ensuite wall moved 3" east, centred on the line of the laundry | common bath wall across the hall. The gym gives up 3" (about 11'-11" wide) and the guest room gains it (13'-7"); the ensuite and linen closet keep their size and shift with the wall, along with the hall's cased opening, the gym, guest and linen doors and the ensuite's window. Gym and guest windows recentred; the shed / gable break follows the wall. All drawings, DXF, 3D and the engineer brief.

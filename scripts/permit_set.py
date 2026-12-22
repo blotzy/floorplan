@@ -398,7 +398,7 @@ def site_plan_fig():
     fence([(S.W, S.N), (S.WEST_GATE[0], S.N)]); fence([(S.WEST_GATE[1], S.N), (L[2], S.N)])   # west side yard
     ax.plot([S.WEST_GATE[0], S.WEST_GATE[1]], [S.N, S.N], color=FENCE_C, lw=1.2, zorder=4)    # its 4' gate
     tag((S.WEST_GATE[0] + S.WEST_GATE[1]) / 2, S.N - 18, "4' GATE, 6' HIGH"); tag((S.W + S.WEST_GATE[0]) / 2, S.N + 18, "6' FENCE")
-    tag((S.ENTRY_WALLS[0][0] + S.ENTRY_WALLS[0][2]) / 2, S.ENTRY_WALLS[0][1] - 18, "24\" SEAT WALL")
+    tag((S.ENTRY_WALLS[0][0] + S.ENTRY_WALLS[0][2]) / 2, S.ENTRY_WALLS[0][1] - 24, "24\" SEAT WALL WITH\nADDRESS NUMBERS\n(NOTE 16)")
     import site_grade as G                                              # site walls and steps (see L-1)
     import grading_proposal as GP
     WALL_C = "#5d5d5d"
@@ -572,7 +572,11 @@ def site_plan_fig():
              "   sewer and water); no oak trees on the site.\n"
              "13. Fences: new 6' fences and gates as shown;\n   existing property-line fences and walls to remain.\n"
              "14. Site walls and steps: W1 new retaining wall\n   along the house's east face (per civil/\n   structural); W2 terrace wall, reclaimed\n   concrete. Grade between the front yard and the\n   west side yard at the fence per civil;\n   surfaces and walls per L-1 (site plan).\n"
-             "15. Downspouts DS-1 to DS-4: sizes and discharge\n   on A-4.")
+             "15. Downspouts DS-1 to DS-4: sizes and discharge\n   on A-4.\n"
+             "16. FIRE DEPARTMENT: Approved building address\n   numbers, building numbers or approved building\n"
+             "   identification shall be provided and maintained so\n   as to be plainly visible and legible from the street\n"
+             "   fronting the property. The numbers shall contrast\n   with their background, be Arabic numerals or\n"
+             "   alphabet letters, and be a minimum of 4 inches high\n   with a minimum stroke width of 0.5 inch. Fire Code\n   505.1")
     fig.text(25.9 / W_IN, (y - 0.3) / H_IN, notes, fontsize=8, va="top", linespacing=1.35)
     return fig, ax
 

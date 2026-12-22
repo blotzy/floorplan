@@ -31,6 +31,7 @@
 - [ ] Building and Safety: aging-in-place rules (CRC R327, or R328 in the 2025 edition) apply; the primary bath and bedroom are the complying pair (A-8). Confirm that the bath counts although it's reached through the bedroom and dressing room.
 - [ ] Building and Safety: are owner-prepared, owner-signed architectural sheets accepted for this one-story wood-frame house, or must a licensed professional stamp them?
 - [ ] Mechanical contractor: heat pump and air handler makes and models for the A-2 equipment schedule (the plan review asks for them); they must meet the Title 24 report's ratings.
+- [ ] Fire Department plan review: the address-number note (Fire Code 505.1) is on A-1, note 16. Send a written response to every comment, with the sheet and note number, along with the resubmittal (one without it may be returned unreviewed). House numbers: 4" high minimum, 1/2" stroke minimum, contrasting with their background, readable from the street.
 - [ ] Before resubmitting: fill in and sign the County's GN sheet (project information, stormwater certification) and sign each A-sheet; combine every discipline's sheets in one PDF.
 - [ ] Architect: final square footage, checked against the CSD floor-area limit (about 2,830 sq ft).
 - [x] Energy consultant (Title 24) found. The CF1R goes in with the initial plan check submittal (the County lists a missing Title 24 report as a common error), modelled as new construction, solar-ready (the fire-rebuild solar waiver noted on it); send them the [Title 24 inputs](14-title24-inputs.md) and the A-sheets.
