@@ -31,8 +31,9 @@ An upside-down U: a counter on the south wall under the window (its sill about 1
 **Where to spend on the cabinets**
 
 - **Drawer slides: spend the most here.** Full-extension, soft-close, undermount slides from a major maker, rated for the load (heavy-duty for the pots-and-pans drawers and the trash pull-out).
-- **Door and drawer fronts, pulls and knobs: spend more.** They're what you see and touch.
-- **Cabinet boxes: economical is fine.** Exception: the sink base is plywood, not lightweight particleboard, which swells and crumbles if it gets wet.
-- **Door hinges: inexpensive is fine.** Standard concealed cup hinges, easy to adjust and replace.
+- **Drawer boxes: spend a little more.** Dovetailed wood or metal sides, with a 1/2" bottom on the wide drawers, so they don't sag on good slides.
+- **Door and drawer fronts, pulls and knobs: spend more.** They're what you see and touch. Put a durable finish ahead of a fancy material, especially near the sink and range.
+- **Cabinet boxes: economical is fine,** with 3/4" sides (5/8" minimum) and a solid back, so the slides and the tall wall cabinets have something solid to screw into. Exceptions, for water: the sink base is plywood, not lightweight particleboard, which swells and crumbles if it gets wet; the panels beside the dishwasher are plywood too, or have every exposed edge sealed. A leak pan and a water alarm under the sink.
+- **Door hinges: inexpensive is fine.** Standard concealed soft-close cup hinges from a major maker (a few dollars more each than the cheapest), easy to adjust and replace.
 
 **Tall storage:** the walk-in pantry (shelving to the ceiling), and the cabinet above the fridge (24" deep, to the wall cabinets' 9' line). Wall cabinets over the range wall's counters on both sides of the hood; none over the peninsula or the window counter. A built-in on the dining room's south wall could add more.

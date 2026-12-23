@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 23, 2026
 
+- **1:54 PM**: Kitchen notes: cabinet details (sturdier drawer boxes, 3/4" cabinet sides and solid backs, water-resistant panels beside the dishwasher, leak pan and water alarm under the sink).
 - **1:53 PM**: Kitchen notes: where to spend on the cabinets (most on drawer slides, more on fronts and hardware; economical boxes and hinges; plywood sink base).
 
 ## Dec 22, 2026
