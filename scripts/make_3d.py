@@ -146,6 +146,8 @@ def build_schematic() -> Scene:
         nx = w0[2] - 36.0 + i * (dw + 2.5)
         for a0, c0, a1, c1 in (strokes[k] for k in digits[ch]):
             sc.boxes["post"].append([nx + a0, w0[1] - 0.6, nx + a1, w0[1], z0 + c0, z0 + c1])
+    hf = S.face("bedroom hall wall", -1)                                # office: the storage cabinets run on over the
+    sc.boxes["closet"].append([S.face("nook return", -1), hf - 24, S.W_IN, hf, S.NOOK_SHELF_HEAD, CEIL])   # shelves
     hx0, (hy0, hy1) = S.face("foyer wall", +1), S.HEARTH_Y              # hearth bench: recessed base (the bench
     hx1 = hx0 + S.HEARTH_D                                              # itself comes from the plan's label)
     sc.boxes["frame"].append([hx0, hy0 + 3, hx1 - 3, hy1 - 3, 0, 4])

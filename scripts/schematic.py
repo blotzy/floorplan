@@ -130,6 +130,9 @@ SHOWER_HALF_W, SHOWER_HALF_H = 4.5, 42.0   # primary shower: framed half wall be
 SHOWER_BENCH_D = 16.0                # primary shower: solid bench along the rear wall, under the window
 SHOWER_ENTRY = 30.0                  # primary shower: walk-in entry at the dressing-room end of the glass
 SUITE_ENTRY = (463.0, 499.0)         # bedroom -> dressing room: 36" door in the hall corner
+NOOK_SHELF_W, NOOK_SHELF_D = 36.0, 12.0   # back-to-back bookshelves at the window end of the office closet: one set
+NOOK_SHELF_HEAD = 84.0               # recessed in the reading nook's wall (3' wide, 12" deep, a 7'-0" header), one facing
+                                     # the office, an insulated 2x4 wall between them; the storage cabinets run over both
 HALL_ARCH = 894.5                    # centreline of the threshold wall: in line with the ensuite | guest wall, just
                                      # past the hall linen closet, so the closet gets its full-width doors
 ARCH_HEAD = 90.0                     # its dropped header: 7'-6" under the 9' ceiling
@@ -150,6 +153,8 @@ WALLS = [
                                                      # (the ensuite's 2-gang switch fits between its door trim and this wall)
     ("guest|office",     "y", 1062.0, N_IN, HALL_N + INT / 2, INT),
     ("bedroom hall wall", "x", HALL_N,  671.75, W_IN, INT),
+    ("nook recess",       "x", HALL_N + INT / 2 - NOOK_SHELF_D - INT / 2, W_IN - NOOK_SHELF_W - INT, W_IN, INT),   # behind
+    ("nook return",       "y", W_IN - NOOK_SHELF_W - INT / 2, HALL_N - NOOK_SHELF_D - INT / 2, HALL_N, INT),   # the nook's shelves
     ("south hall wall",   "x", HALL_S, 671.75, HALL_END + INT / 2, INT),
     ("hall end",          "y", HALL_END, HALL_N, HALL_S, INT),      # the reading nook behind it
     ("hall threshold",    "y", HALL_ARCH, HALL_N, HALL_S, INT),     # cased opening, dropped header
@@ -223,6 +228,7 @@ OPENINGS = [
                                                             # side, folding back against the nook's north wall
     ("bedroom hall wall", 827.25, 887.25, "bifold", "a", +1),  # hall linen closet: 5' bifold, nearly its full width;
                                                             # 2" east of centre so its casing clears the header's stub
+    ("bedroom hall wall", W_IN - NOOK_SHELF_W, W_IN, "cased", 0.0, NOOK_SHELF_HEAD),   # the nook's recessed bookshelves
     ("hall threshold", 413.25, 449.25, "cased", 0.0, ARCH_HEAD),
     ("hall mouth", 413.25, 449.25, "cased", 0.0, 96.0),       # 3'-0" opening, its header at 8'-0", in line with the door heads
     ("pantry|laundry", 565.75, 601.75, "bifold", "a", +1, 80.0),  # mech closet: a 36" louvered bifold, centred, 6'-8"
@@ -678,8 +684,8 @@ def build() -> Sheet:
         elif kind == "cased" and len(o) > 5:   # dropped header over the opening: dashed, with its height
             for v in (-t / 2, t / 2):
                 sh.msp.add_line(P(a, v), P(b, v), dxfattribs={"layer": "A-CLNG", "linetype": "DASHED"})
-            mx, my = P((a + b) / 2, -t / 2 - 8)
-            sh.text(f"HEADER AT {fmt(o[5])}", mx, my, 2.4, "A-CLNG", rot=90 if axis == "y" else 0)
+            mx, my = P((a + b) / 2, -t / 2 - 8 if axis == "y" else t / 2 + 4)
+            sh.text(f"HEADER AT {fmt(o[5])}", mx, my, 2.4 if axis == "y" else 2.0, "A-CLNG", rot=90 if axis == "y" else 0)
         # other cased openings: just the gap
         if kind in ("window", "slider", "door", "pair", "bifold", "pocket"):     # one block per opening (cad_export)
             stem = {"window": "A-GLAZ-WIN", "slider": "A-DOOR-SLIDER", "door": "A-DOOR-SWING",
@@ -823,9 +829,16 @@ def build() -> Sheet:
 
     gap = 12.0                               # each closet stops 12" from its door's latch-side jamb: the trim,
                                              # and the light switch on the hall wall beside the door (no gym closet)
-    for c0, c1 in ((939.5 + gap, face("guest|office", -1)), (1103.0 + gap, W_IN)):   # guest, office: one long closet
-        closet(c0, c1)                                                        # past the door, with storage cabinets over
-        sh.text("STORAGE ABOVE, TO CEILING", (c0 + c1) / 2, hall_n - 5, 2.2)  # it (the closet's doors to 7'-0")
+    sx, sb = face("nook return", -1), face("nook recess", -1)      # guest, office: a closet past the door, with storage
+    for c0, c1, t in ((939.5 + gap, face("guest|office", -1), "STORAGE ABOVE, TO CEILING"),   # cabinets over it (the
+                      (1103.0 + gap, sx, "STORAGE ABOVE, TO CLG")):                           # closet's doors to 7'-0")
+        closet(c0, c1)
+        sh.text(t, (c0 + c1) / 2, hall_n - 5, 2.2 if c1 - c0 > 80 else 1.8)
+    sh.rect(sx, hall_n - 24, W_IN, sb, fu)                         # back-to-back bookshelves: the office's, and the
+    sh.text("BOOKSHELVES", (sx + W_IN) / 2, (hall_n - 24 + sb) / 2, 2.2)                      # nook's in its recess
+    nb = face("nook recess", +1)
+    sh.rect(W_IN - NOOK_SHELF_W, nb, W_IN, nb + NOOK_SHELF_D, fu)
+    sh.text("BOOKSHELVES", W_IN - NOOK_SHELF_W / 2, nb + 4, 2.2)
     sh.text("S", 425.0, PORCH_Y + EXT + 4, 2.4)                         # front door, latch side
     hs_ = face("south hall wall", -1)                                  # other switches (see docs/06):
     for x, y in ((face("lounge|gym", -1) - 4, HALL_N - 12),            # hall opening (lounge, kitchen cans)
