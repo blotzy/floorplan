@@ -28,4 +28,11 @@ An upside-down U: a counter on the south wall under the window (its sill about 1
 - 3" fillers at each corner so drawers and doors clear each other.
 - Peninsula seating overhang of 18" (more knee room than the 15" minimum). Behind the kitchen-side cabinets, a band of about 5" carries the sink's trap arm to the rear-wall vent; keep it clear.
 
+**Where to spend on the cabinets**
+
+- **Drawer slides: spend the most here.** Full-extension, soft-close, undermount slides from a major maker, rated for the load (heavy-duty for the pots-and-pans drawers and the trash pull-out).
+- **Door and drawer fronts, pulls and knobs: spend more.** They're what you see and touch.
+- **Cabinet boxes: economical is fine.** Exception: the sink base is plywood, not lightweight particleboard, which swells and crumbles if it gets wet.
+- **Door hinges: inexpensive is fine.** Standard concealed cup hinges, easy to adjust and replace.
+
 **Tall storage:** the walk-in pantry (shelving to the ceiling), and the cabinet above the fridge (24" deep, to the wall cabinets' 9' line). Wall cabinets over the range wall's counters on both sides of the hood; none over the peninsula or the window counter. A built-in on the dining room's south wall could add more.

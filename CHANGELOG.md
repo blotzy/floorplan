@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 23, 2026
+
+- **1:53 PM**: Kitchen notes: where to spend on the cabinets (most on drawer slides, more on fronts and hardware; economical boxes and hinges; plywood sink base).
+
 ## Dec 22, 2026
 
 - **4:06 PM**: Back-to-back bookshelves at the window end of the office closet: a 3'-0" set recessed 12" into the reading nook's wall under a 7'-0" header, and a 12"-deep set facing the office, an insulated 2x4 wall between them. The office closet is about 4'-8" wide (from about 8'); the storage cabinets run on over the shelves. Plan, DXF, 3D, A-2, A-7, A-8, zoning set, floor-plan doc and engineer brief.
