@@ -232,7 +232,7 @@ def notes(fig, q):
        "   each with 3' landings, walks of about 1-2% between, down to the rear yard.\n"
        "⑥ FOUNDATION: slab on grade on engineered fill, as C-3; the floor stands 3'\n"
        "   to 6' above the rear and west yards, so retaining stem walls hold the\n"
-       "   slab's fill there (structural / geotechnical).")
+       "   slab's fill there (per structural).")
     tx(15.9, "DRAINAGE: BY THE CIVIL ENGINEER", fontsize=11, weight="bold")
     tx(15.55,
        "Keep C-3's rear pipe (about 9'-6\" off the house) and its sump at the rear\n"
@@ -246,7 +246,7 @@ def notes(fig, q):
        "channel and catch basin along the west and rear lines can go. The yards\n"
        "are lower than C-3's, so the sump sits lower and the pump lifts farther.\n"
        "Downspouts: tight-lined to the rear pipe (short laterals, a cleanout and an\n"
-       "overflow at each), unless the soils report or County LID rules say otherwise.")
+       "overflow at each), unless the civil engineer or County LID rules say otherwise.")
     tot_slab, tot_split = q["fill"] + q["slab"], q["fill"] + q["split"]
     tx(12.4, "COMPARISON (approximate)", fontsize=11, weight="bold")
     rows = [("", "Latest C-3/C-4", "Proposed"),

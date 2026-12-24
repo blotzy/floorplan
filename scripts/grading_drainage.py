@@ -312,7 +312,7 @@ def tables(fig, q):
        "c. Carport and rear drain lines: sleeved through the carport's footing and under the low wall; cleanouts at the bends and every 50'; sediment basket in the channel drain.\n"
        "d. Sump basin with two pumps for the flow shown (≈ 150 gpm), check valves, high-water alarm, battery backup; discharge to C-3's pop-up emitter.\n"
        "e. Low-impact-development measures if required for a fire rebuild: downspouts tight-lined, their base overflows can discharge to planting.\n"
-       "f. Erosion control for rainy-season grading; fill under the slab and behind any retaining stem walls per the geotechnical report.\n"
+       "f. Erosion control for rainy-season grading; fill under the slab and behind any retaining stem walls per the engineer of record.\n"
        "g. Routing clear of the water service, the electrical conduit (west side yard), the old sewer lateral (under the old driveway) and the new trees.",
        fontsize=8.3)
     lx, ly = 0.9, 3.25

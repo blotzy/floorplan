@@ -929,9 +929,9 @@ def elevations(pdf):
              f"Great room (lounge, dining, kitchen) vaulted\nunder the roof, from about {ftin(under(S.S_IN))} at the rear\n"
              f"wall to about {ftin(under(S.N_IN))} at the street wall (A-5).\n\n"
              "GRADING (PER CIVIL)\n"
-             "1. Finished floor, pad and site grading per the civil\n   sheets (C-3) and the soils report.\n"
+             "1. Finished floor, pad and site grading per the civil\n   sheets (C-3).\n"
              "2. Finished grade at the walls (solid tan line): the\n   owner's target grades; the civil sheets govern,\n   sloping away from the house (CRC R401.3). Weep\n   screed 4\" min. above earth, 2\" above paving.\n"
-             "3. Pad: engineered fill (approx. 215 cu yd per civil);\n   compaction observed by the soils engineer.\n"
+             "3. Pad: engineered fill (approx. 215 cu yd per civil);\n   fill and compaction per the civil and structural sheets.\n"
              "4. Site retaining walls W1 and W2 per A-1 and civil.\n"
              "5. Burned house's retaining wall and chimney removed;\n   east-line retaining wall to remain.", fontsize=8.5, va="top")
     X0, X1, Y0, Y1 = S.E - X.EAVE, S.W + X.EAVE, S.N - X.EAVE, S.S + X.EAVE_REAR      # roof area each one drains
