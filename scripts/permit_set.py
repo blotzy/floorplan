@@ -36,7 +36,7 @@ OUT = S.RENDERS / "permit"
 GN_SHEET = S.RENDERS / "county" / "GN-standard-notes-2023.pdf"   # the County's sheet GN, appended to the set
 W_IN, H_IN = 36.0, 24.0                         # ARCH D sheet, landscape
 INK, RED = "#111", "#b03a2e"
-REV_DATE = "December 22, 2026"                         # the set's revision date (title block); bump with each issue
+REV_DATE = "December 23, 2026"                         # the set's revision date (title block); bump with each issue
 SETBACK = "#7b2fbe"                                    # A-1 setback lines and required yards (purple)
 ftin = Z.ftin
 DOOR_H = 96.0                                   # interior and front doors: 8' (headers at 8')
@@ -633,14 +633,17 @@ def roof_plan(pdf):
     sk = sk and (868.0, sk[1])                                          # rear-slope row, the tube angling a little
     hs = text_at(sh, '14" SKYLIGHT')                                    # the hall's: dome on the street slope,
     hs = hs and (hs[0], X.RIDGE_Y - S.HALL_DOME_DOWN)                   # 3' down the street slope
+    h1 = (S.HALL_TUBE_1, S.HALL_TUBE_Y)                                 # the hall's first stretch: straight up, on the shed
     for lab, note, p in (("SKYLIGHT", "", sk),
+                         ("HALL 1", "14\" TUBULAR SKYLIGHT (CLASS A),\nstraight up from the hall; 3'+\neast of the shed / gable line", h1),
                          ("RANGE", "RANGE HOOD CAP, EMBER-RESISTANT DAMPER: duct from the hood\ncabinet through the pantry soffit and attic; set the PV layout around it", text_at(sh, "HOOD DUCT")),
                          ("HALL", "14\" TUBULAR SKYLIGHT (CLASS A), centred in the hall; its tube\njogs 3' in the attic to a "
                           "dome on the street slope 3' below the\nridge (flashed into the panels, diverter upslope); out of the PV area", hs)):
         if p:
             ax.add_patch(Circle(p, 7, fc="white", ec=INK, lw=0.9))
             if note:
-                ax.text(p[0] + 10, p[1] + 10, note, fontsize=5.5, va="bottom")
+                mid = lab == "HALL 1"                                   # over its dome, clear of the shed / gable line
+                ax.text(p[0] + (0 if mid else 10), p[1] + 10, note, fontsize=5.5, va="bottom", ha="center" if mid else "left")
     # plumbing vents: the guest ensuite's on the street slope (off the PV area), the rest in one cluster
     ax.add_patch(MPoly(pv_area(), closed=True, fill=False, ec="#1f5e9e", lw=1.0, ls="--"))
     ax.text(X0 + 48, Y1 - 50, "POTENTIAL SOLAR PV AREA (dashed): the south-facing planes, clear of the shed's high-edge\n"
@@ -724,8 +727,9 @@ def roof_plan(pdf):
              "   between seams, diverters upslope), all outside the first PV array. Plumbing vents\n"
              "   (VTR): the guest ensuite's on the wing's street slope; the\n"
              "   kitchen's at the rear wall line; the baths and laundry on the\n"
-             "   wing's rear slope. The hall skylight's dome is on the street\n"
-             "   slope. Exhaust caps metal, ember-resistant, with dampers: the\n"
+             "   wing's rear slope. The hall has two skylights: the west one's\n"
+             "   dome is on the street slope, the east one's on the shed.\n"
+             "   Exhaust caps metal, ember-resistant, with dampers: the\n"
              "   range hood and all three bath fans through the roof (the common\n"
              "   bath's is the continuous whole-house fan, apart from its\n"
              "   skylight; the primary bath's straight up from the bath). No\n"
@@ -1253,7 +1257,7 @@ def loads_plan(pdf):
                            zorder=4))
     ax.text((sx0 + sx1) / 2, S.N - 30, "ATTIC STORAGE (hatched): 20 PSF LIVE LOAD, PLYWOOD DECKED (note 2)\n"
             f"under the shed: over the gym from {ftin(sy0 - S.N_IN)} off the street wall and across the hall;\n"
-            f"under the gable: a {ftin(ry1 - ry0)} strip along the ridge (clear of the air handler, hatch, walkway and skylight tube)",
+            f"under the gable: a {ftin(ry1 - ry0)} strip along the ridge (clear of the air handler, hatch, walkway and skylight tubes)",
             fontsize=7, ha="center", zorder=6, bbox=dict(fc="white", ec="none", alpha=0.8))
     fx0, fy0, fx1, fy1 = L["foyer"]                                     # storage over the foyer's flat ceiling
     ax.add_patch(Rectangle((fx0, fy0), fx1 - fx0, fy1 - fy0, fc="#f3d9a6", ec="#b07a2a", lw=1.2, alpha=0.6, hatch="..",
@@ -1272,6 +1276,9 @@ def loads_plan(pdf):
     ax.text(hx0 + 27, hy - 18, "ATTIC LADDER (30\" x 54\")", fontsize=6, ha="center", va="top", zorder=6, bbox=WHITE)
     ax.add_patch(Circle((S.HALL_TUBE, S.HALL_TUBE_Y), 8, fill=False, ec=INK, lw=1.2, ls="--", zorder=5))
     ax.text(S.HALL_TUBE, S.HALL_TUBE_Y - 12, "14\" SKYLIGHT TUBE (insulated;\njogs 3' toward the street to its dome)", fontsize=5.5, ha="center",
+            va="top", zorder=6, bbox=dict(fc="white", ec="none", alpha=0.8))
+    ax.add_patch(Circle((S.HALL_TUBE_1, S.HALL_TUBE_Y), 8, fill=False, ec=INK, lw=1.2, ls="--", zorder=5))
+    ax.text(S.HALL_TUBE_1, S.HALL_TUBE_Y - 12, "14\" SKYLIGHT TUBE\n(insulated; straight up)", fontsize=5.5, ha="center",
             va="top", zorder=6, bbox=dict(fc="white", ec="none", alpha=0.8))
     for rx, ry in L["rings"]:
         ax.add_patch(Circle((rx, ry), 5, fc=RED, ec=INK, lw=0.8, zorder=7))
@@ -1327,8 +1334,11 @@ def loads_plan(pdf):
              "   blocking, strongbacks, ducts and pipes, so recessed lights\n"
              "   fit between the trusses along it (clear of the hatch, smoke\n"
              "   alarm and return grille). Run the duct trunk to one side.\n"
-             "   The 14\" skylight takes the last spot, near the end; its tube\n"
-             "   jogs toward the street in the attic (two elbows) to its dome.")
+             "   Two 14\" skylights sit on it: one mid-way along the first\n"
+             "   stretch, its tube straight up through the shed roof (keep\n"
+             "   the storage decking clear of it), and one in the last spot,\n"
+             "   near the end, its tube jogging toward the street in the\n"
+             "   attic (two elbows) to its dome.")
     fig.text(27.0 / W_IN, 22.9 / H_IN, notes, fontsize=8.5, va="top", linespacing=1.35)
     pdf.savefig(fig); Z.save_png(fig, OUT / "A-7-attic-loads.png", dpi=80); plt.close(fig)
 
@@ -1499,7 +1509,7 @@ def floor_plan(pdf):
 
     # door tags (circles) on the side the door doesn't swing to; window tags (hexagons) outside
     dsched = []
-    placed = [(S.HALL_TUBE, S.HALL_TUBE_Y)]              # keep tags off the hall skylight
+    placed = [(S.HALL_TUBE, S.HALL_TUBE_Y), (S.HALL_TUBE_1, S.HALL_TUBE_Y)]   # keep tags off the hall skylights
     for i, o in enumerate(doors(), 1):
         minus, plus = sides(o)
         a, b = room_at(rms, *minus), room_at(rms, *plus)
@@ -1646,7 +1656,7 @@ def floor_plan(pdf):
     lg.add_patch(Circle((3, 6), 1.6, fc="white", ec=RED)); lg.text(3, 6, "SD", fontsize=4.5, ha="center", va="center", color=RED)
     lg.text(7, 6, "Smoke alarm (SD), smoke / CO alarm (SD/CO)", fontsize=8, va="center")
     lg.plot([0.5, 5.5], [1.5, 1.5], ls="--", color=INK, lw=0.8)
-    lg.text(7, 1.5, "Overhead: canopy, attic hatch, skylight", fontsize=8, va="center")
+    lg.text(7, 1.5, "Overhead: canopy, attic hatch, skylights", fontsize=8, va="center")
     lg.plot([0.5, 5.5], [-3.5, -3.5], ls=(0, (6, 2, 1, 2)), color=INK, lw=0.8)
     lg.add_patch(Circle((5.5, -3.5), 1.4, fc="white", ec=INK, clip_on=False))
     lg.text(5.5, -3.5, "A", fontsize=5, ha="center", va="center", weight="bold")

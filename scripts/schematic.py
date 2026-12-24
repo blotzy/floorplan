@@ -314,11 +314,14 @@ def face(name, side):
     return c + side * t / 2
 
 
-# The hall skylight is centred in the hall, in line with its lights; in the attic its tube jogs toward the
+# The hall has two 14" tubular skylights. The one near its end is centred in the hall, in line with its lights; in the attic its tube jogs toward the
 # street (two adjustable elbows) to a dome on the gable's street slope, off the solar area: HALL_DOME_DOWN below the
 # ridge (in plan), leaving room for its flashing and upslope diverter below the ridge cap.
 HALL_TUBE_Y = (face("bedroom hall wall", +1) + face("south hall wall", -1)) / 2
 HALL_DOME_DOWN = 36.0
+# The second is over the middle of the hall's first stretch (hall mouth to the dropped header, by the laundry and gym
+# doors), its tube straight up to a dome on the shed roof: 3' clear of the shed / gable line, west of the first array.
+HALL_TUBE_1 = (face("hall mouth", +1) + face("hall threshold", -1)) / 2
 
 
 def fmt(inches: float) -> str:
@@ -724,6 +727,8 @@ def build() -> Sheet:
     sh.text("ATTIC LADDER", hx0 + 27, hy, 2.6, "A-CLNG")
     sh.msp.add_circle((HALL_TUBE, HALL_TUBE_Y), 8.0, dxfattribs={"layer": "A-CLNG", "linetype": "DASHED"})
     sh.text('14" SKYLIGHT', HALL_TUBE, HALL_TUBE_Y, 1.6, "A-CLNG")
+    sh.msp.add_circle((HALL_TUBE_1, HALL_TUBE_Y), 8.0, dxfattribs={"layer": "A-CLNG", "linetype": "DASHED"})
+    sh.text('14" SKYLIGHT 2', HALL_TUBE_1, HALL_TUBE_Y, 1.6, "A-CLNG")
     sh.text("LOBBY", (HATCH_X + 54 + HALL_TUBE - 9) / 2, (face("bedroom hall wall", +1) + hall_s) / 2, 7.0, "A-AREA-IDEN")
     sh.text("PORCH", (E + PORCH_X) / 2, (N + PORCH_Y) / 2, 7.0, "A-AREA-IDEN")
 
@@ -1018,7 +1023,7 @@ def plan_dim_strings(first=50.0, step=30.0):
             ([PORCH_Y, S] + e_open, E - 30, False, E)]
 
 
-PLAN_REV = "2026-12-22"     # revision stamp on the delivered DXFs: bump whenever the plan changes
+PLAN_REV = "2026-12-23"     # revision stamp on the delivered DXFs: bump whenever the plan changes
 
 # Layers of the delivered DXF: name -> (ACI colour, plot weight in 1/100 mm, linetype, description).
 CAD_LAYERS = {

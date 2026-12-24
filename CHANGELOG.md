@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 23, 2026
 
+- **9:51 PM**: A second 14" tubular skylight in the bedroom hall, midway along its first stretch by the laundry and gym doors, straight up to a dome on the shed roof. Plan, DXF, A-2, A-3, A-7, solar layout (about 53 panels fit), docs and engineer brief.
 - **1:54 PM**: Kitchen notes: cabinet details (sturdier drawer boxes, 3/4" cabinet sides and solid backs, water-resistant panels beside the dishwasher, leak pan and water alarm under the sink).
 - **1:53 PM**: Kitchen notes: where to spend on the cabinets (most on drawer slides, more on fronts and hardware; economical boxes and hinges; plywood sink base).
 
