@@ -39,6 +39,7 @@ import zoning_set as Z  # noqa: E402
 OUT = S.RENDERS / "civil"
 W_IN, H_IN, INK, RED = P.W_IN, P.H_IN, P.INK, P.RED
 DATE = "December 6, 2026"
+REV_DATE = "December 24, 2026"                      # GD, GC-1 and L-1 title blocks; bump with each issue
 FFE, PAD = G.FFE, G.FFE - 0.67                    # slab subgrade: about 8" under the floor
 L0, L1, LD, EP = S.LOT_X0, S.LOT_X0 + S.LOT_W, S.LOT_D, S.EDGE_OF_PAVEMENT
 BLUE, GRN, EARTH, ORG = "#1565c0", "#1f6f43", "#9a7b4f", "#e65100"
@@ -73,7 +74,7 @@ def sheet(num, title, note=None):
     t(22.85, "220 Laurel Dr\nAltadena, CA 91001\nAPN 5832-003-027", fontsize=10)
     t(21.6, note or "OWNER'S PROPOSAL\nfor the civil engineer's\nreview and design.\nNot for construction:\nelevations, pipe sizes\nand quantities are\napproximate, to be\nverified by civil.", fontsize=10,
       color=RED, weight="bold")
-    t(18.6, f"Date: {DATE}", fontsize=9)
+    t(18.6, f"Date: {DATE}\nRevision date: {REV_DATE}", fontsize=9)
     t(6.2, "© 2026 Richard Acosta.\nAll rights reserved.", fontsize=8.5)
     t(3.6, title, fontsize=13, weight="bold")
     t(1.9, num, fontsize=40, weight="bold")
@@ -267,8 +268,7 @@ def tables(fig, q):
        "   with one 1.7' step held by a 22\" reclaimed-concrete wall (3 steps) on the\n"
        "   lounge | bedroom-wing line; planted 2:1 edges meet the natural ground at the rear\n"
        "   and west lines, so nothing drains toward them. The\n"
-       "   floor stands 3' to 6' above the rear and west yards: see the foundation\n"
-       "   option on the plan.")
+       "   floor stands 3' to 6' above the rear and west yards.")
     a_a, q_a, g_a = flow("A"); a_b, q_b, g_b = flow("B")
     tx(15.0, f"DRAINAGE AREAS   (rational method, i = {RAIN:g} in/hr assumed; civil to confirm)", fontsize=10, weight="bold")
     rows = [("TO THE STREET ON THE SURFACE (as C-3)", "", "")] + [(f"   {n}", f"{a:,}", f"{c:.2f}") for n, a, c in AREAS["A"]] + \

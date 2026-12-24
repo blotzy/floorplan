@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 24, 2026
+
+- **10:26 AM**: GD-1/GD-2, GC-1 and L-1 carry a revision date, and GD-1 drops a note about a foundation option it doesn't show. Parkway trees packet redrawn from the current A-1.
+
 ## Dec 23, 2026
 
 - **9:56 PM**: A-4, GC-1 and GD-1 grading notes refer to the civil and structural engineers' sheets only.
