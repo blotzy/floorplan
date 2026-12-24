@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 24, 2026
 
+- **1:49 PM**: Engineer briefs brought up to date: floor height and slope per A-4, a comparison of all slab with a slab and raised-floor combination, hall wall bracing, seam-clamped solar, plan-check corrections in both scopes, fewer site items for structural, and L-1 as the civil engineer's basis for grading.
 - **10:26 AM**: GD-1/GD-2, GC-1 and L-1 carry a revision date, and GD-1 drops a note about a foundation option it doesn't show. Parkway trees packet redrawn from the current A-1.
 
 ## Dec 23, 2026
