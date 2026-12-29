@@ -30,6 +30,7 @@
 | Network rack | One 20A | Mechanical / network closet |
 | Chest freezer | One 20A, its own circuit, GFCI where code requires (laundry area) | Laundry, by the door, behind the freezer |
 | Gym | One 20A | Gym (bike/treadmill wall) |
+| Infrared sauna, 2-person, plug-in (installed later) | One 20A, 120V, its own circuit (confirm with the chosen model; some full-spectrum models need 240V) | Gym, location to be decided; set the outlet before rough-in |
 
 **Ceiling fans**
 

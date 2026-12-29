@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 29, 2026
 
+- **3:00 PM**: Electrical: a dedicated 20A circuit in the gym for a future 2-person infrared sauna; gym equipment list updated.
 - **11:07 AM**: Terrace wall (W2) moved 16" east, in line with the great room's west wall; the shed roof's rear downspout (DS-1) shifts 14" east to clear it. Engineer brief gives two possible split lines for a slab and raised-floor foundation.
 
 ## Dec 24, 2026
