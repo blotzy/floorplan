@@ -39,12 +39,12 @@ import zoning_set as Z  # noqa: E402
 OUT = S.RENDERS / "civil"
 W_IN, H_IN, INK, RED = P.W_IN, P.H_IN, P.INK, P.RED
 DATE = "December 6, 2026"
-REV_DATE = "December 24, 2026"                      # GD, GC-1 and L-1 title blocks; bump with each issue
+REV_DATE = "December 29, 2026"                      # GD, GC-1 and L-1 title blocks; bump with each issue
 FFE, PAD = G.FFE, G.FFE - 0.67                    # slab subgrade: about 8" under the floor
 L0, L1, LD, EP = S.LOT_X0, S.LOT_X0 + S.LOT_W, S.LOT_D, S.EDGE_OF_PAVEMENT
 BLUE, GRN, EARTH, ORG = "#1565c0", "#1f6f43", "#9a7b4f", "#e65100"
 CX0, CY0, CX1, CY1 = S.CARPORT
-SPLIT = 690.0                                     # foundation option: slab east of the lounge | bedroom-wing line,
+SPLIT = G.TER_X                                   # foundation option: slab east of the great room's west wall,
                                                   # raised floor (crawlspace) west of it
 RAIN = 3.0                                        # in/hr, assumed design intensity (engineer to set)
 label = GP.label
@@ -266,7 +266,7 @@ def tables(fig, q):
        "   the house.\n"
        "5. NO LOT-LINE WALLS OR CHANNEL. The rear yard is two gentle terraces (2.5%)\n"
        "   with one 1.7' step held by a 22\" reclaimed-concrete wall (3 steps) on the\n"
-       "   lounge | bedroom-wing line; planted 2:1 edges meet the natural ground at the rear\n"
+       "   great room's west wall line; planted 2:1 edges meet the natural ground at the rear\n"
        "   and west lines, so nothing drains toward them. The\n"
        "   floor stands 3' to 6' above the rear and west yards.")
     a_a, q_a, g_a = flow("A"); a_b, q_b, g_b = flow("B")

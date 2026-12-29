@@ -220,7 +220,7 @@ def notes(fig, q):
        "   existing wall there, about 1' east of that line), three steps down.\n"
        "② REAR YARD: two terraces, each 2.5% west and 2% from the house to a low\n"
        f"   line about 9½' off it: upper {G.TER_1:.1f} to {G.terrace(G.TER_X - 7):.1f}, lower {G.TER_2:.1f} to {G.terrace(G.SUMP[0]):.1f}.\n"
-       "③ TERRACE WALL about 22\" between them, on the lounge | bedroom-wing line:\n"
+       "③ TERRACE WALL about 22\" between them, in line with the great room's west wall:\n"
        "   dry-stacked reclaimed concrete from the site's demolished paving, a\n"
        "   landscape wall under 4' with no surcharge (detail C); three steps, the\n"
        "   same material; it stops 3' short of the rear fence, planted around its end.\n"

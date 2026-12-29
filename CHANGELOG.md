@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 29, 2026
+
+- **11:07 AM**: Terrace wall (W2) moved 16" east, in line with the great room's west wall; the shed roof's rear downspout (DS-1) shifts 14" east to clear it. Engineer brief gives two possible split lines for a slab and raised-floor foundation.
+
 ## Dec 24, 2026
 
 - **1:49 PM**: Engineer briefs brought up to date: floor height and slope per A-4, a comparison of all slab with a slab and raised-floor combination, hall wall bracing, seam-clamped solar, plan-check corrections in both scopes, fewer site items for structural, and L-1 as the civil engineer's basis for grading.

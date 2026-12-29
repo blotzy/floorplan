@@ -76,10 +76,11 @@ def _setup():
     _C["gate"] = GATE                                                  # the fence and gate line, graded level
 
 
-TER_X = 690.0                                    # the step between the two rear terraces: on the lounge | bedroom-wing
-TER_S = 0.025                                    # line (the foundation option's line); each terrace falls 2.5% west
+TER_X = next(w[2] for w in S.WALLS if w[0] == "kitchen|pantry")   # the step between the two rear terraces: in line with the
+                                                 # great room's west wall, the likely split of a slab / raised-floor foundation
+TER_S = 0.025                                    # each terrace falls 2.5% west
 TER_1 = 1433.1                                   # upper terrace at the courtyard wall's base (the wall about 1.9')
-TER_2 = 1430.70                                  # lower terrace at the step (fitted to the natural ground)
+TER_2 = 1430.74                                  # lower terrace at the step (fitted to the natural ground)
 EDGE = 24.0                                      # planted 2:1 edge inside the rear and west lines, back to natural grade
 TER_STEPS = GP.STEP_Y                            # three steps through the seat wall, in line with the courtyard's steps
                                                  # (3'-6" to 6'-6" off the house)
