@@ -432,6 +432,8 @@ HTML = r"""<!doctype html>
   #ui{position:absolute;top:10px;left:10px;background:#fffd;padding:8px 10px;border-radius:8px;box-shadow:0 1px 4px #0003}
   #ui label{display:block;margin:2px 0}
   #ui button{margin-top:6px}
+  #uibar{display:flex;align-items:center;gap:8px} #uibar b{flex:1}
+  #ui #menubtn,#ui #walk2{margin:0;display:none}
   #help{position:absolute;bottom:10px;left:10px;background:#fffd;padding:6px 10px;border-radius:8px}
   /* touch walk mode */
   #stick{position:absolute;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;
@@ -441,13 +443,23 @@ HTML = r"""<!doctype html>
   #exitwalk{position:absolute;top:12px;left:12px;display:none;padding:10px 14px;font:inherit;font-size:15px;
             border:0;border-radius:8px;background:#fffe;box-shadow:0 1px 4px #0003}
   canvas{touch-action:none}
-  @media (max-width:600px){ #ui{font-size:13px;padding:6px 8px} #help{font-size:12px;right:10px} }
+  /* phones (either way up): the menu folds to a small bar, the help shows with it */
+  @media (max-width:700px),(max-height:500px){
+    #ui{font-size:15px;padding:6px 8px;box-sizing:border-box;max-width:calc(100% - 20px);max-height:calc(100% - 20px);overflow:auto}
+    #ui label{margin:7px 0} #ui select{font:inherit;max-width:100%}
+    #ui #menubtn,#ui #walk2{display:block;font:inherit;padding:8px 14px;border:0;border-radius:6px;background:#e4e9ee;color:#222}
+    #ui:not(.open) #menu,#ui:not(.open) #uibar b,#ui.open #walk2,#ui #walk{display:none}
+    #ui~#help{display:none!important}
+    #ui .phonehelp{display:block;font-size:12px;color:#555;max-width:270px;margin-top:8px}
+  }
+  @media (min-width:701px) and (min-height:501px){ #ui .phonehelp{display:none} }
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js",
 "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div id="ui">
-  <b>Accosting rebuild</b>
+  <div id="uibar"><b>Accosting rebuild</b><button id="menubtn" aria-expanded="false" aria-controls="menu">Menu</button><button id="walk2">Walk</button></div>
+  <div id="menu">
   <label><input type="checkbox" id="ceil"> Ceiling</label>
   <label><input type="checkbox" id="furn" checked> Furniture / fixtures</label>
   <label><input type="checkbox" id="labels"> Room labels</label>
@@ -465,6 +477,8 @@ HTML = r"""<!doctype html>
   <label><input type="range" id="hour" min="6" max="19" step="0.25" value="10" style="width:150px"> <span id="hourTxt"></span></label>
   <label>Look <select id="look"><option value="massing">Massing</option><option value="mcm">Midcentury</option></select></label>
   <button id="walk">Walk (eye level)</button>
+  <div class="phonehelp">Drag to orbit, pinch to zoom, two fingers to pan. Walk puts you inside at eye level.<br>&copy; 2026 Richard Acosta. All rights reserved. For 220 Laurel Dr only.</div>
+  </div>
 </div>
 <div id="help">Orbit: drag · zoom: scroll · pan: right-drag. Walk: click the button, WASD/arrows to move, mouse to look, Esc to exit.<br>&copy; 2026 Richard Acosta. All rights reserved. For 220 Laurel Dr only: not to be copied, adapted or built from elsewhere.</div>
 <div id="stick"><div id="knob"></div></div>
@@ -894,7 +908,11 @@ function placeSun() {
 document.getElementById('day').onchange = placeSun;
 document.getElementById('hour').oninput = placeSun;
 placeSun();
-camera.position.set(ctr.x - 30, 70, ctr.z + 75);
+function startView() {                             // farther back on a narrow (phone) screen, so the house fits
+  const k = Math.max(1, 1.15 / camera.aspect);
+  camera.position.set(ctr.x - 30*k, 70*k, ctr.z + 75*k);
+}
+startView();
 const orbit = new OrbitControls(camera, renderer.domElement); orbit.target.copy(ctr); orbit.update();
 orbit.panSpeed = 1.75;                   // right-drag pans faster...
 orbit.screenSpacePanning = false;        // ...and slides along the ground instead of up into the sky
@@ -932,6 +950,12 @@ const releaseKeys = () => { for (const k in keys) keys[k] = false; };
 walk.addEventListener('lock', releaseKeys); walk.addEventListener('unlock', releaseKeys);
 addEventListener('blur', releaseKeys);
 document.addEventListener('visibilitychange', releaseKeys);
+const uiBox = document.getElementById('ui'), menuBtn = document.getElementById('menubtn');   // phones: fold the menu
+menuBtn.addEventListener('click', () => {
+  const open = uiBox.classList.toggle('open');
+  menuBtn.textContent = open ? 'Close' : 'Menu'; menuBtn.setAttribute('aria-expanded', open);
+});
+document.getElementById('walk2').addEventListener('click', () => document.getElementById('walk').click());
 const isTouch = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
 if (isTouch) document.getElementById('help').textContent =
   'Orbit: drag · pinch to zoom · two fingers to pan. Walk: tap the button, move with the stick, drag to look.';
@@ -939,7 +963,7 @@ function toEntry() {
   camera.position.set(D.entry[0]*IN, 63.5*IN, -D.entry[1]*IN);  // inside the foyer, eye height 5'-3 1/2"
   camera.lookAt(D.entry[0]*IN, 63.5*IN, -D.entry[1]*IN - 10);    // (a 5'-8" person), facing south
 }
-function toOrbit() { orbit.enabled = true; camera.position.set(ctr.x-30,70,ctr.z+75); orbit.target.copy(ctr); orbit.update(); }
+function toOrbit() { orbit.enabled = true; startView(); orbit.target.copy(ctr); orbit.update(); }
 walk.addEventListener('unlock', toOrbit);
 
 // ---- touch walk: left stick moves, dragging anywhere else turns the view ------

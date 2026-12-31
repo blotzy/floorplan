@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Dec 31, 2026
+
+- **2:07 PM**: 3D model on phones: the menu folds to a small Menu / Walk bar, and the opening view fits the whole house.
+
 ## Dec 29, 2026
 
 - **3:01 PM**: Gym: the squat rack is optional; the east wall keeps its blocking.
