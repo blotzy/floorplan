@@ -6,6 +6,7 @@ What changed in the plans, newest first. Times are Pacific. Experiments aren't l
 
 ## Dec 31, 2026
 
+- **2:10 PM**: Reading nook bookshelves and their header raised from 7'-0" to 8'-0", in line with the doors and the nook's window; the office's closet and storage cabinets keep their line at 7'. Plan, DXF, 3D, permit and zoning sets, engineer brief.
 - **2:07 PM**: 3D model on phones: the menu folds to a small Menu / Walk bar, and the opening view fits the whole house.
 
 ## Dec 29, 2026

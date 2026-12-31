@@ -147,7 +147,9 @@ def build_schematic() -> Scene:
         for a0, c0, a1, c1 in (strokes[k] for k in digits[ch]):
             sc.boxes["post"].append([nx + a0, w0[1] - 0.6, nx + a1, w0[1], z0 + c0, z0 + c1])
     hf = S.face("bedroom hall wall", -1)                                # office: the storage cabinets run on over the
-    sc.boxes["closet"].append([S.face("nook return", -1), hf - 24, S.W_IN, hf, S.NOOK_SHELF_HEAD, CEIL])   # shelves
+    nb = S.face("nook recess", -1)                                      # shelves, their fronts in line with the closet's
+    sc.boxes["closet"] += [[S.face("nook return", -1), hf - 24, S.W_IN, nb, 84.0, CEIL],    # (from 7'), shallower below
+                           [S.face("nook return", -1), nb, S.W_IN, hf, S.NOOK_SHELF_HEAD, CEIL]]   # the nook's 8' head
     hx0, (hy0, hy1) = S.face("foyer wall", +1), S.HEARTH_Y              # hearth bench: recessed base (the bench
     hx1 = hx0 + S.HEARTH_D                                              # itself comes from the plan's label)
     sc.boxes["frame"].append([hx0, hy0 + 3, hx1 - 3, hy1 - 3, 0, 4])
@@ -263,6 +265,8 @@ def build_schematic() -> Scene:
                     z = (0, 36)                                  # counters
             if z is None:
                 continue
+            if lab == "BOOKSHELVES" and b[1] > S.face("nook recess", +1) - 1:
+                z = (0, S.NOOK_SHELF_HEAD)                       # the reading nook's: up to their header
             if lab.split()[:1] == ["TV"]:                        # TVs: black glass, in both looks
                 sc.boxes["tv"].append([*b, *z])
                 continue

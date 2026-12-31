@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461404.4639699073
+2461406.589583333
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461404.4642476854
+2461406.5898611112
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{7B157609-1716-4670-B040-1E8867C78776}
+{AF9ED8F6-D8A7-4D3C-8648-8683B9DDB6A0}
   9
 $VERSIONGUID
   2
-{FF695BA1-D65D-410D-BDD8-B24D065370AD}
+{E151D177-5C71-42F0-8DB2-4E056C7F4440}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -3859,36 +3859,6 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-V-SURV-PAVE
- 70
-0
- 62
-8
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-1001
-AcAecLayerStandard
-1000
-
-1000
-Topographic survey (existing): paving and driveways
-  0
-LAYER
-  5
-B73
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
 V-SURV-WALL
  70
 0
@@ -3911,7 +3881,7 @@ Topographic survey (existing): walls
   0
 LAYER
   5
-B74
+B73
 330
 1
 100
@@ -3941,37 +3911,7 @@ Topographic survey (existing): fences
   0
 LAYER
   5
-B75
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-V-SURV-MISC
- 70
-0
- 62
-4
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-1001
-AcAecLayerStandard
-1000
-
-1000
-Topographic survey (existing): other features
-  0
-LAYER
-  5
-B76
+B74
 330
 1
 100
@@ -3998,6 +3938,66 @@ AcAecLayerStandard
 
 1000
 Topographic survey (existing): lot lines
+  0
+LAYER
+  5
+B75
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+V-SURV-PAVE
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): paving and driveways
+  0
+LAYER
+  5
+B76
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+V-SURV-MISC
+ 70
+0
+ 62
+4
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+1001
+AcAecLayerStandard
+1000
+
+1000
+Topographic survey (existing): other features
   0
 LAYER
   5
@@ -36833,7 +36833,7 @@ AcDbText
  40
 0.12
   1
-REV 2026-12-29
+REV 2026-12-31
   7
 ARIAL
  11
@@ -37193,13 +37193,13 @@ AcDbViewport
 331
 B79
 331
+B73
+331
 B74
 331
 B76
 331
 B75
-331
-B72
 331
 B7B
 331
@@ -37207,7 +37207,7 @@ B77
 331
 B78
 331
-B73
+B72
 331
 B7A
  90
@@ -37643,7 +37643,7 @@ AcDbText
  40
 0.12
   1
-REV 2026-12-29
+REV 2026-12-31
   7
 ARIAL
  11
@@ -38453,7 +38453,7 @@ AcDbText
  40
 0.12
   1
-REV 2026-12-29
+REV 2026-12-31
   7
 ARIAL
  11
@@ -38813,13 +38813,13 @@ AcDbViewport
 331
 B79
 331
+B73
+331
 B74
 331
 B76
 331
 B75
-331
-B72
 331
 B7B
 331
@@ -38827,7 +38827,7 @@ B77
 331
 B78
 331
-B73
+B72
 331
 B7A
  90
@@ -38993,7 +38993,7 @@ AcDbText
  40
 3.0
   1
-HEADER AT 7'-0"
+HEADER AT 8'-0"
   7
 ARIAL
  72
@@ -64683,7 +64683,7 @@ AcDbText
  40
 7.0
   1
-REV 2026-12-29
+REV 2026-12-31
   7
 ARIAL
  72
@@ -64751,7 +64751,7 @@ AcDbText
  40
 5.0
   1
-1. REV 2026-12-29. PREPARED BY RICHARD ACOSTA. BASE PLAN: A BACKGROUND FOR THE ENGINEERS' DRAWINGS. BUILD ONLY FROM THE STAMPED PERMIT SET.
+1. REV 2026-12-31. PREPARED BY RICHARD ACOSTA. BASE PLAN: A BACKGROUND FOR THE ENGINEERS' DRAWINGS. BUILD ONLY FROM THE STAMPED PERMIT SET.
   7
 ARIAL
  11
@@ -134003,7 +134003,7 @@ AcDbText
  40
 0.12
   1
-REV 2026-12-29
+REV 2026-12-31
   7
 ARIAL
  11
@@ -134365,13 +134365,13 @@ AcDbViewport
 331
 B79
 331
+B73
+331
 B74
 331
 B76
 331
 B75
-331
-B72
 331
 B7B
 331
@@ -134379,7 +134379,7 @@ B77
 331
 B78
 331
-B73
+B72
 331
 B7A
  90
@@ -135407,7 +135407,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-29T19:08:07.423001+00:00
+1.4.4 @ 2026-12-31T22:09:00.259710+00:00
   0
 VISUALSTYLE
   5
@@ -142481,7 +142481,7 @@ DictionaryVariables
 280
 0
   1
-1.4.4 @ 2026-12-29T19:08:31.397878+00:00
+1.4.4 @ 2026-12-31T22:09:24.939210+00:00
   0
 ENDSEC
   0

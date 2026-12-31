@@ -131,8 +131,9 @@ SHOWER_BENCH_D = 16.0                # primary shower: solid bench along the rea
 SHOWER_ENTRY = 30.0                  # primary shower: walk-in entry at the dressing-room end of the glass
 SUITE_ENTRY = (463.0, 499.0)         # bedroom -> dressing room: 36" door in the hall corner
 NOOK_SHELF_W, NOOK_SHELF_D = 36.0, 12.0   # back-to-back bookshelves at the window end of the office closet: one set
-NOOK_SHELF_HEAD = 84.0               # recessed in the reading nook's wall (3' wide, 12" deep, a 7'-0" header), one facing
-                                     # the office, an insulated 2x4 wall between them; the storage cabinets run over both
+NOOK_SHELF_HEAD = 96.0               # recessed in the reading nook's wall (3' wide, 12" deep, an 8'-0" header, in line with
+                                     # the doors and the nook's window), one facing the office, an insulated 2x4 wall between them; the storage
+                                     # cabinets run over both
 HALL_ARCH = 894.5                    # centreline of the threshold wall: in line with the ensuite | guest wall, just
                                      # past the hall linen closet, so the closet gets its full-width doors
 ARCH_HEAD = 90.0                     # its dropped header: 7'-6" under the 9' ceiling
@@ -1023,7 +1024,7 @@ def plan_dim_strings(first=50.0, step=30.0):
             ([PORCH_Y, S] + e_open, E - 30, False, E)]
 
 
-PLAN_REV = "2026-12-29"     # revision stamp on the delivered DXFs: bump whenever the plan changes
+PLAN_REV = "2026-12-31"     # revision stamp on the delivered DXFs: bump whenever the plan changes
 
 # Layers of the delivered DXF: name -> (ACI colour, plot weight in 1/100 mm, linetype, description).
 CAD_LAYERS = {
