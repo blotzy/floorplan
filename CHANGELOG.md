@@ -4,6 +4,10 @@
 
 What changed in the plans, newest first. Times are Pacific. Experiments aren't listed unless they became part of the plan.
 
+## Jan 1, 2027
+
+- **10:14 PM**: Pantry: a work-height counter with outlets on all three sides, drawers and shelves below, set-back shelving above (kitchen, floor-plan and electrical docs).
+
 ## Dec 31, 2026
 
 - **2:10 PM**: Reading nook bookshelves and their header raised from 7'-0" to 8'-0", in line with the doors and the nook's window; the office's closet and storage cabinets keep their line at 7'. Plan, DXF, 3D, permit and zoning sets, engineer brief.

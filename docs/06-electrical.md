@@ -43,7 +43,7 @@
 - Robot vacuum dock, in the storage room off the laundry, low on its wall shared with the common bath.
 - Chest freezer in the laundry by the door: an outlet on its own 20A circuit (not shared, so a tripped breaker elsewhere can't spoil it), behind the freezer.
 - GFCI outlet beside each toilet in all three baths, for bidet seats.
-- Inside the pantry.
+- Pantry: outlets along the backsplash above the counter on all three sides, spaced as kitchen countertop outlets, GFCI, on 20A small-appliance circuits; one at the coffee maker on the back wall (its own 20A circuit if the machine calls for it), and wiring for LED strips under the lowest shelf.
 - On the peninsula, under the countertop or on the end panel (code-required).
 - Countertop corner, for the appliance garage.
 - Behind the TV on the **lounge side of the foyer wall** (the TV wall), in a recessed box set low, just above the hearth bench, with blocking for the mount.

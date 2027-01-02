@@ -16,7 +16,7 @@ An upside-down U: a counter on the south wall under the window (its sill about 1
 | Microwave | A **24"** microwave drawer under the counter at the peninsula's north end on the kitchen side, facing the aisle, across from the fridge (the counter above is its landing); its own 20A circuit, fed up through the slab. A narrow drawer or tray cabinet fills the rest of that run. Check the chosen model's cutout and that its drawer clears the fridge's open doors across the aisle. |
 | Peninsula | Three stools; a small under-counter drink fridge at the stool-side corner by the south wall, opening toward the dining room |
 | Corner storage | Two blind corners under the counter: the southwest one, where the window counter meets the range wall, and the southeast one, where the peninsula meets the window counter. A blind-corner pull-out (swing-out shelves) or a corner carousel in each. |
-| Pantry | Off the lobby at the corner by the fridge; outlets inside |
+| Pantry | Off the lobby at the corner by the fridge; a work-height counter on all three sides, with outlets (see Pantry below) |
 
 **Also add**
 
@@ -36,4 +36,10 @@ An upside-down U: a counter on the south wall under the window (its sill about 1
 - **Cabinet boxes: economical is fine,** with 3/4" sides (5/8" minimum) and a solid back, so the slides and the tall wall cabinets have something solid to screw into. Exceptions, for water: the sink base is plywood, not lightweight particleboard, which swells and crumbles if it gets wet; the panels beside the dishwasher are plywood too, or have every exposed edge sealed. A leak pan and a water alarm under the sink.
 - **Door hinges: inexpensive is fine.** Standard concealed soft-close cup hinges from a major maker (a few dollars more each than the cheapest), easy to adjust and replace.
 
-**Tall storage:** the walk-in pantry (shelving to the ceiling), and the cabinet above the fridge (24" deep, to the wall cabinets' 9' line). Wall cabinets over the range wall's counters on both sides of the hood; none over the peninsula or the window counter. A built-in on the dining room's south wall could add more.
+**Pantry (walk-in):** full countertop access on all three sides, kept clear for working and for small appliances that stay plugged in (the plumbed coffee maker on the back wall). Three layers:
+
+- **Below:** drawers and lower shelves (deep drawers or pull-outs are easier to use than fixed shelves).
+- **Counter:** continuous, at kitchen work height (36"), about 16"-18" deep on the long sides, so the aisle stays about 3' and the counters clear the pocket door's opening; the back counter can be deeper. Outlets along the backsplash on every side.
+- **Above:** shelving set back from the counter's front edge (about 10"-12" deep), starting about 18" up (higher over the coffee maker and any tall appliance) and running to the ceiling; the range hood's duct soffit takes the top corner on the kitchen side. LED strips under the lowest shelf light the counter.
+
+**Tall storage:** the walk-in pantry (upper shelving to the ceiling), and the cabinet above the fridge (24" deep, to the wall cabinets' 9' line). Wall cabinets over the range wall's counters on both sides of the hood; none over the peninsula or the window counter. A built-in on the dining room's south wall could add more.
